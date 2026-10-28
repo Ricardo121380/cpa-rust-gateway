@@ -41,7 +41,9 @@
     "contract-tests-01": "PASS",
     "doc-links-final": "PASS",
     "secret-staged-final": "PASS",
-    "diff-final": "PASS"
+    "diff-final": "PASS",
+    "diff-raw-logs": "RED_PRESERVED: original log trailing blank lines; lossless gzip successor",
+    "diff-final-lossless-gzip": "PASS"
   },
   "logs": {
     "python-recheck-01.log": {
@@ -147,6 +149,10 @@
     "diff-final.log": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
+    },
+    "diff-raw-logs-red.log": {
+      "sha256": "99e18f320a004f542c69dbfe650c869038b8b383c5fa2f10a08aa493f69d730a",
+      "bytes": 374
     }
   },
   "final_source_inputs": "463/463 unchanged"
