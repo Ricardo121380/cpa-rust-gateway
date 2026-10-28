@@ -1,14 +1,17 @@
 # #62 当前共同候选 Codex/Pi 本地受控复验
 
-日期：2026-10-28（Asia/Shanghai）。**续轮最新单次默认七场景与严格 Codex 成功门 PASS_LOCAL_CONTROLLED；
-此前生命周期 RED 尚未修复，不能声称退出/启动可靠性问题已解决。**
+日期：2026-10-28（Asia/Shanghai）。**最新driver候选的默认验收FAIL：Codex自然退出再次超过5秒。**
+[CPA对照与driver修复续报](cpar-62-cpa-reference-driver-fix-20261028.md)记录精确端口/loopback直连修复、
+中间七场景PASS与最终RED；原有启动/退出可靠性问题尚未修复。
+
+以下为历史续轮单次默认七场景及严格成功门PASS_LOCAL_CONTROLLED的原始记录。
 跨 PID resume 已在这次完整运行中真实完成。#61 前置保留，#62 整票仍 OPEN/PARTIAL/BLOCKED；
 本地受控结果不代表 stock/固定 Build、真实 Provider、首版 READY 或费用准入。
 
 后续[根因续查](cpar-62-fsevents-root-cause-20261028.md)确认：历史`localhost:*`规则与系统本地代理重叠，
 直接外网拒绝探针不能证明间接外发被阻断；原日志存在featured-plugin元数据HTTP401。
 以下历史七场景PASS保留其功能/记账判据，**不作为完整间接外发隔离证明**；
-该元数据事件本身不等于真实推理Provider请求。新诊断只允许本次自有loopback端口，未改正式harness。
+该元数据事件本身不等于真实推理Provider请求。当时的新诊断只允许自有loopback端口；后继driver修复见上方续报，历史结果不重标。
 
 ## 续轮：最小隔离定位与未改动候选的完整复验
 

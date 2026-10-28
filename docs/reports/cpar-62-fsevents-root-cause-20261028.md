@@ -5,6 +5,9 @@
 下层超时的必要条件。系统服务内部的具体等待原因、原 PID60275 的唯一阻塞点仍 UNKNOWN。
 没有修改验收 driver、产品源码、全局客户端或系统配置，没有将任何单次完成写成修复。
 
+后继[CPA对照与driver修复](cpar-62-cpa-reference-driver-fix-20261028.md)已处理端口隔离和loopback代理路由，
+但最终候选再次发生EOF5秒RED；不改变本报告的FSEvents未修复及原thread/start根因UNKNOWN结论。
+
 ## 对象、方法与时间窗口
 
 实际 root 为 `/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028`，

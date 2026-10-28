@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 CODEX_ROOT = Path("/opt/homebrew/lib/node_modules/@openai/codex")
 CODEX_NATIVE = CODEX_ROOT / "vendor/aarch64-apple-darwin/bin/codex"
 PI_ROOT = Path("/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent")
+WORKER_TERMINATING = False
 
 
 LOOPBACK_PROFILE = """(version 1)
@@ -33,16 +34,38 @@ LOOPBACK_PROFILE = """(version 1)
 """
 
 
-def client_fence(root):
-    # The test binary, driver, actual clients and their tools inherit one outer OS fence.
-    # The failed nested-profile experiment is retained separately in the report.
+def loopback_port(base):
+    target = urlsplit(base)
+    if (target.scheme != "http" or target.hostname != "127.0.0.1" or not target.port
+            or target.username or target.password or target.path != "/v1"
+            or target.query or target.fragment):
+        raise ValueError("client base must be the owned HTTP loopback listener")
+    return target.port
+
+
+def client_fence(root, base):
+    # Applied once, outside the harness sandbox. Native clients and all their tools
+    # inherit this fence, including the second Codex PID used for disk resume.
+    port = loopback_port(base)
+    profiles = root.parent / "client-profiles"
+    profiles.mkdir(exist_ok=True, mode=0o700)
+    profile = profiles / (root.name + ".sb")
+    profile.write_text('(version 1)\n(allow default)\n(deny network-outbound)\n'
+        '(deny network-inbound)\n' +
+        f'(allow network-outbound (remote ip "localhost:{port}"))\n' +
+        '(deny file-read* (subpath "/Users") (subpath "/Volumes/Asgard/Agentprojects"))\n'
+        '(deny file-write*)\n' +
+        f'(allow file-write* (subpath {json.dumps(str(root))}) (literal "/dev/null"))\n' +
+        '(allow file-read* file-write* (literal "/dev/ptmx") (regex #"^/dev/ttys[0-9]+$"))\n')
+    command = ["/usr/bin/sandbox-exec", "-f", str(profile)]
     probe = """import socket,json,errno,os,sys
 results=[]
-for family,host in [(socket.AF_INET,'192.0.2.1'),(socket.AF_INET6,'2001:db8::1')]:
+for family,host,port in [(socket.AF_INET,'192.0.2.1',443),(socket.AF_INET6,'2001:db8::1',443),
+                         (socket.AF_INET,'127.0.0.1',int(sys.argv[2]))]:
  s=socket.socket(family);s.settimeout(1)
- try:s.connect((host,443));raise RuntimeError('non-loopback connection permitted')
+ try:s.connect((host,port));raise RuntimeError('unowned connection permitted')
  except OSError as e:
-  results.append({'host':host,'errno':e.errno});assert e.errno==errno.EPERM
+  results.append({'host':host,'port':port,'errno':e.errno});assert e.errno==errno.EPERM
  finally:s.close()
 try:
  fd=os.open(sys.argv[1],os.O_WRONLY);os.close(fd);raise RuntimeError('write escaped temporary directories')
@@ -52,24 +75,124 @@ try:
 except OSError as e:assert e.errno==errno.EPERM;results.append({'real_home_read_errno':e.errno})
 print(json.dumps(results))
 """
-    repository = Path(__file__).resolve().parents[2]
-    result = subprocess.run(["/usr/bin/python3", "-c", probe, str(repository / "AGENTS.md")],
-                            cwd=root / "work", capture_output=True, text=True, timeout=5)
+    # Keep a harmless unrelated listener open. ECONNREFUSED is not isolation proof.
+    # The real listener's positive proof is its subsequent HTTP/receiver receipts;
+    # a preflight connect would consume the optional single-connection TCP relay.
+    with socket.socket() as blocked:
+        blocked.bind(("127.0.0.1", 0))
+        blocked.listen(1)
+        result = subprocess.run(command + ["/usr/bin/python3", "-c", probe,
+                                str(profile), str(blocked.getsockname()[1])],
+                                cwd=root / "work", capture_output=True, text=True, timeout=5)
     (root / "isolation.json").write_text(json.dumps({"exit": result.returncode,
+        "allowed_port": port, "profile": str(profile), "profile_sha256": sha_file(profile),
         "stdout": result.stdout, "stderr": result.stderr}, indent=2) + "\n")
     if result.returncode:
         raise RuntimeError("OS isolation probe failed; CLI was not started")
-    return []
+    return command
+
+
+def request_client(name, scenario, directory, base):
+    """The sandboxed Rust harness asks the top-level runner to start one client.
+
+    Seatbelt cannot be reapplied in an already sandboxed process. Requests stay
+    outside case-writable directories and never carry an executable or command.
+    """
+    control = Path(os.environ["CPAR62_RUN"]) / "client-launches" / f"{name}-{scenario}"
+    control.mkdir(mode=0o700)
+    temporary = control / "request.tmp"
+    temporary.write_text(json.dumps({"name": name, "scenario": scenario,
+        "directory": directory, "base": base, "test_key": os.environ["CPAR62_TEST_KEY"]}))
+    temporary.rename(control / "request.json")
+    deadline = time.monotonic() + 90  # The existing Rust child deadline remains authoritative.
+    while not (control / "exit.json").exists():
+        if time.monotonic() >= deadline:
+            raise TimeoutError("client launch response")
+        time.sleep(0.01)
+    for filename, stream in (("stdout.log", sys.stdout), ("stderr.log", sys.stderr)):
+        stream.write((control / filename).read_text())
+    return json.loads((control / "exit.json").read_text())["exit"]
+
+
+def run_harness(command, root, env, log):
+    """Keep the trusted synthetic transport fenced; launch native clients separately."""
+    controls = root / "client-launches"
+    controls.mkdir(mode=0o700)
+    active = None
+    handled = set()
+    process = subprocess.Popen(command, cwd=root, env=env, stdout=log,
+                               stderr=subprocess.STDOUT, start_new_session=True)
+    deadline = time.monotonic() + 160
+    try:
+        while process.poll() is None:
+            if time.monotonic() >= deadline:
+                raise subprocess.TimeoutExpired(command, 160)
+            if active is not None and active[0].poll() is not None:
+                worker, control, stdout, stderr = active
+                stdout.close()
+                stderr.close()
+                temporary = control / "exit.tmp"
+                temporary.write_text(json.dumps({"exit": worker.returncode}))
+                temporary.rename(control / "exit.json")
+                active = None
+            for request in sorted(controls.glob("*/request.json")):
+                if request in handled or active is not None:
+                    continue
+                value = json.loads(request.read_text())
+                name, scenario = value["name"], value["scenario"]
+                case = f"{name}-{scenario}"
+                if (name not in ("codex", "pi") or scenario not in ("standard", "failure", "cancel", "unqualified")
+                        or case == "pi-unqualified" or request.parent.name != case
+                        or Path(value["directory"]).resolve() != root / case):
+                    raise ValueError("invalid fixed-client launch request")
+                loopback_port(value["base"])
+                worker_env = dict(env, CPAR62_TEST_KEY=value["test_key"])
+                stdout = (request.parent / "stdout.log").open("w")
+                stderr = (request.parent / "stderr.log").open("w")
+                try:
+                    worker = subprocess.Popen(["/usr/bin/python3", str(Path(__file__).resolve()),
+                        "client-worker", name, scenario, str(root / case), value["base"]],
+                        cwd=root, env=worker_env, stdout=stdout, stderr=stderr, start_new_session=True)
+                except BaseException:
+                    stdout.close()
+                    stderr.close()
+                    raise
+                active = worker, request.parent, stdout, stderr
+                handled.add(request)
+            time.sleep(0.01)
+        return subprocess.CompletedProcess(command, process.returncode)
+    finally:
+        if active is not None:
+            stop_process(active[0])
+            active[2].close()
+            active[3].close()
+        stop_process(process)
+
+
+def terminate_worker(signum, frame):
+    global WORKER_TERMINATING
+    WORKER_TERMINATING = True
+    raise SystemExit(128 + signum)
 
 
 def stop_process(process):
-    if process.poll() is None:
-        os.killpg(process.pid, signal.SIGTERM)
-        try:
-            process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
+    try:
+        if process.poll() is None:
+            # Supervisor termination is failure cleanup, never the five-second
+            # natural-exit success observation. Do not race its worker deadline.
+            os.killpg(process.pid, signal.SIGKILL if WORKER_TERMINATING else signal.SIGTERM)
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait(timeout=5)
+    except SystemExit:
+        # SIGTERM may arrive after normal cleanup already began waiting. Reap
+        # this native group before allowing the worker's handler to exit.
+        if process.poll() is None:
             os.killpg(process.pid, signal.SIGKILL)
-            process.wait(timeout=5)
+        process.wait(timeout=5)
+        raise
 
 
 def sha_file(path):
@@ -258,6 +381,10 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
            "CODEX_HOME": str(probe_home), "PI_CODING_AGENT_DIR": str(probe_home),
            "TMPDIR": str(Path(tempfile.gettempdir()).resolve()),
            "PI_OFFLINE": "1", "PI_TELEMETRY": "0", "TERM": "dumb"}
+    identity_profile = root / "identity.sb"
+    identity_profile.write_text(profile.read_text().replace(
+        '(allow network-outbound (remote ip "localhost:*"))\n', '').replace(
+        '(allow network-inbound (local ip "localhost:*"))\n', ''))
     versions = {}
     for name, command, expected in [
         ("codex", ["/opt/homebrew/bin/codex", "--version"], "codex-cli 0.161.0"),
@@ -266,7 +393,7 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
         ("pi-declared-bin", ["/opt/homebrew/bin/node", str(PI_ROOT / "dist/bundle/cli.js"), "--version"], "0.84.3"),
         ("node", ["/opt/homebrew/bin/node", "--version"], "v26.8.2"),
     ]:
-        result = subprocess.run(["/usr/bin/sandbox-exec", "-f", str(profile), *command],
+        result = subprocess.run(["/usr/bin/sandbox-exec", "-f", str(identity_profile), *command],
                                 cwd=root, env=env, capture_output=True, text=True, timeout=20)
         versions[name] = {"command": command, "exit": result.returncode,
                           "stdout": result.stdout, "stderr": result.stderr}
@@ -302,7 +429,7 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
     command = ["/usr/bin/sandbox-exec", "-f", str(profile), str(binary),
                "actual_cli_public_build_qualification", "--ignored", "--nocapture"]
     with (root / "qualification.log").open("w") as log:
-        result = subprocess.run(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=160)
+        result = run_harness(command, root, env, log)
     unchanged = before == installed_manifest()
     cancellations = {}
     for name in ("pi", "codex"):
@@ -490,6 +617,9 @@ def client(name, scenario, directory, base):
         "CODEX_HOME": str(root / "codex"),
         "PI_CODING_AGENT_DIR": str(root / "agent"),
         "PI_OFFLINE": "1", "PI_TELEMETRY": "0",
+        # Route the owned HTTP endpoint directly even when macOS has a system
+        # proxy. The exact-port OS fence still rejects every other destination.
+        "NO_PROXY": "127.0.0.1",
         "TMPDIR": str(root / "tmp"), "TERM": "dumb",
         "CPAR62_TEST_KEY": os.environ["CPAR62_TEST_KEY"],
         "NODE_DEBUG": "esm",
@@ -518,7 +648,7 @@ def client(name, scenario, directory, base):
                    "--provider", "cpar62", "--model", "grok-4.5", "--mode", "rpc"]
     else:
         raise ValueError("unknown client")
-    command = client_fence(root) + command
+    command = client_fence(root, base) + command
     if name == "codex" and scenario != "unqualified":
         receipt = codex_app_server(root, command, env, scenario, prompt)
     elif name == "codex":
@@ -527,10 +657,16 @@ def client(name, scenario, directory, base):
                                    text=True, start_new_session=True)
         try:
             output, errors = process.communicate(timeout=65)
+            receipt = {"command": command, "exit": process.returncode,
+                       "stdout": output, "stderr": errors}
+        except subprocess.TimeoutExpired as error:
+            # communicate keeps partial bytes on timeout; do not lose the RED's
+            # output merely because the process never reached natural exit.
+            receipt = {"command": command, "exit": 1, "driver_error": str(error),
+                       "stdout": (error.output or b"").decode("utf-8", errors="replace"),
+                       "stderr": (error.stderr or b"").decode("utf-8", errors="replace")}
         finally:
             stop_process(process)
-        receipt = {"command": command, "exit": process.returncode,
-                   "stdout": output, "stderr": errors}
     else:
         process = subprocess.Popen(command, env=env, cwd=root / "work", stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -628,6 +764,11 @@ def client(name, scenario, directory, base):
 
 if __name__ == "__main__":
     if len(sys.argv) == 6 and sys.argv[1] == "client":
+        sys.exit(request_client(*sys.argv[2:]))
+    elif len(sys.argv) == 6 and sys.argv[1] == "client-worker":
+        # Let the existing per-client finally blocks reap native process groups
+        # when the top-level harness deadline or interruption stops this worker.
+        signal.signal(signal.SIGTERM, terminate_worker)
         client(*sys.argv[2:])
     else:
         parser = argparse.ArgumentParser(description=__doc__)
