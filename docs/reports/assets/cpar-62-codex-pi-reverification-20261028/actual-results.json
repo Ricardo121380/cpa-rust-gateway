@@ -1,0 +1,852 @@
+{
+  "slice_status": "FAIL_BLOCKED",
+  "cases": {
+    "pi-standard": {
+      "run": "qualification-d76eb82f",
+      "status": "PASS_LOCAL_CONTROLLED",
+      "observations_complete": true,
+      "actual_ingress_count": 5,
+      "independent_receives": 5,
+      "client": {
+        "shutdown_exit": 143,
+        "turn_outcomes": [
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "cleanup_started_at_ms": 1793165039052
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-0:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-0",
+          "response_id": "response-62-0",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:fa3459e4154cbed4703ef4003821f59d3c0533e9c31982eb6925c6264b4ba1aa"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-1:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 1,
+          "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-1",
+          "response_id": "response-62-1",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:1e5d8746a70f9d24a9f6d5ff08f0eaf455a64f8b10bac806d2c1aa371e7ee82c"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-2:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 2,
+          "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-2",
+          "response_id": "response-62-2",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:280b65ba8d7b086e57d055c3d995c8e2298cb363670fa39cec6cfa24e9f15380"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-3:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 3,
+          "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-3",
+          "response_id": "response-62-3",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:97325b169926e9642b901ecd017eaeca4f84e066d6e2f5c67aa43f1b8639c4f5"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-4:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 4,
+          "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-4",
+          "response_id": "response-62-4",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:2556708c43240787b6b255f032a77d9843f7426210a011bd029abedbb80bc230"
+        }
+      ],
+      "accounting": {
+        "attempts": 5,
+        "client_requests": 5,
+        "cost": "UNKNOWN",
+        "finished": 6,
+        "ledger": 5,
+        "lineage": [
+          {
+            "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-0:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-0",
+            "source_event_id": "usage-attempt:fa3459e4154cbed4703ef4003821f59d3c0533e9c31982eb6925c6264b4ba1aa"
+          },
+          {
+            "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-1:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-1",
+            "source_event_id": "usage-attempt:1e5d8746a70f9d24a9f6d5ff08f0eaf455a64f8b10bac806d2c1aa371e7ee82c"
+          },
+          {
+            "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-2:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-2",
+            "source_event_id": "usage-attempt:280b65ba8d7b086e57d055c3d995c8e2298cb363670fa39cec6cfa24e9f15380"
+          },
+          {
+            "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-3:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-3",
+            "source_event_id": "usage-attempt:97325b169926e9642b901ecd017eaeca4f84e066d6e2f5c67aa43f1b8639c4f5"
+          },
+          {
+            "attempt_id": "attempt:45:p1-request-0ac199b01a2f2862afb89ee865e07e4d-4:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-4",
+            "source_event_id": "usage-attempt:2556708c43240787b6b255f032a77d9843f7426210a011bd029abedbb80bc230"
+          }
+        ],
+        "outcome": "Succeeded",
+        "requests_including_negative_probe": 6,
+        "usage": 5
+      },
+      "public": [
+        {
+          "chunks": 24,
+          "complete_terminal": true,
+          "completed": 1,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": true
+        },
+        {
+          "chunks": 20,
+          "complete_terminal": true,
+          "completed": 1,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": true
+        },
+        {
+          "chunks": 39,
+          "complete_terminal": true,
+          "completed": 1,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": true
+        },
+        {
+          "chunks": 21,
+          "complete_terminal": true,
+          "completed": 1,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": true
+        },
+        {
+          "chunks": 21,
+          "complete_terminal": true,
+          "completed": 1,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": true
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61",
+      "result_file": {
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "exact_42_lf": true
+      }
+    },
+    "pi-failure": {
+      "run": "qualification-d76eb82f",
+      "status": "PASS_LOCAL_CONTROLLED",
+      "observations_complete": true,
+      "actual_ingress_count": 1,
+      "independent_receives": 1,
+      "client": {
+        "shutdown_exit": 143,
+        "turn_outcomes": [
+          "error"
+        ],
+        "cleanup_started_at_ms": 1793165042161
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-473f96f9ce46082e0204a75efc55253b-0:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Failed",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-473f96f9ce46082e0204a75efc55253b-0",
+          "response_id": "response-61",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:5059946164f8efaecaba8c604015f3d21bd51418907945d0f00b874e3abf4bca"
+        }
+      ],
+      "accounting": {
+        "attempts": 1,
+        "client_requests": 1,
+        "cost": "UNKNOWN",
+        "finished": 1,
+        "ledger": 1,
+        "lineage": [
+          {
+            "attempt_id": "attempt:45:p1-request-473f96f9ce46082e0204a75efc55253b-0:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-473f96f9ce46082e0204a75efc55253b-0",
+            "source_event_id": "usage-attempt:5059946164f8efaecaba8c604015f3d21bd51418907945d0f00b874e3abf4bca"
+          }
+        ],
+        "outcome": "Failed",
+        "requests_including_negative_probe": 1,
+        "usage": 1
+      },
+      "public": [
+        {
+          "chunks": 6,
+          "complete_terminal": true,
+          "completed": 0,
+          "failed": 1,
+          "http": 200,
+          "http_body_eof_observed": true
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61"
+    },
+    "pi-cancel": {
+      "run": "qualification-d76eb82f",
+      "status": "PASS_LOCAL_CONTROLLED",
+      "observations_complete": true,
+      "actual_ingress_count": 1,
+      "independent_receives": 1,
+      "client": {
+        "shutdown_exit": 143,
+        "turn_outcomes": [
+          "aborted"
+        ],
+        "cleanup_started_at_ms": 1793165045299
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-8c0d28f12b4808e1d655f19c4272f933-0:1",
+          "c4": {
+            "absent_field_no_capture": true,
+            "present": false,
+            "receipt": "UNKNOWN"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 0,
+          "outcome": "Cancelled",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-8c0d28f12b4808e1d655f19c4272f933-0",
+          "response_id": "response-61",
+          "upstream_model": "grok-4.5",
+          "usage": null,
+          "usage_source_event_id": null
+        }
+      ],
+      "accounting": {
+        "attempts": 1,
+        "client_requests": 1,
+        "cost": "UNKNOWN",
+        "finished": 1,
+        "ledger": 0,
+        "lineage": [],
+        "outcome": "Cancelled",
+        "requests_including_negative_probe": 1,
+        "usage": 0
+      },
+      "public": [
+        {
+          "chunks": 5,
+          "complete_terminal": false,
+          "completed": 0,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": false
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61",
+      "cancel": {
+        "abort_to_release_upper_bound_ms": 12,
+        "alive_after_observation": {
+          "observed_at_ms": 1793165045299,
+          "pid": 58009,
+          "rpc_alive": true
+        },
+        "cli_alive_at_abort": true,
+        "cli_kept_alive": true,
+        "cli_pid": 58009,
+        "eventually_released_before_server_stop": true,
+        "lease_before_abort": {
+          "lease": 1,
+          "observed_at_ms": 1793165045283
+        },
+        "leases_after_first_second": 0,
+        "leases_at_observation_end": 0,
+        "observation_end_at_ms": 1793165045295,
+        "peer_close_at_observation_end": 1,
+        "release_observed_at_ms": 1793165045295,
+        "released_within_first_second": true,
+        "rpc_timeline": {
+          "abort_sent_at_ms": 1793165045283,
+          "delta_at_ms": 1793165045272,
+          "pid": 58009,
+          "rpc_aborted_at_ms": 1793165045288,
+          "rpc_alive": true
+        },
+        "total_observation_ms": 0
+      }
+    },
+    "codex-unqualified": {
+      "run": "qualification-d76eb82f",
+      "status": "PASS_REJECTION",
+      "observations_complete": true,
+      "actual_ingress_count": 1,
+      "independent_receives": 0,
+      "client": {
+        "exit": 1
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [],
+      "accounting": {
+        "attempts": 0,
+        "client_requests": 1,
+        "cost": "UNKNOWN",
+        "finished": 1,
+        "ledger": 0,
+        "lineage": [],
+        "outcome": "Failed",
+        "requests_including_negative_probe": 1,
+        "usage": 0
+      },
+      "public": [
+        {
+          "client_usable": false,
+          "http": 400
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61"
+    },
+    "codex-standard": {
+      "run": "qualification-d76eb82f",
+      "status": "FAIL_SHUTDOWN_RESUME_NOT_RUN",
+      "observations_complete": false,
+      "actual_ingress_count": 4,
+      "independent_receives": 4,
+      "client": {
+        "pids": [
+          58104
+        ],
+        "process_exits": [],
+        "exit": 1,
+        "turn_outcomes": [
+          "completed",
+          "completed"
+        ],
+        "driver_error": "TimeoutExpired: Command '['/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex', 'app-server', '--listen', 'stdio://']' timed out after 5 seconds",
+        "cleanup_started_at_ms": 1793165064468
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-0:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "4097b6a766ac464c5ab7565880ebe75e1cb2a2de816f29537b775bfe14a45add"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-0",
+          "response_id": "response-62-0",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:014ea80582943ae415b2230aa6500035070f3fe6202386105205cdf0225323e0"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-1:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "eb6be4d0cd7839b934d380ff4e37c73f44a46eb7227020a5e3f88565da8849c5"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 1,
+          "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-1",
+          "response_id": "response-62-1",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:a627e9e963131ab03e4f5c1216dda7073301e9e23ff959a4598236f0569264ab"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-2:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "1f0c82499f0b36987e48173d153a470debf9ecd5a804b854701d46c6ed175aa2"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 2,
+          "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-2",
+          "response_id": "response-62-2",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:220bed1af40728e8dc3571744ce9bec3e677d4e1e8f1baabc71b506640719bde"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-3:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "dd079c8508fcacd0994a41b9286d01cc99ca4c2e83784924f3291630992b7a35"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 3,
+          "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-3",
+          "response_id": "response-62-3",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:0287ba2218d621ff312ed29b80cd545bdc1dc525df6ce56e03e1fa12afb01c2a"
+        }
+      ],
+      "result_file": {
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "exact_42_lf": true
+      },
+      "native_tool_completion": [
+        {
+          "type": "commandExecution",
+          "id": "call-62-0",
+          "pluginId": null,
+          "scriptPath": null,
+          "command": "/bin/zsh -lc \"IFS= read -r n < seed.txt; printf 'seed=%s\\\\n' \\\"\"'$n\"; IFS= read -r delta; printf '\"'%s\\\\n' \\\"\"'$((n + delta))\" > result.txt; cat result.txt'",
+          "cwd": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/qualification-d76eb82f/codex-standard/work",
+          "processId": "3089",
+          "source": "unifiedExecStartup",
+          "status": "completed",
+          "commandActions": [
+            {
+              "type": "unknown",
+              "command": "IFS= read -r n < seed.txt; printf 'seed=%s\\n' \"$n\"; IFS= read -r delta; printf '%s\\n' \"$((n + delta))\" > result.txt; cat result.txt"
+            }
+          ],
+          "aggregatedOutput": "seed=41\r\n1\r\n42\r\n",
+          "exitCode": 0,
+          "durationMs": 905
+        }
+      ],
+      "thread_ids": [
+        "01a180f7-4d3e-7782-90ba-d1935dd41e02"
+      ],
+      "completed_turns": 2,
+      "resume_sent": false,
+      "gate": {
+        "status": "FAIL",
+        "checks": {
+          "cli_exit_zero": false,
+          "answer_tool_task_and_follow_up": false,
+          "five_incremental_public_responses": false,
+          "independent_receives_and_exact_accounting": false,
+          "two_correlated_tool_results": false,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": [
+          "observations.json"
+        ]
+      }
+    },
+    "codex-failure": {
+      "run": "codex-failure-da37c954",
+      "status": "PASS_LOCAL_CONTROLLED",
+      "observations_complete": true,
+      "actual_ingress_count": 1,
+      "independent_receives": 1,
+      "client": {
+        "pids": [
+          65395
+        ],
+        "process_exits": [
+          0
+        ],
+        "exit": 0,
+        "turn_outcomes": [
+          "failed"
+        ],
+        "driver_error": null,
+        "cleanup_started_at_ms": 1793165439140
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-7230e2153f55778296431c05677ac4a2-0:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "6710ad97b715384e896a66c6ea87213b1abe51f12807a060080c0c241351585e"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 1,
+          "outcome": "Failed",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-7230e2153f55778296431c05677ac4a2-0",
+          "response_id": "response-61",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:ab06bcc12e5510e0b112eefe43e3577a74a9793d3f25da1bd040b49601aae9f4"
+        }
+      ],
+      "accounting": {
+        "attempts": 1,
+        "client_requests": 1,
+        "cost": "UNKNOWN",
+        "finished": 1,
+        "ledger": 1,
+        "lineage": [
+          {
+            "attempt_id": "attempt:45:p1-request-7230e2153f55778296431c05677ac4a2-0:1",
+            "native_companion": "UNKNOWN",
+            "owner": "p12-runtime-client-key",
+            "request_id": "p1-request-7230e2153f55778296431c05677ac4a2-0",
+            "source_event_id": "usage-attempt:ab06bcc12e5510e0b112eefe43e3577a74a9793d3f25da1bd040b49601aae9f4"
+          }
+        ],
+        "outcome": "Failed",
+        "requests_including_negative_probe": 1,
+        "usage": 1
+      },
+      "public": [
+        {
+          "chunks": 6,
+          "complete_terminal": true,
+          "completed": 0,
+          "failed": 1,
+          "http": 200,
+          "http_body_eof_observed": true
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61"
+    },
+    "codex-cancel": {
+      "run": "codex-cancel-1e1285a5",
+      "status": "PASS_LOCAL_CONTROLLED",
+      "observations_complete": true,
+      "actual_ingress_count": 1,
+      "independent_receives": 1,
+      "client": {
+        "pids": [
+          65563
+        ],
+        "process_exits": [
+          0
+        ],
+        "exit": 0,
+        "turn_outcomes": [
+          "interrupted"
+        ],
+        "driver_error": null,
+        "cleanup_started_at_ms": 1793165448988
+      },
+      "isolation": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "correspondence": [
+        {
+          "attempt_id": "attempt:45:p1-request-805f71f682d73643f916e61e7fb805b0-0:1",
+          "c4": {
+            "authorized_actual_attempt": true,
+            "exact_raw_readback": true,
+            "foreign_owner_rejected": true,
+            "present": true,
+            "raw_bytes": 1116,
+            "raw_sha256": "41d41485bd9493fa30a64af0ff061d974b614bf39ab5419ef62af68aed9be1ca"
+          },
+          "cost": "UNKNOWN",
+          "ledger_rows": 0,
+          "outcome": "Cancelled",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-805f71f682d73643f916e61e7fb805b0-0",
+          "response_id": "response-61",
+          "upstream_model": "grok-4.5",
+          "usage": null,
+          "usage_source_event_id": null
+        }
+      ],
+      "accounting": {
+        "attempts": 1,
+        "client_requests": 1,
+        "cost": "UNKNOWN",
+        "finished": 1,
+        "ledger": 0,
+        "lineage": [],
+        "outcome": "Cancelled",
+        "requests_including_negative_probe": 1,
+        "usage": 0
+      },
+      "public": [
+        {
+          "chunks": 5,
+          "complete_terminal": false,
+          "completed": 0,
+          "failed": 0,
+          "http": 200,
+          "http_body_eof_observed": false
+        }
+      ],
+      "success_metadata_retention": "BLOCKED_BY_61",
+      "cancel": {
+        "abort_to_release_upper_bound_ms": 12,
+        "alive_after_observation": {
+          "observed_at_ms": 1793165447633,
+          "pid": 65563,
+          "rpc_alive": true
+        },
+        "cli_alive_at_abort": true,
+        "cli_kept_alive": true,
+        "cli_pid": 65563,
+        "eventually_released_before_server_stop": true,
+        "lease_before_abort": {
+          "lease": 1,
+          "observed_at_ms": 1793165447612
+        },
+        "leases_after_first_second": 0,
+        "leases_at_observation_end": 0,
+        "observation_end_at_ms": 1793165447625,
+        "peer_close_at_observation_end": 1,
+        "release_observed_at_ms": 1793165447625,
+        "released_within_first_second": true,
+        "rpc_timeline": {
+          "abort_sent_at_ms": 1793165447613,
+          "delta_at_ms": 1793165447603,
+          "pid": 65563,
+          "rpc_aborted_at_ms": 1793165447619,
+          "rpc_alive": true
+        },
+        "total_observation_ms": 0
+      }
+    }
+  },
+  "not_qualified": [
+    "fixed Build",
+    "real Provider",
+    "stock Codex positive",
+    "gateway stored/compact/WS",
+    "hosted search execution",
+    "namespaced child execution",
+    "actual parallel batch",
+    "cross-PID resume",
+    "#61 companion/cost"
+  ]
+}

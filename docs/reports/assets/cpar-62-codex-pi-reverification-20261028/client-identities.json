@@ -1,0 +1,168 @@
+{
+  "node": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+  "codex_actual_native": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+  "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+  "pi_actual_entry": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+  "pi_declared_bin": {
+    "pi": "dist/bundle/cli.js"
+  },
+  "source_head": "7ef730558a13b7454634c6d898a6c907baf34444",
+  "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+  "runner_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+  "manifests": {
+    "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+    "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+    "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+    "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+  },
+  "versions": {
+    "codex": {
+      "exit": 0,
+      "stdout": "codex-cli 0.161.0",
+      "stderr_sha256": "9757dea0a54e80232b8769a592819a97376d31b2a39ec23646bbeed4117c27de",
+      "warning": "temporary-home PATH alias refusal"
+    },
+    "codex-native": {
+      "exit": 0,
+      "stdout": "codex-cli 0.161.0",
+      "stderr_sha256": "9757dea0a54e80232b8769a592819a97376d31b2a39ec23646bbeed4117c27de",
+      "warning": "temporary-home PATH alias refusal"
+    },
+    "pi-shell": {
+      "exit": 0,
+      "stdout": "0.84.3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warning": null
+    },
+    "pi-declared-bin": {
+      "exit": 0,
+      "stdout": "0.84.3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warning": null
+    },
+    "node": {
+      "exit": 0,
+      "stdout": "v26.8.2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warning": null
+    }
+  },
+  "only_my_pi_executed": false,
+  "install_entries": 12564,
+  "install_manifest_sha256": "3137abae151b090bfd6e62f5d4026de463a3cd4e2c22bfc79f36a3f9d2b2b8df",
+  "entry_files": {
+    "/opt/homebrew/Cellar/node/26.8.2/bin/node": {
+      "link": null,
+      "mode": 365,
+      "realpath": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+      "sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253"
+    },
+    "/opt/homebrew/bin/codex": {
+      "link": "../lib/node_modules/@openai/codex/bin/codex.js",
+      "mode": 493,
+      "realpath": "/opt/homebrew/lib/node_modules/@openai/codex/bin/codex.js",
+      "sha256": "61b0194f3bb6534439c8d26a3ed57d0805f84b884588b761795323eeb92fcf70"
+    },
+    "/opt/homebrew/bin/pi": {
+      "link": "../lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "mode": 493,
+      "realpath": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "sha256": "840d1e8e689ed9e4937bcb00b9a810e02a8567d9afb10a47097f11ca93ea1521"
+    }
+  },
+  "pi_loaded_dependencies": {
+    "pi-standard": {
+      "observed_urls": 1336,
+      "resolved_files": 1336,
+      "file_manifest_sha256": "6708724b432404b345bc4816b9a7366176b2e3890d5d6f145fc2b3ae5abb15e2",
+      "loaded_packages": [
+        {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.84.3",
+          "package_json_sha256": "6c0bfa4558a0de32fb54fa97ca73397753ec7d4ad7d0ba607790920168de751f",
+          "loaded_file_count": 1336,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js",
+          "proof_sha256": "29986216827b25313ab57b0a8f6df092d0aa5763d87fada56490a80c80e86004"
+        },
+        {
+          "name": "@earendil-works/pi-ai",
+          "version": "0.84.3",
+          "package_json_sha256": "ed696e001e0154b2095f5c5d9153cb61a68a1ba850cc324d704ed87ae505ce4c",
+          "loaded_file_count": 186,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js",
+          "proof_sha256": "29986216827b25313ab57b0a8f6df092d0aa5763d87fada56490a80c80e86004"
+        },
+        {
+          "name": "openai",
+          "version": "6.40.0",
+          "package_json_sha256": "62ce25ffb47afe5cbbf80e8574297d79ea72b2ef3e5087d91e0e3e1bf38c2ebc",
+          "loaded_file_count": 145,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/openai/_vendor/partial-json-parser/parser.mjs",
+          "proof_sha256": "3edd4e7263b148e2b612a88404b4f57c316069b3ec673bf28c8313e73c78a673"
+        }
+      ],
+      "unresolved_captured_urls": [],
+      "loaded_file_binding_complete": true
+    },
+    "pi-failure": {
+      "observed_urls": 1336,
+      "resolved_files": 1336,
+      "file_manifest_sha256": "6708724b432404b345bc4816b9a7366176b2e3890d5d6f145fc2b3ae5abb15e2",
+      "loaded_packages": [
+        {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.84.3",
+          "package_json_sha256": "6c0bfa4558a0de32fb54fa97ca73397753ec7d4ad7d0ba607790920168de751f",
+          "loaded_file_count": 1336,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js",
+          "proof_sha256": "29986216827b25313ab57b0a8f6df092d0aa5763d87fada56490a80c80e86004"
+        },
+        {
+          "name": "@earendil-works/pi-ai",
+          "version": "0.84.3",
+          "package_json_sha256": "ed696e001e0154b2095f5c5d9153cb61a68a1ba850cc324d704ed87ae505ce4c",
+          "loaded_file_count": 186,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/openai-responses.js",
+          "proof_sha256": "29986216827b25313ab57b0a8f6df092d0aa5763d87fada56490a80c80e86004"
+        },
+        {
+          "name": "openai",
+          "version": "6.40.0",
+          "package_json_sha256": "62ce25ffb47afe5cbbf80e8574297d79ea72b2ef3e5087d91e0e3e1bf38c2ebc",
+          "loaded_file_count": 145,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/openai/_vendor/partial-json-parser/parser.mjs",
+          "proof_sha256": "3edd4e7263b148e2b612a88404b4f57c316069b3ec673bf28c8313e73c78a673"
+        }
+      ],
+      "unresolved_captured_urls": [],
+      "loaded_file_binding_complete": true
+    },
+    "pi-cancel": {
+      "observed_urls": 1177,
+      "resolved_files": 1176,
+      "file_manifest_sha256": "5fbf6bf3aee79ac4836a06024fd378e707be13073a03b8d61420df27ee1a03d6",
+      "loaded_packages": [
+        {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.84.3",
+          "package_json_sha256": "6c0bfa4558a0de32fb54fa97ca73397753ec7d4ad7d0ba607790920168de751f",
+          "loaded_file_count": 1176,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+          "proof_sha256": "840d1e8e689ed9e4937bcb00b9a810e02a8567d9afb10a47097f11ca93ea1521"
+        },
+        {
+          "name": "@earendil-works/pi-ai",
+          "version": "0.84.3",
+          "package_json_sha256": "ed696e001e0154b2095f5c5d9153cb61a68a1ba850cc324d704ed87ae505ce4c",
+          "loaded_file_count": 171,
+          "proof_file": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/anthropic-messages.lazy.js",
+          "proof_sha256": "8915ff69b112469fa7bf48f59eeae87bb3d82ce49d3fbddbb2acb1da9675cb39"
+        }
+      ],
+      "unresolved_captured_urls": [
+        "file:///opt/homebrew/lib/node_modules/@earendil-works/pi-coding-age"
+      ],
+      "loaded_file_binding_complete": false
+    }
+  }
+}

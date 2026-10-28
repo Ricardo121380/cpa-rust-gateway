@@ -1,0 +1,20 @@
+{
+  "read_date": "2026-10-28 Asia/Shanghai",
+  "issues": [
+    {
+      "number": 61,
+      "state": "OPEN"
+    },
+    {
+      "number": 62,
+      "state": "OPEN"
+    }
+  ],
+  "native_blocked_by": [
+    {
+      "number": 61,
+      "state": "open"
+    }
+  ],
+  "remote_mutations": false
+}
