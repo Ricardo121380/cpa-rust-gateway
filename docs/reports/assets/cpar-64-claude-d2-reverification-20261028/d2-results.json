@@ -1,0 +1,452 @@
+{
+  "run": {
+    "exit": 0,
+    "command": [
+      "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target/debug/deps/gateway-463be6362ef71790",
+      "actual_claude_messages_d2_qualification",
+      "--ignored",
+      "--nocapture"
+    ],
+    "test_binary_sha256": "1d0a491c94354e0b4f595b2ed18aacc2ec9cd32032f5a7f18f3e7b9ff0e1cc56",
+    "target": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target",
+    "diagnostic": false,
+    "observation_oracles": "PASS",
+    "d2_oracle": "current",
+    "client_success": true,
+    "compatibility": "PASS_LOCAL_CONTROLLED",
+    "client_install_and_copy_unchanged": true,
+    "claim": "isolated D2 candidate only; original Claude and fixed service remain separate"
+  },
+  "scenarios": [
+    {
+      "active_leases": 0,
+      "attempts": 5,
+      "background_requests": 0,
+      "client_exit": 0,
+      "client_pid": 59822,
+      "cost": "UNKNOWN",
+      "count_tokens": "NOT_CALLED",
+      "fixed_service": "NOT_RUN",
+      "independent_receives": 5,
+      "joins": [
+        {
+          "attempt_id": "attempt:45:p1-request-3663b57660632a8595d12dfa3a450d98-0:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-52c9009295d696cd15feb4ec5385ad1a",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-3663b57660632a8595d12dfa3a450d98-0",
+          "response_id": "response-64-0",
+          "summary_items": 2,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": 0,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:e4a667755386ab7986b97b4314796bff2e1e6d7dfabd947dd87fe07109aaea67"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-3663b57660632a8595d12dfa3a450d98-1:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-52c9009295d696cd15feb4ec5385ad1a",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 1,
+          "request_id": "p1-request-3663b57660632a8595d12dfa3a450d98-1",
+          "response_id": "response-64-1",
+          "summary_items": 2,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": 0,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:0bb360dd06e4fa993e2909f7397b03b7b9cddbf6796d4220f5774b24a957fcea"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-3663b57660632a8595d12dfa3a450d98-2:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-52c9009295d696cd15feb4ec5385ad1a",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 2,
+          "request_id": "p1-request-3663b57660632a8595d12dfa3a450d98-2",
+          "response_id": "response-64-2",
+          "summary_items": 2,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": 0,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:058443764bb5d0506fd083f8e4309b8a9169f90ef5094c57c62de036cfd48dd3"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-3663b57660632a8595d12dfa3a450d98-3:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-52c9009295d696cd15feb4ec5385ad1a",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 3,
+          "request_id": "p1-request-3663b57660632a8595d12dfa3a450d98-3",
+          "response_id": "response-64-3",
+          "summary_items": 2,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": 0,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:917b73f58a55da2f20df9eb7c3641264a5941cbef78b34637973d567c2dddfa6"
+        },
+        {
+          "attempt_id": "attempt:45:p1-request-3663b57660632a8595d12dfa3a450d98-4:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-52c9009295d696cd15feb4ec5385ad1a",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Succeeded",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 4,
+          "request_id": "p1-request-3663b57660632a8595d12dfa3a450d98-4",
+          "response_id": "response-64-4",
+          "summary_items": 2,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": 0,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:9b9f197eb33a2e8723e12a9091e4e1cc7e88bb33899708571b145049c1f2658e"
+        }
+      ],
+      "ledger": 5,
+      "metadata": "raw v2 readback on every Request",
+      "native_results": [
+        {
+          "is_error": false,
+          "subtype": "success",
+          "terminal_reason": "completed"
+        },
+        {
+          "is_error": false,
+          "subtype": "success",
+          "terminal_reason": "completed"
+        },
+        {
+          "is_error": false,
+          "subtype": "success",
+          "terminal_reason": "completed"
+        }
+      ],
+      "negotiation_rejections": 0,
+      "oracle_mode": "current",
+      "qualification": "PASS_LOCAL_CONTROLLED",
+      "real_provider": "NOT_RUN",
+      "requests": 5,
+      "scenario": "standard",
+      "summary": "encrypted full readback on all successful Attempts",
+      "usage": 5
+    },
+    {
+      "active_leases": 0,
+      "attempts": 1,
+      "background_requests": 0,
+      "client_exit": 1,
+      "client_pid": 59872,
+      "cost": "UNKNOWN",
+      "count_tokens": "NOT_CALLED",
+      "fixed_service": "NOT_RUN",
+      "independent_receives": 1,
+      "joins": [
+        {
+          "attempt_id": "attempt:45:p1-request-dab663d77d11987aabc1fa275aa680b0-0:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-9697478e5442aa7e3b2c6258a1a4a726",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 1,
+          "m4_raw_readback": true,
+          "outcome": "Failed",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-dab663d77d11987aabc1fa275aa680b0-0",
+          "response_id": "response-61",
+          "summary_items": 0,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": {
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "cached_tokens": null,
+            "input_accounting": "inclusive",
+            "input_tokens": 20,
+            "output_tokens": 7,
+            "provenance": "measured",
+            "reasoning_tokens": null
+          },
+          "usage_source_event_id": "usage-attempt:8df810be081e156fa76964ce783b887d224915e0dc25244854223c9b36b9dfba"
+        }
+      ],
+      "ledger": 1,
+      "metadata": "raw v2 readback on every Request",
+      "native_results": [
+        {
+          "is_error": true,
+          "subtype": "success",
+          "terminal_reason": "api_error"
+        }
+      ],
+      "negotiation_rejections": 0,
+      "oracle_mode": "current",
+      "qualification": "PASS_LOCAL_CONTROLLED",
+      "real_provider": "NOT_RUN",
+      "requests": 1,
+      "scenario": "failure",
+      "summary": "encrypted full readback on all successful Attempts",
+      "usage": 1
+    },
+    {
+      "active_leases": 0,
+      "attempts": 1,
+      "background_requests": 0,
+      "client_exit": 1,
+      "client_pid": 59900,
+      "cost": "UNKNOWN",
+      "count_tokens": "NOT_CALLED",
+      "fixed_service": "NOT_RUN",
+      "independent_receives": 1,
+      "joins": [
+        {
+          "attempt_id": "attempt:45:p1-request-fcedce3a1ea11bfa4ce0a74afc5b42ba-0:1",
+          "cost": "UNKNOWN",
+          "credential_id": "grok-4f21d1474682e9a0044fd795db579f91",
+          "endpoint_id": "p12-krill-endpoint",
+          "execution_identity": {
+            "capabilities": {
+              "compact": true,
+              "continuation": true,
+              "parallel": false,
+              "reasoning": true,
+              "stored": true,
+              "websocket": true
+            },
+            "channel": "grok.build",
+            "config_revision": 0,
+            "config_version_id": "batch-c",
+            "credential_revision": 1,
+            "egress": {
+              "kind": "direct"
+            }
+          },
+          "history_predicate": true,
+          "ledger": 0,
+          "m4_raw_readback": true,
+          "outcome": "Cancelled",
+          "owner": "p12-runtime-client-key",
+          "receiver_ordinal": 0,
+          "request_id": "p1-request-fcedce3a1ea11bfa4ce0a74afc5b42ba-0",
+          "response_id": "response-61",
+          "summary_items": 0,
+          "upstream_id": "p12-runtime-upstream",
+          "upstream_model": "grok-4.5",
+          "usage": null,
+          "usage_source_event_id": null
+        }
+      ],
+      "ledger": 0,
+      "metadata": "raw v2 readback on every Request",
+      "native_results": [
+        {
+          "is_error": true,
+          "subtype": "error_during_execution",
+          "terminal_reason": "aborted_streaming"
+        }
+      ],
+      "negotiation_rejections": 0,
+      "oracle_mode": "current",
+      "qualification": "PASS_LOCAL_CONTROLLED",
+      "real_provider": "NOT_RUN",
+      "requests": 1,
+      "scenario": "cancel",
+      "summary": "encrypted full readback on all successful Attempts",
+      "usage": 0
+    }
+  ],
+  "cancel": {
+    "abort": {
+      "abort_sent_at_ms": 1793165219343,
+      "acknowledgement": {
+        "response": {
+          "request_id": "cpar64-interrupt",
+          "response": {
+            "still_queued": []
+          },
+          "subtype": "success"
+        },
+        "type": "control_response"
+      },
+      "pid": 59900,
+      "rpc_alive": true
+    },
+    "durable_outcome": "Cancelled",
+    "lease_after": 0,
+    "lease_before": 1,
+    "observed_at_ms": 1793165219354,
+    "peer_closed": 1,
+    "pid": 59900,
+    "same_pid_alive_at_abort": true
+  }
+}

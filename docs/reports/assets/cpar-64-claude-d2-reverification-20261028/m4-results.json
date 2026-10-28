@@ -1,0 +1,3325 @@
+{
+  "status": "PASS_BOUNDED",
+  "scope": "cpar64_M4_only_isolated_synthetic_stock_serve",
+  "schema_mode": "current37-42",
+  "expected_schema": 42,
+  "migration_defaults": {
+    "model_routes.selection_policy": "legacy",
+    "upstream_endpoints.request_policy_json": "{}"
+  },
+  "driver_sha256": "0c97aab07c106e78f83e4f3dd57f7513fdd3be149fb765fe8789033e4f9e7fcf",
+  "preserved_current_inputs": true,
+  "network_denial": [
+    {
+      "host": "192.0.2.1",
+      "errno": 1
+    },
+    {
+      "host": "2001:db8::1",
+      "errno": 1
+    },
+    {
+      "host": "127.0.0.1",
+      "errno": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "OS outbound IPv4 IPv6 unrelated loopback denied",
+      "pass": true
+    },
+    {
+      "name": "schema37-seed data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "schema37-seed exact schema",
+      "pass": true
+    },
+    {
+      "name": "schema37-seed listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "schema37-seed listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "historical real process uses schema37",
+      "pass": true
+    },
+    {
+      "name": "configuration publication makes no Provider request",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "old-reader-before-migration private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "old-reader-before-migration retained",
+      "pass": true
+    },
+    {
+      "name": "old-reader-before-migration exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "old-reader-before-migration only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "before-migration retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "schema37-before-migration quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "schema42-adopt data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "schema42-adopt exact schema",
+      "pass": true
+    },
+    {
+      "name": "schema42-adopt listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "schema42-adopt listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "new real process migrates to schema42",
+      "pass": true
+    },
+    {
+      "name": "schema42-after-migration quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "migration preserves all prior semantic state and old ciphertext",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "M3 stock JSON no applied edits",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "M3 stock SSE no edits and unique terminal",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "old-reader-rejects-new-schema rejects without plaintext output",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "foreign-owner private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "foreign-owner unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "wrong-existing-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "wrong-existing-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "actual-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "actual-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "actual-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "actual-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "before-real-restart quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "schema42-restart data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "schema42-restart exact schema",
+      "pass": true
+    },
+    {
+      "name": "schema42-restart listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "schema42-restart listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "after-real-restart quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "new PID adopts exact coherent state",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "after-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "key2-serving data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "key2-serving exact schema",
+      "pass": true
+    },
+    {
+      "name": "key2-serving listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "key2-serving listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "M3 stock JSON no applied edits",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation retained",
+      "pass": true
+    },
+    {
+      "name": "rotation exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "rotation-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "wrong-key rejects without plaintext output",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "missing-old-key rejects without plaintext output",
+      "pass": true
+    },
+    {
+      "name": "M4 admission before send, or one exact successful send",
+      "pass": true
+    },
+    {
+      "name": "M3 stock JSON no applied edits",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "capture private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "capture exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "capture only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "expired retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "expired retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired unknown",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired unknown",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "expired-restart data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact schema",
+      "pass": true
+    },
+    {
+      "name": "expired-restart listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "expired-restart listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "expired-restart-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "D-backup-source data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "D-backup-source exact schema",
+      "pass": true
+    },
+    {
+      "name": "D-backup-source listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "D-backup-source listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "backup-source restored authenticated model view",
+      "pass": true
+    },
+    {
+      "name": "D-before-backup quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "encrypted_backup value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "D-restore-host data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "D-restore-host exact schema",
+      "pass": true
+    },
+    {
+      "name": "D-restore-host listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "D-restore-host listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "management restore only creates independent target",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "D-restored-serving data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "D-restored-serving exact schema",
+      "pass": true
+    },
+    {
+      "name": "D-restored-serving listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "D-restored-serving listener belongs to launched PID",
+      "pass": true
+    },
+    {
+      "name": "D-restored-serving quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "restored real serve uses all original semantic state",
+      "pass": true
+    },
+    {
+      "name": "restored restored authenticated model view",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "restored exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-wrong-attempt unknown",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt retained",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt exact raw field and authenticated source",
+      "pass": true
+    },
+    {
+      "name": "restored-exact-attempt only real Attempts",
+      "pass": true
+    },
+    {
+      "name": "restored retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "restored retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-expired private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-expired unknown",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "private metadata never enters CLI stdout/errors",
+      "pass": true
+    },
+    {
+      "name": "restored-expired private exclusive output",
+      "pass": true
+    },
+    {
+      "name": "restored-expired unknown",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_metadata value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retains versioned expiry receipt",
+      "pass": true
+    },
+    {
+      "name": "restore replay never invokes Provider",
+      "pass": true
+    },
+    {
+      "name": "gateway_event_log no raw metadata",
+      "pass": true
+    },
+    {
+      "name": "gateway_event_quarantine no raw metadata",
+      "pass": true
+    },
+    {
+      "name": "all independent requests exclude local controls",
+      "pass": true
+    },
+    {
+      "name": "ordinary logs exclude private identifiers",
+      "pass": true
+    },
+    {
+      "name": "frozen source/manifest/lock unchanged during process matrix",
+      "pass": true
+    }
+  ],
+  "admissions": [
+    {
+      "version": 1,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 1,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 1,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 2,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 2,
+      "rejected_fixture": true,
+      "status": 400,
+      "receive_delta": 0,
+      "accept_delta": 0
+    },
+    {
+      "version": 2,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 2,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    },
+    {
+      "version": 2,
+      "rejected_fixture": false,
+      "status": 200,
+      "receive_delta": 1,
+      "accept_delta": 1
+    }
+  ],
+  "processes": [
+    {
+      "label": "schema37-seed",
+      "pid": 59637,
+      "schema": 37,
+      "ready": true,
+      "binary": "schema37",
+      "binary_sha256": "6f98a54ab06cf70bb8ee64de7f3cbb9065416ce62b92e021b94d1f8e39d965d8",
+      "active_key": 1,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 59637
+        },
+        {
+          "port": 51649,
+          "pid": 59637
+        }
+      ]
+    },
+    {
+      "label": "schema42-adopt",
+      "pid": 59680,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 1,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 59680
+        },
+        {
+          "port": 51649,
+          "pid": 59680
+        }
+      ]
+    },
+    {
+      "label": "schema42-restart",
+      "pid": 59759,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 1,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 59759
+        },
+        {
+          "port": 51649,
+          "pid": 59759
+        }
+      ]
+    },
+    {
+      "label": "key2-serving",
+      "pid": 59855,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 2,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 59855
+        },
+        {
+          "port": 51649,
+          "pid": 59855
+        }
+      ]
+    },
+    {
+      "label": "expired-restart",
+      "pid": 59999,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 2,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 59999
+        },
+        {
+          "port": 51649,
+          "pid": 59999
+        }
+      ]
+    },
+    {
+      "label": "D-backup-source",
+      "pid": 60072,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 2,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 60072
+        },
+        {
+          "port": 51649,
+          "pid": 60072
+        }
+      ]
+    },
+    {
+      "label": "D-restore-host",
+      "pid": 60079,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 2,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 60079
+        },
+        {
+          "port": 51649,
+          "pid": 60079
+        }
+      ]
+    },
+    {
+      "label": "D-restored-serving",
+      "pid": 60091,
+      "schema": 42,
+      "ready": true,
+      "binary": "current",
+      "binary_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "active_key": 2,
+      "exit_code": 0,
+      "reaped": true,
+      "listener_ownership": [
+        {
+          "port": 51648,
+          "pid": 60091
+        },
+        {
+          "port": 51649,
+          "pid": 60091
+        }
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "stage": "capture",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "old-reader-before-migration",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "schema37",
+      "reader_sha256": "6f98a54ab06cf70bb8ee64de7f3cbb9065416ce62b92e021b94d1f8e39d965d8",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "old-reader-rejects-new-schema",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "schema37",
+      "reader_sha256": "6f98a54ab06cf70bb8ee64de7f3cbb9065416ce62b92e021b94d1f8e39d965d8",
+      "expected": "error",
+      "exit": 1
+    },
+    {
+      "stage": "foreign-owner",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "wrong-existing-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "actual-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "after-restart-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-foreign",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-wrong-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "rotation-exact-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "wrong-key",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "error",
+      "exit": 1
+    },
+    {
+      "stage": "missing-old-key",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "error",
+      "exit": 1
+    },
+    {
+      "stage": "capture",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-exact-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-foreign",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-wrong-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "expired-restart-exact-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-exact-attempt",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-exact-attempt",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-exact-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-foreign",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-wrong-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-exact-attempt",
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "retained",
+      "exit": 0
+    },
+    {
+      "stage": "restored-expired",
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-1",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    },
+    {
+      "stage": "restored-expired",
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "reader": "current",
+      "reader_sha256": "30e3063791f41a4356024419bb66621593d4fb0dc2f7b88fa4335288cc9a82b5",
+      "expected": "unknown",
+      "exit": 0
+    }
+  ],
+  "captures": [
+    {
+      "kind": "metadata",
+      "version": 1,
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-0",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-7737e6348d932e831761c9c7e320059c-0:1"
+      ],
+      "key_version": 1,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 1,
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-1",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-7737e6348d932e831761c9c7e320059c-1:1"
+      ],
+      "key_version": 1,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 1,
+      "request": "p1-request-7737e6348d932e831761c9c7e320059c-2",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-7737e6348d932e831761c9c7e320059c-2:1"
+      ],
+      "key_version": 1,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 2,
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-0",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-099472a8365bc92d9dec0001f55d7c05-0:1"
+      ],
+      "key_version": 1,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 2,
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-1",
+      "owner": "owner",
+      "attempts": [],
+      "key_version": 1,
+      "public_status": 400,
+      "independent_receive_delta": 0,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 2,
+      "request": "p1-request-099472a8365bc92d9dec0001f55d7c05-2",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-099472a8365bc92d9dec0001f55d7c05-2:1"
+      ],
+      "key_version": 1,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": true
+    },
+    {
+      "kind": "metadata",
+      "version": 2,
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-0",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-2bb5b8792b3706225c0218098b324a92-0:1"
+      ],
+      "key_version": 2,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    },
+    {
+      "kind": "metadata",
+      "version": 2,
+      "request": "p1-request-2bb5b8792b3706225c0218098b324a92-1",
+      "owner": "owner",
+      "attempts": [
+        "attempt:45:p1-request-2bb5b8792b3706225c0218098b324a92-1:1"
+      ],
+      "key_version": 2,
+      "public_status": 200,
+      "independent_receive_delta": 1,
+      "stream": false
+    }
+  ],
+  "independent_receives": 7,
+  "tcp_accepts": 8,
+  "accepts_explanation": "One allowed-port OS isolation probe opens TCP without a complete HTTP request; seven inference receives.",
+  "restored_by_new_process": true,
+  "restore_replacement": false,
+  "backup_artifact": {
+    "sha256": "e049dfa2d8c290d5ef02da6578187b800210a5c04d2d61c8dc0e0dd1d2eb56fb",
+    "bytes": 827645
+  },
+  "real_provider": "NOT_RUN",
+  "cost": "UNKNOWN"
+}

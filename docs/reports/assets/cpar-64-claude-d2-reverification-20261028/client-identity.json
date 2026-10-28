@@ -1,0 +1,25 @@
+{
+  "entry": "/Users/huangrui/.local/bin/claude",
+  "link": "/Users/huangrui/.local/share/claude/versions/2.1.302",
+  "entry_mode": 493,
+  "actual": "/Users/huangrui/.local/share/claude/versions/2.1.302",
+  "sha256": "5262ce9de86243fed0d21edc39b271555d56780d0112e2b194439fe1c6662d37",
+  "mode": 493,
+  "architecture": "/Users/huangrui/.local/share/claude/versions/2.1.302: Mach-O 64-bit executable arm64",
+  "source_unchanged": true,
+  "frozen_unchanged": true,
+  "runtime_version": "2.1.302 (Claude Code)",
+  "isolation": {
+    "exit": 0,
+    "stdout": "[{\"network\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"network\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"network\": \"127.0.0.1\", \"port\": 51742, \"errno\": 1}, {\"probe\": \"real_home_read\", \"errno\": 1}, {\"probe\": \"outside_credential_read\", \"errno\": 1}, {\"probe\": \"outside_write\", \"errno\": 1}, {\"subprocess_denied\": true, \"exit\": 1}]\n",
+    "stderr": "python3: error: couldn't create cache file '/var/folders/tk/90cjjmks0h1b2l13fry36ccm0000gn/T/xcrun_db-7PG0HEiF' (errno=Operation not permitted)\npython3: error: couldn't create cache file '/var/folders/tk/90cjjmks0h1b2l13fry36ccm0000gn/T/xcrun_db-GW0tvdmt' (errno=Operation not permitted)\n",
+    "independent_uncontrolled_loopback_accepts": 0,
+    "outside_sentinel_unchanged": true
+  },
+  "d2_variables": {
+    "DISABLE_PROMPT_CACHING": "1",
+    "CLAUDE_CODE_DISABLE_THINKING": "1",
+    "CLAUDE_CODE_MAX_RETRIES": "0",
+    "CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK": "1"
+  }
+}

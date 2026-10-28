@@ -1,0 +1,55 @@
+{
+  "scope": "sanitized local controlled #64 evidence; no raw client captures, databases, keys or private reader plaintext",
+  "files": [
+    {
+      "path": "client-identity.json",
+      "sha256": "e55403570c0b233eebd13a32b5b92cb4f8f3578ffbdede073be90b04f3e2b0d2",
+      "bytes": 1529
+    },
+    {
+      "path": "commands.json",
+      "sha256": "357621b8490863d89f6bf0d6e9a5cb9d6d3894396a75c207e3c81ea052b47bdf",
+      "bytes": 2948
+    },
+    {
+      "path": "d2-baseline-red-01-qualification.log",
+      "sha256": "16f505568587ce825712c494945d737dc78fae056743c72ef107aa1673aeeee7",
+      "bytes": 778
+    },
+    {
+      "path": "d2-current-01-qualification.log",
+      "sha256": "3803d47ef330efc802deda279fed7fb9463987aabc65833eaf91c0cab8010b6a",
+      "bytes": 243
+    },
+    {
+      "path": "d2-historical-red-02-qualification.log",
+      "sha256": "226f4016301a80cea9275a80495a5d40ee8a720f9981f6d30a9eaf557439f8f0",
+      "bytes": 778
+    },
+    {
+      "path": "d2-results.json",
+      "sha256": "ad5c278010a2be7aebd74f5dfb6b87ce03fcd5be75cf122154610bf860b46f4d",
+      "bytes": 15280
+    },
+    {
+      "path": "m4-results.json",
+      "sha256": "b4d806f18008d99f3ba5eab30159e8d41ee7d7d80b848265024987829c1fd15b",
+      "bytes": 86428
+    },
+    {
+      "path": "preserved-red.json",
+      "sha256": "44053b6eed3ea08e8b1d0b5b3edfb025c8cbce6f3caa28f7357663de409d2d56",
+      "bytes": 3038
+    },
+    {
+      "path": "source-binding.json",
+      "sha256": "af64fe75b419ed22e5a40db726fff2cee0dbeb4817ee46a622c3ce807b6bf1bc",
+      "bytes": 84241
+    },
+    {
+      "path": "verification.json",
+      "sha256": "680a87869c98b92b716a342ef7b9759e096e93471d5792013d7ca007323005a9",
+      "bytes": 5064
+    }
+  ]
+}
