@@ -18,6 +18,8 @@ from urllib.parse import urlsplit
 
 
 ENTRY = Path('/Users/huangrui/.local/bin/claude')
+CLIENT_SHA256 = '5262ce9de86243fed0d21edc39b271555d56780d0112e2b194439fe1c6662d37'
+CLIENT_VERSION = '2.1.302 (Claude Code)'
 
 
 def digest(path):
@@ -113,6 +115,8 @@ def freeze(root):
               'entry_mode': ENTRY.lstat().st_mode & 0o7777,
               'actual': str(source), 'sha256': digest(source), 'mode': source.stat().st_mode & 0o777,
               'architecture': subprocess.check_output(['/usr/bin/file', str(source)], text=True).strip()}
+    if before['sha256'] != CLIENT_SHA256:
+        raise RuntimeError('Claude binary drift; fixed 2.1.302 required, client not started')
     binary = root / 'claude'
     shutil.copy2(source, binary)
     if digest(binary) != before['sha256']:
@@ -127,6 +131,8 @@ def freeze(root):
         outputs[flag] = {'exit': result.returncode, 'stdout': result.stdout, 'stderr': result.stderr}
         if result.returncode:
             raise RuntimeError('isolated runtime identity failed')
+    if outputs['--version']['stdout'].strip() != CLIENT_VERSION:
+        raise RuntimeError('Claude runtime version drift')
     before.update(frozen=str(binary), runtime=outputs,
                   source_unchanged=digest(source) == before['sha256'],
                   frozen_unchanged=digest(binary) == before['sha256'])
@@ -281,7 +287,7 @@ def client(root, base, scenario='observation'):
         stream_client(command, root, fence, env, scenario)
 
 
-def qualify(root, diagnostic, target, d2=False):
+def qualify(root, diagnostic, target, d2=False, d2_oracle='current'):
     repository = Path(__file__).resolve().parents[2]
     env = dict(os.environ)
     env['CARGO_TARGET_DIR'] = str(Path(target).resolve() if target else repository / 'target/cpar64')
@@ -313,6 +319,7 @@ def qualify(root, diagnostic, target, d2=False):
     runtime['CPAR64_RUN'] = str(root)
     if d2:
         runtime['CPAR64_D2'] = '1'
+        runtime['CPAR64_D2_ORACLE'] = d2_oracle
     run = [binaries[0], test_name, '--ignored', '--nocapture']
     with (root / 'qualification.log').open('w') as log:
         result = subprocess.run(run, cwd=root, env=runtime, stdout=log, stderr=subprocess.STDOUT, timeout=240)
@@ -335,6 +342,7 @@ def qualify(root, diagnostic, target, d2=False):
     (root / 'run.json').write_text(json.dumps({'exit': result.returncode, 'command': run,
         'test_binary_sha256': digest(binaries[0]), 'target': env['CARGO_TARGET_DIR'],
         'diagnostic': diagnostic, 'observation_oracles': 'PASS' if result.returncode == 0 else 'FAIL',
+        'd2_oracle': d2_oracle if d2 else None,
         'client_success': success, 'compatibility': observation.get('qualification' if d2 else 'compatibility', 'UNKNOWN'),
         'client_install_and_copy_unchanged': unchanged,
         'claim': ('isolated D2 candidate only; original Claude and fixed service remain separate'
@@ -357,6 +365,8 @@ if __name__ == '__main__':
     parser.add_argument('--output', required=True)
     parser.add_argument('--identity-only', action='store_true')
     parser.add_argument('--d2', action='store_true', help='isolated no-cache/no-thinking candidate')
+    parser.add_argument('--d2-oracle', choices=('current', 'historical'), default='current',
+                        help='current CPA effort contract, or preserved historical effort400 oracle')
     parser.add_argument('--diagnostic', action='store_true',
                         help='verify exact pre-send rejection; never reports client compatibility PASS')
     parser.add_argument('--target-dir', help='explicit isolated Cargo target; default is this worktree target/cpar64')
@@ -368,4 +378,4 @@ if __name__ == '__main__':
     root.mkdir(mode=0o700)
     freeze(root)
     if not args.identity_only:
-        qualify(root, args.diagnostic, args.target_dir, args.d2)
+        qualify(root, args.diagnostic, args.target_dir, args.d2, args.d2_oracle)

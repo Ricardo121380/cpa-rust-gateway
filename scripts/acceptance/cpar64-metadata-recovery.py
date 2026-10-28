@@ -39,17 +39,51 @@ class Provider(base.Provider):
 base.Provider = Provider
 
 
+def migration_projection(connection, before, after):
+    """Compare every old column, admitting only the two documented migration defaults."""
+    projected = copy.deepcopy(after)
+    additions = {"model_routes": ("selection_policy", "legacy"),
+                 "upstream_endpoints": ("request_policy_json", "{}")}
+    for table, (column, default) in additions.items():
+        old_columns = before[table]["columns"]
+        assert after[table]["columns"] == old_columns + [column], (table, "unexpected migration columns")
+        assert all(row[0] == default for row in connection.execute("SELECT " + column + " FROM " + table)), (table, "non-default migration value")
+        rows = connection.execute("SELECT " + ",".join(old_columns) + " FROM " + table).fetchall()
+        encoded = sorted(json.dumps([{"blob_sha256": base.sha(v)} if isinstance(v, bytes) else v for v in row],
+                                    ensure_ascii=False, separators=(",", ":")) for row in rows)
+        projected[table] = {"columns": old_columns, "rows": len(rows),
+                            "rows_sha256": base.sha(json.dumps(encoded).encode())}
+    return projected
+
+
 class Matrix(base.Matrix):
     def __init__(self, args):
         super().__init__(args)
+        self.schema_target = 42 if args.schema_mode == "current37-42" else 38
         self.binary["schema37"] = self.binary.pop("schema35")
         self.report["binaries"]["schema37"] = self.report["binaries"].pop("schema35")
         self.report["sources"]["schema37"] = self.report["sources"].pop("schema35")
         self.report["scope"] = "cpar64_M4_only_isolated_synthetic_stock_serve"
         self.report["original_Claude"] = "SEPARATE_OBSERVATION"
         self.report["driver_sha256"] = base.sha(Path(__file__).read_bytes())
+        self.report["schema_mode"] = args.schema_mode
+        self.report["expected_schema"] = self.schema_target
         self.expired = []
         self.save()
+
+    def start(self, binary, label):
+        super().start(binary, label)
+        if self.schema_target == 42:
+            self.check(label + " exact schema", self.schema() == (37 if binary == "schema37" else 42))
+            ownership = []
+            for port in (self.admin_port, self.data_port):
+                result = subprocess.run(["/usr/sbin/lsof", "-nP", "-a", "-p", str(self.process.pid),
+                    "-iTCP:" + str(port), "-sTCP:LISTEN", "-t"], capture_output=True, text=True, timeout=10)
+                self.check(label + " listener belongs to launched PID", result.returncode == 0
+                           and result.stdout.split() == [str(self.process.pid)])
+                ownership.append({"port": port, "pid": self.process.pid})
+            self.report["processes"][-1]["listener_ownership"] = ownership
+            self.save()
 
     def snapshot(self, label):
         result = super().snapshot(label)
@@ -78,6 +112,10 @@ class Matrix(base.Matrix):
                 body.update(thinking={"type": "adaptive", "display": "updates"}, output_config={"effort": "high"})
                 body["messages"][0]["content"] = [{"type": "text", "text": "bounded rejected controls",
                                                    "cache_control": {"type": "ephemeral"}}]
+                if self.schema_target == 42:
+                    # Valid adaptive/effort/cache is accepted by ADR-0125/0126. Keep
+                    # Request-only M4 coverage with an independently invalid control.
+                    body["thinking"]["type"] = "invalid"
         encoded = json.dumps(body)[:-1] + ', "' + field + '":' + raw + '}'
         self.peer.case = "summary" if version == 2 else "ordinary"
         before, accepts = len(self.peer.receives), self.peer.accepts
@@ -90,6 +128,9 @@ class Matrix(base.Matrix):
             response = error
         with response:
             status, public, request_id = response.status, response.read(), response.headers["x-request-id"]
+        self.report.setdefault("admissions", []).append({"version": version, "rejected_fixture": rejected,
+            "status": status, "receive_delta": len(self.peer.receives) - before,
+            "accept_delta": self.peer.accepts - accepts})
         self.check("M4 admission before send, or one exact successful send", status == (400 if rejected else 200)
                    and len(self.peer.receives) - before == int(not rejected)
                    and self.peer.accepts - accepts == int(not rejected) and marker.encode() not in public)
@@ -147,6 +188,11 @@ class Matrix(base.Matrix):
     def verify_reads(self, stage):
         for item in self.records:
             self.read(item, stage)
+            if self.schema_target == 42:
+                self.read(item, stage + "-foreign", owner="sibling", expected="unknown")
+                self.read(item, stage + "-wrong-attempt", attempt="M4-wrong-attempt", expected="unknown")
+                for attempt in item["attempts"]:
+                    self.read(item, stage + "-exact-attempt", attempt=attempt)
 
     def verify_public(self, stage):
         status, raw, _ = self.data("/v1/models", method="GET")
@@ -196,9 +242,15 @@ class Matrix(base.Matrix):
         self.receipt_check("before-migration")
         self.stop()
         before = self.snapshot("schema37-before-migration")
-        self.start("current", "schema38-adopt")
-        self.check("new real process migrates to schema38", self.schema() == 38)
-        self.check("migration preserves all prior semantic state and old ciphertext", self.snapshot("schema38-after-migration") == before)
+        self.start("current", "schema" + str(self.schema_target) + "-adopt")
+        self.check("new real process migrates to schema" + str(self.schema_target), self.schema() == self.schema_target)
+        after = self.snapshot("schema" + str(self.schema_target) + "-after-migration")
+        if self.schema_target == 42:
+            with sqlite3.connect(self.db) as db:
+                after = migration_projection(db, before, after)
+            self.report["migration_defaults"] = {"model_routes.selection_policy": "legacy",
+                                                  "upstream_endpoints.request_policy_json": "{}"}
+        self.check("migration preserves all prior semantic state and old ciphertext", after == before)
         first = self.capture_metadata()
         self.capture_metadata(rejected=True)
         self.capture_metadata(stream=True)
@@ -209,7 +261,7 @@ class Matrix(base.Matrix):
         self.replay_pair(first, retained=True)
         self.stop()
         before = self.snapshot("before-real-restart")
-        self.start("current", "schema38-restart")
+        self.start("current", "schema" + str(self.schema_target) + "-restart")
         self.check("new PID adopts exact coherent state", self.snapshot("after-real-restart") == before)
         self.verify_reads("after-restart")
         self.stop()
@@ -250,6 +302,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("current-binary", "historical-binary", "support-binary", "current-source", "historical-source", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--schema-mode", choices=("historical37-38", "current37-42"),
+                        default="historical37-38", help="explicit frozen migration identity")
     args = parser.parse_args()
     os.umask(0o077)
     matrix = Matrix(args)
@@ -262,6 +316,7 @@ def main():
         if matrix.process is not None:
             matrix.process.terminate()
             matrix.process.wait(timeout=45)
+            matrix.report["processes"][-1].update(cleanup_exit_code=matrix.process.returncode, reaped=True)
         matrix.save()
         matrix.peer.shutdown()
     print(json.dumps({"status": matrix.report["status"], "receipt": str(matrix.out / "matrix.json")}))
