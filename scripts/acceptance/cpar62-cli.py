@@ -256,6 +256,7 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
     probe_home.mkdir()
     env = {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", "HOME": str(probe_home),
            "CODEX_HOME": str(probe_home), "PI_CODING_AGENT_DIR": str(probe_home),
+           "TMPDIR": str(Path(tempfile.gettempdir()).resolve()),
            "PI_OFFLINE": "1", "PI_TELEMETRY": "0", "TERM": "dumb"}
     versions = {}
     for name, command, expected in [
