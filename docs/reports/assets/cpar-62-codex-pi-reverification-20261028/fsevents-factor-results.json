@@ -1,0 +1,1538 @@
+{
+  "status": "FACTORS_PARTIALLY_DISTINGUISHED_NOT_FIXED",
+  "c_probe_count": 26,
+  "series": {
+    "fsevents-factors-b5e33209": {
+      "plan": {
+        "kind": "C-only rule factor experiment; never a client qualification",
+        "sequence": [
+          "full",
+          "none",
+          "network",
+          "read",
+          "write",
+          "allow",
+          "allow",
+          "write",
+          "read",
+          "network",
+          "none",
+          "full"
+        ],
+        "operation": "one FSEventStreamStart on the same owned empty directory",
+        "timeout_seconds": 5,
+        "sampling": "one-second child stack while still pending after 2s, does not extend deadline",
+        "source_sha256": "1e242c2e11a516c2fff06fc1740574f0306ae1ca069f0f2c60652f6c2f43b027",
+        "runner_sha256": "bd8b40e4ce085595b7450200c321d9bf48e552339cb478e14f82fda4f7bea874",
+        "binary_sha256": "c3685cc6651616f89479bb87c015e2d7e808b08f83e451d40a6a7c590d03c839",
+        "profiles_sha256": {
+          "full": "afdd00024a8d45b7179bbd6d77d5f088b89c54a5300804b3deec3fde54925486",
+          "allow": "d130f968d5a3351927ae34b556c1e9821242ff5af875a761bffed57aa40e765c",
+          "network": "590a6f7ce58f352483cd6388d620244205204876a3169ee04d94526faae9c501",
+          "read": "94fed6b1e3b9b1a89f23865f13dc7af343a29fff64229b0a84af16c15718be70",
+          "write": "6e4383ba360e40aaa8810e2fc19e79ca23dbde43094cdb732828560393c3da9c"
+        },
+        "no_network_or_credentials_in_probe": true,
+        "system_configuration_changed": false
+      },
+      "rows": [
+        {
+          "index": 0,
+          "variant": "full",
+          "pid": 12562,
+          "started_at_epoch": 1793172860.159829,
+          "wall_seconds": 0.975824333,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.131971\nstop-end seconds=0.000336\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.131971
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 1,
+          "variant": "none",
+          "pid": 12571,
+          "started_at_epoch": 1793172861.142099,
+          "wall_seconds": 2.731987667,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=2.711760\nstop-end seconds=0.000203\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            2.71176
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 2,
+          "variant": "network",
+          "pid": 12576,
+          "started_at_epoch": 1793172864.132313,
+          "wall_seconds": 4.5632934579999995,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=4.495457\nstop-end seconds=0.000118\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            4.495457
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 3,
+          "variant": "read",
+          "pid": 12580,
+          "started_at_epoch": 1793172868.702367,
+          "wall_seconds": 1.130290208,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=1.103956\nstop-end seconds=0.000178\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            1.103956
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 4,
+          "variant": "write",
+          "pid": 12582,
+          "started_at_epoch": 1793172869.8426812,
+          "wall_seconds": 1.4602180829999991,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=1.419851\nstop-end seconds=0.000120\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            1.419851
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 5,
+          "variant": "allow",
+          "pid": 12584,
+          "started_at_epoch": 1793172871.309988,
+          "wall_seconds": 1.9348907090000012,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=1.867755\nstop-end seconds=0.000264\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            1.867755
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 6,
+          "variant": "allow",
+          "pid": 12586,
+          "started_at_epoch": 1793172873.2538722,
+          "wall_seconds": 4.0604327090000005,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=3.984171\nstop-end seconds=0.000096\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            3.984171
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 7,
+          "variant": "write",
+          "pid": 12591,
+          "started_at_epoch": 1793172877.323392,
+          "wall_seconds": 0.7736098330000019,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.724144\nstop-end seconds=0.000197\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.724144
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 8,
+          "variant": "read",
+          "pid": 12593,
+          "started_at_epoch": 1793172878.107777,
+          "wall_seconds": 0.12858724999999893,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.083099\nstop-end seconds=0.000092\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.083099
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 9,
+          "variant": "network",
+          "pid": 12595,
+          "started_at_epoch": 1793172878.249473,
+          "wall_seconds": 0.2972107919999978,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.249236\nstop-end seconds=0.000289\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.249236
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 10,
+          "variant": "none",
+          "pid": 12597,
+          "started_at_epoch": 1793172878.556919,
+          "wall_seconds": 0.8754110419999996,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.839840\nstop-end seconds=0.000133\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.83984
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        },
+        {
+          "index": 11,
+          "variant": "full",
+          "pid": 12600,
+          "started_at_epoch": 1793172879.443203,
+          "wall_seconds": 0.5585932920000012,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.503791\nstop-end seconds=0.000089\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.503791
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS"
+        }
+      ],
+      "raw_manifest_sha256": "79fd97f3e0d5baa103b07e0c275a8f15ae4b346c1a7daec89c74802cbd82cc27"
+    },
+    "fsevents-restart-c3d7253c": {
+      "plan": {
+        "sequence": [
+          [
+            "incremental",
+            "full"
+          ],
+          [
+            "batch",
+            "full"
+          ],
+          [
+            "batch",
+            "none"
+          ],
+          [
+            "incremental",
+            "none"
+          ],
+          [
+            "incremental",
+            "none"
+          ],
+          [
+            "batch",
+            "none"
+          ],
+          [
+            "batch",
+            "full"
+          ],
+          [
+            "incremental",
+            "full"
+          ]
+        ],
+        "register_deadline_seconds": 20,
+        "unregister_deadline_seconds": 5,
+        "source_sha256": "11dd946838364f5fc3c669e143df08cf6c15e5e7ee7e1cecbb6ffbfdb42205cc",
+        "runner_sha256": "cddccf3b87ff49201e6af05a0bb062741c18d29bfbd3071860709c4eb7003651",
+        "binary_sha256": "23488c33fa74a274b2962bf836b221de44362794123b2974dd345d16e8172849",
+        "kind": "C analogy of notify watch/unwatch restart counts, not the actual notify implementation",
+        "same": {
+          "flags": "FileEvents|NoDefer",
+          "latency": 0.0,
+          "registered_roots": 3
+        },
+        "differences": [
+          "no notify worker/channel/runloop wait",
+          "no events processed",
+          "no FSEventsPurgeEventsForDeviceUpToEventId call",
+          "batch unregister uses direct whole-stream stop; actual Codex removes registrations individually"
+        ]
+      },
+      "rows": [
+        {
+          "index": 0,
+          "mode": "incremental",
+          "profile": "full",
+          "pid": 14698,
+          "error": "Empty: register",
+          "natural_exit": null,
+          "exit_after_cleanup": -9,
+          "register_seconds": null,
+          "unregister_seconds": null,
+          "events": [
+            {
+              "elapsed": 1.0981162910000002,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 3.353366875,
+              "line": "register start-end paths=1 ok=1 seconds=2.255289"
+            },
+            {
+              "elapsed": 3.7989222500000004,
+              "line": "register stop 0.445467"
+            },
+            {
+              "elapsed": 3.7991107500000005,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 10.727334208,
+              "line": "register start-end paths=2 ok=1 seconds=6.928220"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            2.255289,
+            6.92822
+          ],
+          "observed_single_start_over_five_seconds": [
+            6.92822
+          ],
+          "phase_outcome": "RED_DEADLINE",
+          "single_registration_five_second_qualification": "NOT_PASS_OBSERVED_START_EXCEEDS_FIVE"
+        },
+        {
+          "index": 1,
+          "mode": "batch",
+          "profile": "full",
+          "pid": 14769,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 7.047716166000001,
+          "unregister_seconds": 2.069192459,
+          "events": [
+            {
+              "elapsed": 0.023320000000001784,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 7.047174625,
+              "line": "register start-end paths=3 ok=1 seconds=7.023706"
+            },
+            {
+              "elapsed": 7.047507666000001,
+              "line": "READY"
+            },
+            {
+              "elapsed": 9.116390040999999,
+              "line": "unregister stop 2.067863"
+            },
+            {
+              "elapsed": 9.116908625,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            7.023706
+          ],
+          "observed_single_start_over_five_seconds": [
+            7.023706
+          ],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_PASS_OBSERVED_START_EXCEEDS_FIVE"
+        },
+        {
+          "index": 2,
+          "mode": "batch",
+          "profile": "none",
+          "pid": 14782,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 3.3987159160000004,
+          "unregister_seconds": 0.3743099590000014,
+          "events": [
+            {
+              "elapsed": 0.0090570829999983,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 3.398524582999997,
+              "line": "register start-end paths=3 ok=1 seconds=3.389323"
+            },
+            {
+              "elapsed": 3.3986973749999976,
+              "line": "READY"
+            },
+            {
+              "elapsed": 3.7729599999999976,
+              "line": "unregister stop 0.374035"
+            },
+            {
+              "elapsed": 3.773025875000002,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            3.389323
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 3,
+          "mode": "incremental",
+          "profile": "none",
+          "pid": 14787,
+          "error": "TimeoutExpired: unregister",
+          "natural_exit": null,
+          "exit_after_cleanup": -9,
+          "register_seconds": 1.7561388330000014,
+          "unregister_seconds": null,
+          "events": [
+            {
+              "elapsed": 0.008037999999999101,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 0.4816349580000008,
+              "line": "register start-end paths=1 ok=1 seconds=0.473520"
+            },
+            {
+              "elapsed": 0.5860668329999967,
+              "line": "register stop 0.104449"
+            },
+            {
+              "elapsed": 0.5862092919999995,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 1.1051295420000002,
+              "line": "register start-end paths=2 ok=1 seconds=0.518688"
+            },
+            {
+              "elapsed": 1.1053409169999995,
+              "line": "register stop 0.000373"
+            },
+            {
+              "elapsed": 1.1053975000000023,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 1.755965707999998,
+              "line": "register start-end paths=3 ok=1 seconds=0.650552"
+            },
+            {
+              "elapsed": 1.7560843329999969,
+              "line": "READY"
+            },
+            {
+              "elapsed": 2.1441075420000004,
+              "line": "unregister stop 0.387798"
+            },
+            {
+              "elapsed": 2.1441892080000002,
+              "line": "unregister start-begin paths=2"
+            },
+            {
+              "elapsed": 3.3942541249999962,
+              "line": "unregister start-end paths=2 ok=1 seconds=1.248830"
+            },
+            {
+              "elapsed": 3.561612249999996,
+              "line": "unregister stop 0.168517"
+            },
+            {
+              "elapsed": 3.561960208000002,
+              "line": "unregister start-begin paths=1"
+            },
+            {
+              "elapsed": 5.6014728330000025,
+              "line": "unregister start-end paths=1 ok=1 seconds=2.039795"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            0.47352,
+            0.518688,
+            0.650552,
+            1.24883,
+            2.039795
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "RED_DEADLINE",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 4,
+          "mode": "incremental",
+          "profile": "none",
+          "pid": 14793,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 2.1722168750000037,
+          "unregister_seconds": 0.055686332999997035,
+          "events": [
+            {
+              "elapsed": 0.009444417000004535,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 1.0468512080000067,
+              "line": "register start-end paths=1 ok=1 seconds=1.037281"
+            },
+            {
+              "elapsed": 1.6921009170000048,
+              "line": "register stop 0.645206"
+            },
+            {
+              "elapsed": 1.692296375000005,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 1.8975026250000013,
+              "line": "register start-end paths=2 ok=1 seconds=0.205162"
+            },
+            {
+              "elapsed": 1.8976395420000003,
+              "line": "register stop 0.000360"
+            },
+            {
+              "elapsed": 1.8977260420000022,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 2.1721268750000036,
+              "line": "register start-end paths=3 ok=1 seconds=0.274327"
+            },
+            {
+              "elapsed": 2.172197125000004,
+              "line": "READY"
+            },
+            {
+              "elapsed": 2.172422042000001,
+              "line": "unregister stop 0.000116"
+            },
+            {
+              "elapsed": 2.1724918750000057,
+              "line": "unregister start-begin paths=2"
+            },
+            {
+              "elapsed": 2.227216417000001,
+              "line": "unregister start-end paths=2 ok=1 seconds=0.054670"
+            },
+            {
+              "elapsed": 2.227315833000006,
+              "line": "unregister stop 0.000131"
+            },
+            {
+              "elapsed": 2.2273617920000035,
+              "line": "unregister start-begin paths=1"
+            },
+            {
+              "elapsed": 2.227770542000002,
+              "line": "unregister start-end paths=1 ok=1 seconds=0.000417"
+            },
+            {
+              "elapsed": 2.2278832080000015,
+              "line": "unregister stop 0.000113"
+            },
+            {
+              "elapsed": 2.2279032080000007,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            1.037281,
+            0.205162,
+            0.274327,
+            0.05467,
+            0.000417
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 5,
+          "mode": "batch",
+          "profile": "none",
+          "pid": 14796,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 0.08700654199999747,
+          "unregister_seconds": 0.00027775000000218597,
+          "events": [
+            {
+              "elapsed": 0.012155749999998022,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 0.08688820900000138,
+              "line": "register start-end paths=3 ok=1 seconds=0.074848"
+            },
+            {
+              "elapsed": 0.08698816700000123,
+              "line": "READY"
+            },
+            {
+              "elapsed": 0.08723791699999595,
+              "line": "unregister stop 0.000140"
+            },
+            {
+              "elapsed": 0.08728429199999965,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            0.074848
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 6,
+          "mode": "batch",
+          "profile": "full",
+          "pid": 14797,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 0.44114462499999973,
+          "unregister_seconds": 0.0001962079999984212,
+          "events": [
+            {
+              "elapsed": 0.028844708000001162,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 0.4410311250000021,
+              "line": "register start-end paths=3 ok=1 seconds=0.412292"
+            },
+            {
+              "elapsed": 0.4411202920000008,
+              "line": "READY"
+            },
+            {
+              "elapsed": 0.4413215000000008,
+              "line": "unregister stop 0.000115"
+            },
+            {
+              "elapsed": 0.44134083299999816,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            0.412292
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 7,
+          "mode": "incremental",
+          "profile": "full",
+          "pid": 14798,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 4.232586040999998,
+          "unregister_seconds": 3.875863584000001,
+          "events": [
+            {
+              "elapsed": 0.024366040999993288,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 1.3146917909999942,
+              "line": "register start-end paths=1 ok=1 seconds=1.289125"
+            },
+            {
+              "elapsed": 1.3153224579999971,
+              "line": "register stop 0.000537"
+            },
+            {
+              "elapsed": 1.3155416249999945,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 1.6124004999999997,
+              "line": "register start-end paths=2 ok=1 seconds=0.297379"
+            },
+            {
+              "elapsed": 1.6131499999999974,
+              "line": "register stop 0.000163"
+            },
+            {
+              "elapsed": 1.613267999999998,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 4.232425957999993,
+              "line": "register start-end paths=3 ok=1 seconds=2.620294"
+            },
+            {
+              "elapsed": 4.2325368329999975,
+              "line": "READY"
+            },
+            {
+              "elapsed": 4.232744540999995,
+              "line": "unregister stop 0.000114"
+            },
+            {
+              "elapsed": 4.2328604579999975,
+              "line": "unregister start-begin paths=2"
+            },
+            {
+              "elapsed": 6.5615827499999995,
+              "line": "unregister start-end paths=2 ok=1 seconds=2.328482"
+            },
+            {
+              "elapsed": 6.56177675,
+              "line": "unregister stop 0.000280"
+            },
+            {
+              "elapsed": 6.561789999999995,
+              "line": "unregister start-begin paths=1"
+            },
+            {
+              "elapsed": 8.108198916,
+              "line": "unregister start-end paths=1 ok=1 seconds=1.546300"
+            },
+            {
+              "elapsed": 8.108368415999998,
+              "line": "unregister stop 0.000223"
+            },
+            {
+              "elapsed": 8.108449624999999,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            1.289125,
+            0.297379,
+            2.620294,
+            2.328482,
+            1.5463
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        }
+      ],
+      "raw_manifest_sha256": "6152be57089cee5c82823405daddd9f062ccc3ad399e23764e0ef34fea4a3c8d"
+    },
+    "fsevents-restart-phases-df750c34": {
+      "plan": {
+        "sequence": [
+          [
+            "incremental",
+            "full"
+          ],
+          [
+            "incremental",
+            "none"
+          ]
+        ],
+        "register_deadline_seconds": 20,
+        "unregister_deadline_seconds": 5,
+        "source_sha256": "38ee394a1a949c781ddc78c1fc3eb75ce47afb613ca471f007df5abb5918c48c",
+        "runner_sha256": "2d8a7ad97ecf978aff7b3ccfa7283cbd4906c1552ab484cd890b3d61c5796049",
+        "binary_sha256": "1276666ec996885f9e3405e3b7b02aafd7bd39e178426e326a27467d4bd5d56f",
+        "kind": "C analogy of notify watch/unwatch restart counts, not the actual notify implementation",
+        "same": {
+          "flags": "FileEvents|NoDefer",
+          "latency": 0.0,
+          "registered_roots": 3
+        },
+        "differences": [
+          "no notify worker/channel/runloop wait",
+          "no events processed",
+          "no FSEventsPurgeEventsForDeviceUpToEventId call",
+          "batch unregister uses direct whole-stream stop; actual Codex removes registrations individually"
+        ]
+      },
+      "rows": [
+        {
+          "index": 0,
+          "mode": "incremental",
+          "profile": "full",
+          "pid": 15340,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 1.4371405829999997,
+          "unregister_seconds": 2.6109578340000006,
+          "events": [
+            {
+              "elapsed": 0.624871917,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 0.855041292,
+              "line": "register start-end paths=1 ok=1 seconds=0.230182"
+            },
+            {
+              "elapsed": 0.8550771250000001,
+              "line": "register stop-begin"
+            },
+            {
+              "elapsed": 0.8550965,
+              "line": "register stop-end seconds=0.000077"
+            },
+            {
+              "elapsed": 0.85511175,
+              "line": "register invalidate-begin"
+            },
+            {
+              "elapsed": 0.8551266249999999,
+              "line": "register invalidate-end seconds=0.000006"
+            },
+            {
+              "elapsed": 0.855140458,
+              "line": "register release-begin"
+            },
+            {
+              "elapsed": 0.855147583,
+              "line": "register release-end seconds=0.000001"
+            },
+            {
+              "elapsed": 0.8551615419999999,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 0.924340375,
+              "line": "register start-end paths=2 ok=1 seconds=0.069145"
+            },
+            {
+              "elapsed": 0.924376,
+              "line": "register stop-begin"
+            },
+            {
+              "elapsed": 1.2326637919999999,
+              "line": "register stop-end seconds=0.308267"
+            },
+            {
+              "elapsed": 1.232734083,
+              "line": "register invalidate-begin"
+            },
+            {
+              "elapsed": 1.2328142079999997,
+              "line": "register invalidate-end seconds=0.000022"
+            },
+            {
+              "elapsed": 1.232848958,
+              "line": "register release-begin"
+            },
+            {
+              "elapsed": 1.2328867079999997,
+              "line": "register release-end seconds=0.000001"
+            },
+            {
+              "elapsed": 1.232909667,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 1.4369954579999997,
+              "line": "register start-end paths=3 ok=1 seconds=0.203843"
+            },
+            {
+              "elapsed": 1.4371293329999997,
+              "line": "READY"
+            },
+            {
+              "elapsed": 1.437289125,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 1.437555792,
+              "line": "unregister stop-end seconds=0.000194"
+            },
+            {
+              "elapsed": 1.437639458,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 1.4378069999999998,
+              "line": "unregister invalidate-end seconds=0.000010"
+            },
+            {
+              "elapsed": 1.437838292,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 1.4379481249999997,
+              "line": "unregister release-end seconds=0.000001"
+            },
+            {
+              "elapsed": 1.4380055829999998,
+              "line": "unregister start-begin paths=2"
+            },
+            {
+              "elapsed": 2.4167018749999998,
+              "line": "unregister start-end paths=2 ok=1 seconds=0.978891"
+            },
+            {
+              "elapsed": 2.41676425,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 2.416804542,
+              "line": "unregister stop-end seconds=0.000244"
+            },
+            {
+              "elapsed": 2.416817708,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 2.4168294169999998,
+              "line": "unregister invalidate-end seconds=0.000064"
+            },
+            {
+              "elapsed": 2.4168408749999997,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 2.416851333,
+              "line": "unregister release-end seconds=0.000002"
+            },
+            {
+              "elapsed": 2.416863625,
+              "line": "unregister start-begin paths=1"
+            },
+            {
+              "elapsed": 2.633207708,
+              "line": "unregister start-end paths=1 ok=1 seconds=0.215732"
+            },
+            {
+              "elapsed": 2.634097042,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 4.047581875,
+              "line": "unregister stop-end seconds=1.414663"
+            },
+            {
+              "elapsed": 4.047915417,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 4.048017125,
+              "line": "unregister invalidate-end seconds=0.000043"
+            },
+            {
+              "elapsed": 4.048048583,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 4.048074542,
+              "line": "unregister release-end seconds=0.000002"
+            },
+            {
+              "elapsed": 4.048098417,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            0.230182,
+            0.069145,
+            0.203843,
+            0.978891,
+            0.215732
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        },
+        {
+          "index": 1,
+          "mode": "incremental",
+          "profile": "none",
+          "pid": 15345,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "register_seconds": 0.8801968340000004,
+          "unregister_seconds": 4.353943624999999,
+          "events": [
+            {
+              "elapsed": 0.0062362089999998815,
+              "line": "register start-begin paths=1"
+            },
+            {
+              "elapsed": 0.019288000000000416,
+              "line": "register start-end paths=1 ok=1 seconds=0.012982"
+            },
+            {
+              "elapsed": 0.019520499999999608,
+              "line": "register stop-begin"
+            },
+            {
+              "elapsed": 0.019684749999999696,
+              "line": "register stop-end seconds=0.000079"
+            },
+            {
+              "elapsed": 0.019916459000000053,
+              "line": "register invalidate-begin"
+            },
+            {
+              "elapsed": 0.020084917000000146,
+              "line": "register invalidate-end seconds=0.000031"
+            },
+            {
+              "elapsed": 0.020100208999999758,
+              "line": "register release-begin"
+            },
+            {
+              "elapsed": 0.020131499999999747,
+              "line": "register release-end seconds=0.000001"
+            },
+            {
+              "elapsed": 0.020148292000000012,
+              "line": "register start-begin paths=2"
+            },
+            {
+              "elapsed": 0.5175920840000003,
+              "line": "register start-end paths=2 ok=1 seconds=0.497640"
+            },
+            {
+              "elapsed": 0.5195751670000002,
+              "line": "register stop-begin"
+            },
+            {
+              "elapsed": 0.5197670839999997,
+              "line": "register stop-end seconds=0.000176"
+            },
+            {
+              "elapsed": 0.519802834,
+              "line": "register invalidate-begin"
+            },
+            {
+              "elapsed": 0.519816542,
+              "line": "register invalidate-end seconds=0.000020"
+            },
+            {
+              "elapsed": 0.5198533340000004,
+              "line": "register release-begin"
+            },
+            {
+              "elapsed": 0.5198787920000001,
+              "line": "register release-end seconds=0.000002"
+            },
+            {
+              "elapsed": 0.5199029170000005,
+              "line": "register start-begin paths=3"
+            },
+            {
+              "elapsed": 0.879388209,
+              "line": "register start-end paths=3 ok=1 seconds=0.360546"
+            },
+            {
+              "elapsed": 0.8799788749999999,
+              "line": "READY"
+            },
+            {
+              "elapsed": 0.8809125419999999,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 1.9308922920000002,
+              "line": "unregister stop-end seconds=1.050216"
+            },
+            {
+              "elapsed": 1.9310754169999997,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 1.9312550000000002,
+              "line": "unregister invalidate-end seconds=0.000168"
+            },
+            {
+              "elapsed": 1.9313065839999997,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 1.9313527920000002,
+              "line": "unregister release-end seconds=0.000007"
+            },
+            {
+              "elapsed": 1.9314212920000005,
+              "line": "unregister start-begin paths=2"
+            },
+            {
+              "elapsed": 3.528933167000001,
+              "line": "unregister start-end paths=2 ok=1 seconds=1.596470"
+            },
+            {
+              "elapsed": 3.5304174589999997,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 3.5305796670000005,
+              "line": "unregister stop-end seconds=0.000390"
+            },
+            {
+              "elapsed": 3.530941417,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 3.5311654169999995,
+              "line": "unregister invalidate-end seconds=0.000068"
+            },
+            {
+              "elapsed": 3.5312617499999996,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 3.531447000000001,
+              "line": "unregister release-end seconds=0.000007"
+            },
+            {
+              "elapsed": 3.5320885839999994,
+              "line": "unregister start-begin paths=1"
+            },
+            {
+              "elapsed": 3.902330042,
+              "line": "unregister start-end paths=1 ok=1 seconds=0.374043"
+            },
+            {
+              "elapsed": 3.9024814999999995,
+              "line": "unregister stop-begin"
+            },
+            {
+              "elapsed": 5.233702417000001,
+              "line": "unregister stop-end seconds=1.331275"
+            },
+            {
+              "elapsed": 5.233919708999999,
+              "line": "unregister invalidate-begin"
+            },
+            {
+              "elapsed": 5.234069709000001,
+              "line": "unregister invalidate-end seconds=0.000055"
+            },
+            {
+              "elapsed": 5.234108,
+              "line": "unregister release-begin"
+            },
+            {
+              "elapsed": 5.234125459,
+              "line": "unregister release-end seconds=0.000004"
+            },
+            {
+              "elapsed": 5.234140459,
+              "line": "DONE"
+            }
+          ],
+          "observed_start_durations_seconds": [
+            0.012982,
+            0.49764,
+            0.360546,
+            1.59647,
+            0.374043
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "NOT_A_SINGLE_REGISTRATION_TEST"
+        }
+      ],
+      "raw_manifest_sha256": "0b9cef62bc0c6f72ec4bc9643d8a3488c4cc27d4727ac852da7945b2d3bcfa22"
+    },
+    "fsevents-bundle-80befc16": {
+      "plan": {
+        "sequence": [
+          "bare",
+          "bundle",
+          "bundle",
+          "bare"
+        ],
+        "timeout_seconds": 5,
+        "binary_sha256": "c3685cc6651616f89479bb87c015e2d7e808b08f83e451d40a6a7c590d03c839",
+        "wrapper_only": true,
+        "code_signed_or_registered_with_LaunchServices": false,
+        "system_or_global_client_config_changed": false,
+        "runner_sha256": "b98dda097f4a2f573c9dbaa2f6efd963facca198d703a5c24da5e2feee088c8c"
+      },
+      "rows": [
+        {
+          "index": 0,
+          "variant": "bare",
+          "pid": 16044,
+          "started_at_epoch": 1793175025.235404,
+          "seconds": 0.9325231669999999,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.168263\nstop-end seconds=0.000156\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.168263
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS",
+          "bundle_error_log_events": [
+            {
+              "index": 37,
+              "timestamp": "2026-10-28 16:10:25.998956+0800",
+              "formatString": "%s: no bundle id available for pid %d"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "variant": "bundle",
+          "pid": 16048,
+          "started_at_epoch": 1793175026.173864,
+          "seconds": 1.2549698330000003,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.957547\nstop-end seconds=0.000280\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.957547
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS",
+          "bundle_error_log_events": []
+        },
+        {
+          "index": 2,
+          "variant": "bundle",
+          "pid": 16050,
+          "started_at_epoch": 1793175027.4299788,
+          "seconds": 0.9548238329999998,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.862771\nstop-end seconds=0.000329\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.862771
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS",
+          "bundle_error_log_events": []
+        },
+        {
+          "index": 3,
+          "variant": "bare",
+          "pid": 16052,
+          "started_at_epoch": 1793175028.385754,
+          "seconds": 0.18774954100000008,
+          "error": null,
+          "natural_exit": 0,
+          "exit_after_cleanup": 0,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.155318\nstop-end seconds=0.000129\n",
+          "stderr": "",
+          "observed_start_durations_seconds": [
+            0.155318
+          ],
+          "observed_single_start_over_five_seconds": [],
+          "phase_outcome": "COMPLETED_WITHIN_OWN_PHASE_WINDOW",
+          "single_registration_five_second_qualification": "PASS",
+          "bundle_error_log_events": [
+            {
+              "index": 41,
+              "timestamp": "2026-10-28 16:10:28.410933+0800",
+              "formatString": "%s: no bundle id available for pid %d"
+            }
+          ]
+        }
+      ],
+      "raw_manifest_sha256": "d9fc0d23fc27a26c9b03d9ce2d0b8db57643976da8dffc7ef84c2ce72b9d4a84"
+    }
+  },
+  "service": {
+    "receipt": {
+      "exit": 0,
+      "complete": true,
+      "command": [
+        "/usr/bin/log",
+        "show",
+        "--last",
+        "20m",
+        "--style",
+        "json",
+        "--info",
+        "--predicate",
+        "process == \"fseventsd\""
+      ],
+      "recorded_at_utc": "2026-10-28T08:03:18.429260+00:00",
+      "privilege_escalation": false
+    },
+    "returned_events": 165,
+    "returned_first_timestamp": "2026-10-28 15:44:06.286826+0800",
+    "returned_last_timestamp": "2026-10-28 16:03:09.747393+0800",
+    "categories": {
+      "Resolve user group list": 114,
+      "%s: no bundle id available for pid %d": 51
+    },
+    "own_pid_events": [
+      {
+        "index": 27,
+        "pid": 14698,
+        "timestamp": "2026-10-28 15:53:32.173638+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 30,
+        "pid": 14698,
+        "timestamp": "2026-10-28 15:53:39.093540+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 34,
+        "pid": 14769,
+        "timestamp": "2026-10-28 15:53:55.766552+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 38,
+        "pid": 14782,
+        "timestamp": "2026-10-28 15:54:01.233404+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 42,
+        "pid": 14787,
+        "timestamp": "2026-10-28 15:54:02.342016+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 45,
+        "pid": 14787,
+        "timestamp": "2026-10-28 15:54:02.479261+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 48,
+        "pid": 14787,
+        "timestamp": "2026-10-28 15:54:03.627213+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 51,
+        "pid": 14787,
+        "timestamp": "2026-10-28 15:54:04.677720+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 54,
+        "pid": 14787,
+        "timestamp": "2026-10-28 15:54:05.454971+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 57,
+        "pid": 14793,
+        "timestamp": "2026-10-28 15:54:09.607578+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 59,
+        "pid": 14793,
+        "timestamp": "2026-10-28 15:54:10.346881+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 61,
+        "pid": 14793,
+        "timestamp": "2026-10-28 15:54:10.552370+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 63,
+        "pid": 14793,
+        "timestamp": "2026-10-28 15:54:10.827002+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 65,
+        "pid": 14793,
+        "timestamp": "2026-10-28 15:54:10.881758+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 67,
+        "pid": 14796,
+        "timestamp": "2026-10-28 15:54:10.915194+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 69,
+        "pid": 14797,
+        "timestamp": "2026-10-28 15:54:11.021209+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 71,
+        "pid": 14798,
+        "timestamp": "2026-10-28 15:54:11.460356+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 73,
+        "pid": 14798,
+        "timestamp": "2026-10-28 15:54:12.751324+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 75,
+        "pid": 14798,
+        "timestamp": "2026-10-28 15:54:13.048693+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 77,
+        "pid": 14798,
+        "timestamp": "2026-10-28 15:54:15.668691+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 79,
+        "pid": 14798,
+        "timestamp": "2026-10-28 15:54:17.997913+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 138,
+        "pid": 15340,
+        "timestamp": "2026-10-28 16:00:34.997105+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 139,
+        "pid": 15340,
+        "timestamp": "2026-10-28 16:00:35.216147+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 142,
+        "pid": 15340,
+        "timestamp": "2026-10-28 16:00:35.594998+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 144,
+        "pid": 15340,
+        "timestamp": "2026-10-28 16:00:35.798835+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 146,
+        "pid": 15340,
+        "timestamp": "2026-10-28 16:00:36.778050+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 148,
+        "pid": 15345,
+        "timestamp": "2026-10-28 16:00:38.638440+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 150,
+        "pid": 15345,
+        "timestamp": "2026-10-28 16:00:38.651559+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 152,
+        "pid": 15345,
+        "timestamp": "2026-10-28 16:00:39.149666+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 154,
+        "pid": 15345,
+        "timestamp": "2026-10-28 16:00:40.563371+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      },
+      {
+        "index": 156,
+        "pid": 15345,
+        "timestamp": "2026-10-28 16:00:42.161107+0800",
+        "formatString": "%s: no bundle id available for pid %d"
+      }
+    ],
+    "direct_sample": {
+      "pid": 542,
+      "exit": 255,
+      "privilege_escalation": false
+    },
+    "direct_sample_reason": "insufficient privileges; no escalation",
+    "claim": "own C PIDs correlate with add-client errors, but no paired RPC duration, queue or lock evidence",
+    "factor_matrix_window_overlaps_returned_service_logs": false,
+    "underlying_service_cause": "UNKNOWN"
+  },
+  "claims": {
+    "seatbelt_required_for_delay_or_exit_timeout": false,
+    "codex_required_for_lower_layer_delay_or_exit_timeout": false,
+    "notify_individual_watch_unwatch_restarts_stream": true,
+    "batching_proven_fix": false,
+    "missing_bundle_id_proven_cause": false,
+    "system_service_internal_cause": "UNKNOWN",
+    "historical_pid_60275_cause": "UNKNOWN"
+  },
+  "single_call_and_phase_windows_not_interchangeable": true
+}

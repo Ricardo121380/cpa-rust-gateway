@@ -1,0 +1,296 @@
+{
+  "historical_pid": 60275,
+  "historical_logs": 97,
+  "historical_timeline": [
+    {
+      "log_id": 11,
+      "at_epoch": 1793165257.461743,
+      "from_thread_start_ms": -16.044855,
+      "target": "codex_app_server::message_processor",
+      "action": "initialize request received"
+    },
+    {
+      "log_id": 21,
+      "at_epoch": 1793165257.477347,
+      "from_thread_start_ms": -0.441074,
+      "target": "codex_app_server::message_processor",
+      "action": "initialized received"
+    },
+    {
+      "log_id": 22,
+      "at_epoch": 1793165257.477788,
+      "from_thread_start_ms": 0.0,
+      "target": "codex_app_server::message_processor",
+      "action": "thread/start received"
+    },
+    {
+      "log_id": 32,
+      "at_epoch": 1793165257.485784,
+      "from_thread_start_ms": 7.996082,
+      "target": "codex_core::exec_policy",
+      "action": "exec policy loaded"
+    },
+    {
+      "log_id": 34,
+      "at_epoch": 1793165257.486801,
+      "from_thread_start_ms": 9.012938,
+      "target": "codex_core::session::session",
+      "action": "session_init configuring session"
+    },
+    {
+      "log_id": 35,
+      "at_epoch": 1793165257.534683,
+      "from_thread_start_ms": 56.895018,
+      "target": "codex_core::shell_snapshot",
+      "action": "shell snapshot completed in independent task"
+    },
+    {
+      "log_id": 36,
+      "at_epoch": 1793165257.562949,
+      "from_thread_start_ms": 85.160971,
+      "target": "codex_core_plugins::startup_sync",
+      "action": "curated plugin git sync DNS failure, HTTP fallback attempted"
+    },
+    {
+      "log_id": 38,
+      "at_epoch": 1793165258.120512,
+      "from_thread_start_ms": 642.724037,
+      "target": "codex_core_plugins::manager",
+      "action": "featured plugin HTTP 401 observed"
+    },
+    {
+      "log_id": 66,
+      "at_epoch": 1793165267.012136,
+      "from_thread_start_ms": 9534.348011,
+      "target": "codex_core_plugins::manifest",
+      "action": "plugin manifest validation warning (not bound to startup span)"
+    },
+    {
+      "log_id": 67,
+      "at_epoch": 1793165267.014302,
+      "from_thread_start_ms": 9536.514044,
+      "target": "codex_core_plugins::manifest",
+      "action": "plugin manifest validation warning (not bound to startup span)"
+    },
+    {
+      "log_id": 97,
+      "at_epoch": 1793165276.503946,
+      "from_thread_start_ms": 19026.158094,
+      "target": "codex_app_server_transport::transport::remote_control::websocket",
+      "action": "last log: background remote-control auth wait"
+    }
+  ],
+  "historical_cleanup_epoch": 1793165277.487,
+  "historical_state_table_counts": {
+    "threads": 0,
+    "thread_dynamic_tools": 0,
+    "thread_spawn_edges": 0
+  },
+  "historical_thread_start_sample": "NOT_CAPTURED",
+  "historical_blocking_site": "UNKNOWN",
+  "source_findings": [
+    {
+      "path": "codex-rs/core/src/environment_selection.rs",
+      "lines": "373-404",
+      "fact": "shell snapshot is spawned independently and inherits tracing span; its success is not main startup progress barrier",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/core/src/environment_selection.rs#L373"
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "lines": "1204-1223",
+      "fact": "persistence/state/auth futures join before the later environment snapshot stage; handle initialization is not thread-row/rollout materialization proof",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/core/src/session/session.rs#L1204"
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "lines": "1478-1506",
+      "fact": "plugin/skills warmup is awaited on initialization path",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/core/src/session/session.rs#L1478"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_lifecycle.rs",
+      "lines": "232-241",
+      "fact": "listener attach awaits skills watcher registration before listener loop installation",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L232"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "lines": "1576-1646",
+      "fact": "listener attach is awaited before thread/start RPC response",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/app-server/src/request_processors/thread_processor.rs#L1576"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "lines": "1718-1723",
+      "fact": "fresh threads may have no rollout until first turn; absence is not failure localization",
+      "url": "https://github.com/openai/codex/blob/979011409de0a60b52f179721948e65531d26144/codex-rs/app-server/src/request_processors/thread_processor.rs#L1718"
+    }
+  ],
+  "new_probe_order": [
+    "false",
+    "true",
+    "true",
+    "false"
+  ],
+  "new_native_probes": [
+    {
+      "run": "codex-fenced-start-false-28f19842",
+      "pid": 14997,
+      "ephemeral": false,
+      "error": null,
+      "natural_exit": 0,
+      "exit_after_cleanup": 0,
+      "thread_start_seconds": 1.89708125,
+      "eof_to_exit_seconds": 1.5599995419999995,
+      "requests": [],
+      "native_unchanged": true,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n{\"non_owned_loopback_errno\": 1}\n{\"owned_loopback_ok\": true}\n",
+        "stderr": ""
+      },
+      "plan": {
+        "ephemeral": false,
+        "rpc_seconds": 20,
+        "natural_exit_seconds": 5,
+        "sampling_at_rpc_seconds": [
+          3,
+          17
+        ],
+        "sampling_at_eof_seconds": [
+          2
+        ],
+        "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+        "probe_sha256": "c1fa7aed3024c8aba825716dd3901409f3d099404adb02ffa8d93effddaed27a",
+        "profile_sha256": "5461af2f4afd62d6fa0c057f92129b4f26c9d6d9f16ae3b96d9577603432a80c",
+        "config_sha256": "970450deff8d2cba248d16becd301304dc89b573284f936747855bd202e44f35",
+        "version": "codex-cli 0.161.0",
+        "profile_change_from_historical": "only owned loopback port allowed; no other loopback proxy allowed",
+        "turns": 0
+      },
+      "raw_manifest_sha256": "6152c4d253e5163557c4803f94748de3b2f68e4136d7bc72e3cd5dab92ce529a",
+      "recorded_first_event_epoch": 1793174175.26565
+    },
+    {
+      "run": "codex-fenced-start-true-cd351fcb",
+      "pid": 15045,
+      "ephemeral": true,
+      "error": null,
+      "natural_exit": 0,
+      "exit_after_cleanup": 0,
+      "thread_start_seconds": 7.099869,
+      "eof_to_exit_seconds": 3.2679413330000004,
+      "requests": [],
+      "native_unchanged": true,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n{\"non_owned_loopback_errno\": 1}\n{\"owned_loopback_ok\": true}\n",
+        "stderr": ""
+      },
+      "plan": {
+        "ephemeral": true,
+        "rpc_seconds": 20,
+        "natural_exit_seconds": 5,
+        "sampling_at_rpc_seconds": [
+          3,
+          17
+        ],
+        "sampling_at_eof_seconds": [
+          2
+        ],
+        "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+        "probe_sha256": "c1fa7aed3024c8aba825716dd3901409f3d099404adb02ffa8d93effddaed27a",
+        "profile_sha256": "321eca4f24f8fd87dd3ffc0eca4a81528f8381bf0cea09deea952abbd7f1e60a",
+        "config_sha256": "3dc60b7b9edc080aa863757ff2c1175ce44b9e2dab91d585b1605eee1a298c21",
+        "version": "codex-cli 0.161.0",
+        "profile_change_from_historical": "only owned loopback port allowed; no other loopback proxy allowed",
+        "turns": 0
+      },
+      "raw_manifest_sha256": "a4a2dd37cc30f16c8653102b78a300ad40fa8ee0145410e766fb467771e34c09",
+      "recorded_first_event_epoch": 1793174179.497584
+    },
+    {
+      "run": "codex-fenced-start-true-ac39a1be",
+      "pid": 15083,
+      "ephemeral": true,
+      "error": null,
+      "natural_exit": 0,
+      "exit_after_cleanup": 0,
+      "thread_start_seconds": 3.705238667,
+      "eof_to_exit_seconds": 0.8198654169999999,
+      "requests": [],
+      "native_unchanged": true,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n{\"non_owned_loopback_errno\": 1}\n{\"owned_loopback_ok\": true}\n",
+        "stderr": ""
+      },
+      "plan": {
+        "ephemeral": true,
+        "rpc_seconds": 20,
+        "natural_exit_seconds": 5,
+        "sampling_at_rpc_seconds": [
+          3,
+          17
+        ],
+        "sampling_at_eof_seconds": [
+          2
+        ],
+        "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+        "probe_sha256": "c1fa7aed3024c8aba825716dd3901409f3d099404adb02ffa8d93effddaed27a",
+        "profile_sha256": "d93b7210665ed7e2e0b3ad29d0cc6d398fa44880e0611d695d49f0fd5b35775e",
+        "config_sha256": "ce358f3c768d63932284e0656a67f65c0b89506c2f10917b77e1975eb32a53db",
+        "version": "codex-cli 0.161.0",
+        "profile_change_from_historical": "only owned loopback port allowed; no other loopback proxy allowed",
+        "turns": 0
+      },
+      "raw_manifest_sha256": "8c243ed1ff444871270c920b88a098014320a3940629266b90bf38b23f687a24",
+      "recorded_first_event_epoch": 1793174190.9136178
+    },
+    {
+      "run": "codex-fenced-start-false-c272feba",
+      "pid": 15121,
+      "ephemeral": false,
+      "error": null,
+      "natural_exit": 0,
+      "exit_after_cleanup": 0,
+      "thread_start_seconds": 1.5462039579999998,
+      "eof_to_exit_seconds": 0.7113668339999997,
+      "requests": [],
+      "native_unchanged": true,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n{\"non_owned_loopback_errno\": 1}\n{\"owned_loopback_ok\": true}\n",
+        "stderr": ""
+      },
+      "plan": {
+        "ephemeral": false,
+        "rpc_seconds": 20,
+        "natural_exit_seconds": 5,
+        "sampling_at_rpc_seconds": [
+          3,
+          17
+        ],
+        "sampling_at_eof_seconds": [
+          2
+        ],
+        "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+        "probe_sha256": "c1fa7aed3024c8aba825716dd3901409f3d099404adb02ffa8d93effddaed27a",
+        "profile_sha256": "835f7ddba88a8a3c29037649cf8228edcfe5052a2fd3483901f5afe331b6af86",
+        "config_sha256": "4fc1383ad118621a054e6375e14935b4753aba8149f8d2b06451a6fd8daa79da",
+        "version": "codex-cli 0.161.0",
+        "profile_change_from_historical": "only owned loopback port allowed; no other loopback proxy allowed",
+        "turns": 0
+      },
+      "raw_manifest_sha256": "a8d11f0cef2024a12c03260ba3c31543900e715624aa1264291a5cc330ee9827",
+      "recorded_first_event_epoch": 1793174196.2400482
+    }
+  ],
+  "all_new_native_requests": 0,
+  "same_cause_as_historical_timeout": "NOT_PROVEN",
+  "persistence_mode_required_for_seconds_of_startup_wait": false
+}

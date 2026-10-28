@@ -5,6 +5,11 @@
 跨 PID resume 已在这次完整运行中真实完成。#61 前置保留，#62 整票仍 OPEN/PARTIAL/BLOCKED；
 本地受控结果不代表 stock/固定 Build、真实 Provider、首版 READY 或费用准入。
 
+后续[根因续查](cpar-62-fsevents-root-cause-20261028.md)确认：历史`localhost:*`规则与系统本地代理重叠，
+直接外网拒绝探针不能证明间接外发被阻断；原日志存在featured-plugin元数据HTTP401。
+以下历史七场景PASS保留其功能/记账判据，**不作为完整间接外发隔离证明**；
+该元数据事件本身不等于真实推理Provider请求。新诊断只允许本次自有loopback端口，未改正式harness。
+
 ## 续轮：最小隔离定位与未改动候选的完整复验
 
 本次从 `f348fd102e281afb22fd5fd0531c3500c409f914` 继续，实际 root/branch 与任务书一致，dirty 为空。
