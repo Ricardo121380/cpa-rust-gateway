@@ -1,11 +1,92 @@
 # #62 当前共同候选 Codex/Pi 本地受控复验
 
-日期：2026-10-28（Asia/Shanghai）。**切片结果 FAIL / BLOCKED，不能标 PASS。**
-Pi 三场景、Codex 未资格拒绝以及独立运行的 Codex 失败/取消场景通过；
-Codex 正常场景两次在首个 app-server 的 EOF 后退出阶段超时，另一次在 thread/start 超时。
-跨 PID resume 未执行，默认七场景整套没有通过。原始 RED、完整日志与私有回执均保留。
+日期：2026-10-28（Asia/Shanghai）。**续轮最新单次默认七场景与严格 Codex 成功门 PASS_LOCAL_CONTROLLED；
+此前生命周期 RED 尚未修复，不能声称退出/启动可靠性问题已解决。**
+跨 PID resume 已在这次完整运行中真实完成。#61 前置保留，#62 整票仍 OPEN/PARTIAL/BLOCKED；
+本地受控结果不代表 stock/固定 Build、真实 Provider、首版 READY 或费用准入。
 
-## 基线、修改与验证身份
+## 续轮：最小隔离定位与未改动候选的完整复验
+
+本次从 `f348fd102e281afb22fd5fd0531c3500c409f914` 继续，实际 root/branch 与任务书一致，dirty 为空。
+没有新增 driver、测试或产品源码修改。源码/脚本/构建输入679项与 `7ef730558a13b7454634c6d898a6c907baf34444`
+逐文件 SHA256/mode 一致；gateway binary、driver、Cargo.lock 和原生 Codex 哈希均与首轮相同。
+[续轮身份](assets/cpar-62-codex-pi-reverification-20261028/lifecycle-client-identities.json)绑定本次 HEAD/tree、
+实际版本及加载依赖；12564项安装条目与首轮相同且本次运行前后不变。
+
+继续定位使用7次无 turn 的独立 Codex 最小启动实验，以及4次下层 C/FSEvents 调用。
+每次使用 lane TMPDIR 内的新目录、独立 HOME/CODEX_HOME 和相同外发/读写限制；Codex 的20秒 RPC、
+5秒自然退出时限均未改变。无 turn 的7次本地接收端请求数全部为0，外发/真实 HOME/外部写入探针全部通过。
+没有真实 Provider、账号配置或真实凭据参与。
+
+| 最小实验 | 观察 | 结论边界 |
+|---|---|---|
+| 仅 initialize/initialized 后 EOF | 自然退出约0.038秒 | 单纯 stdio EOF 并非每次都阻塞 |
+| 加一个持久 thread/start，无 turn，基线两次 | 启动10.921秒/9.722秒；退出3.846秒/超过5秒 | 无工具、无推理也能复现退出 RED |
+| 预建私有技能目录的两次对照 | 启动2.111秒/5.022秒；退出3.918秒/超过5秒 | 补目录不是已证实修复，不进入正式 driver |
+| 原基线加只读启动采样 | 一次启动12.590秒、退出超过5秒；随后一次2.193秒、退出0.658秒 | 原生生命周期存在波动；不把自行恢复算修复 |
+| C 探针只注册自己的空目录，保持同一 Seatbelt 规则 | 前三次 FSEventStreamStart 超过5秒，后一次0.048447秒返回 | 延迟可在无 Codex/Python RPC/网关时独立发生；未查明服务端深层原因 |
+
+新样本 `minimal-thread-startup-sample-893953c8` 在 thread/start 等待期间显示
+`FileWatcherSubscriber::register_paths → … → semaphore_wait_trap`，同时 FSEvents 线程处于
+`FSEventStreamStart → register_with_server → f2d_register_rpc`。
+其退出 RED 与早先样本同样包含 `FileWatcherSubscriber::drop` 等待。
+固定源码的注册/注销在同步锁内调用 notify watch/unwatch，与这些停点一致。
+安装 native 中确有 revision 字符串 `979011409de0a60b52f179721948e65531d26144`；
+源码快照及哈希保留，但这不是独立重建的 source-to-binary 证明。
+
+**已定位到原生文件监听器/FSEvents 同步注册的延迟路径；完整根因仍为 UNKNOWN。**
+新最小场景没有重现原先那一次20秒 thread/start 超时，所以不能断言那次超时已经证明同因；
+也没有锁拥有者闭环证据，不能称为永久死锁。没有证据支持 driver 内的因果修复，
+因此没有加等待、重试、强制退出后报成功、关闭能力或修改全局客户端/系统配置。
+[隔离诊断摘要](assets/cpar-62-codex-pi-reverification-20261028/lifecycle-isolation.json)保留全部新 RED、
+每次自然退出与清理后退出的区别、样本及私有原始材料清单哈希。
+诊断 probe.py 是最终快照；最初5次执行时尚无可选启动采样线程，未补称其执行前已有源码哈希。
+
+在未改动的最小基线再次完成自然退出后，执行**一次**默认七场景（无 `--case`）加
+`--require-codex-success`。运行名 `lifecycle-recheck-4f7ad9c4`，外层与 harness 均 exit0，
+耗时62.091秒，七场景全部完成，严格成功门6/6 PASS，未缺失回执。
+这次 PASS 与前述 RED 并列保存，不清除或覆盖它们。
+
+| 本次场景 | 结果 | 关键观察 |
+|---|---|---|
+| Pi standard | PASS_LOCAL_CONTROLLED | read→bash 两个相关工具、结果42、后续问答；3个 stop 回合，5个公开200/独立receiver/Attempt/Usage/ledger |
+| Pi failure | PASS_LOCAL_CONTROLLED | error；1个独立receiver/Attempt/Usage/ledger，已知input20/output7 |
+| Pi cancel | PASS_LOCAL_CONTROLLED | PID91478同PID中abort，peer close=1、lease=0；释放观察上界15ms，Usage/ledger=0、费用UNKNOWN |
+| Codex unqualified | PASS_REJECTION | 原装配400负探针；独立receiver/Attempt/Usage/ledger=0，不是正向兼容 |
+| Codex standard | PASS_LOCAL_CONTROLLED | PID91511→91540；两个进程自然exit0，3个completed回合、真实跨PID磁盘resume、5个公开200及对应独立记账 |
+| Codex failure | PASS_LOCAL_CONTROLLED | PID91569正常exit0、failed；独立receiver/Attempt/Usage/ledger各1 |
+| Codex cancel | PASS_LOCAL_CONTROLLED | PID91600同PID中interrupt，peer close=1、lease=0；释放观察上界6ms，最终自然exit0，费用UNKNOWN |
+
+Codex 原生 exec_command 返回的工具 session id 为43334；write_stdin使用该实际id输入`1\n`，
+确认工具exit0、`result.txt`字节为`42\n`。session id不冒充工具OS PID。
+两个 app-server PID恢复同一 thread `01a1812d-5d30-7913-80ef-d70848a2054e`，恢复后公开请求携带
+两个先前工具及完整结果，Rust tool_loop oracle记录`disk_resume=true`、`pass=true`。
+5个公开请求均有独立receiver/Request/Attempt/Usage source/ledger对应和逐项C4 presence/readback断言；
+仍区分HTTP EOF与完整SSE语义终态。两个取消测得的一秒内释放只是诊断样本，不建立产品SLA。
+
+本次 Pi 三个场景各捕获1336个有效ESM URL，均绑定文件哈希；Pi AI0.84.3与OpenAI Node6.40.0
+均由本次加载集合确认。首轮cancel的1个不完整URL仍在原记录中保持UNKNOWN。
+本次完整结果见[续轮验收](assets/cpar-62-codex-pi-reverification-20261028/lifecycle-recheck.json)，
+字段范围见[续轮字段](assets/cpar-62-codex-pi-reverification-20261028/lifecycle-field-observations.json)。
+namespace子工具、hosted search和真正并行批次仍NOT_CALLED；网关stored/compact/WS仍未做实际CLI资格验证。
+#61 native companion仍UNKNOWN/BLOCKED_BY_61，cost_in_usd_ticks仍NOT_ADMITTED。
+
+本次增量只有本报告和专属脱敏JSON。所有首轮私有原始run保留；新最小实验复制到
+`output/client-recheck/diagnostics/minimal-lifecycle/runs/`，新完整run的529个文件复制到
+`output/client-recheck/raw/lifecycle-recheck-4f7ad9c4/`，并逐成员生成SHA256清单。
+源文件策略、文档门禁与独立规范/规格审查记录在
+[续轮检查](assets/cpar-62-codex-pi-reverification-20261028/lifecycle-quality-review.json)。
+规范审查0项问题；规格探子已核范围0项问题，但最后校验脚本语法错误使两项数据核查未完成；
+主代理逐项补完了全部14条字段投影和独立receiver ordinal/response_id对应，全部通过，未补称独立审查完整完成。
+本次没有产品运行链变化，Full不重跑，也不把旧Full重新绑定到本次结果。
+未push、修改GitHub状态、部署、发布或更改另一会话共享源码。
+
+## 首轮历史记录（保留原始 FAIL/BLOCKED）
+
+以下为续轮之前的五次实际runner记录：首轮默认七场景失败，两次正常场景停于EOF退出，
+另一次停于thread/start；当时跨PID resume未执行。以下首轮断言不替代上方续轮新结果。
+
+### 基线、修改与验证身份
 
 实际工作树为 `worktrees/cpar-62-codex-pi-recheck-20261028`，分支
 `feature/62-codex-pi-recheck-20261028`；开始时 HEAD 为
@@ -39,7 +120,7 @@ jobs=2。`cargo fetch --locked` exit0；冷缓存预构建 exit0，171.406秒。
 driver 的300秒构建、160秒 harness、20秒 RPC 和5秒正常退出窗口均未扩大。
 不是 release binary、OCI、独立可重复构建、远端 CI 或固定服务验证。
 
-## 真实客户端与隔离
+### 真实客户端与隔离
 
 [运行身份](assets/cpar-62-codex-pi-reverification-20261028/client-identities.json) 来自 Seatbelt 内的实际版本执行：
 
@@ -65,12 +146,12 @@ standard/failure 实际加载的私有 Pi AI 为0.84.3、OpenAI Node为6.40.0；
 版本探针的临时 HOME 引发 Codex PATH helper alias refusal warning，版本 exit0；警告哈希保留，
 未把此 warning 推断为此次退出超时原因。
 
-## 实际验收矩阵
+### 实际验收矩阵
 
 [actual-results](assets/cpar-62-codex-pi-reverification-20261028/actual-results.json) 包含逐请求
 Request/Attempt/独立receiver/response/Usage source/ledger/C4关系；原始请求和完整C4仅在私有output。
 
-| 场景 | 本轮结果 | 实际证据 |
+| 场景 | 首轮结果 | 实际证据 |
 |---|---|---|
 | Pi standard | PASS_LOCAL_CONTROLLED | 三个stop回合，ready→read(41)→bash加一/写入/读回42→回答→后续问答；5个公开200、独立接收/Attempt/Usage/ledger各5 |
 | Pi failure | PASS_LOCAL_CONTROLLED | 一个独立接收/Attempt，唯一失败终态，Usage/ledger各1、已知20/7；客户端error界面零计数的既有限制保持 |
@@ -89,9 +170,9 @@ Pi standard 另有background400负探针，故durable Request/Finished各6；其
 401鉴权负探针与正常请求分列，不产生上游增量。
 每个可观测成功/失败Usage均为Measured/Inclusive、input20/output7，并以真实ID关联唯一账本。
 取消没有终态Usage不等于零成本，费用为UNKNOWN；成功native companion仍UNKNOWN/BLOCKED_BY_61。
-两项一秒取消诊断均为true，只是本轮采样，不是产品SLA。
+两项一秒取消诊断均为true，只是首轮采样，不是产品SLA。
 
-## 原始 RED 与定位边界
+### 原始 RED 与定位边界
 
 | 运行目录后缀 | 目的 | 结果 |
 |---|---|---|
@@ -123,7 +204,7 @@ thread/start超时与它同因。当前机器负载较高只作环境观察，�
 当前[官方app-server文档](https://learn.chatgpt.com/docs/app-server)用于核对RPC生命周期；
 没有提供本固定0.161.0退出超时的修复保证，当前文档不替代上述固定二进制和实际采样。
 
-## 字段、同源性与未覆盖内容
+### 字段、同源性与未覆盖内容
 
 [字段摘要](assets/cpar-62-codex-pi-reverification-20261028/field-observations.json)保留逐请求presence与计数。
 已发送Codex请求中的namespace、web_search(false)、parallel=true、summary-only、C4、非assistant IDs
@@ -133,10 +214,10 @@ thread/start超时与它同因。当前机器负载较高只作环境观察，�
 namespace子工具、hosted search均NOT_CALLED；parallel=true不是同响应并行批次执行证明。
 Pi仅验证同PID显式历史；Codex跨PID resume被本次退出问题阻断。
 实际CLI未调用网关previous_response_id、compact或WS；严格lineage和独立资格保持，
-不把#69控制或#70普通亲和的已有实现、历史合成测试解释为本轮这些能力的实际CLI验证。
+不把#69控制或#70普通亲和的已有实现、历史合成测试解释为首轮这些能力的实际CLI验证。
 C1–C6及历史RED未改写，也没有撤销stock/固定Build默认拒绝。
 
-## 检查、审查与证据保全
+### 检查、审查与证据保全
 
 已完成：TMPDIR RED/GREEN（4项）、固定工具链锁定依赖和目标预构建、OS隔离预检、
 默认严格runner与上述定向场景、源码策略、契约测试引用、增量whitespace及679输入稳定性。
@@ -154,7 +235,7 @@ Full为NOT_RUN，旧44/44不重绑到本次结果；浏览器验收不适用后�
 fixture临时SQLite随Rust fixture清理，完整数据库副本不在本次交付内；不把JSON导出称为数据库恢复证据。
 Git仅交付本报告和白名单摘要/哈希，不提交完整C4、合成凭据配置、原始capture或数据库。
 
-## 复现与整票状态
+### 复现与整票状态
 
 以下使用既有专属环境，新output必须不存在。预构建在runner前完成；执行失败不自动重试。
 
@@ -173,5 +254,5 @@ subprocess.run(['/usr/bin/python3', 'scripts/acceptance/cpar62-cli.py',
 ```
 
 [GitHub只读回执](assets/cpar-62-codex-pi-reverification-20261028/github-readback.json)确认#61/#62仍OPEN，
-#62原生blocked-by=#61。本轮没有push、PR、GitHub状态/依赖变更、真实Provider、真实凭据、部署或发布。
-**本轮切片未PASS；#62整票OPEN/PARTIAL/BLOCKED，首版未READY，cost_in_usd_ticks仍NOT_ADMITTED。**
+#62原生blocked-by=#61。首轮没有push、PR、GitHub状态/依赖变更、真实Provider、真实凭据、部署或发布。
+**首轮切片未PASS；#62整票OPEN/PARTIAL/BLOCKED，首版未READY，cost_in_usd_ticks仍NOT_ADMITTED。**
