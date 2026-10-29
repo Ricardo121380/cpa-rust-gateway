@@ -1,4 +1,24 @@
-# 首版三客户端候选支持清单（2026-10-23）
+# 首版三客户端候选支持清单（2026-10-29）
+
+## 当前结果：2026-10-29
+
+本地共同基线 `b93d161084ecb242a0523a306353480cc5105c3d` 已合入两条复验分支；[共同来源与验证边界](../reports/client-baseline-convergence-20261029.md)。本次集成只运行driver/格式/文档检查，没有新客户端执行。
+
+| 客户端/恢复切片 | 最新已保存结果 |
+|---|---|
+| Codex0.161.0 | **PARTIAL / NOT_FIXED**；10月29日三次标准流程及跨PID resume通过，未复现EOF，但无有效pending栈；最终修正driver未再跑CLI。10月28日最后完整七场景仍FAIL，不能用历史或窄场景PASS覆盖。[诊断](../reports/cpar-62-eof-pending-diagnostic-20261029.md) |
+| 原版Pi0.84.3 | 正常/失败/取消三场景已有受控PASS，保留原driver/Node/入口身份；本次合并未重跑。only-my-pi未执行。[完整批次记录](../reports/cpar-62-cpa-reference-driver-fix-20261028.md) |
+| Claude2.1.302 D2 | **PASS_LOCAL_CONTROLLED**，受测6af46192；当前合法effort直接接受，正常5次执行、失败1次、取消1次，真实Read/Bash/问答和summary/M4读回。count_tokens/context_management实际未调用。[报告](../reports/cpar-64-claude-d2-reverification-20261028.md) |
+| 当前M4恢复 | schema37→42，524/524、8个serve PID，C4/M4双版本/轮换/恢复后新进程通过；不是#65全部证据类型。[六项AC映射](../reports/cpar-65-recovery-delta-20261029.md) |
+| 固定Build / #66 / #67 | 资格仍未齐备；cost_in_usd_ticks仍NOT_ADMITTED。原生依赖保持，首版未READY。 |
+
+本轮GitHub只读核对#58和#61–#67，均OPEN；新复验结果尚未写入票面。D2已采用，M1/M2/M5后续义务保留。
+原候选的binary/OCI/Full只能按旧来源使用；合并候选不继承其制品资格。
+
+## 2026-10-23历史详细记录
+
+以下各表、措辞“本轮”及远端状态均属于10月23日记录，保留原受测计数和身份；当前状态以上节为准。
+ADR-0125/0126相关票面已在10月24日同步，下面末尾“尚未反映”只说明历史时点；旧effort400和原始Claude拒绝不代表当前入口行为。
 
 > **请求兼容性更新（同日 ADR-0125）：** 已实现 CPA 风格的 adaptive/effort、预算与缓存提示转换，
 > 并完成本地公开 HTTP、JSON/SSE 和工具续轮验证。下面的 D2 和原始 Claude 状态是历史受测源码的记录，

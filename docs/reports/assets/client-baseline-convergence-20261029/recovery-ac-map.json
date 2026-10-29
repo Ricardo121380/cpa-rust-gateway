@@ -1,0 +1,91 @@
+{
+  "issue": 65,
+  "snapshot_body_sha256": "068fc2abedbf343507d72aac288d69f99c74ce4d220b88eac452541aec3739e8",
+  "state": "OPEN",
+  "native_blocked_by": [
+    63
+  ],
+  "scope": "Read-only mapping of original AC to prior source-scoped evidence; no new recovery run",
+  "candidate": "b93d161084ecb242a0523a306353480cc5105c3d",
+  "acceptance": [
+    {
+      "number": 1,
+      "original_text": "复用#59已随持久化交付的基本正确性，使用包含 Responses 元数据和 Messages 摘要的新证据、旧未知记录及非空既有状态，进行实际网关进程重启与受控升级/恢复。",
+      "evidence_status": "PARTIAL_BLOCKED_BY_61",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "Successful Responses extra metadata is NOT_ADMITTED under #61. Failed NativeUsage cannot replace it.",
+      "remote_checkbox_checked": false
+    },
+    {
+      "number": 2,
+      "original_text": "通过授权读回及适用公开入口证明 exact owner、Request/Attempt、内容精度和完整性保持；对象重开不能代替实际进程重启结果。",
+      "evidence_status": "COVERED_SCOPED",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "No independently identified business gap within prior evidence scopes; new admitted evidence needs exact readback.",
+      "remote_checkbox_checked": false
+    },
+    {
+      "number": 3,
+      "original_text": "验证密钥轮换后旧密文可按保留 key 读取，新写使用活动 key；缺 key、交换密文、过期和异主不能越界读取。",
+      "evidence_status": "COVERED_SCOPED",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "Wave3 did not rerun the full historical rotation/swap matrix; retain per-source scope.",
+      "remote_checkbox_checked": false
+    },
+    {
+      "number": 4,
+      "original_text": "保留账号身份、停用意图、模型开放范围、自定义连接/路由、Usage、账本和旧历史；旧 unknown 不补造，不以清空/重导入修复兼容。",
+      "evidence_status": "COVERED_SCOPED",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "No independently identified business gap within inspected evidence scopes.",
+      "remote_checkbox_checked": false
+    },
+    {
+      "number": 5,
+      "original_text": "对适用 schema/reader 版本与一致状态恢复给出确切结论；不能以 binary-only 回退冒充安全恢复，新历史先保留，失败材料不删除。",
+      "evidence_status": "COVERED_ENUMERATED_SCHEMA_PATHS",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "Only verified schema35->36,39->42,37->42 paths; not arbitrary readers or versions.",
+      "remote_checkbox_checked": false
+    },
+    {
+      "number": 6,
+      "original_text": "使用隔离合成状态，不操作用户生产数据库或真实 Provider；留下 source/binary/reader/状态范围明确的恢复说明。",
+      "evidence_status": "COVERED_SCOPED",
+      "sources": [
+        "cpar-65-process-recovery-20261020.md",
+        "wave3-integration-20261025.md",
+        "cpar-64-claude-d2-reverification-20261028.md"
+      ],
+      "remaining": "No new Provider, production, release or deployment qualification.",
+      "remote_checkbox_checked": false
+    }
+  ],
+  "counts_not_additive": [
+    823,
+    225,
+    524
+  ],
+  "schema42_three_namespace_restore": "VERIFIED_IN_EXISTING_WAVE3",
+  "single_run_all_three_namespaces_plus_C4_v1_and_M4_v2": "NOT_COVERED_BY_THE_THREE_INSPECTED_MATRICES_NOT_NEW_MANDATORY_GATE"
+}

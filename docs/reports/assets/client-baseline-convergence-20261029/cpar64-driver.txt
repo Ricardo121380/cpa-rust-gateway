@@ -1,0 +1,11 @@
+test_binary_drift_stops_before_client_or_sandbox_execution (test_cpar64_recheck.RecheckTests) ... ok
+test_d2_child_keeps_four_controls_and_private_home (test_cpar64_recheck.RecheckTests) ... ok
+test_schema42_nondefault_new_column_is_rejected (test_cpar64_recheck.RecheckTests) ... ok
+test_schema42_old_ciphertext_change_remains_a_failure (test_cpar64_recheck.RecheckTests) ... ok
+test_schema42_preserves_old_rows_and_admits_only_documented_defaults (test_cpar64_recheck.RecheckTests) ... ok
+test_schema42_unexpected_column_is_rejected (test_cpar64_recheck.RecheckTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK

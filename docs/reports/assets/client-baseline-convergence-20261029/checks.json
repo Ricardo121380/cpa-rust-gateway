@@ -1,0 +1,77 @@
+{
+  "scope": "driver unit tests, format and staged diff; no actual client or recovery run",
+  "candidate": "b93d161084ecb242a0523a306353480cc5105c3d",
+  "checks": [
+    {
+      "name": "cpar62-driver",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/acceptance",
+        "-p",
+        "test_cpar62_cli.py",
+        "-v"
+      ],
+      "exit": 0,
+      "log": "cpar62-driver.txt",
+      "sha256": "6fc9926463de0536d32ab906b1016320d08fec04344e12f0d43d1e4c9f3890c9"
+    },
+    {
+      "name": "cpar64-driver",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/acceptance",
+        "-p",
+        "test_cpar64_recheck.py",
+        "-v"
+      ],
+      "exit": 0,
+      "log": "cpar64-driver.txt",
+      "sha256": "3d4f0f9a69eb07c063c473ca3175a5a871c98fa16e8418fcbf97e3f752d4c0df"
+    },
+    {
+      "name": "rust-oracle-format",
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "apps/gateway/src/runtime/batch_c/grok/standard_responses/lifecycle/messages/claude/d2/oracles.rs"
+      ],
+      "exit": 0,
+      "log": "rust-oracle-format.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "merge-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "log": "merge-whitespace.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "scripts/check.sh",
+        "docs"
+      ],
+      "exit": 0,
+      "steps_passed": 7,
+      "log": "docs-check.txt",
+      "sha256": "d39d7882f593b2835c285c92cf192229f63327ba57bf2cf91e22f2a12267147c",
+      "scope": "document links, contract test references, plan state, canary, Caddy, tracked secret scan, committed whitespace; final incremental diff checked separately"
+    }
+  ]
+}

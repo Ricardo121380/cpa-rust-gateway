@@ -1,0 +1,25 @@
+{
+  "candidate": "b93d161084ecb242a0523a306353480cc5105c3d",
+  "tree": "64203723a6583a61f26856966d3c3d44c8a171bf",
+  "parents": [
+    "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640",
+    "bf1e368ba8e62626ef737af333b92f505e1649f1",
+    "dee9b37a2daa87db28661d4473d47282c73c3368"
+  ],
+  "new_changes_only": [
+    "apps/gateway/src/runtime/batch_c/grok/standard_responses/lifecycle/messages/claude/d2/oracles.rs",
+    "scripts/acceptance/cpar62-cli.py",
+    "scripts/acceptance/cpar64-claude.py",
+    "scripts/acceptance/cpar64-metadata-recovery.py",
+    "scripts/acceptance/test_cpar62_cli.py",
+    "scripts/acceptance/test_cpar64_recheck.py"
+  ],
+  "rust_build_inputs_compared_with": "6af461929f28849adf3c83c96847f8d6a17d7e79",
+  "rust_build_input_count": 467,
+  "rust_build_input_diff": [],
+  "production_vs_wave3_only_test_oracle_changed": true,
+  "oracle_test_only_guard": "apps/gateway/src/runtime.rs:503-504 #[cfg(test)] mod batch_c",
+  "shared_recovery_drivers_unchanged": true,
+  "cargo_lock_sha256": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+  "runtime_reuse": "Historical source-scoped evidence only; no new CLI, restore, binary or OCI qualification"
+}

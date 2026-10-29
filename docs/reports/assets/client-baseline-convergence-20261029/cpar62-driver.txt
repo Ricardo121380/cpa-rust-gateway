@@ -1,0 +1,22 @@
+test_common_missing_fields_cannot_pass (test_cpar62_cli.C4PresenceTests) ... ok
+test_later_absence_needs_independent_no_capture_proof (test_cpar62_cli.C4PresenceTests) ... ok
+test_present_field_needs_exact_raw_readback (test_cpar62_cli.C4PresenceTests) ... ok
+test_fence_allows_owned_port_and_denies_other_port_and_profile_writes (test_cpar62_cli.ClientLaunchTests) ... ok
+test_harness_receives_worker_failure_and_logs (test_cpar62_cli.ClientLaunchTests) ... ok
+test_non_loopback_or_ambiguous_base_is_rejected (test_cpar62_cli.ClientLaunchTests) ... ok
+test_supervisor_stop_during_existing_native_cleanup (test_cpar62_cli.ClientLaunchTests) ... ok
+test_supervisor_stop_reaps_native_that_ignores_sigterm (test_cpar62_cli.ClientLaunchTests) ... ok
+test_unqualified_timeout_preserves_partial_output_and_still_fails (test_cpar62_cli.ClientLaunchTests) ... ok
+test_private_temp_root_reaches_sandboxed_harness (test_cpar62_cli.HarnessEnvironmentTests) ... ok
+test_default_eof_wait_still_uses_five_seconds (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_exhausted_recording_budget_cannot_accept_a_late_exit (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_lifecycle_clock_has_a_shared_origin_across_processes (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_pid_records_are_distinct_and_natural_exit_is_not_cleanup (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_record_failure_does_not_skip_cleanup_signal (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_recording_consumes_existing_eof_budget_and_preserves_timeout (test_cpar62_cli.LifecycleRecordingTests) ... ok
+test_signal_during_cleanup_record_still_reaps_process (test_cpar62_cli.LifecycleRecordingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.595s
+
+OK

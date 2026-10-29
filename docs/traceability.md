@@ -460,3 +460,18 @@ shared #70 migration integration remain separate. Original FAIL/INTERRUPTED and 
 [ADR-0135](adr/ADR-0135-integrated-schema-identity-and-atomic-downgrade.md) → [BC-STORE-001](contracts/BC-STORE-001-versioned-control-plane-schema.md) → `integrated_schema` regressions and the schema42 mode of `scripts/acceptance/cpar-wave2-integration.py`. Historical standalone41 evidence remains source-bound.
 
 Current joint receipt: [wave3 integration](reports/wave3-integration-20261025.md), tested e06ac169 / schema42 / Full44 / Rust1751/0/23 / default-process225 / Usage517 / quota21 / explicit backup7. All75 optimization AC mappings retain their original reports and measured sources.
+
+## 2026-10-29 client acceptance branch convergence and #65 recovery delta
+
+[Common baseline](reports/client-baseline-convergence-20261029.md) binds merge b93d1610 to
+both acceptance branches without changing production runtime, schema or dependencies.
+Codex EOF remains PARTIAL/NOT_FIXED; three narrow passes do not replace the latest complete-run FAIL.
+Claude D2 current-contract acceptance and M4 schema37→42 recovery remain bound to 6af46192.
+The merged tree ran driver tests17+6 and format/docs checks, not new actual-client or restore runs.
+
+[#65 original six-AC mapping](reports/cpar-65-recovery-delta-20261029.md) separates historical
+schema35→36 evidence, wave3 schema39→42 three-namespace recovery and C4/M4 schema37→42 evidence.
+Successful Responses extra metadata remains NOT_ADMITTED under #61. Existing counts are not added
+into one qualification; a combined C4/M4/all-namespace run is not a newly imposed acceptance criterion.
+GitHub state remains OPEN with existing blockers; this local convergence does not claim remote sync,
+Full, binary/OCI, real Provider, release or deployment qualification.

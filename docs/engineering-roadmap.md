@@ -1,11 +1,14 @@
 # CPAR 当前状态与开发顺序
 
-更新：2026-10-25（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
+更新：2026-10-29（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
 [架构文档](03-target-architecture-draft.md)负责代码位置，[支持清单](support/first-release-candidates.md)负责客户端与交付证据，
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前共同候选已通过：`e06ac169fb8217b00530d9f4e70cfefdd594a513`，schema42。**
+**当前本地共同基线：`b93d161084ecb242a0523a306353480cc5105c3d`，schema42。**
+[10月29日客户端分支收敛](reports/client-baseline-convergence-20261029.md)已纳入 #62/#64 的验收代码及报告；没有产品运行链、迁移或依赖增量。Codex EOF尾项仍PARTIAL/NOT_FIXED；Claude D2受控PASS及M4恢复524项按原身份保留。共同树driver回归17+6通过，不宣称本次重跑实际客户端或Full。
+
+**以下为生产运行代码祖先 `e06ac169fb8217b00530d9f4e70cfefdd594a513` 的原受测结果：**
 [第三批集成记录](reports/wave3-integration-20261025.md)：Full44/44、Rust1751/0/23、默认gateway联合恢复225/225、Usage517/517、额度21/21、显式备份7/7。八票均已纳入同一后端；GitHub #68–#75已关闭，18份正文与原生关系独立读回通过。首版仍未READY。
 
 ## 1. 产品方向与当前基线
@@ -16,14 +19,14 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 基线 | 当前身份及用途 |
 |---|---|
-| 当前本地集成 | `feature/parallel-70-71-integration`；受测代码 `e06ac169fb8217b00530d9f4e70cfefdd594a513`；#68–#75和安全维护共存，schema42；[第三批集成记录](reports/wave3-integration-20261025.md) |
-| 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；五个来源工作区的原HEAD/index/dirty内容逐项核对未变 |
+| 当前本地集成 | `feature/parallel-70-71-integration`；合并 `b93d161084ecb242a0523a306353480cc5105c3d`；生产运行代码祖先受测e06ac169，#68–#75和安全维护共存，schema42；[当前集成记录](reports/client-baseline-convergence-20261029.md) |
+| 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
-| GitHub 状态核对 | 2026-10-25 22:05:06（Asia/Shanghai）；18份正文、8票关闭、75项AC和20票双向依赖独立读回通过；[回执](reports/wave3-integration-20261025-evidence/github-sync.json) |
-| 本轮交付边界 | 共同集成、数据库安全、Full/实际进程恢复和获准的GitHub状态同步；保持develop/main、真实客户端/Provider、release/部署边界 |
+| GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
+| 本轮交付边界 | 本地验收分支合并、状态整理、#65恢复差额核对；没有新运行实际客户端/恢复/Full、没有push或GitHub写入；develop/main保持 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -35,8 +38,8 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 功能 | 当前代码与装配 | 验证边界 / 下一动作 |
 |---|---|---|
-| Chat / Responses / Messages，JSON/SSE、常规工具 | 已实现并接入公共 handler 与 runtime | 按所选渠道/模式限制；当前候选真实客户端结果另验，不重开基础协议开发 |
-| Claude adaptive/effort/cache 兼容 | ADR-0125 已接入 native / CanonicalBridge；ADR-0126 已补齐 v8 显式 effort 提取及优先级 | effort-only、enabled 无预算、预算/disabled 优先级已验证；#69限定后继补充冻结模型范围、0/-1及tier，见新矩阵；最新源码实际客户端待重跑 |
+| Chat / Responses / Messages，JSON/SSE、常规工具 | 已实现并接入公共 handler 与 runtime | 按所选渠道/模式限制；当前D2/Pi有分项受控结果，Codex尾项未修；固定服务另验，不重开基础协议开发 |
+| Claude adaptive/effort/cache 兼容 | ADR-0125 已接入 native / CanonicalBridge；ADR-0126 已补齐 v8 显式 effort 提取及优先级 | effort-only、enabled 无预算、预算/disabled 优先级已验证；#69限定后继补充冻结模型范围、0/-1及tier，见新矩阵；D2当前受控复验通过，原始Claude完整范围与固定服务另验 |
 | Messages count_tokens | #68 已按 ADR-0127 接通生产 RuntimeFactory、HTTP、Router 与 executor；适用 Anthropic 第一方 count API，其余支持路径为明确标识的 CPA O200kBase 估算 | [支持范围](support/messages-count-tokens.md)、[本地实施记录](reports/issue-68-count-tokens-20261025.md)；计数不产生推理 Usage/账本；真实 Provider、实际客户端、发布独立验收 |
 | namespace、hosted search、部分 input IDs/history、Build parallel | codec/受控测试已有；适用请求的生产资格分支仍为 false | **待满足明确资格并启用**，不重复造 parser，也不直接删除资格检查 |
 | Responses 查询/删除、续接、compact | 已实现归属保护和存储；StoredResponses按渠道能力及显式配置准入，compact限Build | 本批受控ordinary兼容endpoint显式stored_responses配置的精确lineage恢复/续接已验；按渠道能力和配置限定，不推广到全部adapter |
@@ -82,16 +85,16 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | S1 字段/行为契约 | 已有后续 ADR、局部字段及请求兼容实现；#61 适用字段和服务资格仍有缺口，不能说全部从零待做 |
 | S2 标准 Responses | 公共执行、工具/历史及加密证据相关实现和受控记录已有；生产资格和真实支持范围仍有限 |
 | S3 标准 Messages | 摘要完整加密留存、JSON/SSE、工具续轮和后续请求控制已有本地实现；不能继续写“摘要留存尚未实现” |
-| S4 三个实际客户端 | 历史受测源码已有 Codex/Pi/Claude D2 受控结果；原始 Claude 旧拒绝不代表 ADR-0125 后仍必然拒绝；最新候选需重验 |
+| S4 三个实际客户端 | 10月28日D2受控与M4恢复通过；Pi三场景通过；10月29日Codex窄场景通过但EOF根因未修，最新完整七场景FAIL。已有复验结果按范围使用，不再笼统写尚未执行 |
 | S5 候选/交付 | 已有 binary/OCI 生命周期证据；同源三客户端、固定服务资格和真实验收仍未完成 |
 
 这些对应关系只纠正开发状态，不抹掉旧失败和未勾选验收。
-具体源码、版本、限制以[候选支持清单](support/first-release-candidates.md)和原报告为准；最近行为增量包括 effort 与 #69 请求控制/模型命名的本地验证；没有重跑这些历史客户端或制品资格。
+具体源码、版本、限制以[候选支持清单](support/first-release-candidates.md)和原报告为准；当前客户端结果见[分支收敛](reports/client-baseline-convergence-20261029.md)。本轮只运行driver回归和静态检查，没有新客户端或制品执行。
 
 ## 4. 工单、生产资格与远端同步状态
 
-以下状态以2026-10-25共同候选同步及独立读回为准；正文、原生blocked-by与sub-issue成员关系均已核对。
-OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；本轮关闭8张优化子票，父票与既有阻塞保持。
+八张优化票状态沿用2026-10-25同步；#58及#61–#67于2026-10-29重新只读核对正文/评论与blocked-by。客户端新结果尚未写入远端。
+OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25已关闭8张优化子票，父票与既有阻塞保持。
 
 | 工单 | 远端状态 | 当前使用方式 |
 |---|---|---|
@@ -99,7 +102,7 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；本轮关�
 | #68–#75 | CLOSED | 75项原AC、共同schema42、Full与默认gateway恢复通过；详见[逐项映射](reports/wave3-integration-20261025-evidence/acceptance-map.json) |
 | [#61](https://github.com/Ricardo121380/cpa-rust-gateway/issues/61) | OPEN | 适用字段/固定服务依据仍有限；cost_in_usd_ticks 为 NOT_ADMITTED |
 | [#62](https://github.com/Ricardo121380/cpa-rust-gateway/issues/62)、[#63](https://github.com/Ricardo121380/cpa-rust-gateway/issues/63) | OPEN | Responses 客户端与 Messages 本地实现/受控证据已有；各自依赖和完整验收未解除 |
-| [#64](https://github.com/Ricardo121380/cpa-rust-gateway/issues/64)、[#65](https://github.com/Ricardo121380/cpa-rust-gateway/issues/65) | OPEN | Claude D2 和进程恢复已有历史证据；整票条件及新源码验证继续保留 |
+| [#64](https://github.com/Ricardo121380/cpa-rust-gateway/issues/64)、[#65](https://github.com/Ricardo121380/cpa-rust-gateway/issues/65) | OPEN | 当前D2与M4 schema42恢复已有受控结果；[#65六项差额](reports/cpar-65-recovery-delta-20261029.md)明确成功Responses元数据仍受#61阻塞 |
 | [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 同源候选和真实验收前置；已有 OCI 生命周期 PASS 不代替目标制品上的三客户端执行 |
 | [#67](https://github.com/Ricardo121380/cpa-rust-gateway/issues/67) | OPEN，未开始 | #66 条件满足后，按明确账号/环境/预算和新 epoch 执行真实 Grok Build 验收 |
 | [#58](https://github.com/Ricardo121380/cpa-rust-gateway/issues/58) | OPEN | 首版 Codex、Claude D2、Pi 均通过 Grok Build 的产品范围保持，尚未 READY |
@@ -118,7 +121,9 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；本轮关�
 
 ## 5. 下一项与后续顺序
 
-**第三批共同集成已完成。** 后续客户端/固定服务工作从受测 `e06ac169` 或其纯文档后继开始；保留独立工作区和所有历史身份。GitHub同步与读回已完成；下一步可分别准备#62 Codex/Pi和#64 Claude D2当前候选复验；#61固定Build字段/费用依据及#63相关资格按既有依赖继续处理。本次没有启动这些后续实现或真实请求。
+**客户端验收分支已收敛到本地共同基线b93d1610。** 下一步单独处理#62的Codex EOF有效现场/归属，不重做Pi或Claude整票；没有因果修复前不重跑七场景来替代定位。#61有新一手资料时处理固定Build字段准入，之后按实际增量补#65并固定#66候选。
+
+[#65核对](reports/cpar-65-recovery-delta-20261029.md)已确认schema42三namespace同库恢复存在，C4/M4双版本另有524项记录；不把这些计数相加，也不把全组合单次记录列为新增关闭门槛。#62原工作树继续独立处理尾项；共同状态更新由协调会话负责。本轮未push，GitHub最新结果仅准备本地稿。
 
 ### 历史批次记录（下述状态均属于原执行时点）
 
@@ -166,7 +171,7 @@ RUSTSEC-2026-0386 阻碍已通过实际升级消除；cargo deny通过，独立 
 上述为 #68 原分支历史；三票首次共同验证见[历史集成记录](reports/parallel-integration-20261025.md)。当前八票已进入schema42共同候选并在GitHub关闭。
 当前第一方与估算输入限制见[计数支持范围](support/messages-count-tokens.md)。
 实际客户端若依赖此能力，仍需在 #64 或对应渠道票复验；不替代三客户端和固定服务资格。
-其中兼容控制、普通亲和与路由配置已由后续优化票实现；当前下一项是实际客户端在新候选上的复验。
+其中兼容控制、普通亲和与路由配置已由后续优化票实现；客户端新结果已汇总，当前下一项是Codex尾项及固定Build资格。
 高级工具的生产资格与固定服务证据继续按各自条件推进。
 Gemini、多模态、插件、Home 和新前端是单独扩展项，本页没有自动启动它们。
 
@@ -217,7 +222,7 @@ README、AGENTS、文档索引保持短入口，不再复制一整份动态进�
 10 月 23 日入口整理保留为文档历史；10 月 24 日 effort 代码与契约变化已按 ADR-0126 登记。
 本轮没有修改 AGENTS/CLAUDE，也没有改写旧失败、原请求计数或已保存的测试源码身份。
 
-当前共同基线以[第三批集成记录](reports/wave3-integration-20261025.md)与容器INTEGRATION-RESULT.md为准。7c16070b、84fbfbf7及444558a8保留为历史祖先，不是重置或重新实现指令。
+当前共同基线以[10月29日收敛记录](reports/client-baseline-convergence-20261029.md)为准；生产运行代码的完整门禁与恢复证据继续属于[第三批集成记录](reports/wave3-integration-20261025.md)。7c16070b、84fbfbf7及444558a8保留为历史祖先，不是重置或重新实现指令。
 
 ## 2026-10-25 #69 请求控制 P0 / 模型命名 P1
 
