@@ -1,0 +1,827 @@
+{
+  "pi-standard": [
+    {
+      "request_id": "p1-request-d632902e3d3602c2ceeea4990961cdfa-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-d632902e3d3602c2ceeea4990961cdfa-1",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 5,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-d632902e3d3602c2ceeea4990961cdfa-2",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 8,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-d632902e3d3602c2ceeea4990961cdfa-3",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 11,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-d632902e3d3602c2ceeea4990961cdfa-4",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 14,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "pi-failure": [
+    {
+      "request_id": "p1-request-6a6bb981a74fb8661685b39e31529448-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "pi-cancel": [
+    {
+      "request_id": "p1-request-b709589061df121c1dc21e32db38889b-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "non_assistant_id_count": 0,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "codex-unqualified": [],
+  "codex-standard": [
+    {
+      "request_id": "p1-request-c0c7667038b21daf46bb48639898154b-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "non_assistant_id_count": 3,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-c0c7667038b21daf46bb48639898154b-1",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 7,
+      "non_assistant_id_count": 3,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-c0c7667038b21daf46bb48639898154b-2",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 10,
+      "non_assistant_id_count": 3,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-c0c7667038b21daf46bb48639898154b-3",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 13,
+      "non_assistant_id_count": 4,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-c0c7667038b21daf46bb48639898154b-4",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 16,
+      "non_assistant_id_count": 5,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ],
+  "codex-failure": [
+    {
+      "request_id": "p1-request-38a26f47996dae118b07e4553157bb22-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "non_assistant_id_count": 3,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ],
+  "codex-cancel": [
+    {
+      "request_id": "p1-request-7c474f4d20177cbeb5c7939e4dc0e7c5-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "non_assistant_id_count": 3,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ]
+}

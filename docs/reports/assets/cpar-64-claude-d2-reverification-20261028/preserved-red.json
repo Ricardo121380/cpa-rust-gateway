@@ -1,0 +1,117 @@
+{
+  "status": "RED_PRESERVED",
+  "source": "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640",
+  "original_oracle": "expected 6 public Requests including one effort400 negotiation",
+  "actual_requests": 5,
+  "independent_receives": 5,
+  "rows": [
+    {
+      "ordinal": 0,
+      "status": 200,
+      "method": "POST",
+      "uri": "/v1/messages?beta=true",
+      "effort": {
+        "effort": "high"
+      },
+      "thinking_present": false,
+      "upstream_reasoning": {
+        "effort": "high"
+      }
+    },
+    {
+      "ordinal": 1,
+      "status": 200,
+      "method": "POST",
+      "uri": "/v1/messages?beta=true",
+      "effort": {
+        "effort": "high"
+      },
+      "thinking_present": false,
+      "upstream_reasoning": {
+        "effort": "high"
+      }
+    },
+    {
+      "ordinal": 2,
+      "status": 200,
+      "method": "POST",
+      "uri": "/v1/messages?beta=true",
+      "effort": {
+        "effort": "high"
+      },
+      "thinking_present": false,
+      "upstream_reasoning": {
+        "effort": "high"
+      }
+    },
+    {
+      "ordinal": 3,
+      "status": 200,
+      "method": "POST",
+      "uri": "/v1/messages?beta=true",
+      "effort": {
+        "effort": "high"
+      },
+      "thinking_present": false,
+      "upstream_reasoning": {
+        "effort": "high"
+      }
+    },
+    {
+      "ordinal": 4,
+      "status": 200,
+      "method": "POST",
+      "uri": "/v1/messages?beta=true",
+      "effort": {
+        "effort": "high"
+      },
+      "thinking_present": false,
+      "upstream_reasoning": {
+        "effort": "high"
+      }
+    }
+  ],
+  "token_counting": "NOT_CALLED",
+  "m4-baseline-red-01": {
+    "status": "FAIL",
+    "failure": "new real process migrates to schema38",
+    "checks": 33,
+    "failed_checks": [
+      {
+        "name": "new real process migrates to schema38",
+        "pass": false
+      }
+    ],
+    "independent_receives": 3
+  },
+  "m4-controls-red-01": {
+    "status": "FAIL",
+    "failure": "M4 admission before send, or one exact successful send",
+    "checks": 6,
+    "failed_checks": [
+      {
+        "name": "M4 admission before send, or one exact successful send",
+        "pass": false
+      }
+    ],
+    "independent_receives": 1
+  },
+  "historical_mode_recheck": {
+    "exit": 101,
+    "command": [
+      "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target/debug/deps/gateway-463be6362ef71790",
+      "actual_claude_messages_d2_qualification",
+      "--ignored",
+      "--nocapture"
+    ],
+    "test_binary_sha256": "1d0a491c94354e0b4f595b2ed18aacc2ec9cd32032f5a7f18f3e7b9ff0e1cc56",
+    "target": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target",
+    "diagnostic": false,
+    "observation_oracles": "FAIL",
+    "d2_oracle": "historical",
+    "client_success": true,
+    "compatibility": "UNKNOWN",
+    "client_install_and_copy_unchanged": true,
+    "claim": "isolated D2 candidate only; original Claude and fixed service remain separate"
+  }
+}

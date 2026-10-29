@@ -1,0 +1,81 @@
+{
+  "status": "CHECKS_PASS_DIAGNOSIS_PARTIAL_NOT_FIXED",
+  "scope": "Root-cause diagnostic reports and sanitized evidence only; no production/acceptance source change",
+  "checks": {
+    "docs-gates": {
+      "command": [
+        "scripts/check.sh",
+        "docs"
+      ],
+      "exit": 0,
+      "seconds": 103.544077958
+    },
+    "staged-whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.014749042000005375
+    },
+    "staged-secret-scan": {
+      "command": [
+        "scripts/secret-scan.sh",
+        "--staged"
+      ],
+      "exit": 0,
+      "seconds": 0.12845741600000338
+    }
+  },
+  "full": "NOT_RUN_DIAGNOSTICS_AND_DOCS_ONLY",
+  "standards": {
+    "status": "PARTIAL_INDEPENDENT_REVIEW_ROOT_COMPLETED_REMAINING_CHECKS",
+    "verified_hard_findings": 0,
+    "verified_judgement_findings": 0,
+    "stop_reason": "Read-only comparison script SyntaxError; no retry in one-shot scout",
+    "uncompleted_by_scout": [
+      "all public/private experiment field comparison",
+      "fixed source assertions and historical log timeline"
+    ],
+    "root_completion": {
+      "status": "PASS",
+      "performed_by": "root",
+      "c_rows": 26,
+      "native_rows": 4,
+      "checks": [
+        "all public C shared fields/plan match raw",
+        "all native identity/error/exit/request fields match raw",
+        "actual ABBA order now explicit",
+        "20/5 native limits and no turn checked",
+        "historical log timestamps/targets match disposable DB copy"
+      ],
+      "source_point_verification": "Root read cited watcher registration, snapshot spawn, lazy rollout and persistence-join excerpts; Spec independently checked the critical source assertions",
+      "raw_sqlite_evidence_opened": false
+    },
+    "incidental_search": "Initial file-name discovery included other worktree paths; no file contents were read there"
+  },
+  "spec": {
+    "status": "COMPLETE_NO_FINDINGS_WITH_DISCLOSED_LIMITATIONS",
+    "missing_or_partial": [
+      "historical PID60275 blocking site UNKNOWN",
+      "internal fseventsd wait cause UNKNOWN"
+    ],
+    "scope_creep": 0,
+    "errors_found": 0,
+    "verified": [
+      "26 C public/private shared fields and plans",
+      "4 native profiles and zero requests",
+      "separate single-call and phase deadlines",
+      "notify restart analogy limitations",
+      "snapshot/lazy-rollout source semantics",
+      "proxy boundary and SHM preservation disclosure"
+    ]
+  },
+  "docs_gate_steps": 7,
+  "post_review_clarifications": [
+    "native summary array sorted by observed first-event time to match declared false/true/true/false order",
+    "SHM integrity key now explicitly describes no recovery replacement; cache drift remains visible"
+  ]
+}

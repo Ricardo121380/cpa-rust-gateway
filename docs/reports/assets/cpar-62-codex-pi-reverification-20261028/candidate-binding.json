@@ -1,0 +1,88 @@
+{
+  "base": "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640",
+  "source_head": "7ef730558a13b7454634c6d898a6c907baf34444",
+  "source_tree": "b39bcadb0f9e5489d540bd940dd7a4bf964f7d73",
+  "source_input_files": 679,
+  "source_manifest_sha256": "31aac68faff87c6dcd0aee5e29f1172e5afb9d1217eaf756aa84f03c1ad5f081",
+  "source_changes_after_freeze": [],
+  "product_changes_from_base": [],
+  "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+  "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+  "lock_sha256": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+  "toolchain": {
+    "rustc": {
+      "exit": 0,
+      "stdout": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: aarch64-apple-darwin\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+      "stderr": ""
+    },
+    "cargo": {
+      "exit": 0,
+      "stdout": "cargo 1.97.1 (c980f4866 2026-06-30)\nrelease: 1.97.1\ncommit-hash: c980f4866141969fab6254a680546a277789d6f0\ncommit-date: 2026-06-30\nhost: aarch64-apple-darwin\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.7.1 (sys:0.4.88+curl-8.20.0 system ssl:(SecureTransport) LibreSSL/3.3.6)\nssl: OpenSSL 3.6.2 7 Apr 2026\nos: Mac OS 27.0.0 [64-bit]\n",
+      "stderr": ""
+    }
+  },
+  "runs": [
+    {
+      "run": "codex-cancel-1e1285a5",
+      "selected_case": "codex-cancel",
+      "exit": 0,
+      "runner_status": "PASS",
+      "require_codex_success": false,
+      "installs_unchanged": true,
+      "files": 164,
+      "raw_manifest_sha256": "987bcb2366c362bdb3dfc971564baaab8a47ef6151fb96ecf4529cd5b7f66a2e",
+      "qualification_log_sha256": "d9b6db19a9361da47e5aeabfb0081a612443dd72b2491bef789744800b0b1297",
+      "run_json_sha256": "ad9e5b745289a6d98b1a32f646d68dcacc63aebc6cc73088d223708117316e29"
+    },
+    {
+      "run": "codex-diagnostic-e587f9b3",
+      "selected_case": "codex-standard",
+      "exit": 101,
+      "runner_status": "FAIL",
+      "require_codex_success": true,
+      "installs_unchanged": true,
+      "files": 5566,
+      "raw_manifest_sha256": "ccfef20e1dfca9a06c525c778a59f3ced1336d93fbf32a371af328e9eea6af4a",
+      "qualification_log_sha256": "5ca78f5f56cde706aa6c71debd8c227374b71f2e8040f8a5d59649586ade6ef1",
+      "run_json_sha256": "4c49ed7924941e31746e9da62497c5210f4082f6ec88dd7a8b9000ee4ecd3913"
+    },
+    {
+      "run": "codex-failure-da37c954",
+      "selected_case": "codex-failure",
+      "exit": 0,
+      "runner_status": "PASS",
+      "require_codex_success": false,
+      "installs_unchanged": true,
+      "files": 158,
+      "raw_manifest_sha256": "a8a5f15d54d495aa721a34dc79857954698ce18576022c94bd13693460fdf756",
+      "qualification_log_sha256": "3e97c78a8a4c294d2ec6b1fae6b63205fe8c495b1edfcf95986b8a7fc105c835",
+      "run_json_sha256": "bbbc832847ae26f8f1e1192a3f18cdb7e7abc2883ba3085f22b6dc0f627c6624"
+    },
+    {
+      "run": "codex-stack-5d881866",
+      "selected_case": "codex-standard",
+      "exit": 101,
+      "runner_status": "FAIL",
+      "require_codex_success": true,
+      "installs_unchanged": true,
+      "files": 171,
+      "raw_manifest_sha256": "15852a2de2889acf84d983e1376503c19e49a095595a9ed65022864ecb58b02e",
+      "qualification_log_sha256": "399b97636b4df12b313f632315d39f16806a4b390dc983bc4a40d5e3dae3b16b",
+      "run_json_sha256": "4ed3cc8c4fcded58b1bd3ad97139583a8633604c02c133456c7ebea5afab483b"
+    },
+    {
+      "run": "qualification-d76eb82f",
+      "selected_case": null,
+      "exit": 101,
+      "runner_status": "FAIL",
+      "require_codex_success": true,
+      "installs_unchanged": true,
+      "files": 338,
+      "raw_manifest_sha256": "3d7d4d51f7e534c1d38b307d0132df61affca5f7671a4799aa840f9c0ab7402f",
+      "qualification_log_sha256": "bee5a789cb64a414ceeb8d6acb845b5df528ccaa5be1f3b55f69c4a047bd718d",
+      "run_json_sha256": "60c274b867e5b565cf53b564a311abec36e3eae30cbbea11e1dc433b9a6e0abe"
+    }
+  ],
+  "full": "NOT_RUN: driver/test-only increment; old Full not rebound",
+  "private_evidence_root": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "CHECKS_PASS_ACTUAL_QUALIFICATION_FAIL",
+  "scope": "driver and dedicated tests/docs only; no product runtime change",
+  "unit_tests": {
+    "count": 10,
+    "exit": 0,
+    "log": "output/client-recheck/diagnostics/exact-port-driver/unit-final-interrupted-cleanup.log"
+  },
+  "formal_runs": {
+    "exact-port-recheck-cd7b31ea": "FAIL",
+    "exact-port-direct-recheck-ce5e81a9": "PASS",
+    "exact-port-final-1af861bf": "FAIL",
+    "exact-port-closeout-19feac45": "FAIL"
+  },
+  "reviews": {
+    "standards": {
+      "completion": "complete",
+      "hard_violations": 0,
+      "judgment_findings": 1,
+      "finding": "supervisor/worker cleanup deadline race"
+    },
+    "spec": {
+      "completion": "complete",
+      "findings": 1,
+      "finding": "same cleanup deadline race"
+    },
+    "remediation": {
+      "red": "cleanup-probe-80dadaac",
+      "green": "cleanup-probe-1958e89f",
+      "regression": "test_supervisor_stop_reaps_native_that_ignores_sigterm"
+    },
+    "incremental_closeout": {
+      "completion": "complete",
+      "confirmed": "first reproduced cleanup interleaving and final FAIL reporting",
+      "finding": "supervisor termination may interrupt an already-running native cleanup",
+      "resolution": {
+        "red": "cleanup-probe-bad53e5b",
+        "green": "cleanup-probe-19d538b8",
+        "regression": "test_supervisor_stop_during_existing_native_cleanup",
+        "root_verified": true
+      },
+      "scope": "No new independent full review after this small interruption-handler repair; root verified exact diff, both dynamic cleanup regressions and complete strict rerun."
+    }
+  },
+  "full": "NOT_RUN: no product Rust or shared runtime change; historical Full not inherited",
+  "checks": {
+    "docs-gates": {
+      "command": [
+        "scripts/check.sh",
+        "docs"
+      ],
+      "exit": 0,
+      "seconds": 99.778397042
+    },
+    "staged-whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.017028166999992322
+    },
+    "staged-secrets": {
+      "command": [
+        "scripts/secret-scan.sh",
+        "--staged"
+      ],
+      "exit": 0,
+      "seconds": 0.18322591599999782
+    }
+  },
+  "final_metadata_checks": {
+    "final-doc-links": {
+      "exit": 0,
+      "seconds": 0.40864124999999996
+    },
+    "final-staged-whitespace": {
+      "exit": 0,
+      "seconds": 0.017124042000000006
+    },
+    "final-staged-secrets": {
+      "exit": 0,
+      "seconds": 0.13183579199999995
+    }
+  }
+}

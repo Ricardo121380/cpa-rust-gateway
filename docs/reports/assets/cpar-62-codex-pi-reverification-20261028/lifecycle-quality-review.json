@@ -1,0 +1,115 @@
+{
+  "status": "CHECKS_PASS_LIFECYCLE_REDS_UNRESOLVED",
+  "scope": "Continuation after f348fd102e281afb22fd5fd0531c3500c409f914; report and five new JSON summaries only",
+  "checks": {
+    "source-policy": {
+      "command": [
+        "scripts/check-source-policy.rb"
+      ],
+      "exit": 0,
+      "seconds": 0.506599375
+    },
+    "docs-gates": {
+      "command": [
+        "scripts/check.sh",
+        "docs"
+      ],
+      "exit": 0,
+      "seconds": 106.01989820899999
+    },
+    "staged-diff": {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.018920459000000278
+    },
+    "staged-secrets": {
+      "command": [
+        "scripts/secret-scan.sh",
+        "--staged"
+      ],
+      "exit": 0,
+      "seconds": 0.14843374999999526
+    }
+  },
+  "full": "NOT_RUN_DOCUMENTATION_ONLY_NO_SOURCE_CHANGE",
+  "standards": {
+    "status": "PASS",
+    "hard": 0,
+    "judgement": 0,
+    "scope": "staged continuation after f348fd102e281afb22fd5fd0531c3500c409f914, report plus five new JSON summaries",
+    "findings": []
+  },
+  "spec": {
+    "status": "PARTIAL_INDEPENDENT_REVIEW_ROOT_COMPLETED_REMAINING_DATA_CHECKS",
+    "verified_scope_findings": 0,
+    "scope_creep": 0,
+    "independent_verified": [
+      "seven scenario raw accounting/client/public/correspondence match",
+      "seven minimal no-turn probes and EOF RED",
+      "strict success gate 6/6",
+      "two natural exits and same-thread cross-PID resume"
+    ],
+    "reviewer_stop_reason": "Final read-only projection script had a SyntaxError; scout ended without checking all field projections and independent receiver ordinal/response_id joins",
+    "remaining_checks_completed_by_root": {
+      "status": "PASS",
+      "performed_by": "root",
+      "scope": "All new field projections and independent receiver ordinal/response_id joins",
+      "cases": {
+        "pi-standard": {
+          "projected_rows": 5,
+          "receiver_links": 5,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "pi-failure": {
+          "projected_rows": 1,
+          "receiver_links": 1,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "pi-cancel": {
+          "projected_rows": 1,
+          "receiver_links": 1,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "codex-unqualified": {
+          "projected_rows": 0,
+          "receiver_links": 0,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "codex-standard": {
+          "projected_rows": 5,
+          "receiver_links": 5,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "codex-failure": {
+          "projected_rows": 1,
+          "receiver_links": 1,
+          "extra_receives": 0,
+          "pass": true
+        },
+        "codex-cancel": {
+          "projected_rows": 1,
+          "receiver_links": 1,
+          "extra_receives": 0,
+          "pass": true
+        }
+      },
+      "independent_reviewer_completion": false
+    },
+    "unknowns": [
+      "deeper FSEvents service cause",
+      "original 20-second startup timeout is not proven to share the sampled cause",
+      "#61 native companion and cost"
+    ]
+  },
+  "docs_gate_steps": 7
+}

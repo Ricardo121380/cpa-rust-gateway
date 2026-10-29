@@ -1,0 +1,144 @@
+{
+  "status": "CHECKS_PASS_SLICE_FAIL_BLOCKED",
+  "checks": {
+    "tmpdir-green": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/acceptance/test_cpar62_cli.py",
+        "-v"
+      ],
+      "exit": 0,
+      "seconds": 0.30883,
+      "build_environment": {
+        "CARGO_TARGET_DIR": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/target",
+        "CARGO_HOME": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/cargo-home",
+        "TMPDIR": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp",
+        "NPM_CONFIG_CACHE": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/npm-cache",
+        "CARGO_BUILD_JOBS": "2",
+        "RUST_TEST_THREADS": "2"
+      }
+    },
+    "cargo-fetch": {
+      "command": [
+        "cargo",
+        "fetch",
+        "--locked"
+      ],
+      "exit": 0,
+      "seconds": 15.897991917000002,
+      "build_environment": {
+        "CARGO_TARGET_DIR": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/target",
+        "CARGO_HOME": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/cargo-home",
+        "TMPDIR": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp",
+        "NPM_CONFIG_CACHE": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/npm-cache",
+        "CARGO_BUILD_JOBS": "2",
+        "RUST_TEST_THREADS": "2"
+      }
+    },
+    "prebuild": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "gateway",
+        "--bin",
+        "gateway",
+        "actual_cli_public_build_qualification",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit": 0,
+      "seconds": 171.40617145800002,
+      "build_environment": {
+        "CARGO_TARGET_DIR": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/target",
+        "CARGO_HOME": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/cargo-home",
+        "TMPDIR": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp",
+        "NPM_CONFIG_CACHE": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/npm-cache",
+        "CARGO_BUILD_JOBS": "2",
+        "RUST_TEST_THREADS": "2"
+      }
+    },
+    "source-policy": {
+      "command": [
+        "scripts/check-source-policy.rb"
+      ],
+      "exit": 0,
+      "seconds": 0.809414583
+    },
+    "contract-tests": {
+      "command": [
+        "scripts/check-contract-tests.rb"
+      ],
+      "exit": 0,
+      "seconds": 0.540605375
+    },
+    "diff-check": {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640",
+        "HEAD"
+      ],
+      "exit": 0,
+      "seconds": 0.023187957999999842
+    },
+    "staged-secrets": {
+      "command": [
+        "scripts/secret-scan.sh",
+        "--staged"
+      ],
+      "exit": 0,
+      "seconds": 0.845791875
+    },
+    "docs-gates": {
+      "command": [
+        "scripts/check.sh",
+        "docs"
+      ],
+      "exit": 0,
+      "seconds": 100.72226916700001
+    },
+    "final-diff": {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640"
+      ],
+      "exit": 0,
+      "seconds": 0.021332499999999754
+    }
+  },
+  "full": "NOT_RUN_DRIVER_ONLY",
+  "rust_workspace_suite": "NOT_RUN_DRIVER_ONLY",
+  "docs_gate_steps": 7,
+  "standards": {
+    "status": "PASS",
+    "hard": 0,
+    "judgement": 0,
+    "reviewed_source": "8b1b6d3397ec718f9c1066f4f4e76f1e2b186640...7ef730558a13b7454634c6d898a6c907baf34444",
+    "scope": "two Python files and staged report/eight JSON summaries",
+    "findings": []
+  },
+  "spec": {
+    "status": "PARTIAL_BLOCKED",
+    "new_source_behavior_findings": 0,
+    "scope_creep": 0,
+    "outstanding_requirements": [
+      "default seven-scene strict run",
+      "normal Codex graceful exit",
+      "cross-PID resume"
+    ],
+    "findings": [
+      {
+        "priority": "P3",
+        "finding": "Pi cancel has 1177 captured URLs but only 1176 resolvable file identities; report incorrectly said every URL was hashed",
+        "status": "CORRECTED",
+        "verification": "main agent checked exact unresolved list and observed_urls == resolved_files + unresolved_count; report and identity JSON updated",
+        "independent_rereview": false
+      }
+    ]
+  }
+}

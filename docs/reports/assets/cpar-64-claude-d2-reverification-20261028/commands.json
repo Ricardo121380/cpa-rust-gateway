@@ -1,0 +1,66 @@
+{
+  "cwd": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028",
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target",
+    "CARGO_HOME": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/cargo-home",
+    "TMPDIR": "/private/tmp/cpar64-recheck-20261028-_tsnuvmi/tmp",
+    "NPM_CONFIG_CACHE": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/npm-cache",
+    "CARGO_BUILD_JOBS": "2",
+    "RUST_TEST_THREADS": "2"
+  },
+  "note": "These output directories already contain retained evidence. Use a NEW directory under future_output_parent for reproduction. Environment is passed only to child processes; no HOME/CODEX_HOME override.",
+  "commands": [
+    {
+      "name": "d2-current-01",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/acceptance/cpar64-claude.py",
+        "--d2",
+        "--d2-oracle",
+        "current",
+        "--target-dir",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target",
+        "--output",
+        "/private/tmp/cpar64-recheck-20261028-_tsnuvmi/tmp/runs/d2-current-01"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "d2-historical-red-02",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/acceptance/cpar64-claude.py",
+        "--d2",
+        "--d2-oracle",
+        "historical",
+        "--target-dir",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target",
+        "--output",
+        "/private/tmp/cpar64-recheck-20261028-_tsnuvmi/tmp/runs/d2-historical-red-02"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "m4-current-01",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/acceptance/cpar64-metadata-recovery.py",
+        "--current-binary",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target/debug/gateway",
+        "--historical-binary",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/output/cpar64-local-controls-20261022/target-schema37/debug/gateway",
+        "--support-binary",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028/output/client-recheck/target/debug/deps/cpar65_process_support-5b91bb607889ba33",
+        "--current-source",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-64-claude-d2-recheck-20261028",
+        "--historical-source",
+        "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/validation/cpar64-metadata-schema37-4099",
+        "--schema-mode",
+        "current37-42",
+        "--output",
+        "/private/tmp/cpar64-recheck-20261028-_tsnuvmi/tmp/runs/m4-current-01"
+      ],
+      "exit": 0
+    }
+  ]
+}

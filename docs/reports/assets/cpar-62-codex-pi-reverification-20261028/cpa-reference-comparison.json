@@ -1,0 +1,84 @@
+{
+  "reference": "router-for-me/CLIProxyAPI@d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683",
+  "readback": [
+    {
+      "path": "internal/watcher/watcher.go",
+      "commit": "d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683",
+      "sha256": "413ba319d06ccef9f52c0b142eb2185a1348405899a5737a169fb2dc02c4185f",
+      "url": "https://github.com/router-for-me/CLIProxyAPI/blob/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/watcher/watcher.go"
+    },
+    {
+      "path": "internal/watcher/events.go",
+      "commit": "d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683",
+      "sha256": "48d77494f1e0d847a4952ee7e9fa508c44c03d8af443a7a1ac54626051154181",
+      "url": "https://github.com/router-for-me/CLIProxyAPI/blob/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/watcher/events.go"
+    },
+    {
+      "path": "sdk/proxyutil/proxy.go",
+      "commit": "d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683",
+      "sha256": "cd9b515301de15b6132ccee88026a5b445ffdaa3875a8dcfcd5f632ac390ffc5",
+      "url": "https://github.com/router-for-me/CLIProxyAPI/blob/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/sdk/proxyutil/proxy.go"
+    },
+    {
+      "path": "sdk/cliproxy/service_lifecycle.go",
+      "commit": "d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683",
+      "sha256": "d53ab78677254adb7bb3f82d4f9482f561acf42acce1529454ee018231a26ab3",
+      "url": "https://github.com/router-for-me/CLIProxyAPI/blob/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/sdk/cliproxy/service_lifecycle.go"
+    },
+    {
+      "number": 4358,
+      "title": "fix: allow startup without file watcher",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-10-07T18:08:58Z",
+      "closed_at": null,
+      "html_url": "https://github.com/router-for-me/CLIProxyAPI/pull/4358",
+      "is_pull_request": true,
+      "merged": false,
+      "merged_at": null,
+      "head": "f3c47ac0590b5eb760005ee6df273e39b64fbc4a"
+    },
+    {
+      "number": 6097,
+      "title": "fix(service): start the shutdown deadline when the service stops",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-10-07T18:08:51Z",
+      "closed_at": null,
+      "html_url": "https://github.com/router-for-me/CLIProxyAPI/pull/6097",
+      "is_pull_request": true,
+      "merged": false,
+      "merged_at": null,
+      "head": "370ce16db88b7a80c73bee3db04a6466bc7deea5"
+    },
+    {
+      "number": 6534,
+      "title": "Codex Responses stream hangs forever when the upstream HTTP/2 connection dies silently: the uTLS h2 connection has no health check",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "updated_at": "2026-10-12T04:34:42Z",
+      "closed_at": "2026-10-12T04:34:42Z",
+      "html_url": "https://github.com/router-for-me/CLIProxyAPI/issues/6534",
+      "is_pull_request": false
+    },
+    {
+      "number": 7031,
+      "title": "fix(proxy): fail the call when a configured proxy is unusable",
+      "state": "closed",
+      "state_reason": null,
+      "updated_at": "2026-10-27T06:24:19Z",
+      "closed_at": "2026-10-27T06:24:19Z",
+      "html_url": "https://github.com/router-for-me/CLIProxyAPI/pull/7031",
+      "is_pull_request": true,
+      "merged": false,
+      "merged_at": null,
+      "head": "d5f9d981eb594b4fba1017b87da9f485cd84067b"
+    }
+  ],
+  "findings": {
+    "watcher": "fsnotify v1.9.0; darwin kqueue. Configuration/auth files, not native Codex FSEvents.",
+    "codex_executor": "HTTP Responses executor; examined paths do not own app-server RPC lifecycle.",
+    "direct_transport": "NewDirectTransport sets clone.Proxy=nil; explicit direct differs from empty/inherit. Used as design reference, not transplanted Go code.",
+    "search_limit": "6 focused query groups; 4 records read. No claim that the entire upstream has no analogous issue."
+  }
+}

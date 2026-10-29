@@ -1,0 +1,785 @@
+{
+  "pi-standard": [
+    {
+      "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-1",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 5,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-2",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 8,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-3",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 11,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-0ac199b01a2f2862afb89ee865e07e4d-4",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 14,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "pi-failure": [
+    {
+      "request_id": "p1-request-473f96f9ce46082e0204a75efc55253b-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "pi-cancel": [
+    {
+      "request_id": "p1-request-8c0d28f12b4808e1d655f19c4272f933-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": false
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": false,
+        "value": null
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "effort": "medium",
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": false,
+        "value": null
+      },
+      "input_items": 2,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 0,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "read"
+        },
+        {
+          "type": "function",
+          "name": "bash"
+        },
+        {
+          "type": "function",
+          "name": "edit"
+        },
+        {
+          "type": "function",
+          "name": "write"
+        }
+      ]
+    }
+  ],
+  "codex-unqualified": [],
+  "codex-standard": [
+    {
+      "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 3,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-1",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 7,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 3,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-2",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 10,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 3,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    },
+    {
+      "request_id": "p1-request-363affbbfdd16195f35e0dcf7fa1ecb6-3",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 13,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 4,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ],
+  "codex-failure": [
+    {
+      "request_id": "p1-request-7230e2153f55778296431c05677ac4a2-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 3,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ],
+  "codex-cancel": [
+    {
+      "request_id": "p1-request-805f71f682d73643f916e61e7fb805b0-0",
+      "client_metadata": {
+        "forwarded": false,
+        "present": true
+      },
+      "include": {
+        "present": true,
+        "value": [
+          "reasoning.encrypted_content"
+        ]
+      },
+      "parallel_tool_calls": {
+        "present": true,
+        "value": true
+      },
+      "reasoning": {
+        "present": true,
+        "value": {
+          "summary": "auto"
+        }
+      },
+      "tool_choice": {
+        "present": true,
+        "value": "auto"
+      },
+      "input_items": 4,
+      "input_exact_after_instruction_projection": true,
+      "non_assistant_id_count": 3,
+      "tools_present": true,
+      "tool_declarations": [
+        {
+          "type": "function",
+          "name": "exec_command"
+        },
+        {
+          "type": "function",
+          "name": "write_stdin"
+        },
+        {
+          "type": "function",
+          "name": "request_user_input"
+        },
+        {
+          "type": "function",
+          "name": "view_image"
+        },
+        {
+          "type": "namespace",
+          "name": "multi_agent_v1"
+        },
+        {
+          "type": "function",
+          "name": "get_goal"
+        },
+        {
+          "type": "function",
+          "name": "create_goal"
+        },
+        {
+          "type": "function",
+          "name": "update_goal"
+        },
+        {
+          "type": "web_search",
+          "name": null,
+          "external_web_access": false
+        }
+      ]
+    }
+  ]
+}

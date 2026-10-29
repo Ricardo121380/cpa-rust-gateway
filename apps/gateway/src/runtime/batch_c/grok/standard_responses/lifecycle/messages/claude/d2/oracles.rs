@@ -13,6 +13,12 @@ pub(super) async fn verify(
     database: &std::path::Path,
     scenario: &str,
 ) -> TestResult {
+    let historical = match std::env::var("CPAR64_D2_ORACLE").as_deref() {
+        Ok("current") => false,
+        Ok("historical") | Err(std::env::VarError::NotPresent) => true,
+        _ => return Err("unknown D2 oracle mode".into()),
+    };
+    let negotiation_count = usize::from(historical);
     let expected = if scenario == "standard" { 5 } else { 1 };
     let worker = crate::billing_worker::BillingWorker::start(
         database.to_owned(),
@@ -24,7 +30,7 @@ pub(super) async fn verify(
     let rows = ingress.lock().map_err(|_| "capture")?;
     assert_eq!(received.len(), expected);
     assert_eq!(receipts.len(), expected);
-    assert_eq!(rows.len(), expected + 1);
+    assert_eq!(rows.len(), received.len() + negotiation_count);
     let events = SqliteEventStore::open_read_only(database)?.list_events()?;
     let ledger = SqliteBillingLedger::open_read_only(database)?.list_bounded(20)?;
     let count = |kind| {
@@ -44,19 +50,20 @@ pub(super) async fn verify(
     assert_eq!(
         (count(0), count(1), count(2), count(3)),
         (
-            expected + 1,
+            rows.len(),
             expected,
             if scenario == "cancel" { 0 } else { expected },
-            expected + 1
+            rows.len()
         )
     );
     assert_eq!(ledger.len(), count(2));
     let mut joins = Vec::new();
     let mut seen_receivers = BTreeSet::new();
     for (index, row) in rows.iter().enumerate() {
+        let negotiation = historical && index == 0;
         assert_eq!(row.method, "POST");
         assert_eq!(row.uri, "/v1/messages?beta=true");
-        assert_eq!(row.status, if index == 0 { 400 } else { 200 });
+        assert_eq!(row.status, if negotiation { 400 } else { 200 });
         assert!(!row.wire_truncated);
         assert_eq!(row.request["model"], "grok-4.5");
         assert_eq!(row.request["max_tokens"], 32000);
@@ -67,7 +74,7 @@ pub(super) async fn verify(
         assert!(!has_cache(&row.request));
         assert_eq!(
             row.request.get("output_config").cloned(),
-            (index == 0).then(|| json!({"effort":"high"}))
+            (!historical || negotiation).then(|| json!({"effort":"high"}))
         );
         let expected_history = expected_input(&row.request)?;
         let headers: Vec<(String, Vec<u8>)> = serde_json::from_value(row.response_headers.clone())?;
@@ -94,7 +101,7 @@ pub(super) async fn verify(
                 _ => None,
             })
             .collect();
-        assert_eq!(attempts.len(), usize::from(index > 0));
+        assert_eq!(attempts.len(), usize::from(!negotiation));
         let raw: gateway_core::RawExtensions = serde_json::from_slice(&row.request_bytes)?;
         let metadata = raw.get("metadata").ok_or("actual M4")?;
         local_controls::assert_metadata(fixture, id, metadata.get(), attempts.len())?;
@@ -133,7 +140,7 @@ pub(super) async fn verify(
             })
             .collect();
         assert_eq!(finished.len(), 1);
-        if index == 0 {
+        if negotiation {
             assert_eq!(
                 serde_json::from_slice::<Value>(&row.wire)?,
                 json!({"type":"error","error":{"type":"invalid_request_error","message":"output_config.effort: Extra inputs are not permitted by the current gateway conversion; no upstream request was sent"}})
@@ -167,6 +174,9 @@ pub(super) async fn verify(
         let upstream = &received[ordinal];
         assert_eq!(upstream["model"], "grok-4.5");
         assert_eq!(upstream["max_output_tokens"], 32000);
+        if !historical {
+            assert_eq!(upstream["reasoning"], json!({"effort":"high"}));
+        }
         let tools:Vec<_>=row.request["tools"].as_array().ok_or("actual tools")?.iter().map(|tool|
             json!({"type":"function","name":tool["name"],"description":tool["description"],"parameters":tool["input_schema"]})
         ).collect();
@@ -362,7 +372,9 @@ pub(super) async fn verify(
         directory.join("observations.json"),
         serde_json::to_vec_pretty(
             &json!({"qualification":"PASS_LOCAL_CONTROLLED","scenario":scenario,
-        "requests":rows.len(),"negotiation_rejections":1,"background_requests":0,"attempts":expected,"independent_receives":received.len(),"usage":count(2),"ledger":ledger.len(),
+        "oracle_mode":if historical {"historical"} else {"current"},
+        "requests":rows.len(),"negotiation_rejections":negotiation_count,"background_requests":0,"attempts":count(1),"independent_receives":received.len(),"usage":count(2),"ledger":ledger.len(),
+        "count_tokens":"NOT_CALLED",
         "joins":joins,"client_exit":client["exit"],"client_pid":client["pid"],"native_results":results.iter().map(|r|json!({"subtype":r["subtype"],"is_error":r["is_error"],"terminal_reason":r["terminal_reason"]})).collect::<Vec<_>>(),
         "active_leases":active_leases(fixture),"summary":"encrypted full readback on all successful Attempts","metadata":"raw v2 readback on every Request",
         "cost":"UNKNOWN","fixed_service":"NOT_RUN","real_provider":"NOT_RUN"}),

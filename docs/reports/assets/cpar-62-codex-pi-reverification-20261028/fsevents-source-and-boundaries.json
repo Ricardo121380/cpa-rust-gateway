@@ -1,0 +1,101 @@
+{
+  "source_head": "c6fcca22c3670933be8d7337a41b712156f40795",
+  "source_tree": "13cfa7a32374b5fe97f32955a7aef5d638ce6bfd",
+  "source_inputs": {
+    "count": 679,
+    "compared_to": "7ef730558a13b7454634c6d898a6c907baf34444",
+    "drift": []
+  },
+  "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+  "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "sdk": "27.0",
+  "source_snapshots": {
+    "notify-fsevent.rs": "6b969f5a18454cfa764e7fd797861dc3495abe739db5fe834de6da57a69c7880",
+    "notify-lib.rs": "ce2f43eb5d58780d4f1c0a04a8b12ecc12969cef1b6509cfcd90e4ea66b61d90",
+    "notify-8.2.0.crate": "4d3d07927151ff8575b7087f245456e549fea62edf0ec4e565a5ee50c8402bc3",
+    "codex-Cargo.lock": "3206e2fdb53a3498758ce2f2972f19fae26beb261befd65cc0eb9e02efe23d52",
+    "thread_lifecycle.rs": "204a9b470a4ee86fbc7cdbc6737291a8dea678c562220153df4ccd57f4545ea4",
+    "thread_processor.rs": "2c4786cb9b9fc2a4401d4bdd6f4af53fb18c8481cdb0277ba26c719d5f0a91e4",
+    "environment_selection.rs": "b0965914a955882755876915b2af963ee3a44aa8a31a611c6a9c12ffae4a8a52",
+    "session.rs": "4af3b7344d5ed76e2ae296189a3c4f06f72a0ffd092faa2a8f733ea8bf2f9ee1"
+  },
+  "notify_source": {
+    "version": "8.2.0",
+    "crate_sha256": "4d3d07927151ff8575b7087f245456e549fea62edf0ec4e565a5ee50c8402bc3",
+    "source": "https://static.crates.io/crates/notify/notify-8.2.0.crate",
+    "matches_codex_fixed_revision_lock": true
+  },
+  "system_proxy_routing": {
+    "exit": 0,
+    "selected_proxy_routing_fields": {
+      "HTTPEnable": "1",
+      "HTTPPort": "7897",
+      "HTTPProxy": "127.0.0.1",
+      "HTTPSEnable": "1",
+      "HTTPSPort": "7897",
+      "HTTPSProxy": "127.0.0.1",
+      "ProxyAutoConfigEnable": "0",
+      "SOCKSEnable": "1",
+      "SOCKSPort": "7897",
+      "SOCKSProxy": "127.0.0.1"
+    },
+    "changed": false,
+    "proxy_or_PAC_URLs_recorded": false,
+    "connections_to_system_proxy": 0
+  },
+  "historical_egress_claim": "Direct non-loopback denial was proven. Complete indirect egress isolation was NOT established by localhost:*; background featured-plugin HTTP 401 is observed. No real inference Provider request is established by this metadata event.",
+  "new_native_fence": "only own loopback listener allowed; native clients never used weak/no Seatbelt controls",
+  "historical_integrity": {
+    "run": "codex-diagnostic-e587f9b3",
+    "drift": [
+      "codex-standard/codex/goals_1.sqlite-shm",
+      "codex-standard/codex/memories_1.sqlite-shm",
+      "codex-standard/codex/queue_1.sqlite-shm",
+      "codex-standard/codex/state_5.sqlite-shm"
+    ],
+    "drift_kind": "SQLite SHM caches only; DB, WAL and non-SHM raw files match saved manifest",
+    "details": [
+      {
+        "path": "codex-standard/codex/goals_1.sqlite-shm",
+        "archive_sha256": "8c93927321bc7a1f3833e16b11aa144c711946477842489621ddd27c716ac84c",
+        "original_expected_sha256": "9f203520c66e269a980f19320a518f18e71bcd0e9ba84755af1da1a5acbc9e07",
+        "original_temp_matches_manifest": true
+      },
+      {
+        "path": "codex-standard/codex/memories_1.sqlite-shm",
+        "archive_sha256": "e6bab21e3babfeffa3366c99d56f5e4099d84d054df5d0f8417e93248d2b5c40",
+        "original_expected_sha256": "165565154e58245dd11ee3c5df3d82a3d74497e9fc986b6d9da71e3800548d3f",
+        "original_temp_matches_manifest": true
+      },
+      {
+        "path": "codex-standard/codex/queue_1.sqlite-shm",
+        "archive_sha256": "e63c9f7f183a524e808b7c325f7f1e7b603ff50b2fb3375482e78d6968f7ca3f",
+        "original_expected_sha256": "814da0b56ca9481c00aa3b2f92e8dfa05e9d96d21bbecdfacd415d876916f177",
+        "original_temp_matches_manifest": true
+      },
+      {
+        "path": "codex-standard/codex/state_5.sqlite-shm",
+        "archive_sha256": "961dc58189103e53884f6d25926844b9408a3b2e7fd2cf94f22675a3cab5a9df",
+        "original_expected_sha256": "712996a921956cccf1520c78256ed6e5f7b014a07035ecd76136ca64f71b9639",
+        "original_temp_matches_manifest": true
+      }
+    ],
+    "sqlite_future_reads": "copy DB/WAL/SHM to a new diagnostic directory before opening",
+    "recovery_replaced_archive_files": false,
+    "clarification": "Four SHM cache hashes differ. Matching original bytes were copied to a separate directory; the archive was not restored or replaced."
+  },
+  "sqlite_inspection": "later reads use disposable copies; original DB/WAL unchanged, four earlier archive SHM caches differ; exact original SHM copies preserved separately without overwriting",
+  "production_or_acceptance_source_changed": false,
+  "global_client_or_system_config_changed": false,
+  "full_or_seven_scenario_rerun": false,
+  "additional_evidence_sha256": {
+    "diagnostics/fsevents-factors/service-log.json": "bc051da3911953119868b419ede3f054a875502d742eec446f97ec89d82359d2",
+    "diagnostics/fsevents-factors/service-log-receipt.json": "acd722773ff2e36c6d040f1d1d817b591bdb1a9184fc35e1687307f56f67c602",
+    "diagnostics/fsevents-factors/service-sample-attempt.log": "baa92456f050c42567018ce6758e2007f0b2b6477fe4b56adf361adb147f0d82",
+    "diagnostics/fsevents-factors/system-proxy-routing.json": "cc21d1950c0cefacf5a105c0c7ea463dde2265b997c6cf42467e4aa41a238c4e",
+    "diagnostics/codex-file-watcher.rs": "3c48d5a5e44087a08967d7078d6802c5c928f85819b4b6db9e97b7034827f0fc",
+    "diagnostics/codex-skills-watcher.rs": "da819589121bb78fce6aa72f0cf2a86908d821e5fb9c43fe0c799a5f960541dd",
+    "receipts/codex-diagnostic-e587f9b3-raw-manifest.json": "ccfef20e1dfca9a06c525c778a59f3ced1336d93fbf32a371af328e9eea6af4a"
+  }
+}

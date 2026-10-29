@@ -1,0 +1,552 @@
+{
+  "date": "2026-10-29",
+  "status": "PARTIAL_NOT_FIXED",
+  "head_at_start": "28bf95619293b6ab693678ec353714272a93bf70",
+  "tree_at_start": "f09005ae93090ae6b6c2510c9ea4cc5e4378fb27",
+  "initial_dirty": false,
+  "native_case_limit": 3,
+  "native_case_count": 3,
+  "runs": [
+    {
+      "name": "eof-pending-e8417116",
+      "run": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e8417116",
+      "exit": 0,
+      "seconds": 39.274430875,
+      "useful_red_sample": false,
+      "source_changed": [],
+      "runner_status": "PASS",
+      "strict_gate": {
+        "status": "PASS",
+        "checks": {
+          "cli_exit_zero": true,
+          "answer_tool_task_and_follow_up": true,
+          "five_incremental_public_responses": true,
+          "independent_receives_and_exact_accounting": true,
+          "two_correlated_tool_results": true,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": []
+      },
+      "installs_unchanged": true,
+      "pids": [
+        5733,
+        5773
+      ],
+      "process_exits": [
+        0,
+        0
+      ],
+      "turn_outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "driver_error": null,
+      "native_alive_at_closeout": {
+        "5733": false,
+        "5773": false
+      },
+      "identity": {
+        "source_head": "28bf95619293b6ab693678ec353714272a93bf70",
+        "runner_sha256": "95c795265712f1b2dcd8ef28c7c2c398d5082e151d5622af6eb425d9d7e40f47",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "versions": {
+        "codex": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "codex-native": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "pi-shell": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "pi-declared-bin": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "node": {
+          "exit": 0,
+          "stdout": "v26.8.2"
+        }
+      },
+      "frozen_source_count": 679,
+      "installed_count": 12564,
+      "matches_prior_install": true,
+      "timing": [
+        {
+          "pid": 5733,
+          "eof_seconds": 1.88286,
+          "method": "thread/start",
+          "rpc_seconds": 7.650691458,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        },
+        {
+          "pid": 5773,
+          "eof_seconds": 3.2550675,
+          "method": "thread/resume",
+          "rpc_seconds": 7.636915041,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        }
+      ],
+      "isolation": {
+        "exit": 0,
+        "allowed_port": 61135,
+        "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e8417116/client-profiles/codex-standard.sb",
+        "profile_sha256": "6bfa5307d051286e2f878272f78b662e662d221cf1e817655bb6e38e69244a1e",
+        "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 61136, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "accounting": {
+        "attempts": 5,
+        "client_requests": 5,
+        "cost": "UNKNOWN",
+        "finished": 5,
+        "ledger": 5,
+        "outcome": "Succeeded",
+        "requests_including_negative_probe": 5,
+        "usage": 5
+      },
+      "tool_loop": {
+        "pass": true,
+        "disk_resume": true,
+        "hosted_search_execution": "NOT_CALLED",
+        "namespaced_child_execution": "NOT_CALLED"
+      },
+      "native_samples": 0,
+      "capture_status": "INVALID_CROSS_PROCESS_CLOCK_NO_SAMPLE",
+      "plan_sha256": "b1ce06afc8d22efd8302197c4a381b1e87592cbed499f8114126ed56c5ad532b",
+      "archive_manifest_sha256": "280617587b79df4c28b847038477a766617d3c2c03135361d92cb83f5dd9a1be",
+      "private_original": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/eof-pending-e8417116"
+    },
+    {
+      "name": "eof-pending-e892217f",
+      "run": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e892217f",
+      "exit": 0,
+      "seconds": 18.2338475,
+      "useful_red_sample": false,
+      "source_changed": [],
+      "runner_status": "PASS",
+      "strict_gate": {
+        "status": "PASS",
+        "checks": {
+          "cli_exit_zero": true,
+          "answer_tool_task_and_follow_up": true,
+          "five_incremental_public_responses": true,
+          "independent_receives_and_exact_accounting": true,
+          "two_correlated_tool_results": true,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": []
+      },
+      "installs_unchanged": true,
+      "pids": [
+        5840,
+        5870
+      ],
+      "process_exits": [
+        0,
+        0
+      ],
+      "turn_outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "driver_error": null,
+      "native_alive_at_closeout": {
+        "5840": false,
+        "5870": false
+      },
+      "identity": {
+        "source_head": "28bf95619293b6ab693678ec353714272a93bf70",
+        "runner_sha256": "95c795265712f1b2dcd8ef28c7c2c398d5082e151d5622af6eb425d9d7e40f47",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "versions": {
+        "codex": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "codex-native": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "pi-shell": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "pi-declared-bin": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "node": {
+          "exit": 0,
+          "stdout": "v26.8.2"
+        }
+      },
+      "frozen_source_count": 679,
+      "installed_count": 12564,
+      "matches_prior_install": true,
+      "timing": [
+        {
+          "pid": 5840,
+          "eof_seconds": 0.864523208,
+          "method": "thread/start",
+          "rpc_seconds": 3.007374958,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        },
+        {
+          "pid": 5870,
+          "eof_seconds": 0.713197208,
+          "method": "thread/resume",
+          "rpc_seconds": 1.883584083,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        }
+      ],
+      "isolation": {
+        "exit": 0,
+        "allowed_port": 61179,
+        "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e892217f/client-profiles/codex-standard.sb",
+        "profile_sha256": "57fb175ef3af3e783a91d4e77ed3ba83a001a16db97bdd8764848c63d2875ee0",
+        "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 61180, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "accounting": {
+        "attempts": 5,
+        "client_requests": 5,
+        "cost": "UNKNOWN",
+        "finished": 5,
+        "ledger": 5,
+        "outcome": "Succeeded",
+        "requests_including_negative_probe": 5,
+        "usage": 5
+      },
+      "tool_loop": {
+        "pass": true,
+        "disk_resume": true,
+        "hosted_search_execution": "NOT_CALLED",
+        "namespaced_child_execution": "NOT_CALLED"
+      },
+      "native_samples": 0,
+      "capture_status": "INVALID_CROSS_PROCESS_CLOCK_NO_SAMPLE",
+      "plan_sha256": "3346a44a3733f9d5c31ab0328b7fdaab396e872c44d78ede4f896b923fcd94c8",
+      "archive_manifest_sha256": "7717d8ee1787c118457d51dc401aeb0e3e6ea452521c237ba8a17aae91ebdae6",
+      "private_original": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/eof-pending-e892217f"
+    },
+    {
+      "name": "eof-pending-e2a494ec",
+      "run": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e2a494ec",
+      "exit": 0,
+      "seconds": 16.502763083,
+      "useful_red_sample": false,
+      "source_changed": [],
+      "runner_status": "PASS",
+      "strict_gate": {
+        "status": "PASS",
+        "checks": {
+          "cli_exit_zero": true,
+          "answer_tool_task_and_follow_up": true,
+          "five_incremental_public_responses": true,
+          "independent_receives_and_exact_accounting": true,
+          "two_correlated_tool_results": true,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": []
+      },
+      "installs_unchanged": true,
+      "pids": [
+        5942,
+        5970
+      ],
+      "process_exits": [
+        0,
+        0
+      ],
+      "turn_outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "driver_error": null,
+      "native_alive_at_closeout": {
+        "5942": false,
+        "5970": false
+      },
+      "identity": {
+        "source_head": "28bf95619293b6ab693678ec353714272a93bf70",
+        "runner_sha256": "95c795265712f1b2dcd8ef28c7c2c398d5082e151d5622af6eb425d9d7e40f47",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "versions": {
+        "codex": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "codex-native": {
+          "exit": 0,
+          "stdout": "codex-cli 0.161.0"
+        },
+        "pi-shell": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "pi-declared-bin": {
+          "exit": 0,
+          "stdout": "0.84.3"
+        },
+        "node": {
+          "exit": 0,
+          "stdout": "v26.8.2"
+        }
+      },
+      "frozen_source_count": 679,
+      "installed_count": 12564,
+      "matches_prior_install": true,
+      "timing": [
+        {
+          "pid": 5942,
+          "eof_seconds": 1.551067,
+          "method": "thread/start",
+          "rpc_seconds": 1.404338333,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        },
+        {
+          "pid": 5970,
+          "eof_seconds": 0.232521542,
+          "method": "thread/resume",
+          "rpc_seconds": 1.610310459,
+          "clock_scope": "same worker process differences only",
+          "deadline_delta_ns": 5000000000,
+          "natural_exit": 0,
+          "cleanup_signals": []
+        }
+      ],
+      "isolation": {
+        "exit": 0,
+        "allowed_port": 61205,
+        "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/eof-pending-e2a494ec/client-profiles/codex-standard.sb",
+        "profile_sha256": "552ca2ef2843eefd4f6136ebb12748121f2aafd11477614440839fadbe10a749",
+        "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 61206, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "accounting": {
+        "attempts": 5,
+        "client_requests": 5,
+        "cost": "UNKNOWN",
+        "finished": 5,
+        "ledger": 5,
+        "outcome": "Succeeded",
+        "requests_including_negative_probe": 5,
+        "usage": 5
+      },
+      "tool_loop": {
+        "pass": true,
+        "disk_resume": true,
+        "hosted_search_execution": "NOT_CALLED",
+        "namespaced_child_execution": "NOT_CALLED"
+      },
+      "native_samples": 0,
+      "capture_status": "INVALID_CROSS_PROCESS_CLOCK_NO_SAMPLE",
+      "plan_sha256": "eeed4707eeff8e95a829d5865acd3679adbce5ecc049707374150136206f26fc",
+      "archive_manifest_sha256": "0915e1d28435821614903c0e907668b84a877e10a9808589620078bbadd4aa3e",
+      "private_original": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/eof-pending-e2a494ec"
+    }
+  ],
+  "clock_red": {
+    "before_parent_ns": 263064250,
+    "child_ns": 14126375,
+    "after_parent_ns": 316710000,
+    "child_within_parent_bracket": false,
+    "result": "RED",
+    "clock": "namespace(implementation='mach_absolute_time()', monotonic=True, adjustable=False, resolution=4.166666666666667e-08)"
+  },
+  "observer_verification": [
+    {
+      "mode": "real_sample",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/observer-real_sample-d4ad1434",
+      "clock": "clock_gettime_ns(CLOCK_MONOTONIC)",
+      "pid": 6277,
+      "invoke_mono_ns": 3779777894671000,
+      "return_mono_ns": 3779779700721000,
+      "observer_exit": 0,
+      "worker_exit": 0,
+      "cleanup_seconds": 5.000716,
+      "observer_alive_at_worker_exit": false,
+      "deadline_mono_ns": 3779781893117000,
+      "first_cleanup_mono_ns": 3779781893833000,
+      "window_confirmed": true,
+      "target_reaped": true,
+      "status": "PASS",
+      "archive": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/observer-real_sample-d4ad1434",
+      "archive_manifest_sha256": "0d1b628f89c8b7edb585f6239e9380e2946a86464fb732b22ef950ab66ad1147"
+    },
+    {
+      "mode": "blocked_observer",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/observer-blocked_observer-631c05ee",
+      "clock": "clock_gettime_ns(CLOCK_MONOTONIC)",
+      "pid": 6282,
+      "invoke_mono_ns": 3779783013278000,
+      "worker_exit": 0,
+      "cleanup_seconds": 5.007763,
+      "observer_alive_at_worker_exit": true,
+      "deadline_mono_ns": 3779787008027000,
+      "first_cleanup_mono_ns": 3779787015790000,
+      "target_reaped": true,
+      "status": "PASS",
+      "archive": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/observer-blocked_observer-631c05ee",
+      "archive_manifest_sha256": "f50276858ad3553c367e0b607f72f56f1220133ac9a5e2f9f314072eb4fc4a91"
+    }
+  ],
+  "final_driver_sha256": "2c633194130b4dfcee2f887b9caf8c390db245d77da3ca798aabbda301e98059",
+  "final_tests_sha256": "c1fa27d80a210ada203e038adec86d35df9e63297347a82edd4528cb7a2de46c",
+  "final_driver_native_cli_validation": "NOT_RUN_AFTER_CLOCK_FIX",
+  "unit_test_count": 17,
+  "unit_log_sha256": "d6e801c886bcf2936344f689d25fe3cd082c3e70bd4ee565da9ebff1ddf98801",
+  "private_scripts": {
+    "capture-v1-process-clock.py": "5f56b8f4624fbe8b45bf8b4df1fc04f8db24e939b77fa0bd85d47debf38eb9ec",
+    "capture.py": "13a5fe9d6faa3b901f795225d26b22428154ff3c44533040379d2e83dfd8ae44",
+    "verify-observer.py": "17d525fe37c87f763dbad8ce991403ffff067317aba3703843f177304db1f60e",
+    "verify-observer-closeout.py": "9e65fd03080c8bd36982a6e11a5390b871b3c48fb80bd452db3fb1032e88d779"
+  },
+  "unchanged_boundaries": {
+    "RPC_seconds": 20,
+    "EOF_seconds": 5,
+    "exec_seconds": 65,
+    "harness_seconds": 160,
+    "build_seconds": 300,
+    "native_fence": "owned loopback port only",
+    "full_seven_cases": "NOT_RUN_THIS_BATCH",
+    "real_provider": "NOT_REQUESTED",
+    "github_changes": false,
+    "push": false,
+    "issue62": "OPEN_PARTIAL_BLOCKED_BY_61"
+  },
+  "review": {
+    "standards": {
+      "findings": 2,
+      "items": [
+        {
+          "issue": "expired diagnostic budget could accept wait(0) success",
+          "severity": "P2",
+          "red": "review-red-tests.log",
+          "fix": "raise TimeoutExpired before wait when remaining <= 0",
+          "status": "CLOSED_BY_ROOT_REGRESSION"
+        },
+        {
+          "issue": "cleanup log outside SystemExit protection could skip reaping",
+          "severity": "P2",
+          "red": "review-red-tests.log",
+          "fix": "move cleanup event inside existing try",
+          "status": "CLOSED_BY_ROOT_REGRESSION"
+        }
+      ]
+    },
+    "spec": {
+      "findings": 0,
+      "status": "COMPLETE_WITH_DECLARED_PARTIAL"
+    },
+    "independent_review_after_two_boundary_fixes": false,
+    "root_final_verification": "17 tests plus same-PID harmless sample and blocked observer"
+  },
+  "clock_fix_driver_sha256": "4461d064514c225193adba5382d9a6a3528a41aa0616ae0c06f0af77d7c5dc22",
+  "clock_fix_unit_count": 15,
+  "clock_fix_unit_log_sha256": "680b4f5b2f8e93e5e48d996b4c38bfd1d5f66780acbf6d35a9c445da7e412e1b",
+  "final_observer_verification": [
+    {
+      "mode": "real_sample",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/observer-real_sample-32603c77",
+      "clock": "clock_gettime_ns(CLOCK_MONOTONIC)",
+      "pid": 22214,
+      "invoke_mono_ns": 3780409238830000,
+      "return_mono_ns": 3780411219450000,
+      "observer_exit": 0,
+      "worker_exit": 0,
+      "cleanup_seconds": 5.001866,
+      "observer_alive_at_worker_exit": false,
+      "deadline_mono_ns": 3780413232616000,
+      "first_cleanup_mono_ns": 3780413234482000,
+      "window_confirmed": true,
+      "target_reaped": true,
+      "status": "PASS",
+      "archive": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/observer-real_sample-32603c77",
+      "archive_manifest_sha256": "a9543fa040cdb7c558e576f2672e5fd2da892021e054651e3337091251b5b970"
+    },
+    {
+      "mode": "blocked_observer",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/observer-blocked_observer-68fabbba",
+      "clock": "clock_gettime_ns(CLOCK_MONOTONIC)",
+      "pid": 22221,
+      "invoke_mono_ns": 3780414422544000,
+      "worker_exit": 0,
+      "cleanup_seconds": 5.002655,
+      "observer_alive_at_worker_exit": true,
+      "deadline_mono_ns": 3780418417301000,
+      "first_cleanup_mono_ns": 3780418419956000,
+      "target_reaped": true,
+      "status": "PASS",
+      "archive": "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028/output/client-recheck/diagnostics/eof-pending-20261029/observer-blocked_observer-68fabbba",
+      "archive_manifest_sha256": "4dbffc040ac2565c8cbe095613cc59934029a8d6b404a7a33606edbaec87eb5b"
+    }
+  ],
+  "review_red": {
+    "log_sha256": "2c6ed1976444c53e2efbac17cb6ff27f2582425384c9994eb2e0f737dae67364",
+    "driver_sha256": "4461d064514c225193adba5382d9a6a3528a41aa0616ae0c06f0af77d7c5dc22",
+    "tests_sha256": "c1fa27d80a210ada203e038adec86d35df9e63297347a82edd4528cb7a2de46c",
+    "result": "17 tests; 2 expected failures"
+  },
+  "checks": {
+    "driver_tests": {
+      "count": 17,
+      "status": "PASS"
+    },
+    "docs": {
+      "command": "scripts/check.sh docs",
+      "steps": 7,
+      "status": "PASS",
+      "log_sha256": "62607862667312f84d52f4970b70c65b553ef9e15e76f122e1a2f429ea6983d5"
+    },
+    "staged_whitespace": "PASS",
+    "metadata": "PASS",
+    "product_full": "NOT_RUN_NO_PRODUCT_RUNTIME_CHANGE"
+  }
+}

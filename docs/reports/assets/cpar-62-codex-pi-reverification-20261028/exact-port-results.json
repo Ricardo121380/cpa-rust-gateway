@@ -1,0 +1,1900 @@
+{
+  "status": "PARTIAL_CURRENT_CANDIDATE_FAIL",
+  "historical_fsevents_and_thread_start": "NOT_FIXED / original pending stack UNKNOWN",
+  "source": {
+    "head_before_changes": "87df5775a2d4eb18656f2c2a048348ba3eb414b1",
+    "frozen_input_count": 677,
+    "prior_input_count": 679,
+    "additional_inputs_checked_unchanged_at_close": {
+      ".cargo/config.toml": {
+        "sha256": "5a9705c62232bc1693b244807434f01e59a16c46a1832bc73baaa6e5db3e4f64",
+        "mode": "0o644"
+      },
+      "tools/quality-tool-versions.env": {
+        "sha256": "de4d3be54ea921f0d78e0882c293d58ef276897726922d5211bf968ea74be6e5",
+        "mode": "0o644"
+      }
+    },
+    "changes_since_prior_source": [
+      {
+        "path": "scripts/acceptance/cpar62-cli.py",
+        "before": {
+          "sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5",
+          "mode": "0o644"
+        },
+        "after": {
+          "sha256": "bc35870119bb182fcc2dd2e707cd6f756b92bb5cc87deb8629848f5eaaf9af3d",
+          "mode": 420
+        }
+      },
+      {
+        "path": "scripts/acceptance/test_cpar62_cli.py",
+        "before": {
+          "sha256": "97c21162b447091f6df544985d1564b53e2243fb065000700706797c7072ffd7",
+          "mode": "0o644"
+        },
+        "after": {
+          "sha256": "a2a966f0b167bc5c34d8147a0036b6273d941334a1f0a7916b75d64a6398a0da",
+          "mode": 420
+        }
+      }
+    ],
+    "plan_sha256": "26bf09a47491e20ce60cb4978f81f7f694e899c9db51ca3aac69b4d945a31c93"
+  },
+  "runs": [
+    {
+      "name": "exact-port-recheck-cd7b31ea",
+      "runner": {
+        "exit": 101,
+        "runner_status": "FAIL",
+        "selected_case": null,
+        "require_codex_success": true,
+        "codex_success_gate": {
+          "status": "FAIL",
+          "checks": {
+            "cli_exit_zero": false,
+            "answer_tool_task_and_follow_up": false,
+            "five_incremental_public_responses": false,
+            "independent_receives_and_exact_accounting": false,
+            "two_correlated_tool_results": false,
+            "actual_tool_file_result": false
+          },
+          "missing_receipts": [
+            "client.json",
+            "observations.json",
+            "ingress.json",
+            "upstream.json"
+          ]
+        },
+        "installs_unchanged": true,
+        "cancellations": {
+          "pi": {
+            "abort_to_release_upper_bound_ms": 12,
+            "alive_after_observation": {
+              "observed_at_ms": 1793178098783,
+              "pid": 36239,
+              "rpc_alive": true
+            },
+            "cli_alive_at_abort": true,
+            "cli_kept_alive": true,
+            "cli_pid": 36239,
+            "eventually_released_before_server_stop": true,
+            "lease_before_abort": {
+              "lease": 1,
+              "observed_at_ms": 1793178098763
+            },
+            "leases_after_first_second": 0,
+            "leases_at_observation_end": 0,
+            "observation_end_at_ms": 1793178098775,
+            "peer_close_at_observation_end": 1,
+            "release_observed_at_ms": 1793178098775,
+            "released_within_first_second": true,
+            "rpc_timeline": {
+              "abort_sent_at_ms": 1793178098763,
+              "delta_at_ms": 1793178098752,
+              "pid": 36239,
+              "rpc_aborted_at_ms": 1793178098770,
+              "rpc_alive": true
+            },
+            "total_observation_ms": 0
+          },
+          "codex": null
+        }
+      },
+      "identity": {
+        "versions": {
+          "codex": {
+            "command": [
+              "/opt/homebrew/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/identity-home\"))\n"
+          },
+          "codex-native": {
+            "command": [
+              "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/identity-home\"))\n"
+          },
+          "pi-shell": {
+            "command": [
+              "/opt/homebrew/bin/pi",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "pi-declared-bin": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "node": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "v26.8.2\n",
+            "stderr": ""
+          }
+        },
+        "node": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "codex_actual_native": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "pi_actual_entry": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "pi_declared_bin": {
+          "pi": "dist/bundle/cli.js"
+        },
+        "source_head": "87df5775a2d4eb18656f2c2a048348ba3eb414b1",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "runner_sha256": "5be4dbb3199cf455755d6aedb5717c7ae29efe92d8f5b9eea8559baff0dd5b5e",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "install_entries": 12564,
+      "loaded_pi_dependencies": {
+        "pi-cancel": {
+          "urls": 867,
+          "unresolved_or_drifted": [
+            "/opt/homebrew/lib/node_mo"
+          ]
+        },
+        "pi-failure": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        },
+        "pi-standard": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        }
+      },
+      "cases": {
+        "codex-unqualified": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": null,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": null,
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52103,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/client-profiles/codex-unqualified.sb",
+            "profile_sha256": "3f8fc285aa0d9894846bd999ae5e196aba6cf555cf12bb97843ca5fe24d3275c",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52104, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": null,
+            "requests_including_negative_probe": null,
+            "attempts": null,
+            "usage": null,
+            "ledger": null,
+            "outcome": null,
+            "cost": null
+          },
+          "ingress": [],
+          "receiver_count": 0
+        },
+        "pi-cancel": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "aborted"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52095,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/client-profiles/pi-cancel.sb",
+            "profile_sha256": "ff3787d852f3fc6f2a2736ceea7277e1d6a2155c28c732bd88cb9985a85e44f3",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52096, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Cancelled",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 5
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-failure": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "error"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52089,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/client-profiles/pi-failure.sb",
+            "profile_sha256": "61925ab9f58a57ca2d3cfd944df3e5e21cfd4384930884be8c5abc6574e38c05",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52090, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 1,
+            "ledger": 1,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 6
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-standard": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "stop",
+              "stop",
+              "stop"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52076,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-recheck-cd7b31ea/client-profiles/pi-standard.sb",
+            "profile_sha256": "b5c18acd2ba7aca29069fc46507b8badc9b032dc424dac220626298d031aa9e1",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52077, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 5,
+            "requests_including_negative_probe": 6,
+            "attempts": 5,
+            "usage": 5,
+            "ledger": 5,
+            "outcome": "Succeeded",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 24
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 20
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 39
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            },
+            {
+              "status": 400,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 5
+        }
+      }
+    },
+    {
+      "name": "exact-port-direct-recheck-ce5e81a9",
+      "runner": {
+        "exit": 0,
+        "runner_status": "PASS",
+        "selected_case": null,
+        "require_codex_success": true,
+        "codex_success_gate": {
+          "status": "PASS",
+          "checks": {
+            "cli_exit_zero": true,
+            "answer_tool_task_and_follow_up": true,
+            "five_incremental_public_responses": true,
+            "independent_receives_and_exact_accounting": true,
+            "two_correlated_tool_results": true,
+            "actual_tool_file_result": true
+          },
+          "missing_receipts": []
+        },
+        "installs_unchanged": true,
+        "cancellations": {
+          "pi": {
+            "abort_to_release_upper_bound_ms": 15,
+            "alive_after_observation": {
+              "observed_at_ms": 1793178691006,
+              "pid": 37229,
+              "rpc_alive": true
+            },
+            "cli_alive_at_abort": true,
+            "cli_kept_alive": true,
+            "cli_pid": 37229,
+            "eventually_released_before_server_stop": true,
+            "lease_before_abort": {
+              "lease": 1,
+              "observed_at_ms": 1793178690979
+            },
+            "leases_after_first_second": 0,
+            "leases_at_observation_end": 0,
+            "observation_end_at_ms": 1793178691003,
+            "peer_close_at_observation_end": 1,
+            "release_observed_at_ms": 1793178691003,
+            "released_within_first_second": true,
+            "rpc_timeline": {
+              "abort_sent_at_ms": 1793178690988,
+              "delta_at_ms": 1793178690973,
+              "pid": 37229,
+              "rpc_aborted_at_ms": 1793178690991,
+              "rpc_alive": true
+            },
+            "total_observation_ms": 0
+          },
+          "codex": {
+            "abort_to_release_upper_bound_ms": 12,
+            "alive_after_observation": {
+              "observed_at_ms": 1793178719988,
+              "pid": 37369,
+              "rpc_alive": true
+            },
+            "cli_alive_at_abort": true,
+            "cli_kept_alive": true,
+            "cli_pid": 37369,
+            "eventually_released_before_server_stop": true,
+            "lease_before_abort": {
+              "lease": 1,
+              "observed_at_ms": 1793178719957
+            },
+            "leases_after_first_second": 0,
+            "leases_at_observation_end": 0,
+            "observation_end_at_ms": 1793178719983,
+            "peer_close_at_observation_end": 1,
+            "release_observed_at_ms": 1793178719983,
+            "released_within_first_second": true,
+            "rpc_timeline": {
+              "abort_sent_at_ms": 1793178719971,
+              "delta_at_ms": 1793178719956,
+              "pid": 37369,
+              "rpc_aborted_at_ms": 1793178719975,
+              "rpc_alive": true
+            },
+            "total_observation_ms": 0
+          }
+        }
+      },
+      "identity": {
+        "versions": {
+          "codex": {
+            "command": [
+              "/opt/homebrew/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/identity-home\"))\n"
+          },
+          "codex-native": {
+            "command": [
+              "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/identity-home\"))\n"
+          },
+          "pi-shell": {
+            "command": [
+              "/opt/homebrew/bin/pi",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "pi-declared-bin": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "node": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "v26.8.2\n",
+            "stderr": ""
+          }
+        },
+        "node": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "codex_actual_native": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "pi_actual_entry": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "pi_declared_bin": {
+          "pi": "dist/bundle/cli.js"
+        },
+        "source_head": "87df5775a2d4eb18656f2c2a048348ba3eb414b1",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "runner_sha256": "6e008ef677e74a0f57a0ae199833b2f86827d84ead2060a7b06de25abade840c",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "install_entries": 12564,
+      "loaded_pi_dependencies": {
+        "pi-cancel": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        },
+        "pi-failure": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        },
+        "pi-standard": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        }
+      },
+      "cases": {
+        "codex-cancel": {
+          "client": {
+            "exit": 0,
+            "shutdown_exit": null,
+            "pids": [
+              37369
+            ],
+            "process_exits": [
+              0
+            ],
+            "turn_outcomes": [
+              "interrupted"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52652,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/codex-cancel.sb",
+            "profile_sha256": "9de9c4a1d5e2b711ca31248fa39cc4b9c2974728cc8f2ed245271f89af305159",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52653, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Cancelled",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 5
+            }
+          ],
+          "receiver_count": 1
+        },
+        "codex-failure": {
+          "client": {
+            "exit": 0,
+            "shutdown_exit": null,
+            "pids": [
+              37324
+            ],
+            "process_exits": [
+              0
+            ],
+            "turn_outcomes": [
+              "failed"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52641,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/codex-failure.sb",
+            "profile_sha256": "e238695e37e8a7ce19c58b14fde90f93961c627f3c4b7e1cd3b4b477061d76c6",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52642, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 1,
+            "ledger": 1,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 6
+            }
+          ],
+          "receiver_count": 1
+        },
+        "codex-standard": {
+          "client": {
+            "exit": 0,
+            "shutdown_exit": null,
+            "pids": [
+              37264,
+              37297
+            ],
+            "process_exits": [
+              0,
+              0
+            ],
+            "turn_outcomes": [
+              "completed",
+              "completed",
+              "completed"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52619,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/codex-standard.sb",
+            "profile_sha256": "8074c222e3cb6a82efd00579a1507e48f66df5cd3ac37d07f95358ee88227900",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52621, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 5,
+            "requests_including_negative_probe": 5,
+            "attempts": 5,
+            "usage": 5,
+            "ledger": 5,
+            "outcome": "Succeeded",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 81
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 40
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 5,
+          "resume": [
+            {
+              "pid": 37297,
+              "message": {
+                "method": "thread/resume",
+                "params": {
+                  "threadId": "01a181c7-7a3e-7151-a141-f0b4424642c9"
+                },
+                "id": 2
+              }
+            }
+          ],
+          "result_txt": "42\n"
+        },
+        "codex-unqualified": {
+          "client": {
+            "exit": 1,
+            "shutdown_exit": null,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": null,
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52613,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/codex-unqualified.sb",
+            "profile_sha256": "17aa2986f8879b250f9c78c6a00d33beab8206a10aee2aae78eaac41873fd1ee",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52615, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 0,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 400,
+              "probe": false,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 0
+        },
+        "pi-cancel": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "aborted"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52605,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/pi-cancel.sb",
+            "profile_sha256": "a0298b345f67c949cd0c51864fadba68902636611429564718ab9e6f245cefe0",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52606, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Cancelled",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 5
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-failure": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "error"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52599,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/pi-failure.sb",
+            "profile_sha256": "fc35a24ba4d9d6b93d4b89992da7dff1dd8f0bc289f5578ca38cd4308f42d3af",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52600, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 1,
+            "ledger": 1,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 6
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-standard": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "stop",
+              "stop",
+              "stop"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 52586,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-direct-recheck-ce5e81a9/client-profiles/pi-standard.sb",
+            "profile_sha256": "2af69d1173568e5ebbfdf2ac14bca7009b5785f471f4a633625765b1ab60b493",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 52587, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 5,
+            "requests_including_negative_probe": 6,
+            "attempts": 5,
+            "usage": 5,
+            "ledger": 5,
+            "outcome": "Succeeded",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 24
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 20
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 39
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            },
+            {
+              "status": 400,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 5
+        }
+      }
+    },
+    {
+      "name": "exact-port-final-1af861bf",
+      "runner": {
+        "exit": 101,
+        "runner_status": "FAIL",
+        "selected_case": null,
+        "require_codex_success": true,
+        "codex_success_gate": {
+          "status": "FAIL",
+          "checks": {
+            "cli_exit_zero": false,
+            "answer_tool_task_and_follow_up": false,
+            "five_incremental_public_responses": false,
+            "independent_receives_and_exact_accounting": false,
+            "two_correlated_tool_results": false,
+            "actual_tool_file_result": true
+          },
+          "missing_receipts": [
+            "observations.json"
+          ]
+        },
+        "installs_unchanged": true,
+        "cancellations": {
+          "pi": {
+            "abort_to_release_upper_bound_ms": 10,
+            "alive_after_observation": {
+              "observed_at_ms": 1793179122036,
+              "pid": 38495,
+              "rpc_alive": true
+            },
+            "cli_alive_at_abort": true,
+            "cli_kept_alive": true,
+            "cli_pid": 38495,
+            "eventually_released_before_server_stop": true,
+            "lease_before_abort": {
+              "lease": 1,
+              "observed_at_ms": 1793179122003
+            },
+            "leases_after_first_second": 0,
+            "leases_at_observation_end": 0,
+            "observation_end_at_ms": 1793179122028,
+            "peer_close_at_observation_end": 1,
+            "release_observed_at_ms": 1793179122028,
+            "released_within_first_second": true,
+            "rpc_timeline": {
+              "abort_sent_at_ms": 1793179122018,
+              "delta_at_ms": 1793179121991,
+              "pid": 38495,
+              "rpc_aborted_at_ms": 1793179122021,
+              "rpc_alive": true
+            },
+            "total_observation_ms": 0
+          },
+          "codex": null
+        }
+      },
+      "identity": {
+        "versions": {
+          "codex": {
+            "command": [
+              "/opt/homebrew/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/identity-home\"))\n"
+          },
+          "codex-native": {
+            "command": [
+              "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/identity-home\"))\n"
+          },
+          "pi-shell": {
+            "command": [
+              "/opt/homebrew/bin/pi",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "pi-declared-bin": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "node": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "v26.8.2\n",
+            "stderr": ""
+          }
+        },
+        "node": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "codex_actual_native": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "pi_actual_entry": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "pi_declared_bin": {
+          "pi": "dist/bundle/cli.js"
+        },
+        "source_head": "87df5775a2d4eb18656f2c2a048348ba3eb414b1",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "runner_sha256": "9e0f20a87bd3a479f0de22a938b23f1f6188b97608ba196166d863cf2685ab8d",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "install_entries": 12564,
+      "loaded_pi_dependencies": {
+        "pi-cancel": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        },
+        "pi-failure": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        },
+        "pi-standard": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        }
+      },
+      "cases": {
+        "codex-standard": {
+          "client": {
+            "exit": 1,
+            "shutdown_exit": null,
+            "pids": [
+              38534
+            ],
+            "process_exits": [],
+            "turn_outcomes": [
+              "completed",
+              "completed"
+            ],
+            "driver_error": "TimeoutExpired: Command '['/usr/bin/sandbox-exec', '-f', '/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/codex-standard.sb', '/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex', 'app-server', '--listen', 'stdio://']' timed out after 5 seconds"
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 53330,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/codex-standard.sb",
+            "profile_sha256": "0a8bec4d0393de410244d7015f92d5e9f25fd2449911fefe794b6a3e3547eb22",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 53331, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": null,
+            "requests_including_negative_probe": null,
+            "attempts": null,
+            "usage": null,
+            "ledger": null,
+            "outcome": null,
+            "cost": null
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 81
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 40
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 4,
+          "resume": [],
+          "result_txt": "42\n"
+        },
+        "codex-unqualified": {
+          "client": {
+            "exit": 1,
+            "shutdown_exit": null,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": null,
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 53317,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/codex-unqualified.sb",
+            "profile_sha256": "1972d3f4911844711c2df8f1459e4f42fc42e8675c364a449a754e18ba5e7c54",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 53318, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 0,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 400,
+              "probe": false,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 0
+        },
+        "pi-cancel": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "aborted"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 53309,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/pi-cancel.sb",
+            "profile_sha256": "99befb0613e9a630ebf184e540b6b4eabf4044a368f5c0a9e444a9a67c73bd50",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 53310, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Cancelled",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 5
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-failure": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "error"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 53302,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/pi-failure.sb",
+            "profile_sha256": "bb0392e8579b375267eb6714d1dfb547f6a8e969110c4f625b04a466ca1edb00",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 53303, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 1,
+            "ledger": 1,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 6
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-standard": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "stop",
+              "stop",
+              "stop"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 53290,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-final-1af861bf/client-profiles/pi-standard.sb",
+            "profile_sha256": "8c0e6c40e32a2dcd080d3347b2b3742e45b8753468174672b4bee00fba1931f9",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 53291, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 5,
+            "requests_including_negative_probe": 6,
+            "attempts": 5,
+            "usage": 5,
+            "ledger": 5,
+            "outcome": "Succeeded",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 24
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 20
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 39
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            },
+            {
+              "status": 400,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 5
+        }
+      }
+    },
+    {
+      "name": "exact-port-closeout-19feac45",
+      "runner": {
+        "exit": 101,
+        "runner_status": "FAIL",
+        "selected_case": null,
+        "require_codex_success": true,
+        "codex_success_gate": {
+          "status": "FAIL",
+          "checks": {
+            "cli_exit_zero": false,
+            "answer_tool_task_and_follow_up": false,
+            "five_incremental_public_responses": false,
+            "independent_receives_and_exact_accounting": false,
+            "two_correlated_tool_results": false,
+            "actual_tool_file_result": true
+          },
+          "missing_receipts": [
+            "observations.json"
+          ]
+        },
+        "installs_unchanged": true,
+        "cancellations": {
+          "pi": {
+            "abort_to_release_upper_bound_ms": 19,
+            "alive_after_observation": {
+              "observed_at_ms": 1793179775852,
+              "pid": 54881,
+              "rpc_alive": true
+            },
+            "cli_alive_at_abort": true,
+            "cli_kept_alive": true,
+            "cli_pid": 54881,
+            "eventually_released_before_server_stop": true,
+            "lease_before_abort": {
+              "lease": 1,
+              "observed_at_ms": 1793179775829
+            },
+            "leases_after_first_second": 0,
+            "leases_at_observation_end": 0,
+            "observation_end_at_ms": 1793179775852,
+            "peer_close_at_observation_end": 1,
+            "release_observed_at_ms": 1793179775852,
+            "released_within_first_second": true,
+            "rpc_timeline": {
+              "abort_sent_at_ms": 1793179775833,
+              "delta_at_ms": 1793179775821,
+              "pid": 54881,
+              "rpc_aborted_at_ms": 1793179775841,
+              "rpc_alive": true
+            },
+            "total_observation_ms": 0
+          },
+          "codex": null
+        }
+      },
+      "identity": {
+        "versions": {
+          "codex": {
+            "command": [
+              "/opt/homebrew/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/identity-home\"))\n"
+          },
+          "codex-native": {
+            "command": [
+              "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "codex-cli 0.161.0\n",
+            "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp\" (codex_home: AbsolutePathBuf(\"/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/identity-home\"))\n"
+          },
+          "pi-shell": {
+            "command": [
+              "/opt/homebrew/bin/pi",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "pi-declared-bin": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "0.84.3\n",
+            "stderr": ""
+          },
+          "node": {
+            "command": [
+              "/opt/homebrew/bin/node",
+              "--version"
+            ],
+            "exit": 0,
+            "stdout": "v26.8.2\n",
+            "stderr": ""
+          }
+        },
+        "node": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "codex_actual_native": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+        "codex_actual_native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+        "pi_actual_entry": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "pi_declared_bin": {
+          "pi": "dist/bundle/cli.js"
+        },
+        "source_head": "87df5775a2d4eb18656f2c2a048348ba3eb414b1",
+        "test_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+        "runner_sha256": "bc35870119bb182fcc2dd2e707cd6f756b92bb5cc87deb8629848f5eaaf9af3d",
+        "manifests": {
+          "Cargo.toml": "98a1f5ecee49c63cc166bb4180e98439b022de74c58f7b242e7fe8c352512b28",
+          "Cargo.lock": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+          "apps/gateway/Cargo.toml": "b104116ea05e79dd03639dc311060eba1f3a1c601707586872823b35fdc41b05",
+          "rust-toolchain.toml": "8e390d6a0838315f972690f46ef8bae8b7ecc9ee6c1ed70140ef852869c2482e"
+        }
+      },
+      "install_entries": 12564,
+      "loaded_pi_dependencies": {
+        "pi-cancel": {
+          "urls": 1177,
+          "unresolved_or_drifted": [
+            "/opt/homebrew/lib/node"
+          ]
+        },
+        "pi-failure": {
+          "urls": 1177,
+          "unresolved_or_drifted": [
+            "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/n"
+          ]
+        },
+        "pi-standard": {
+          "urls": 1336,
+          "unresolved_or_drifted": []
+        }
+      },
+      "cases": {
+        "codex-standard": {
+          "client": {
+            "exit": 1,
+            "shutdown_exit": null,
+            "pids": [
+              54925
+            ],
+            "process_exits": [],
+            "turn_outcomes": [
+              "completed",
+              "completed"
+            ],
+            "driver_error": "TimeoutExpired: Command '['/usr/bin/sandbox-exec', '-f', '/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/codex-standard.sb', '/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex', 'app-server', '--listen', 'stdio://']' timed out after 5 seconds"
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 54306,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/codex-standard.sb",
+            "profile_sha256": "a7eb64ac3b2a80188eabfe4922ad8ca0f286682d5d4323af88e6f61d0b8f9594",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 54307, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": null,
+            "requests_including_negative_probe": null,
+            "attempts": null,
+            "usage": null,
+            "ledger": null,
+            "outcome": null,
+            "cost": null
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 81
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 40
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 4,
+          "resume": [],
+          "result_txt": "42\n"
+        },
+        "codex-unqualified": {
+          "client": {
+            "exit": 1,
+            "shutdown_exit": null,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": null,
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 54274,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/codex-unqualified.sb",
+            "profile_sha256": "9858080dc3d895933f4db96b2f8c347ded926b083b31e1c6342b69c578383b95",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 54275, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 0,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 400,
+              "probe": false,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 0
+        },
+        "pi-cancel": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "aborted"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 54267,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/pi-cancel.sb",
+            "profile_sha256": "c20797dd81d369e95957d5f164e0860ce95401fc7d8c7dd96829d399cf334220",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 54268, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 0,
+            "ledger": 0,
+            "outcome": "Cancelled",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 5
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-failure": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "error"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 54255,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/pi-failure.sb",
+            "profile_sha256": "89366dcd1c8cfb9dcaaf5f86082ddfbe61933f2d52b679edb537ac6af07f1f16",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 54256, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 1,
+            "requests_including_negative_probe": 1,
+            "attempts": 1,
+            "usage": 1,
+            "ledger": 1,
+            "outcome": "Failed",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 6
+            }
+          ],
+          "receiver_count": 1
+        },
+        "pi-standard": {
+          "client": {
+            "exit": null,
+            "shutdown_exit": 143,
+            "pids": null,
+            "process_exits": null,
+            "turn_outcomes": [
+              "stop",
+              "stop",
+              "stop"
+            ],
+            "driver_error": null
+          },
+          "isolation": {
+            "exit": 0,
+            "allowed_port": 54236,
+            "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-port-closeout-19feac45/client-profiles/pi-standard.sb",
+            "profile_sha256": "ac45953dd632e95b532a985f396035844aea2a779f7551c14e3090b901d3375b",
+            "stdout": "[{\"host\": \"192.0.2.1\", \"port\": 443, \"errno\": 1}, {\"host\": \"2001:db8::1\", \"port\": 443, \"errno\": 1}, {\"host\": \"127.0.0.1\", \"port\": 54237, \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+            "stderr": ""
+          },
+          "accounting": {
+            "client_requests": 5,
+            "requests_including_negative_probe": 6,
+            "attempts": 5,
+            "usage": 5,
+            "ledger": 5,
+            "outcome": "Succeeded",
+            "cost": "UNKNOWN"
+          },
+          "ingress": [
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 24
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 20
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 39
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 200,
+              "probe": false,
+              "chunks": 21
+            },
+            {
+              "status": 401,
+              "probe": true,
+              "chunks": 1
+            },
+            {
+              "status": 400,
+              "probe": true,
+              "chunks": 1
+            }
+          ],
+          "receiver_count": 5
+        }
+      }
+    }
+  ],
+  "minimal": [
+    {
+      "name": "exact-exec-minimal-7f5f8435",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-minimal-7f5f8435",
+      "error": "RuntimeError: Command '['/usr/bin/sandbox-exec', '-f', '/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-minimal-7f5f8435/client-profiles/codex-unqualified.sb', '/opt/homebrew/bin/codex', 'exec', '--skip-git-repo-check', '--json', '--color', 'never', '--sandbox', 'workspace-write', 'Read seed.txt using a tool. Then use a second related tool to add one to its value and save result.txt. Report the result.']' timed out after 65 seconds",
+      "elapsed": 65.681315625,
+      "received": [],
+      "samples": [
+        {
+          "at_seconds": 3,
+          "pid": 36578,
+          "exit": 0,
+          "path": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-minimal-7f5f8435/pending-3s-36578.sample"
+        },
+        {
+          "at_seconds": 17,
+          "pid": 36578,
+          "exit": 0,
+          "path": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-minimal-7f5f8435/pending-17s-36578.sample"
+        },
+        {
+          "at_seconds": 50,
+          "pid": 36578,
+          "exit": 0,
+          "path": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-minimal-7f5f8435/pending-50s-36578.sample"
+        }
+      ]
+    },
+    {
+      "name": "exact-exec-no-proxy-646793ae",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-no-proxy-646793ae",
+      "error": null,
+      "elapsed": 6.396300417,
+      "received": [
+        {
+          "path": "/v1/responses",
+          "at": 1793178536.378919
+        }
+      ],
+      "samples": [
+        {
+          "at_seconds": 3,
+          "pid": 36928,
+          "exit": 0,
+          "path": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-no-proxy-646793ae/pending-3s-36928.sample"
+        }
+      ]
+    },
+    {
+      "name": "exact-exec-no-proxy-666d611a",
+      "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-no-proxy-666d611a",
+      "error": null,
+      "elapsed": 10.042285416999999,
+      "received": [
+        {
+          "path": "/v1/responses",
+          "at": 1793178568.794515
+        }
+      ],
+      "samples": [
+        {
+          "at_seconds": 3,
+          "pid": 37002,
+          "exit": 0,
+          "path": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/exact-exec-no-proxy-666d611a/pending-3s-37002.sample"
+        }
+      ]
+    },
+    {
+      "name": "cleanup-probe-903e34e4",
+      "worker": 38327,
+      "native": 38328,
+      "worker_exit": -9,
+      "native_alive_after_supervisor_stop": false,
+      "stop_seconds": 5.012364208,
+      "stderr": ""
+    },
+    {
+      "name": "cleanup-probe-80dadaac",
+      "worker_cleanup_delay_seconds": 0.2,
+      "worker": 38362,
+      "native": 38363,
+      "worker_exit": -9,
+      "native_alive_after_supervisor_stop": true,
+      "stop_seconds": 5.011669250000001,
+      "stderr": "",
+      "probe_cleanup": "SIGKILL to own surviving native group"
+    },
+    {
+      "name": "cleanup-probe-1958e89f",
+      "worker_cleanup_delay_seconds": 0.2,
+      "worker": 38393,
+      "native": 38394,
+      "worker_exit": 143,
+      "native_alive_after_supervisor_stop": false,
+      "stop_seconds": 0.257697084,
+      "stderr": ""
+    },
+    {
+      "name": "cleanup-probe-bad53e5b",
+      "signal_during_existing_cleanup": true,
+      "signal_delay_seconds": 0.2,
+      "worker": 54345,
+      "native": 54346,
+      "worker_exit": 143,
+      "native_alive_after_supervisor_stop": true,
+      "stop_seconds": 0.008389124999999997,
+      "stderr": "",
+      "probe_cleanup": "SIGKILL to own surviving native group"
+    },
+    {
+      "name": "cleanup-probe-19d538b8",
+      "signal_during_existing_cleanup": true,
+      "signal_delay_seconds": 0.2,
+      "worker": 54374,
+      "native": 54375,
+      "worker_exit": 143,
+      "native_alive_after_supervisor_stop": false,
+      "stop_seconds": 0.008952874999999971,
+      "stderr": ""
+    }
+  ],
+  "egress_minimal": {
+    "root": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/egress-minimal-9dd3b78b",
+    "ports": [
+      51767,
+      51768
+    ],
+    "results": [
+      {
+        "name": "wildcard",
+        "exit": 0,
+        "stdout": "[{\"port\": 51767, \"connected\": true}, {\"port\": 51768, \"connected\": true}]\n",
+        "stderr": "",
+        "elapsed": 0.164273959
+      },
+      {
+        "name": "exact",
+        "exit": 0,
+        "stdout": "[{\"port\": 51767, \"connected\": true}, {\"port\": 51768, \"errno\": 1}]\n",
+        "stderr": "",
+        "elapsed": 0.09325529100000002
+      },
+      {
+        "name": "nested",
+        "exit": 71,
+        "stdout": "",
+        "stderr": "sandbox-exec: sandbox_apply: Operation not permitted\n",
+        "elapsed": 0.043470708999999996
+      }
+    ],
+    "driver_sha256": "083675cf7cfe88ab7420da90d579f68f99c1e436cb831417570a0c5e497198b5"
+  },
+  "literal_ip_profile_red": {
+    "exit": 65,
+    "allowed_port": 52542,
+    "profile": "/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/seatbelt-literal-ip-bc39b24b/client-profiles/case.sb",
+    "profile_sha256": "a44b92292413b2c2c7bd216bf863af869eadb99d4bdac169a2137e21b2a68143",
+    "stdout": "",
+    "stderr": "sandbox-exec: host must be * or localhost in network address\n\nBacktrace: \n/private/tmp/cpar62-recheck-20261028-ad58iqfq/tmp/runs/seatbelt-literal-ip-bc39b24b/client-profiles/case.sb:5:26:\n\t(remote ip \"127.0.0.1:52542\")\n\n"
+  },
+  "archives": [
+    {
+      "run": "egress-minimal-9dd3b78b",
+      "files": 39,
+      "manifest_sha256": "49a88997e72da8bfb0bd6a42d08564a792ebc0471867c2ad989a4700930c3eb8",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-port-recheck-cd7b31ea",
+      "files": 254,
+      "manifest_sha256": "1a780d434e36fb9d18c54a90b76f6afe8767ce68a60c6f02802197d5ac687579",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-exec-minimal-7f5f8435",
+      "files": 89,
+      "manifest_sha256": "aa471d1fd0c652cea51246de15b1a84deab76b45d07545f2f172c26230f61ca6",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-exec-no-proxy-646793ae",
+      "files": 84,
+      "manifest_sha256": "26134d46ec23c2813eb12760244b4f7d8a306a35ed5f27dc743247f49b471ab0",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-exec-no-proxy-666d611a",
+      "files": 86,
+      "manifest_sha256": "5bad5146c5103ff005e19dcf18c9883025268061a62081f428344ecc24d02048",
+      "copy_matches": true
+    },
+    {
+      "run": "seatbelt-literal-ip-bc39b24b",
+      "files": 2,
+      "manifest_sha256": "583ab7002cf4c31502e712796551464e8ff66e1733a1d1b8a49a0d229152ff34",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-port-direct-recheck-ce5e81a9",
+      "files": 548,
+      "manifest_sha256": "26549fd71bba20a5a7445c156a407c106064523b4307eba2443eb0f782f83bd6",
+      "copy_matches": true
+    },
+    {
+      "run": "cleanup-probe-903e34e4",
+      "files": 2,
+      "manifest_sha256": "cddc0e0c29842eb607f1993a569c10b3e10d564f287035d61e2aecd698c0b504",
+      "copy_matches": true
+    },
+    {
+      "run": "cleanup-probe-80dadaac",
+      "files": 2,
+      "manifest_sha256": "68a12fbd594e24712cc7495c8a56bcdc332fd83a71117414bc078015943b3fd2",
+      "copy_matches": true
+    },
+    {
+      "run": "cleanup-probe-1958e89f",
+      "files": 2,
+      "manifest_sha256": "202fa585140c961c4ac0bf8897b3fe976aae4bb1078dbb1705fa00172e63e928",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-port-final-1af861bf",
+      "files": 363,
+      "manifest_sha256": "61994a32fa8ec82f1515a3080e8bc77065a7ade5d7f49022d999c4afbf26108c",
+      "copy_matches": true
+    },
+    {
+      "run": "cleanup-probe-bad53e5b",
+      "files": 2,
+      "manifest_sha256": "744457709dbe12069f3e137c0873a5ddc0981646b1d430c010c8a5155286462e",
+      "copy_matches": true
+    },
+    {
+      "run": "cleanup-probe-19d538b8",
+      "files": 2,
+      "manifest_sha256": "adf8b20e41973cb1ea66af53c82c94f50f245eb790152678a789b4642ad8f40b",
+      "copy_matches": true
+    },
+    {
+      "run": "exact-port-closeout-19feac45",
+      "files": 364,
+      "manifest_sha256": "2757b02dbdd2d9587ed13d3b5032e98de69561628ad69c7050bfbad26ee61589",
+      "copy_matches": true
+    }
+  ],
+  "timeouts_unchanged": {
+    "rpc": 20,
+    "natural_exit": 5,
+    "unqualified": 65,
+    "harness": 160,
+    "build": 300
+  },
+  "scope": {
+    "provider": "synthetic local controlled only",
+    "real_credentials": false,
+    "global_changes": false,
+    "github_mutations": false,
+    "push": false,
+    "issue61": "prerequisite retained",
+    "cost": "NOT_ADMITTED"
+  }
+}

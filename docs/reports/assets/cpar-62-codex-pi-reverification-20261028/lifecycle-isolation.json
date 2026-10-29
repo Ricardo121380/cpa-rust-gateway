@@ -1,0 +1,289 @@
+{
+  "status": "LIFECYCLE_DELAY_REPRODUCED_NOT_FIXED",
+  "claim": "No-turn EOF RED and native register_paths/Drop waits reproduced; deeper FSEvents service cause and original thread/start timeout causality remain UNKNOWN. No driver fix justified.",
+  "timeouts": {
+    "rpc_seconds": 20,
+    "natural_exit_seconds": 5,
+    "c_start_probe_seconds": 5
+  },
+  "driver_changed": false,
+  "client_or_system_configuration_changed": false,
+  "minimal_runs": [
+    {
+      "run": "minimal-initialize-baseline-f87d18ac",
+      "stage": "initialize",
+      "variant": "baseline",
+      "pid": 90270,
+      "status": "PASS",
+      "error_kind": null,
+      "error": null,
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": true,
+      "thread_start_seconds": null,
+      "eof_to_natural_exit_seconds": 0.037766,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "c1f2ab5a4df8c1fa8666504d8eb7356ba07650d39f5b4bfc00cd715e74ca62ed",
+      "files_manifest_sha256": "857649d7a93acc3d738a43b35c287d8334d88e48203aa5c5fe6fa6aa9c829caa",
+      "samples": {}
+    },
+    {
+      "run": "minimal-thread-baseline-27415c02",
+      "stage": "thread",
+      "variant": "baseline",
+      "pid": 90715,
+      "status": "RED",
+      "error_kind": "TimeoutExpired",
+      "error": "TimeoutExpired:",
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": false,
+      "thread_start_seconds": 9.72161,
+      "eof_to_natural_exit_seconds": null,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "47f90d2f9d53a5f70b34bad4804b4f42e4b83969d355385ada52b4f48bf5edfa",
+      "files_manifest_sha256": "5c7b4255dcd0cf3e775518708feea95c6b03a31300a7aa178a361007d5f17f5d",
+      "samples": {
+        "sample.txt": {
+          "sha256": "4d0c30c81fa15606888107b22230f6d22395f52148602f14f0071e3d00885cb1",
+          "bytes": 122076
+        }
+      }
+    },
+    {
+      "run": "minimal-thread-baseline-5d8b3b65",
+      "stage": "thread",
+      "variant": "baseline",
+      "pid": 90388,
+      "status": "PASS",
+      "error_kind": null,
+      "error": null,
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": true,
+      "thread_start_seconds": 10.921297,
+      "eof_to_natural_exit_seconds": 3.845812,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "b51cae6fea59bbc0d28acbd54afe2a5f1e6646ae8123d531c960595f9e3c821c",
+      "files_manifest_sha256": "dac5db63ced8e22fa9ddb32d71673e760425d758a744f188518aff531481bf40",
+      "samples": {}
+    },
+    {
+      "run": "minimal-thread-startup-sample-02f380c1",
+      "stage": "thread",
+      "variant": "startup-sample",
+      "pid": 91363,
+      "status": "PASS",
+      "error_kind": null,
+      "error": null,
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": true,
+      "thread_start_seconds": 2.193187,
+      "eof_to_natural_exit_seconds": 0.657635,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "d4b4e107ae00607d5d1e9b2cbd4af4a09e4860bb4b9269284a92d750806a0a03",
+      "files_manifest_sha256": "de213f2d611f3626a2cab44302f606ecc75283a5ed6e2f81b4b1bc5593b5a00b",
+      "samples": {}
+    },
+    {
+      "run": "minimal-thread-startup-sample-893953c8",
+      "stage": "thread",
+      "variant": "startup-sample",
+      "pid": 91212,
+      "status": "RED",
+      "error_kind": "TimeoutExpired",
+      "error": "TimeoutExpired:",
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": false,
+      "thread_start_seconds": 12.590293,
+      "eof_to_natural_exit_seconds": null,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "7cda60232f7ac298e986380ae1c46ba25083eb6b630170cebcead4fa53302c47",
+      "files_manifest_sha256": "94afa2e3868d555007bb7643b2bc3cc47f1810a07bf93673f7222a2e77377056",
+      "samples": {
+        "pending-sample.txt": {
+          "sha256": "7bab385035a922394dc476be485e3a1e88c47a9640f2bbbf687407f51ef9a676",
+          "bytes": 134946
+        },
+        "sample.txt": {
+          "sha256": "0fd62e49ecbc3f281a2cf7eec09adbe21297cb29b17b1b98dcbabcfff361851b",
+          "bytes": 119443
+        }
+      }
+    },
+    {
+      "run": "minimal-thread-watch-targets-2d04d89f",
+      "stage": "thread",
+      "variant": "watch-targets",
+      "pid": 91037,
+      "status": "RED",
+      "error_kind": "TimeoutExpired",
+      "error": "TimeoutExpired:",
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": false,
+      "thread_start_seconds": 5.021731,
+      "eof_to_natural_exit_seconds": null,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "351d6a4ef7160c821b434960ed98fee084f3ec06e2c520046e8a844bac2fd234",
+      "files_manifest_sha256": "724d6f099373d5c610904374e894e1dbfd817368cd4cecb6cbe0c119e2c5ea6a",
+      "samples": {
+        "sample.txt": {
+          "sha256": "03bde37771a1b09981b4f645449d016e40dfa66bbc869b53510557747f184b42",
+          "bytes": 123506
+        }
+      }
+    },
+    {
+      "run": "minimal-thread-watch-targets-e4805f90",
+      "stage": "thread",
+      "variant": "watch-targets",
+      "pid": 90683,
+      "status": "PASS",
+      "error_kind": null,
+      "error": null,
+      "exit_after_cleanup": 0,
+      "natural_exit_observed": true,
+      "thread_start_seconds": 2.110645,
+      "eof_to_natural_exit_seconds": 3.917998,
+      "loopback_requests": 0,
+      "fence": {
+        "exit": 0,
+        "stdout": "[{\"host\": \"192.0.2.1\", \"errno\": 1}, {\"host\": \"2001:db8::1\", \"errno\": 1}, {\"outside_write_errno\": 1}, {\"real_home_read_errno\": 1}]\n",
+        "stderr": ""
+      },
+      "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+      "receipt_sha256": "2e50c5d45ab228faa9a089f656f7fe74649ea31b382be8d80e45521773d4e2dd",
+      "files_manifest_sha256": "e7983da5d3a5dc55df50b4ade94c341f6721e8c24960fa73c2f682bfaf3a55bf",
+      "samples": {}
+    }
+  ],
+  "lower_layer_probes": [
+    {
+      "run": "fsevents-24e259bd",
+      "results": [
+        {
+          "paths": [
+            "home"
+          ],
+          "error": "TimeoutExpired 5 seconds",
+          "stdout": "start-begin\n",
+          "stderr": ""
+        },
+        {
+          "paths": [
+            "skills"
+          ],
+          "error": "TimeoutExpired 5 seconds",
+          "stdout": "start-begin\n",
+          "stderr": ""
+        },
+        {
+          "paths": [
+            "home",
+            "skills"
+          ],
+          "error": "TimeoutExpired 5 seconds",
+          "stdout": "start-begin\n",
+          "stderr": ""
+        }
+      ],
+      "files_manifest_sha256": "8fd826704616710bcd701a2aa56dd253da9f832d4ae3142e7ead29c43012365a"
+    },
+    {
+      "run": "fsevents-short-ea2576aa",
+      "results": [
+        {
+          "error": null,
+          "exit_after_cleanup": 0,
+          "pid": 91351,
+          "stdout": "start-begin\nstart-end ok=1 seconds=0.048447\nstop-end seconds=0.000155\n"
+        }
+      ],
+      "files_manifest_sha256": "b2c7f377b526fd9abb31e51c0fd757359f378c93174f85d5a5a7a42bfd8710b8"
+    }
+  ],
+  "native_revision_marker": {
+    "sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+    "revision": "979011409de0a60b52f179721948e65531d26144",
+    "literal_occurrences": 1,
+    "literal_offset": 185956638,
+    "meaning": "embedded revision marker, not independently rebuilt source-to-binary proof"
+  },
+  "source_snapshots": {
+    "codex-config-mod.rs": {
+      "sha256": "45250dde1184d339a3ceb3100f18caee86ccd04de22b5d044b03f79a17b8bc97",
+      "bytes": 201314
+    },
+    "codex-skills-watcher.rs": {
+      "sha256": "da819589121bb78fce6aa72f0cf2a86908d821e5fb9c43fe0c799a5f960541dd",
+      "bytes": 6130
+    },
+    "codex-skills-host-roots.rs": {
+      "sha256": "d4290ba4d783110e7533586ad19719536aa9b23f517b43e3147d3afb40c91d56",
+      "bytes": 9511
+    },
+    "codex-skills-host-service.rs": {
+      "sha256": "0c77829ea20f6af113b55289d73862f06fe7ab511a3681eb81cb67f1b52daee3",
+      "bytes": 17057
+    },
+    "codex-features.rs": {
+      "sha256": "caee3c3e0385cf457b53476d3b7135de8646f7bb362142574b6443a473b07062",
+      "bytes": 67994
+    },
+    "codex-file-watcher.rs": {
+      "sha256": "3c48d5a5e44087a08967d7078d6802c5c928f85819b4b6db9e97b7034827f0fc",
+      "bytes": 30357
+    }
+  },
+  "probe_source_note": "probe.py is the final diagnostic source; the first five Codex probes used it before the optional startup-sample thread was added. No earlier executed-source hash was captured; raw RPC/events and fixed native identities remain preserved.",
+  "probe_sources": {
+    "fsevents.c": {
+      "sha256": "1e242c2e11a516c2fff06fc1740574f0306ae1ca069f0f2c60652f6c2f43b027",
+      "bytes": 1284
+    },
+    "probe.py": {
+      "sha256": "d2f51f310e67601ec8bb6d66fef4f3fdcd3af15aefa13d7b6697c0fa5835ab96",
+      "bytes": 5846
+    }
+  },
+  "excluded_conclusions": [
+    "permanent deadlock",
+    "host overload is proven root cause",
+    "directory precreation fixes lifecycle",
+    "original thread/start timeout proven identical cause",
+    "RED cleared by one PASS"
+  ]
+}

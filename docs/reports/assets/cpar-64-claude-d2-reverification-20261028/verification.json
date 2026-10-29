@@ -1,0 +1,159 @@
+{
+  "source": "6af461929f28849adf3c83c96847f8d6a17d7e79",
+  "python_recheck": {
+    "passed": 6,
+    "failed": 0
+  },
+  "messages_regressions": {
+    "passed": 32,
+    "failed": 0,
+    "ignored": 2,
+    "note": "actual Claude ignored tests executed separately by D2 driver"
+  },
+  "metadata_regressions": {
+    "passed": 3,
+    "failed": 0,
+    "ignored": 1,
+    "note": "ignored export helper not an acceptance omission"
+  },
+  "full": "NOT_RUN: test/driver-only change; product runtime, migrations, dependency lock unchanged",
+  "standards_review": {
+    "status": "PASS",
+    "hard_violations": 0,
+    "actionable_smells": 0,
+    "scope": "8b1b6d3...6af46192 plus report and sanitized evidence",
+    "independent_source_and_binary_hash_checks": "PASS"
+  },
+  "spec_review": {
+    "status": "PASS_SLICE_ONLY",
+    "findings": 0,
+    "whole_issue": "OPEN_PARTIAL_BLOCKED",
+    "independent_source_checks": "463/463 match"
+  },
+  "quality_checks": {
+    "python-recheck-01": "PASS",
+    "messages-regressions-01": "PASS",
+    "metadata-regressions-01": "PASS",
+    "claude-clippy-01": "PASS",
+    "format-01": "PASS",
+    "source-policy-01": "PASS",
+    "secret-scanner-test-01": "PASS",
+    "contract-tests-01": "PASS",
+    "doc-links-final": "PASS",
+    "secret-staged-final": "PASS",
+    "diff-final": "PASS",
+    "diff-raw-logs": "RED_PRESERVED: original log trailing blank lines; lossless gzip successor",
+    "diff-final-lossless-gzip": "PASS"
+  },
+  "logs": {
+    "python-recheck-01.log": {
+      "sha256": "91bf10ce34b2b5f6f6efdd64fd681002bb5816631b2608575fab164709c80992",
+      "bytes": 104
+    },
+    "metadata-regressions-01.log": {
+      "sha256": "c39deb33db07d4cc46481deab93f464ecd6e43b93312eb11ec4ef2a4a14640f4",
+      "bytes": 1002
+    },
+    "m4-current-01.log": {
+      "sha256": "83004a997b0acf3be8442b0892adab8876ca32cd3fc1d75faa138a3a90cb9496",
+      "bytes": 122
+    },
+    "d2-baseline-red-01.log": {
+      "sha256": "aab4efa50453d8f962afc60d8da8b869255467b34ecd9cfefe46068f1d4f9725",
+      "bytes": 861
+    },
+    "identity-01.log": {
+      "sha256": "52b053dfd8a051c10b01f238ec95fb5db0f2262cdb8d771b0c3858cf30d75f6d",
+      "bytes": 289
+    },
+    "baseline-effort-controls.log": {
+      "sha256": "3e9dcc160d0a29f6b0f5d0a2728352e5b3a5e9b47247eeb2291c0a19422ac36b",
+      "bytes": 285
+    },
+    "prebuild-gateway-test.log": {
+      "sha256": "e037fb55cb70975c45b89698a68c148b1f3f300a050f9ad220f2defcf9868bf7",
+      "bytes": 423731
+    },
+    "m4-controls-red-01.log": {
+      "sha256": "1ae39946b616b889e7e6bdf6facf593f2c410a4d9fa085b3ede6901bcae84195",
+      "bytes": 444
+    },
+    "current-prebuild-01.log": {
+      "sha256": "b48b113f9d4b21c6165ca025b22270a5425c29ad6f0f4e2e21e2b0935b8e2c77",
+      "bytes": 411604
+    },
+    "prebuild-fetch.log": {
+      "sha256": "a39b03bfa4cc46221bdd2f2c28afd3d137f158f39a5423a1e69efe122912389f",
+      "bytes": 11397
+    },
+    "d2-current-01.log": {
+      "sha256": "2d6c15517a21bcfa26186cd3bddc3944640f571a540ae3c80681d5187f5ccedb",
+      "bytes": 378
+    },
+    "prebuild-gateway.log": {
+      "sha256": "ce0ad5c7354b776002ea9a756cde54c0b4a97953421ce1efc98981ac4f988d4f",
+      "bytes": 409317
+    },
+    "prebuild-support.log": {
+      "sha256": "d185731469b9470ba8620162c48bf2b6b694d7c23595417574e5b3e5af973f30",
+      "bytes": 412616
+    },
+    "current-gateway-01.log": {
+      "sha256": "02d7a42f1aa2e3d1040ab86d27679441273c414e246abdbd9f702b278c06ee29",
+      "bytes": 407779
+    },
+    "current-support-01.log": {
+      "sha256": "e182c2a14bde3acb8c67a9c9965d88907860219e943b60f5069cd450e6602c44",
+      "bytes": 412486
+    },
+    "d2-historical-red-02.log": {
+      "sha256": "e7058afbb2c39f991304e2f60c88e455029bbcf0295b94807fc55eecc23b5916",
+      "bytes": 879
+    },
+    "messages-regressions-01.log": {
+      "sha256": "21a6c658235ffe21e080e6f0b8f9403fae28eb502fc53a121d375f539f4c3e09",
+      "bytes": 99872
+    },
+    "m4-baseline-red-01.log": {
+      "sha256": "d4b10bed99e2e98da8cd40184d38865dc914a548aa1f56935750a35e0d8a7fd9",
+      "bytes": 861
+    },
+    "claude-clippy-01.log": {
+      "sha256": "1adf4626b96728381121d2ddb74ad5c9eaff85fa13239fda1bc7679dac3725fd",
+      "bytes": 10739
+    },
+    "format-01.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "source-policy-01.log": {
+      "sha256": "9054dfd059dbc90b287ad92d70d755f85820e19dcf8ebd90fa2feb7b5fd7514e",
+      "bytes": 51
+    },
+    "secret-scanner-test-01.log": {
+      "sha256": "44a59df41d8a39105e0df4d62e578b0398bf2650dac3cf71873e9fe4fc5d83ac",
+      "bytes": 78
+    },
+    "contract-tests-01.log": {
+      "sha256": "e3506ed3f84cf85a11e5fab11e8c210a933a84542441cc5f203b30a02bd5aaf5",
+      "bytes": 51
+    },
+    "doc-links-final.log": {
+      "sha256": "a067f48422f6c23d0629449958625428ae5bfd0e190f3f676ca39e16c2270681",
+      "bytes": 36
+    },
+    "secret-staged-final.log": {
+      "sha256": "9707df96b0cbed2552381f241588e8a5d776894273847642d8ecdce68472730e",
+      "bytes": 27
+    },
+    "diff-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "diff-raw-logs-red.log": {
+      "sha256": "99e18f320a004f542c69dbfe650c869038b8b383c5fa2f10a08aa493f69d730a",
+      "bytes": 374
+    }
+  },
+  "final_source_inputs": "463/463 unchanged"
+}
