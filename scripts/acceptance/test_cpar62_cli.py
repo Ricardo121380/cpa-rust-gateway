@@ -199,5 +199,103 @@ class C4PresenceTests(unittest.TestCase):
         self.assertFalse(READBACK({"fields": {"client_metadata": {}}, "c4": {}}))
 
 
+class LifecycleRecordingTests(unittest.TestCase):
+    def test_recording_consumes_existing_eof_budget_and_preserves_timeout(self):
+        wait = DRIVER["wait_for_eof"]
+        process = mock.Mock(pid=123)
+        process.wait.side_effect = subprocess.TimeoutExpired("native", 4.75)
+        clock = [10_000_000_000]
+        rows = []
+
+        def record(path, proc, event, **fields):
+            rows.append((proc.pid, event, fields))
+            if event == "stdin_closed":
+                clock[0] += 250_000_000
+
+        with mock.patch.dict(wait.__globals__, lifecycle_event=record,
+                             lifecycle_clock_ns=lambda: clock[0]):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                wait(process, Path("unused"))
+        process.wait.assert_called_once_with(timeout=4.75)
+        self.assertEqual([row[1] for row in rows],
+                         ["stdin_close_begin", "stdin_closed", "eof_timeout"])
+        self.assertEqual(rows[1][2]["deadline_mono_ns"], 15_000_000_000)
+
+    def test_lifecycle_clock_has_a_shared_origin_across_processes(self):
+        before = DRIVER["lifecycle_clock_ns"]()
+        child = subprocess.check_output([sys.executable, "-c",
+            "import runpy,sys;print(runpy.run_path(sys.argv[1])['lifecycle_clock_ns']())",
+            str(Path(__file__).with_name("cpar62-cli.py").resolve())], text=True)
+        after = DRIVER["lifecycle_clock_ns"]()
+        self.assertLessEqual(before, int(child))
+        self.assertLessEqual(int(child), after)
+
+    def test_exhausted_recording_budget_cannot_accept_a_late_exit(self):
+        wait = DRIVER["wait_for_eof"]
+        process = mock.Mock(pid=123, args=["harmless"])
+        process.wait.return_value = 0
+        clock = [10_000_000_000]
+        events = []
+
+        def record(path, proc, event, **fields):
+            events.append(event)
+            if event == "stdin_closed":
+                clock[0] += 6_000_000_000
+
+        with mock.patch.dict(wait.__globals__, lifecycle_event=record,
+                             lifecycle_clock_ns=lambda: clock[0]):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                wait(process, Path("unused"))
+        process.wait.assert_not_called()
+        self.assertEqual(events, ["stdin_close_begin", "stdin_closed", "eof_timeout"])
+
+    def test_signal_during_cleanup_record_still_reaps_process(self):
+        stop = DRIVER["stop_process"]
+        process = mock.Mock(pid=123)
+        process.poll.return_value = None
+
+        def record(path, proc, event, **fields):
+            if event == "cleanup_enter":
+                raise SystemExit(143)
+
+        with mock.patch.dict(stop.__globals__, lifecycle_event=record), \
+                mock.patch("os.killpg") as kill:
+            with self.assertRaises(SystemExit):
+                stop(process, Path("unused"))
+        kill.assert_called_once_with(123, signal.SIGKILL)
+        process.wait.assert_called_once_with(timeout=5)
+
+    def test_default_eof_wait_still_uses_five_seconds(self):
+        process = mock.Mock(pid=123)
+        process.wait.return_value = 0
+        self.assertEqual(DRIVER["wait_for_eof"](process), 0)
+        process.stdin.close.assert_called_once_with()
+        process.wait.assert_called_once_with(timeout=5)
+
+    def test_pid_records_are_distinct_and_natural_exit_is_not_cleanup(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            log = Path(temporary) / "lifecycle.jsonl"
+            for pid in (123, 456):
+                process = mock.Mock(pid=pid)
+                process.wait.return_value = 0
+                self.assertEqual(DRIVER["wait_for_eof"](process, log), 0)
+            rows = [json.loads(line) for line in log.read_text().splitlines()]
+            self.assertEqual([row["pid"] for row in rows], [123] * 3 + [456] * 3)
+            self.assertEqual([row["event"] for row in rows],
+                             ["stdin_close_begin", "stdin_closed", "natural_exit"] * 2)
+            for row in (rows[1], rows[4]):
+                self.assertEqual(row["deadline_mono_ns"] - row["closed_mono_ns"], 5_000_000_000)
+
+    def test_record_failure_does_not_skip_cleanup_signal(self):
+        process = mock.Mock(pid=123)
+        process.poll.return_value = None
+        log = mock.Mock()
+        log.open.side_effect = OSError("diagnostic storage failure")
+        with mock.patch("os.killpg") as kill, mock.patch("sys.stderr"):
+            DRIVER["stop_process"](process, log)
+        kill.assert_called_once_with(123, signal.SIGTERM)
+        process.wait.assert_called_once_with(timeout=5)
+
+
 if __name__ == "__main__":
     unittest.main()

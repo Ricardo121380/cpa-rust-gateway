@@ -8,6 +8,9 @@
 后继[CPA对照与driver修复](cpar-62-cpa-reference-driver-fix-20261028.md)已处理端口隔离和loopback代理路由，
 但最终候选再次发生EOF5秒RED；不改变本报告的FSEvents未修复及原thread/start根因UNKNOWN结论。
 
+2026-10-29的[有界EOF取证](cpar-62-eof-pending-diagnostic-20261029.md)未复现超时，且发现并修正
+观察器跨进程时钟错误；没有取得新的原生pending栈，仍不改变上述根因边界。
+
 ## 对象、方法与时间窗口
 
 实际 root 为 `/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-62-codex-pi-recheck-20261028`，

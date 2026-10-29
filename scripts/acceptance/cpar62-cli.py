@@ -175,22 +175,70 @@ def terminate_worker(signum, frame):
     raise SystemExit(128 + signum)
 
 
-def stop_process(process):
+def lifecycle_clock_ns():
+    # Python 3.9 on macOS rebases monotonic_ns per process. The external sampler
+    # needs the OS clock's shared origin, not that process-relative wrapper.
+    return time.clock_gettime_ns(time.CLOCK_MONOTONIC)
+
+
+def lifecycle_event(path, process, event, **fields):
+    if path is not None:
+        row = {"event": event, "pid": process.pid, "mono_ns": lifecycle_clock_ns(),
+               "clock": "clock_gettime_ns(CLOCK_MONOTONIC)",
+               "wall_ns": time.time_ns(), **fields}
+        try:
+            with path.open("a") as log:
+                log.write(json.dumps(row) + "\n")
+        except OSError as error:
+            # A failed diagnostic must never prevent native-process cleanup.
+            print(f"lifecycle record failed: {error}", file=sys.stderr)
+
+
+def wait_for_eof(process, lifecycle_log=None):
+    if lifecycle_log is None:
+        process.stdin.close()
+        return process.wait(timeout=5)
+    lifecycle_event(lifecycle_log, process, "stdin_close_begin")
+    process.stdin.close()
+    closed = lifecycle_clock_ns()
+    deadline = closed + 5_000_000_000
+    lifecycle_event(lifecycle_log, process, "stdin_closed", closed_mono_ns=closed,
+                    deadline_mono_ns=deadline)
     try:
+        # Diagnostic writes consume the existing budget; they cannot restart it.
+        remaining = (deadline - lifecycle_clock_ns()) / 1e9
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(process.args, 5)
+        result = process.wait(timeout=remaining)
+    except subprocess.TimeoutExpired:
+        lifecycle_event(lifecycle_log, process, "eof_timeout", deadline_mono_ns=deadline)
+        raise
+    lifecycle_event(lifecycle_log, process, "natural_exit", returncode=result)
+    return result
+
+
+def stop_process(process, lifecycle_log=None):
+    def send_signal(value):
+        lifecycle_event(lifecycle_log, process, "signal_send_begin", signal=value)
+        os.killpg(process.pid, value)
+        lifecycle_event(lifecycle_log, process, "signal_sent", signal=value)
+
+    try:
+        lifecycle_event(lifecycle_log, process, "cleanup_enter")
         if process.poll() is None:
             # Supervisor termination is failure cleanup, never the five-second
             # natural-exit success observation. Do not race its worker deadline.
-            os.killpg(process.pid, signal.SIGKILL if WORKER_TERMINATING else signal.SIGTERM)
+            send_signal(signal.SIGKILL if WORKER_TERMINATING else signal.SIGTERM)
             try:
                 process.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
+                send_signal(signal.SIGKILL)
                 process.wait(timeout=5)
     except SystemExit:
         # SIGTERM may arrive after normal cleanup already began waiting. Reap
         # this native group before allowing the worker's handler to exit.
         if process.poll() is None:
-            os.killpg(process.pid, signal.SIGKILL)
+            send_signal(signal.SIGKILL)
         process.wait(timeout=5)
         raise
 
@@ -345,7 +393,7 @@ def codex_success_checks(root):
 
 
 def run_qualification(output, require_prompt_release=False, require_codex_success=False,
-                      observe_tcp=False, case=None):
+                      observe_tcp=False, case=None, record_codex_lifecycle=False):
     if sys.platform != "darwin":
         raise RuntimeError("this fixed-client runner requires macOS Seatbelt")
     root = Path(output).resolve()
@@ -426,6 +474,8 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
         env["CPAR62_REQUIRE_PROMPT_RELEASE"] = "1"
     if observe_tcp:
         env["CPAR62_OBSERVE_CLIENT_TCP"] = "1"
+    if record_codex_lifecycle:
+        env["CPAR62_RECORD_CODEX_LIFECYCLE"] = "1"
     command = ["/usr/bin/sandbox-exec", "-f", str(profile), str(binary),
                "actual_cli_public_build_qualification", "--ignored", "--nocapture"]
     with (root / "qualification.log").open("w") as log:
@@ -441,6 +491,7 @@ def run_qualification(output, require_prompt_release=False, require_codex_succes
             or require_codex_success and codex_gate["status"] != "PASS" else "PASS",
         "require_prompt_release": require_prompt_release, "cancellations": cancellations,
         "tcp_observer": observe_tcp,
+        "codex_lifecycle_recording": record_codex_lifecycle,
         "selected_case": case,
         "require_codex_success": require_codex_success, "codex_success_gate": codex_gate,
         "installs_unchanged": unchanged, "claim": "fixed-version native clients, local controlled only; #62 remains open and fixed Build activation blocked"}, indent=2) + "\n")
@@ -458,6 +509,8 @@ def codex_app_server(root, command, env, scenario, prompt):
     readers = []
     sent = []
     messages, pending = queue.Queue(), []
+    lifecycle_log = (root.parent / (root.name + ".lifecycle.jsonl")
+                     if os.environ.get("CPAR62_RECORD_CODEX_LIFECYCLE") else None)
 
     def launch():
         nonlocal process, readers, messages, pending
@@ -465,6 +518,7 @@ def codex_app_server(root, command, env, scenario, prompt):
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    text=True, start_new_session=True)
         pids.append(process.pid)
+        lifecycle_event(lifecycle_log, process, "launched", launch_index=len(pids))
         commands.append(command)
         messages, pending = queue.Queue(), []
 
@@ -507,8 +561,10 @@ def codex_app_server(root, command, env, scenario, prompt):
             pending.append(event)
 
     def rpc(identifier, method, params):
+        lifecycle_event(lifecycle_log, process, "rpc_begin", method=method, identifier=identifier)
         send(method, params, identifier)
         result = receive(lambda event: event.get("id") == identifier)
+        lifecycle_event(lifecycle_log, process, "rpc_return", method=method, identifier=identifier)
         if "error" in result:
             raise RuntimeError(f"Codex {method} rejected: {result['error']}")
         return result["result"]
@@ -520,11 +576,10 @@ def codex_app_server(root, command, env, scenario, prompt):
 
     def finish_process():
         # EOF is graceful session shutdown, used only after turn/release observations.
-        process.stdin.close()
         try:
-            exits.append(process.wait(timeout=5))
+            exits.append(wait_for_eof(process, lifecycle_log))
         finally:
-            stop_process(process)
+            stop_process(process, lifecycle_log)
             for reader in readers:
                 reader.join(timeout=2)
 
@@ -594,7 +649,7 @@ def codex_app_server(root, command, env, scenario, prompt):
     finally:
         cleanup_at_ms = time.time_ns() // 1_000_000
         if process is not None:
-            stop_process(process)
+            stop_process(process, lifecycle_log)
             for reader in readers:
                 reader.join(timeout=2)
     return {"command": command, "commands": commands, "pids": pids, "process_exits": exits,
@@ -779,9 +834,11 @@ if __name__ == "__main__":
                             help="fail unless actual Codex completes the answer, two tool cycles and follow-up; expected HTTP400 is not success")
         parser.add_argument("--observe-client-tcp", action="store_true",
                             help="diagnostic TCP hop for Pi EOF/reset observation; direct runs remain the timing oracle")
+        parser.add_argument("--record-codex-lifecycle", action="store_true",
+                            help="diagnostic PID/EOF/RPC/cleanup timestamps; sampling is external and never extends deadlines")
         parser.add_argument("--case", choices=("codex-unqualified", "codex-standard", "codex-failure", "codex-cancel",
                                               "pi-standard", "pi-failure", "pi-cancel"),
                             help="one diagnostic scenario; strict Codex success still requires all six normal-path receipts")
         args = parser.parse_args()
         run_qualification(args.output, args.require_prompt_release, args.require_codex_success,
-                          args.observe_client_tcp, args.case)
+                          args.observe_client_tcp, args.case, args.record_codex_lifecycle)

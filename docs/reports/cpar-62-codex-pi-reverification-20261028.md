@@ -1,8 +1,12 @@
 # #62 当前共同候选 Codex/Pi 本地受控复验
 
-日期：2026-10-28（Asia/Shanghai）。**最新driver候选的默认验收FAIL：Codex自然退出再次超过5秒。**
+日期：2026-10-28（Asia/Shanghai）。**最新一次完整默认验收FAIL：Codex自然退出再次超过5秒。**
 [CPA对照与driver修复续报](cpar-62-cpa-reference-driver-fix-20261028.md)记录精确端口/loopback直连修复、
 中间七场景PASS与最终RED；原有启动/退出可靠性问题尚未修复。
+
+2026-10-29的[有界EOF取证](cpar-62-eof-pending-diagnostic-20261029.md)运行3次codex-standard，
+均通过严格门和跨PID resume，但未复现超时；观察器时钟错误导致未取得native sample。
+时钟修正仅完成无害进程验证，未增加第4次CLI。本轮没有新的七场景结果，既有RED与NOT_FIXED状态保留。
 
 以下为历史续轮单次默认七场景及严格成功门PASS_LOCAL_CONTROLLED的原始记录。
 跨 PID resume 已在这次完整运行中真实完成。#61 前置保留，#62 整票仍 OPEN/PARTIAL/BLOCKED；
