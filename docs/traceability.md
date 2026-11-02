@@ -475,3 +475,13 @@ Successful Responses extra metadata remains NOT_ADMITTED under #61. Existing cou
 into one qualification; a combined C4/M4/all-namespace run is not a newly imposed acceptance criterion.
 GitHub state remains OPEN with existing blockers; this local convergence does not claim remote sync,
 Full, binary/OCI, real Provider, release or deployment qualification.
+
+## 2026-11-02 #61/#63 failed JSON observation
+
+[ADR-0136](adr/ADR-0136-failed-build-json-usage.md) and [BC-OBS-006](contracts/BC-OBS-006-native-usage-evidence.md)
+extend received failure Usage observation to the stock Build JSON path without admitting successful extra metadata.
+[The implementation/AC report](reports/cpar-61-63-production-20261102.md) binds Full source e8439251 and
+stock-process source99d07cda: Rust1754/0/23, process402/402; Full and independent audit FAIL on the unchanged zstd chain.
+[The minimum target](support/grok-build-minimum-release.md) preserves actual required client shapes and D2 configuration.
+#61 AC7 and #63 fixed-service visible-history continuation remain blocked; #62 ownership and progress are unchanged.
+No real Provider, release/OCI, deployment, push/PR or GitHub write is inferred.

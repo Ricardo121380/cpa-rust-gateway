@@ -13,6 +13,8 @@
 [本轮来源、AC和验证记录](reports/cpar-61-63-production-20261102.md)。[首版最小目标](support/grok-build-minimum-release.md)
 保留实际Codex正常请求的声明/历史字段及D2四变量。尚无新额外成功字段准入，固定服务可见历史续轮仍UNKNOWN，
 #61/#63继续PARTIAL/BLOCKED；不改变共同分支或#62并行尾项的状态。
+本轮Rust1754/0/23、stock进程差额402/402通过；完整Full停于继承zstd链的4项RustSec漏洞，独立audit另有11条警告。
+lock未改，不继承10月25日Full绿灯；安全维护、固定服务依据及成功字段资格仍分别阻塞。
 
 **以下为生产运行代码祖先 `e06ac169fb8217b00530d9f4e70cfefdd594a513` 的原受测结果：**
 [第三批集成记录](reports/wave3-integration-20261025.md)：Full44/44、Rust1751/0/23、默认gateway联合恢复225/225、Usage517/517、额度21/21、显式备份7/7。八票均已纳入同一后端；GitHub #68–#75已关闭，18份正文与原生关系独立读回通过。首版仍未READY。

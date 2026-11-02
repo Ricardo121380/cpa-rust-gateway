@@ -5,7 +5,7 @@
 从已核实且 clean 的共同 HEAD `08e5ed89c66965c5cdcdb1692ac533003ede72a6` 开始，schema42。
 没有覆盖目录/分支、回退共同树、reset/clean/stash、整体暂存或修改 develop/main。
 
-本记录先明确交付边界；动态门禁和 stock-process 回执在最终冻结后追加，未完成项不提前标 PASS。
+本记录分开保存本地实施、受控协议、stock进程、固定服务与真实Provider结论；完整门禁本轮为FAIL。
 真实账号/Provider、生产配置变更、部署、发布、push/PR、GitHub 写入均不在本轮执行范围。
 
 ## 最小目标与实际生产缺口
@@ -29,7 +29,7 @@ Claude D2 四变量及原始 M1/M2/M5 后续义务保持；当前合法 effort �
 本轮用 gh 只读取得 #58/#61/#63 最新正文、全部评论与原生 blocked_by/blocking；原 AC 和依赖保留。
 #59/#60 CLOSED，#61 OPEN；#63 OPEN 且被 #61 阻塞；#63 阻塞 #64/#65。
 公开 Build main 仍为 `2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8`，tags/releases 仍为空。
-未重扫旧的4487文件归档，也没有静默更新 profile1.0.50。
+未重扫旧的4487文件归档。两个官方stable指针当前均为1.0.70；只记录版本漂移，固定profile仍为1.0.50。
 
 | 一手来源 | 本轮核实的事实 | 仍不能证明的事项 |
 |---|---|---|
@@ -101,13 +101,77 @@ CPA 此处采用上游SSE收敛而非CPAR的JSON请求模式；不把它当固�
 
 ## 验证与交接
 
-本轮受测 source/tree、lock、test/stock binary、fixture和日志绑定及最终门禁回执将随本报告追加。
+本轮受测 source/tree、lock、test/stock binary、fixture和日志绑定见
+[source binding](assets/cpar-61-63-production-20261102/source-binding.json)，原AC逐条原文见
+[acceptance map](assets/cpar-61-63-production-20261102/acceptance-map.json)。
 历史 Full44/44、Rust1751、恢复225/823/524、D2/Pi受控PASS均保留其原候选身份，不计为本轮执行。
 
+| 本轮执行 | 结果与准确范围 |
+|---|---|
+| 基线RED | 新公共回归在未修改的生产库上得到Usage0/预期1；原日志保留。该次新test源码/binary未当场记录hash，标NOT_CAPTURED，不事后补造；最终回归身份由下方Full固定 |
+| 三项新增公共回归 | 28个变体：Responses/Messages × 合法已知/额外Usage、身份/root/Usage负例、missing/null及缺私钥；最终Full逐项通过。缺私钥为既有RecordingUnavailable/503，计数保留，证据不冒称已留存 |
+| 最终Full | **FAIL**，源`e8439251472e7e711472372cdcb7d37272f794b5`，tree`342fce549f26158132ace5d9e858133ee51061f5`；实际执行43/44步，42 PASS、1 FAIL，后续audit未在该命令执行；Rust1754/0/23 ignored；严格Clippy、serve、工具回归、文档/秘密/边界均通过 |
+| 独立audit | **FAIL**，继承zstd链有4项漏洞，另有11条警告（含crypto-bigint yanked）；allowed是cargo-audit的默认标签，不是项目批准的例外 |
+| stock生产包含 | `cargo build --locked --offline -p gateway --bin gateway`；dev/non-test，gateway与provider-grok features均为空；生成副本后再验hash，不借用测试资格制品。不是release构建 |
+| stock实际进程差额 | **PASS_LOCAL_CONTROLLED：402/402**；6个serve PID、72次reader、7次独立完整接收；schema42重启、key1旧读/key2新写、加密backup及管理API空目标restore后新进程采用、同/异内容replay均通过 |
+| 独立Standards/Spec | `08e5ed89→54f23f18`及`54f23f18→e8439251`各自独立核验：新增实现问题0；Spec保留原完成阻塞。后续umask077为主代理直接核验的fixture权限修复，由stock进程执行覆盖 |
+| 最终文档检查 | `scripts/check.sh docs` **7/7 PASS**；114秒，覆盖链接、契约测试引用、计划状态、canary、Caddy、tracked secrets及whitespace。[原回执](assets/cpar-61-63-production-20261102/docs-final-check-report.md)与[日志](assets/cpar-61-63-production-20261102/docs-final-log.txt)保留；随后仅补该回执、修正文案并检查受影响文档与暂存diff |
+
+Full的生产代码与后续stock/probe源码之间，全部471个Rust/Cargo/toolchain等输入逐字相同。
+stock/probe源为`99d07cdacec76af6d8cdfc7fc28562bb1860ab4c`、tree`fa3a8ae0a6e763a76fa7f828927aa1d41433464c`；
+后继仅为Python driver在生成私有材料前设置umask077，不把Full改名为99d07cda上的新执行。
+
+| 制品 | SHA256 / 用途 |
+|---|---|
+| stock gateway及同一reader | `3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162`；六个serve及授权reader实际使用 |
+| #65 operator | `466a4798a5d19f721605d501036ebe16601b427c64098f25d870ff2aa8ad011e`；仅backup/replay helper，绝不作为serving进程 |
+| Cargo.lock | `3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445`；与08e5ed89共同基线逐字相同 |
+
+[进程回执](assets/cpar-61-63-production-20261102/process-summary.json)保留PID、输入hash、独立接收、每次reader与四账。
+7次接收包含ordinary1、原严格Usage JSON/SSE2、Messages summary JSON/SSE2、native failed JSON在key1/key2各1。
+恢复后的serve PID为22274，所有六个serve均正常exit0并回收；恢复不替换活动库。
+新failed JSON仍失败，但完整原始Usage以`build_json`读回；summary身份/顺序和缺失/空body保持；ordinary无原生证据仍UNKNOWN。
+本轮snapshot比较限定为复用#65 helper列出的业务表，不宣称验证schema42所有namespace、C4/M4组合或版本升级。
+公共两轮工具及其完整可见历史由同轮Full中的既有JSON/SSE矩阵验证，stock差额不冒称实际客户端工具执行。
+
+网络边界沿用受控CA、DNS/connect shim、固定TLS主机名及OS只允许自有receiver端口，IPv4/IPv6/无关loopback负探针被拒绝。
+这验证正式编码、默认非测试装配及本地TLS接线，不能证明公网DNS、真实Provider TLS/OAuth或固定Build接受该行为。
+密钥、DB、reader明文、真实provider/client原文均不进入Git；原始合成状态只在本lane私有目录保留。
+
+本地完整材料位于容器`output/cpar-61-63-build-production-20261102/`。
+[日志索引](assets/cpar-61-63-production-20261102/log-index.json)与[日志包](assets/cpar-61-63-production-20261102/verification-logs.tar.gz)
+保存原RED、开发期编译/503预期/Clippy失败、第一次sandbox执行ps失败、第二次Full的helper长度失败，以及最终Full/audit失败。
+仓库默认入口修正了额外wrapper造成的ps阻断；helper拆分保留全部断言，没有提高timeout、伪造客户端错误或透明重试。
+
+### 当前供应链阻断
+
+当前advisory数据库对继承锁文件报告以下漏洞；官方记录的Issued均为2026-10-26，故不重写10月25日Full原回执。
+
+| 依赖 | 本轮报告 |
+|---|---|
+| zstd0.13.3 | [RUSTSEC-2026-0391](https://rustsec.org/advisories/RUSTSEC-2026-0391.html) |
+| zstd-safe7.2.4 | [RUSTSEC-2026-0398](https://rustsec.org/advisories/RUSTSEC-2026-0398.html)、[RUSTSEC-2026-0403](https://rustsec.org/advisories/RUSTSEC-2026-0403.html) |
+| zstd-sys2.0.16+zstd.1.5.7 | [RUSTSEC-2026-0410](https://rustsec.org/advisories/RUSTSEC-2026-0410.html)，此项官方限定wasm32；不据此绕过当前通用门禁 |
+
+独立audit另有10项zstd-safe unsound警告与crypto-bigint0.7.8 yanked警告。
+这不是本轮依赖增量；当前共同基线使用相同lock，也会命中当前数据库的相同条目。
+本轮不擅自升级整条压缩依赖链、不添ignore、不宣称已完成目标架构可利用性分析；独立安全维护及其门禁必须另行完成。
+
 #65新增的是**failed JSON来源的既有NativeUsage记录**，不是获准的成功Responses元数据或新namespace。
-复用同schema42 reader/事务/AEAD及现有恢复设施，只验这个来源与既有summary/UNKNOWN共存的实际进程差额。
+复用同schema42 reader/事务/AEAD及现有恢复设施，已完成这个来源与既有summary/UNKNOWN共存的402项实际进程差额。
 成功Responses额外元数据恢复仍受#61阻塞；不重复或累加历史823/225/524为本轮结果。
 
 #66须合入本轮独立增量后重新固定同源候选和binary/reader；该失败路径修复不改变固定Build资格、D2采用或#62尾项状态。
 不把本地构建/受控TLS替换/恢复升格为生产Provider、正式release/OCI、远端CI或部署验收。
-远端同步只准备本地草稿，不修改工单状态、原AC或依赖。
+[远端同步草稿](cpar-61-63-github-draft-20261102.md)仅在本地，不修改工单状态、原AC或依赖。
+
+## 剩余最小输入
+
+需要可核验、固定版本/日期、明确适用于目标endpoint/profile1.0.50的一手服务契约，集中覆盖：
+
+1. #61 AC1/2/7/9/11：至少一个实际额外字段的JSON/SSE路径与容器、可出现阶段、类型/上下界、missing/null/zero、单位和累计口径、可分离依据。cost不是唯一可选字段，但现草案不能代替批准。
+2. #63 J1/J4/J7/S1/S2/S3：不回传隐藏summary时，显式可见text/function-call/result历史可续轮的适用条件；native IDs/ciphertext/server continuation是否必需。
+3. Codex正常请求必带声明、parallel控制和历史身份的目标服务适用关系；区分声明/串行工具与高级工具实际执行，不删字段规避。
+
+这些材料仍须作实际准入判断，再实施对应成功确认/投影和专有回归；更多孤立样本不能替代字段契约。
+没有为获取材料而提出新的真实Provider请求，也没有重问是否批准已保持未批准的cost草案。
