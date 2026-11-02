@@ -7,6 +7,7 @@ No test qualification is enabled in the serving binary. No historical binary run
 import argparse
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -122,6 +123,7 @@ def main():
     for name in ("current-binary", "support-binary", "current-source", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args()
+    os.umask(0o077)
     # The reused constructor has legacy source labels; neither legacy binary is executed.
     args.historical_binary, args.historical_source = args.current_binary, args.current_source
     matrix = base.Matrix(args)
