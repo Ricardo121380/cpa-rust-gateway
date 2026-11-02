@@ -9,6 +9,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 
 spec = importlib.util.spec_from_file_location(
     "cpar65", Path(__file__).with_name("cpar65-process-recovery.py"))
@@ -68,6 +69,8 @@ def restore_delta(matrix):
     matrix.check("new process adopts complete original state",
                  matrix.snapshot("restored-serving") == before)
     matrix.verify_reads("restored")
+    matrix.replay_pair(matrix.records[-1], retained=True)
+    matrix.verify_reads("restored-after-replay")
     matrix.report["restoration"] = {"source_state": str(source),
         "management_target": str(target), "adopted_control_database": str(matrix.db),
         "replacement": False, "new_serving_pid": matrix.process.pid}
@@ -84,7 +87,11 @@ def run(matrix):
         matrix.capture("usage", stream)
         matrix.capture("summary", stream)
     matrix.peer.RequestHandlerClass = FailedJsonProvider
-    matrix.capture("usage")
+    item = matrix.capture("usage")
+    with sqlite3.connect(matrix.db) as database:
+        matrix.check("initial failed JSON evidence uses active key1", database.execute(
+            "SELECT key_version FROM native_usage_evidence WHERE attempt_id=?",
+            [item["attempt"]]).fetchone() == (1,))
     matrix.stop()
     before = matrix.snapshot("before-restart")
     matrix.start("current", "stock-restarted")
@@ -94,7 +101,11 @@ def run(matrix):
     matrix.active = 2
     matrix.start("current", "stock-key2")
     matrix.verify_reads("key2-reads-old")
-    matrix.capture("usage")
+    item = matrix.capture("usage")
+    with sqlite3.connect(matrix.db) as database:
+        matrix.check("new failed JSON evidence uses active key2", database.execute(
+            "SELECT key_version FROM native_usage_evidence WHERE attempt_id=?",
+            [item["attempt"]]).fetchone() == (2,))
     matrix.verify_reads("key2-reads-new")
     count = len(matrix.peer.receives)
     matrix.stop()

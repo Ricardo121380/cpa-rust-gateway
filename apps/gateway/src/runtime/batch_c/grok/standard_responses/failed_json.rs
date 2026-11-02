@@ -142,7 +142,35 @@ async fn failed_json_case(
         assert!(wire.contains("recording"), "{wire}");
     }
     assert_eq!(peer.requests.lock().map_err(|_| "receiver")?.len(), 1);
+    let usage = assert_failed_json_usage(&database, &request_id, expected_usage, private_key)?;
+    drop(app);
+    fixture.events.1.lock().map_err(|_| "sink")?.take();
+    let metrics = tokio::time::timeout(Duration::from_secs(5), writer).await??;
+    if private_key {
+        assert_eq!(metrics.required_events_quarantined, 0);
+    } else {
+        assert!(metrics.required_events_quarantined > 0);
+    }
+    assert_failed_json_ledger(&database, usage.as_ref()).await?;
     let rows = SqliteEventStore::open_read_only(&database)?.list_events()?;
+    assert_eq!(
+        rows.iter()
+            .filter(|row| matches!(row.event(), GatewayEvent::Attempt(_)))
+            .count(),
+        1
+    );
+    assert_eq!(rows.iter().filter(|row| matches!(row.event(), GatewayEvent::RequestFinished(v)
+        if v.request_id.as_str() == request_id && v.outcome == gateway_core::RequestOutcome::Failed)).count(), 1);
+    Ok(())
+}
+
+fn assert_failed_json_usage(
+    database: &std::path::Path,
+    request_id: &str,
+    expected_usage: Option<&str>,
+    private_key: bool,
+) -> Result<Option<gateway_core::UsageSummary>, Box<dyn Error>> {
+    let rows = SqliteEventStore::open_read_only(database)?.list_events()?;
     let usages: Vec<_> = rows
         .iter()
         .filter_map(|row| match row.event() {
@@ -167,7 +195,7 @@ async fn failed_json_case(
         assert_eq!(usages[0].usage().input_tokens, Some(20));
         assert_eq!(usages[0].usage().output_tokens, Some(7));
         let attempt = usages[0].attempt_id().ok_or("exact Attempt")?;
-        let reader = SqliteNativeUsageReader::open(&database, test_secret_store()?)?;
+        let reader = SqliteNativeUsageReader::open(database, test_secret_store()?)?;
         let evidence = reader.get_owned(
             admitted.client_key_id(),
             admitted.request_id(),
@@ -196,33 +224,23 @@ async fn failed_json_case(
             assert!(evidence.is_none());
         }
     }
-    drop(app);
-    fixture.events.1.lock().map_err(|_| "sink")?.take();
-    let metrics = tokio::time::timeout(Duration::from_secs(5), writer).await??;
-    if private_key {
-        assert_eq!(metrics.required_events_quarantined, 0);
-    } else {
-        assert!(metrics.required_events_quarantined > 0);
-    }
+    Ok(usages.first().map(|usage| usage.usage().clone()))
+}
+
+async fn assert_failed_json_ledger(
+    database: &std::path::Path,
+    usage: Option<&gateway_core::UsageSummary>,
+) -> TestResult {
     let worker = crate::billing_worker::BillingWorker::start(
-        database.clone(),
+        database.to_owned(),
         Arc::new(gateway_control::billing_processing::BillingProcessingMonitor::default()),
     );
     worker.stop().await.map_err(|()| "billing worker")?;
-    let ledger = SqliteBillingLedger::open_read_only(&database)?.list_bounded(10)?;
-    assert_eq!(ledger.len(), usize::from(expected_usage.is_some()));
-    if expected_usage.is_some() {
-        assert_eq!(ledger[0].usage, *usages[0].usage());
+    let ledger = SqliteBillingLedger::open_read_only(database)?.list_bounded(10)?;
+    assert_eq!(ledger.len(), usize::from(usage.is_some()));
+    if let Some(usage) = usage {
+        assert_eq!(&ledger[0].usage, usage);
         assert_eq!(ledger[0].cost_microunits, None);
     }
-    let rows = SqliteEventStore::open_read_only(&database)?.list_events()?;
-    assert_eq!(
-        rows.iter()
-            .filter(|row| matches!(row.event(), GatewayEvent::Attempt(_)))
-            .count(),
-        1
-    );
-    assert_eq!(rows.iter().filter(|row| matches!(row.event(), GatewayEvent::RequestFinished(v)
-        if v.request_id.as_str() == request_id && v.outcome == gateway_core::RequestOutcome::Failed)).count(), 1);
     Ok(())
 }
