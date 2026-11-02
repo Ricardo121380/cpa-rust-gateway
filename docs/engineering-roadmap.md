@@ -8,6 +8,12 @@
 **当前本地共同基线：`b93d161084ecb242a0523a306353480cc5105c3d`，schema42。**
 [10月29日客户端分支收敛](reports/client-baseline-convergence-20261029.md)已纳入 #62/#64 的验收代码及报告；没有产品运行链、迁移或依赖增量。Codex EOF尾项仍PARTIAL/NOT_FIXED；Claude D2受控PASS及M4恢复524项按原身份保留。共同树driver回归17+6通过，不宣称本次重跑实际客户端或Full。
 
+**2026-11-02 #61/#63独立增量：** `feature/61-63-build-production` 从共同HEAD `08e5ed89` 隔离推进，
+复现并修复原生failed JSON丢失已接收Usage，进入正式Build adapter，沿用observer/AEAD/reader；
+[本轮来源、AC和验证记录](reports/cpar-61-63-production-20261102.md)。[首版最小目标](support/grok-build-minimum-release.md)
+保留实际Codex正常请求的声明/历史字段及D2四变量。尚无新额外成功字段准入，固定服务可见历史续轮仍UNKNOWN，
+#61/#63继续PARTIAL/BLOCKED；不改变共同分支或#62并行尾项的状态。
+
 **以下为生产运行代码祖先 `e06ac169fb8217b00530d9f4e70cfefdd594a513` 的原受测结果：**
 [第三批集成记录](reports/wave3-integration-20261025.md)：Full44/44、Rust1751/0/23、默认gateway联合恢复225/225、Usage517/517、额度21/21、显式备份7/7。八票均已纳入同一后端；GitHub #68–#75已关闭，18份正文与原生关系独立读回通过。首版仍未READY。
 
@@ -100,7 +106,7 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 |---|---|---|
 | [#59](https://github.com/Ricardo121380/cpa-rust-gateway/issues/59)、[#60](https://github.com/Ricardo121380/cpa-rust-gateway/issues/60) | CLOSED | 已关闭的诊断/映射切片，不重新排入待实现；原字段、别名及适用范围限制保留 |
 | #68–#75 | CLOSED | 75项原AC、共同schema42、Full与默认gateway恢复通过；详见[逐项映射](reports/wave3-integration-20261025-evidence/acceptance-map.json) |
-| [#61](https://github.com/Ricardo121380/cpa-rust-gateway/issues/61) | OPEN | 适用字段/固定服务依据仍有限；cost_in_usd_ticks 为 NOT_ADMITTED |
+| [#61](https://github.com/Ricardo121380/cpa-rust-gateway/issues/61) | OPEN | 11月2日独立分支补failed JSON Usage失败观察；[记录](reports/cpar-61-63-production-20261102.md)。适用字段/固定服务依据仍有限，cost_in_usd_ticks为NOT_ADMITTED；无新增获准成功字段 |
 | [#62](https://github.com/Ricardo121380/cpa-rust-gateway/issues/62)、[#63](https://github.com/Ricardo121380/cpa-rust-gateway/issues/63) | OPEN | Responses 客户端与 Messages 本地实现/受控证据已有；各自依赖和完整验收未解除 |
 | [#64](https://github.com/Ricardo121380/cpa-rust-gateway/issues/64)、[#65](https://github.com/Ricardo121380/cpa-rust-gateway/issues/65) | OPEN | 当前D2与M4 schema42恢复已有受控结果；[#65六项差额](reports/cpar-65-recovery-delta-20261029.md)明确成功Responses元数据仍受#61阻塞 |
 | [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 同源候选和真实验收前置；已有 OCI 生命周期 PASS 不代替目标制品上的三客户端执行 |

@@ -524,7 +524,7 @@ impl InferenceAdapter for GrokBuildInferenceAdapter {
                     let bytes =
                         read_bounded_body(&mut *body, MAX_GROK_BUILD_NON_STREAMING_RESPONSE_BYTES)
                             .await?;
-                    let decoded = GrokBuildResponsesDecoder::decode_owned_with_encoding(
+                    let events = GrokBuildResponsesDecoder::decode_events_with_encoding(
                         Some(content_encoding.decoder_value()),
                         &bytes,
                         reasoning_owner,
@@ -533,7 +533,6 @@ impl InferenceAdapter for GrokBuildInferenceAdapter {
                         search_enabled,
                         parallel_tools_qualified,
                     )?;
-                    let events = decoded.into_events();
                     let source =
                         Box::new(BufferedEventSource::new(events)) as Box<dyn CanonicalEventSource>;
                     Ok(wrap_egress_source(source, egress_attempt))

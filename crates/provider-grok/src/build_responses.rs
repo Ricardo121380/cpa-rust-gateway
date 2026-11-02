@@ -1011,17 +1011,18 @@ impl GrokBuildResponsesDecoder {
     ///
     /// Returns a safe provider/stream protocol error for malformed or unrepresentable input.
     pub fn decode_non_streaming(input: &[u8]) -> Result<CanonicalResponse, GatewayError> {
-        Self::decode_owned(input, None, None, false, false, false)
+        Self::decode_owned_events(input, None, None, false, false, false)
+            .and_then(CanonicalResponse::try_new)
     }
 
-    fn decode_owned(
+    fn decode_owned_events(
         input: &[u8],
         owner: Option<crate::GrokBuildReasoningOwner>,
         expected_model: Option<String>,
         namespaces_qualified: bool,
         search_enabled: bool,
         parallel_tools_qualified: bool,
-    ) -> Result<CanonicalResponse, GatewayError> {
+    ) -> Result<Vec<CanonicalEvent>, GatewayError> {
         let value = parse_strict_json(input, MAX_GROK_BUILD_NON_STREAMING_RESPONSE_BYTES)
             .map_err(|()| provider_protocol_error())?;
         let response = value.as_object().ok_or_else(provider_protocol_error)?;
@@ -1038,6 +1039,12 @@ impl GrokBuildResponsesDecoder {
         };
         let mut events = Vec::new();
         state.handle_response_created(response, &mut events)?;
+        if response.get("status").and_then(Value::as_str) == Some("failed") {
+            // Keep a failed snapshot's validated Usage on its actual Attempt. Do not emit
+            // partial output as completed items, and never construct a successful response.
+            state.handle_response_failed(response, &mut events)?;
+            return Ok(events);
+        }
         for item in output {
             let item = item.as_object().ok_or_else(stream_protocol_error)?;
             let mut initial = item.clone();
@@ -1052,7 +1059,7 @@ impl GrokBuildResponsesDecoder {
             state.handle_output_item_done(item, &mut events)?;
         }
         state.handle_response_terminal(response, &mut events)?;
-        CanonicalResponse::try_new(events)
+        Ok(events)
     }
 
     /// Decodes one bounded non-streaming response after accepting only identity or gzip coding.
@@ -1082,8 +1089,31 @@ impl GrokBuildResponsesDecoder {
         search_enabled: bool,
         parallel_tools_qualified: bool,
     ) -> Result<CanonicalResponse, GatewayError> {
+        Self::decode_events_with_encoding(
+            content_encoding,
+            input,
+            owner,
+            expected_model,
+            namespaces_qualified,
+            search_enabled,
+            parallel_tools_qualified,
+        )
+        .and_then(CanonicalResponse::try_new)
+    }
+
+    /// Unlike the success-only decoder, the execution source may retain a validated failure
+    /// sequence so the existing observer can confirm received Usage before failing delivery.
+    pub(crate) fn decode_events_with_encoding(
+        content_encoding: Option<&str>,
+        input: &[u8],
+        owner: Option<crate::GrokBuildReasoningOwner>,
+        expected_model: Option<String>,
+        namespaces_qualified: bool,
+        search_enabled: bool,
+        parallel_tools_qualified: bool,
+    ) -> Result<Vec<CanonicalEvent>, GatewayError> {
         let decoded = decode_non_streaming_content_encoding(content_encoding, input)?;
-        Self::decode_owned(
+        Self::decode_owned_events(
             &decoded,
             owner,
             expected_model,
@@ -1489,7 +1519,10 @@ impl GrokBuildResponsesDecodeState {
                 }
                 self.handle_response_terminal(response, events)
             }
-            "response.failed" => self.handle_response_failed(object, events),
+            "response.failed" => self.handle_response_failed(
+                required_object(object, "response", stream_protocol_error())?,
+                events,
+            ),
             _ => Err(stream_protocol_error()),
         })();
         if result.is_err() {
@@ -2418,10 +2451,9 @@ impl GrokBuildResponsesDecodeState {
 
     fn handle_response_failed(
         &mut self,
-        event: &Map<String, Value>,
+        response: &Map<String, Value>,
         events: &mut Vec<CanonicalEvent>,
     ) -> Result<(), GatewayError> {
-        let response = required_object(event, "response", stream_protocol_error())?;
         self.require_matching_response(response)?;
         validate_snapshot_status(response, "failed")?;
         if let Some(usage) =

@@ -1,5 +1,8 @@
 # ADR-0111: Build response rejection and received failure Usage integrity
 
+> Limited successor: [ADR-0136](ADR-0136-failed-build-json-usage.md) adds received Usage
+> observation for failed JSON execution; the original SSE evidence and metadata blockers below remain.
+
 | Field | Value |
 | --- | --- |
 | Status | Accepted |
