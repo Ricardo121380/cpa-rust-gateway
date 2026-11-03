@@ -1,0 +1,416 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "status": "PARTIAL / NOT_FIXED",
+  "issue_status": "OPEN/PARTIAL/BLOCKED",
+  "native_runs": 2,
+  "native_app_server_pids": 4,
+  "max_native_runs": 3,
+  "valid_red_samples": 1,
+  "nonfailure_samples": 3,
+  "invalid_red_samples": 0,
+  "stop": {
+    "reason": "first valid RED",
+    "index": 2
+  },
+  "sealed_batch_guard_verified_without_launch": true,
+  "identity": {
+    "head": "bf1e368ba8e62626ef737af333b92f505e1649f1",
+    "tree": "90cfd6b14e8d964d3efb9265512b405236333149",
+    "dirty": "",
+    "driver_sha256": "2c633194130b4dfcee2f887b9caf8c390db245d77da3ca798aabbda301e98059",
+    "native_sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+    "binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf",
+    "observer_sha256": "a062cbc9f26056f5a1bd8193ab01a31e11291274bb99b5f9be74670bfca8e6b3",
+    "installed_count": 12564,
+    "cargo_cache_crates": 357
+  },
+  "source_files": 679,
+  "source_unchanged": true,
+  "old_batch_unchanged": true,
+  "old_batch_file_count": 585,
+  "old_capture_sha256": "13a5fe9d6faa3b901f795225d26b22428154ff3c44533040379d2e83dfd8ae44",
+  "observer_validation": {
+    "clock_probe": [
+      3805848678123000,
+      3805848828539000,
+      3805848837341000
+    ],
+    "harmless_runs": 4,
+    "final_cleanup_seconds": [
+      5.001184,
+      5.001346
+    ],
+    "final_driver_tests": 17,
+    "driver_tests_exit": 0
+  },
+  "runs": [
+    {
+      "index": 1,
+      "name": "lifecycle-tail-98d4ba1f",
+      "first_native_launch_local": "2026-10-30T00:04:00.514796+08:00",
+      "exit": 0,
+      "seconds": 32.568724,
+      "valid_red": false,
+      "sample_count": 2,
+      "runner_status": "PASS",
+      "strict_gate": {
+        "status": "PASS",
+        "checks": {
+          "cli_exit_zero": true,
+          "answer_tool_task_and_follow_up": true,
+          "five_incremental_public_responses": true,
+          "independent_receives_and_exact_accounting": true,
+          "two_correlated_tool_results": true,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": []
+      },
+      "installs_unchanged": true,
+      "source_unchanged": true,
+      "isolation_pass": true,
+      "native_identity_match": true,
+      "binary_identity_match": true,
+      "driver_identity_match": true,
+      "pids": [
+        77020,
+        77046
+      ],
+      "process_exits": [
+        0,
+        0
+      ],
+      "turn_outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "driver_error_kind": null,
+      "isolation_negative_probe_errno": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "public_response_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "negative_auth_probe_statuses": [
+        401
+      ],
+      "independent_receiver_count": 5,
+      "accounting": {
+        "client_requests": 5,
+        "attempts": 5,
+        "usage": 5,
+        "ledger": 5,
+        "cost": "UNKNOWN"
+      },
+      "accounting_status": "VERIFIED",
+      "actual_tool_file": "42\\n",
+      "eof": [
+        {
+          "pid": 77020,
+          "event": "natural_exit",
+          "seconds": 4.371361,
+          "deadline_seconds": 5.0,
+          "returncode": 0,
+          "signals": []
+        },
+        {
+          "pid": 77046,
+          "event": "natural_exit",
+          "seconds": 4.188997,
+          "deadline_seconds": 5.0,
+          "returncode": 0,
+          "signals": []
+        }
+      ],
+      "samples": [
+        {
+          "pid": 77020,
+          "invoke_mono_ns": 3805895706703000,
+          "return_mono_ns": 3805897641630000,
+          "closed_mono_ns": 3805894703585000,
+          "deadline_mono_ns": 3805899703585000,
+          "first_cleanup_mono_ns": 3805899075473000,
+          "first_signal_mono_ns": null,
+          "alive_before": true,
+          "alive_after": true,
+          "exit": 0,
+          "header_matches_pid": true,
+          "has_call_graph": true,
+          "window_confirmed": true,
+          "same_pid_eof_timeout": false,
+          "valid_red": false,
+          "target_reaped": true,
+          "observer_reaped": true,
+          "sample_sha256": "47050b2911bb15b367c298b62f4d2870ea2bea432cf00bdb821f1cc7d276d285",
+          "metadata_sha256": "1372b2f085a1a25dd5bd38454fa8480e22a9f734819c7207a57a95192c88e049",
+          "start_after_eof_seconds": 1.003118,
+          "return_after_eof_seconds": 2.938045
+        },
+        {
+          "pid": 77046,
+          "invoke_mono_ns": 3805906168056000,
+          "return_mono_ns": 3805907625016000,
+          "closed_mono_ns": 3805905163690000,
+          "deadline_mono_ns": 3805910163690000,
+          "first_cleanup_mono_ns": 3805909353420000,
+          "first_signal_mono_ns": null,
+          "alive_before": true,
+          "alive_after": true,
+          "exit": 0,
+          "header_matches_pid": true,
+          "has_call_graph": true,
+          "window_confirmed": true,
+          "same_pid_eof_timeout": false,
+          "valid_red": false,
+          "target_reaped": true,
+          "observer_reaped": true,
+          "sample_sha256": "7d7f5ab4e19f50a234148c31e49b00868eb316cae2da6ff245ae1440842e1ce6",
+          "metadata_sha256": "c50710323b70c31848f40dfa934952cced4ad2069805db90a80e48a96c28ee6c",
+          "start_after_eof_seconds": 1.004366,
+          "return_after_eof_seconds": 2.461326
+        }
+      ],
+      "private_receipt_sha256": "0facfa263fae1635dc97ca47caf6fc3a116185e9d5996416260ee35081f295c4",
+      "archive_manifest_sha256": "de39530864e4ad8934c0be2372ca386846660b7cb153c2dbd46123d5b2320c37",
+      "lifecycle_sha256": "de72812333868994f9de73e3979bac3163cf7e3c4a1d0f74f24670f8e8a17e20",
+      "archive_files_verified": 175,
+      "prebuild_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf"
+    },
+    {
+      "index": 2,
+      "name": "lifecycle-tail-a20bca41",
+      "first_native_launch_local": "2026-10-30T00:04:56.982837+08:00",
+      "exit": 1,
+      "seconds": 32.526816,
+      "valid_red": true,
+      "sample_count": 2,
+      "runner_status": "FAIL",
+      "strict_gate": {
+        "status": "FAIL",
+        "checks": {
+          "cli_exit_zero": false,
+          "answer_tool_task_and_follow_up": true,
+          "five_incremental_public_responses": false,
+          "independent_receives_and_exact_accounting": false,
+          "two_correlated_tool_results": false,
+          "actual_tool_file_result": true
+        },
+        "missing_receipts": [
+          "observations.json"
+        ]
+      },
+      "installs_unchanged": true,
+      "source_unchanged": true,
+      "isolation_pass": true,
+      "native_identity_match": true,
+      "binary_identity_match": true,
+      "driver_identity_match": true,
+      "pids": [
+        77148,
+        77181
+      ],
+      "process_exits": [
+        0
+      ],
+      "turn_outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "driver_error_kind": "EOF TimeoutExpired",
+      "isolation_negative_probe_errno": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "public_response_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "negative_auth_probe_statuses": [
+        401
+      ],
+      "independent_receiver_count": 5,
+      "accounting": {
+        "client_requests": null,
+        "attempts": null,
+        "usage": null,
+        "ledger": null,
+        "cost": null
+      },
+      "accounting_status": "NOT_VERIFIED_NO_OBSERVATIONS",
+      "actual_tool_file": "42\\n",
+      "eof": [
+        {
+          "pid": 77148,
+          "event": "natural_exit",
+          "seconds": 3.602022,
+          "deadline_seconds": 5.0,
+          "returncode": 0,
+          "signals": []
+        },
+        {
+          "pid": 77181,
+          "event": "eof_timeout",
+          "seconds": 5.009654,
+          "deadline_seconds": 5.0,
+          "returncode": null,
+          "signals": [
+            15
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "pid": 77148,
+          "invoke_mono_ns": 3805951904318000,
+          "return_mono_ns": 3805953411271000,
+          "closed_mono_ns": 3805950903303000,
+          "deadline_mono_ns": 3805955903303000,
+          "first_cleanup_mono_ns": 3805954506919000,
+          "first_signal_mono_ns": null,
+          "alive_before": true,
+          "alive_after": true,
+          "exit": 0,
+          "header_matches_pid": true,
+          "has_call_graph": true,
+          "window_confirmed": true,
+          "same_pid_eof_timeout": false,
+          "valid_red": false,
+          "target_reaped": true,
+          "observer_reaped": true,
+          "sample_sha256": "54f9676605d969ccf9800cf9f34d3e937a38d15725df5d79f69f0b868a674fe1",
+          "metadata_sha256": "9f37e1f5504120210271b0d82da0fb9f97050332c5f22ea5743d1e35a8dfc5c2",
+          "start_after_eof_seconds": 1.001015,
+          "return_after_eof_seconds": 2.507968
+        },
+        {
+          "pid": 77181,
+          "invoke_mono_ns": 3805959867886000,
+          "return_mono_ns": 3805961382588000,
+          "closed_mono_ns": 3805958861315000,
+          "deadline_mono_ns": 3805963861315000,
+          "first_cleanup_mono_ns": 3805963872697000,
+          "first_signal_mono_ns": 3805963873082000,
+          "alive_before": true,
+          "alive_after": true,
+          "exit": 0,
+          "header_matches_pid": true,
+          "has_call_graph": true,
+          "window_confirmed": true,
+          "same_pid_eof_timeout": true,
+          "valid_red": true,
+          "target_reaped": true,
+          "observer_reaped": true,
+          "sample_sha256": "6696fc32e99d094a18f115b552d950c39612d3e377f082aeaf699f5bdb954f31",
+          "metadata_sha256": "8f1b53b582111fff6582e62d3400afcd779e5e1184ad2a25cecc4fb1c069f584",
+          "start_after_eof_seconds": 1.006571,
+          "return_after_eof_seconds": 2.521273
+        }
+      ],
+      "private_receipt_sha256": "f614e9027270e8cc944fae5c3a373e7f557a191cc6eb39cac6ed24d20c88fce6",
+      "archive_manifest_sha256": "4be00bb7e075d455f8b4764d542706eb7815dddd4e35df8135a5801970a805b6",
+      "lifecycle_sha256": "11ab6f20d5c5e4579e7efb6cb0c94a3f8b2f622b499ddb83aaa37480403c724f",
+      "archive_files_verified": 169,
+      "prebuild_binary_sha256": "906e027c14fdfa1956a8f2ba2677b69075d2a6bd2344ca9814eb7e984ce521bf"
+    }
+  ],
+  "resources": {
+    "native_pids_reaped": [
+      77020,
+      77046,
+      77148,
+      77181
+    ],
+    "observer_pids_reaped": [
+      77044,
+      77079,
+      77177,
+      77204,
+      74911,
+      74924,
+      76855,
+      76919
+    ],
+    "harmless_target_pids_reaped": [
+      74910,
+      74923,
+      76850,
+      76913
+    ],
+    "ports_no_longer_listening": [
+      64472,
+      64519
+    ]
+  },
+  "source_binding": {
+    "revision": "979011409de0a60b52f179721948e65531d26144",
+    "files": [
+      {
+        "upstream_path": "codex-rs/file-watcher/src/lib.rs",
+        "git_blob": "a0b1a42401765eede0d3013de96e2f3e059d1ceb",
+        "sha256": "3c48d5a5e44087a08967d7078d6802c5c928f85819b4b6db9e97b7034827f0fc"
+      },
+      {
+        "upstream_path": "codex-rs/app-server/src/skills_watcher.rs",
+        "git_blob": "da3d1f7076b53a7e6eeb289a6f8242c1ac437219",
+        "sha256": "da819589121bb78fce6aa72f0cf2a86908d821e5fb9c43fe0c799a5f960541dd"
+      },
+      {
+        "upstream_path": "codex-rs/app-server/src/request_processors/thread_lifecycle.rs",
+        "git_blob": "b0fa49b4babcc5802a9968ea26bc230add7cba17",
+        "sha256": "204a9b470a4ee86fbc7cdbc6737291a8dea678c562220153df4ccd57f4545ea4"
+      },
+      {
+        "upstream_path": "codex-rs/Cargo.lock",
+        "git_blob": "ae76b2d1a74059dfe4d13e49ec775e0a3128bca2",
+        "sha256": "3206e2fdb53a3498758ce2f2972f19fae26beb261befd65cc0eb9e02efe23d52"
+      }
+    ],
+    "notify_version": "8.2.0",
+    "notify_crate_sha256": "4d3d07927151ff8575b7087f245456e549fea62edf0ec4e565a5ee50c8402bc3",
+    "cached_source_consistency": "VERIFIED",
+    "independent_source_to_binary": "NOT_PROVEN"
+  },
+  "attribution": {
+    "direct_observation": "Native Codex FileWatcherSubscriber::drop waits on semaphore; same PID notify-rs thread waits in FSEventStreamStart/f2d_register_rpc/Mach IPC.",
+    "repository_driver_causal_defect": "NOT_ESTABLISHED",
+    "external_client_shutdown_path": "LOCALIZED",
+    "system_fsevents_internal_cause": "UNKNOWN",
+    "complete_eof_shutdown_chain": "UNKNOWN",
+    "sampler_timing_effect": "NOT_QUANTIFIED",
+    "fix": "NONE"
+  },
+  "not_run": [
+    "third native forensic run",
+    "default strict seven scenarios",
+    "Pi sessions",
+    "Claude sessions",
+    "product Full",
+    "real Provider",
+    "remote CI",
+    "push",
+    "PR",
+    "GitHub mutation",
+    "deployment"
+  ],
+  "unchanged_gates": {
+    "issue61": "OPEN / still blocks #62",
+    "fixed_build": "NOT_QUALIFIED",
+    "cost_in_usd_ticks": "NOT_ADMITTED"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PASS_WITH_LIFECYCLE_NOT_FIXED",
+  "scope": "new report and sanitized evidence; driver and product unchanged",
+  "tested_source_head": "bf1e368ba8e62626ef737af333b92f505e1649f1",
+  "driver_sha256": "2c633194130b4dfcee2f887b9caf8c390db245d77da3ca798aabbda301e98059",
+  "driver_regression": {
+    "tests": 17,
+    "failures": 0,
+    "log_sha256": "3eca7b996cd21169089181bb21a7c929f693349d4e8fe0344a35bffafadfeac4",
+    "uses_actual_native_clients": false
+  },
+  "observer_validation": {
+    "status": "PASS",
+    "final_validation_sha256": "e2541b5f210f25e967445618cae214233ff66d96e5e8225482853221e1064567",
+    "native_runs_in_validation": 0,
+    "harmless_runs_total": 4
+  },
+  "docs": {
+    "passed_steps": 7,
+    "failed_steps": 0,
+    "log_sha256": "93df0ef6810a07a8ad14891971078829fdc59f77d3f7885e6425cf75cd08bb99",
+    "steps": [
+      "Document links",
+      "Contract tests",
+      "Plan state",
+      "Canary thresholds",
+      "Caddy split",
+      "Tracked secret scan",
+      "Git whitespace"
+    ]
+  },
+  "independent_delivery_review": {
+    "findings": 0,
+    "scope": "report and sanitized results against receipts, lifecycle and sample metadata",
+    "raw_stack_review": "separate focused analysis; main agent spot-checked relevant frames"
+  },
+  "preservation": {
+    "source_build_inputs": 679,
+    "source_unchanged": true,
+    "old_batch_files": 585,
+    "old_batch_unchanged": true,
+    "old_batch_manifest_sha256": "4b9843f9939aa5dc1ce6163a8dadd248e4405b570e69e366838e9668f1c38386",
+    "installed_entries_per_run": 12564,
+    "installs_unchanged_each_run": true
+  },
+  "resource_closeout_sha256": "fe2ff526dca35d2f8c6b85ab9d3f8994ce0ba7eeb39fff0894b8715c94f73079",
+  "sealed_batch_guard": "verified with all Popen forbidden; no native launch",
+  "native_forensic_runs": 2,
+  "valid_eof_red_samples": 1,
+  "nonfailure_samples": 3,
+  "invalid_red_samples": 0,
+  "lifecycle_fix": "NOT_FIXED",
+  "default_seven_scenarios": "NOT_RUN_NO_CAUSAL_FIX",
+  "product_full": "NOT_RUN_NO_PRODUCT_CHANGE",
+  "new_tracked_paths": 3,
+  "staged_whitespace": "PASS",
+  "remote_writes": "NONE"
+}
