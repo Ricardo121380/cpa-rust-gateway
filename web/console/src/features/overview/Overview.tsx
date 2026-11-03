@@ -61,6 +61,7 @@ export function Overview() {
   const schedulable = avail.filter((a) => a.availability === "available").length;
 
   const grid = span === "7d" ? series : summary24.data?.series ?? [];
+  const gridSummary = (span === "7d" ? summary7 : summary24).data?.summary;
   const gridCols = 24;
   const quotas = useQuotas(pool.filter((a) => a.status === "enabled" && a.category !== "api"));
   const tight = quotas.map((q, i) => ({ a: pool.filter((x) => x.status === "enabled" && x.category !== "api")[i], q })).filter((x) => x.q.data?.obs).sort((x, y) => (tightest(x.q.data!.obs) ?? 2) - (tightest(y.q.data!.obs) ?? 2)).slice(0, 5);
@@ -104,7 +105,7 @@ export function Overview() {
         <Panel title="请求活跃度" desc={`每格 ${span === "7d" ? "1 小时" : "10 分钟"} 的请求数`} action={<div className="text-right"><span className="text-[11px] text-muted-foreground">请求</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--c1)" }}>{fmt.n(sum(grid, (b) => b.requests))}</b></div>}>
           <Q q={span === "7d" ? summary7 : summary24} what="请求历史">{() => <><ActivityGrid cells={grid.slice(-gridCols * Math.floor(grid.length / gridCols)).map((b) => ({ v: b.requests, key: b.at_ms }))} cols={gridCols} tip={(i) => { const b = grid.slice(-gridCols * Math.floor(grid.length / gridCols))[i]; return `${fmt.date(b.at_ms)}\n请求 ${fmt.int(b.requests)}`; }} /><RampLegend from="少" to="多" colors={["var(--muted)", ...[25, 48, 72].map((p) => `color-mix(in srgb, var(--c1) ${p}%, var(--muted))`), "var(--c1)"]} /></>}</Q>
         </Panel>
-        <Panel title="请求健康时间线" desc="每格的成功率，悬停查看请求与失败数" action={<div className="text-right"><span className="text-[11px] text-muted-foreground">成功率</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--ok)" }}>{fmt.pct(1 - sum(grid, (b) => b.failed) / Math.max(1, sum(grid, (b) => b.requests)), 1)}</b></div>}>
+        <Panel title="请求健康时间线" desc="每格的成功率，悬停查看请求与失败数" action={<div className="text-right"><span className="text-[11px] text-muted-foreground">成功率</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--ok)" }}>{fmt.pct(gridSummary?.success_rate, 1)}</b></div>}>
           <Q q={span === "7d" ? summary7 : summary24} what="请求历史">{() => <><HealthGrid series={grid.slice(-gridCols * Math.floor(grid.length / gridCols))} cols={gridCols} /><RampLegend from="异常" to="健康" colors={["var(--bad)", "var(--serious)", "var(--warn)", "color-mix(in srgb, var(--ok) 55%, var(--warn))", "var(--ok)"]} /></>}</Q>
         </Panel>
       </div>
