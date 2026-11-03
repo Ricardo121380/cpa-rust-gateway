@@ -35,6 +35,7 @@ ETag、错误状态和响应流继续由现有管理链处理。控制台仅绑�
 [systemd模板](../../deploy/systemd/cpa-rust-console.service)提供独立Node服务。
 Rust构建独立于npm，部署手册已校正API发布运行代切换、资源列表及六个凭据文件。
 正式安装前需核对目标机Node路径、账号、目录、原服务和备份恢复点。
+本地预发布包已在独立目录解包，直接用Node启动并通过代理读回一份生效版本和一份草稿。
 
 总览成功率现在直接使用后端summary值；空历史显示未知，取消和未知结果按后端口径处理。
 Vitest升级为4.1.12，移除了原mock/worker工具链的高危公告来源。
@@ -46,12 +47,13 @@ Vitest升级为4.1.12，移除了原mock/worker工具链的高危公告来源。
 | 检查 | 结果与范围 |
 |---|---|
 | 完整门禁 | `4714db30`上44/44；Rust1754通过、0失败、23忽略；[Full回执](assets/release-console-integration-20261103/full-report.md) |
-| 前端后继 | `86594f99`上类型检查、20项client测试、2项真实HTTP proxy测试、生产构建、生成类型和CSP检查通过；[日志](assets/release-console-integration-20261103/console-final.log) |
+| 前端后继 | `86594f99`上类型检查、20项client测试、2项真实HTTP proxy测试、生产构建、生成类型和CSP检查通过；[日志](assets/release-console-integration-20261103/console-final.txt) |
 | 真实浏览器 | Ego Lite运行构建产物，连接默认非测试gateway及独立合成状态：首次登录→强制改密→重新登录→创建首版本→验证/发布→创建草稿均通过 |
 | revision | 创建资源201并取得rev-1；旧revision再次写入409，确认未创建第二条资源 |
 | 并发读取 | 12个请求明细/summary查询全部200；此限定场景未复现PR中的并发500 |
 | 前端状态 | 捕获的流程运行错误和CSP违规为空；localStorage/sessionStorage均为空；新文档要求重新登录；更新后空历史不显示100% |
 | 重启 | 原隔离网关正常退出后，新serve进程采用同一状态，已发布版本及草稿仍可读 |
+| 文档检查 | 7/7通过；[文档回执](assets/release-console-integration-20261103/docs-report.md) |
 | 独立审查 | Standards和Spec静态审查未发现新增proxy运行问题；Standards提出的roadmap状态遗漏已补齐 |
 
 后继至`86594f99`仅修改前端runner锁文件和成功率展示，Rust/Cargo/toolchain输入与Full候选相同。

@@ -154,5 +154,24 @@
     "Linux systemd startup",
     "production cutover"
   ],
-  "rust_inputs_unchanged_after_full": true
+  "rust_inputs_unchanged_after_full": true,
+  "documentation_checks": 7,
+  "bundle_probe": {
+    "source": "6e7865f467370fdb83c1af25044cfc9b3960fb08",
+    "console_pid": 30967,
+    "checks": [
+      {
+        "name": "independent_bundle_html",
+        "status": 200,
+        "bytes": 523
+      },
+      {
+        "name": "retained_versions_via_bundle_proxy",
+        "status": 200,
+        "active_count": 1,
+        "draft_count": 1
+      }
+    ],
+    "exit": -15
+  }
 }

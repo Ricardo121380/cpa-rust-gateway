@@ -1,0 +1,50 @@
+
+> cpar-console@0.1.0 typecheck
+> tsc --noEmit
+
+
+> cpar-console@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-parallel-70-71-integration-20261025/web/console
+
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  11:19:47
+   Duration  905ms (transform 217ms, setup 0ms, import 684ms, tests 17ms, environment 733ms)
+
+
+> cpar-console@0.1.0 test:server
+> node --test scripts/serve-csp.node-test.mjs
+
+✔ built console preserves authenticated management calls and rejects other origins and paths (37.986792ms)
+✔ management target is a fixed loopback origin (0.498459ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.867
+
+> cpar-console@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 9583 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html          0.52 kB │ gzip:   0.31 kB
+dist/assets/index.css  111.65 kB │ gzip:  20.59 kB
+dist/assets/main.js    236.38 kB │ gzip:  70.54 kB
+dist/assets/vendor.js  993.08 kB │ gzip: 311.83 kB
+✓ built in 4.27s
+
+> cpar-console@0.1.0 check
+> node scripts/check.mjs
+
+✓ console check passed (122 source files, 4 dist files)
