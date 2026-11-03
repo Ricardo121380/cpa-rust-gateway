@@ -1,6 +1,4 @@
-// Mechanical invariants for the console bundle. The gateway embeds exactly four files and serves them
-// under a strict CSP (crates/gateway-http-actix/src/management_ui_resources.rs), so violations here
-// would surface as a blank page or a failed cargo build, not as a lint warning.
+// Bundle, generated-contract and CSP invariants for the independent console server.
 import { execSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -22,7 +20,7 @@ for (const f of src) {
   if (/\bfetch\(/.test(text) && !rel.startsWith("src/api/client.ts")) fail.push(`${rel}: call the management API through src/api/client.ts`);
 }
 
-// 3. Bundle shape: exactly the four files the gateway embeds, nothing inlined, no external origins.
+// 3. Bundle shape: four fixed public assets, with self-only scripts and styles.
 const dist = join(root, "dist");
 const want = ["assets/index.css", "assets/main.js", "assets/vendor.js", "index.html"];
 let files = [];

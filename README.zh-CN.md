@@ -8,7 +8,7 @@ CPAR 是 CPA/CLIProxyAPI 网关能力的 Rust 实现，面向自托管使用。�
 > **当前入口（2026-10-23）：** [当前状态与开发顺序](docs/engineering-roadmap.md)统一记录已实现功能、
 > 生产接线、验证边界、固定 CPA 版本和下一项。[后端架构](docs/03-target-architecture-draft.md)负责代码位置，
 > [候选支持清单](docs/support/first-release-candidates.md)保存客户端与交付证据。
-> 旧 Prism 已退役，新前端以后根据管理 API 重新设计。
+> [新管理控制台](web/console/README.md)独立构建，通过本机管理 API 连接后端。
 
 ## 为什么选择 CPAR
 

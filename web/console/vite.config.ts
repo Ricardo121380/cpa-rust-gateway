@@ -5,12 +5,10 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 const __dirname_ = path.dirname(new URL(import.meta.url).pathname);
 
-// The gateway embeds exactly four files (crates/gateway-http-actix/src/management_ui_resources.rs):
-// index.html, assets/index.css, assets/main.js, assets/vendor.js. Names are fixed and unhashed,
-// and the CSP allows only 'self' scripts and styles, so nothing may be inlined.
+// The independent console server serves four fixed assets under its self-only CSP.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const target = env.CONSOLE_GATEWAY || "http://127.0.0.1:8318";
+  const target = env.CONSOLE_GATEWAY || "http://127.0.0.1:18181";
   return {
     base: "./",
     plugins: [react(), tailwindcss()],

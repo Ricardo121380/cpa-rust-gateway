@@ -1,5 +1,25 @@
 // Generated from docs/openapi/management-v1.json by scripts/gen-types.mjs. Do not edit.
 export interface paths {
+    "/admin/quota-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read sampled quota history without upstream calls or inferred consumption
+         * @description Explicit [from_ms,to_ms) span <=31 days. Keep filters unchanged when advancing after_id. Live append-ID pagination, not a frozen export. Window filters also include windowless failures. Missing intervals and time after valid_until are unknown.
+         */
+        get: operations["listAccountQuotaHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/billing/price-source/refresh": {
         parameters: {
             query?: never;
@@ -2000,6 +2020,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/operations/usage-snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Capture one bounded event/ledger read transaction and retain an immutable actor-owned snapshot for 600 seconds. Maximum 20000 source events, 16 MiB source JSON, 8 MiB serialized result, and 8 snapshots sharing a 32 MiB serialized-result budget per process (not a process RSS limit). Capacity fails explicitly, no partial batch. Existing management authentication and browser CSRF apply; no Config Version or If-Match required. Does not write a ledger or contact Providers. */
+        post: operations["createUsageSnapshot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operations/usage-snapshots/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Read the original full-filter summary. Unknown, foreign-owner, cancelled, expired or previous-process snapshot returns 410 without creating a replacement. */
+        get: operations["getUsageSnapshot"];
+        put?: never;
+        post?: never;
+        /** @description Release the retained batch. Already transmitted pages cannot be recalled. Subsequent reads return 410; creation of a fresh snapshot is explicit. */
+        delete: operations["cancelUsageSnapshot"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operations/usage-snapshots/{id}/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Stable pages ordered by occurrence time, request ID and Attempt number; grain=details exports one terminal Attempt or Request without Attempt; grain=buckets is the distinct aggregate product. Summary always covers all selected rows. */
+        get: operations["listUsageSnapshotRows"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operations/usage-snapshots/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Bounded CSV/JSONL pages of the same immutable batch and grain. X-Next-Cursor is absent on the final page. Retry an interrupted/failed page using its original cursor; no server offset advances. Concatenate JSONL pages; CSV repeats a fixed header on every page, including empty batches. CSV null is an empty field, observed zero is 0, nested metrics are JSON cells, formula-like strings gain an apostrophe. UTF-8, UTC milliseconds, tokens and existing integer ledger microunits. Export is a readable data product, not an encrypted backup or control-plane restore artifact. */
+        get: operations["exportUsageSnapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/operations/usage": {
         parameters: {
             query?: never;
@@ -2025,6 +2114,68 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listOperationalBilling"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/billing/price-source/preview": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Reads fixed public source; produces actor/revision/content-bound preview with nullable suggestions and exact mappings. Missing six-rate values require explicit operator completion. No durable writes. Pending handles:8, TTL10 minutes,512 KiB each. Effective time must be at or after confirmation; sparse omissions retain prior prices. */
+        post: operations["previewPriceSource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/billing/price-source/apply": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Rechecks retained content digest and fixed source; compares global catalogs in the revision/catalog/review/audit write transaction. Changed or consumed preview is409. Failure retains current catalogs and historical ledger/frozen usage snapshots. Routing price policy remains unchanged. */
+        post: operations["applyPriceSourcePreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/billing/catalogs/{catalog_version_id}/review": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+            };
+            path: {
+                catalog_version_id: components["parameters"]["BillingCatalogVersionId"];
+            };
+            cookie?: never;
+        };
+        /** @description Durable source/time/digests/mapping/differences; legacy imports and rollback forks without review return404. Follow rollback receipt to retained predecessor. */
+        get: operations["getBillingCatalogReview"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2475,6 +2626,142 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description Versioned endpoint channel/target protocol scope. Empty/omitted preserves behavior. Three ordinary compatible adapters; dedicated Grok/Kiro reject nonempty policy. Header values use existing write-only Credential API. See docs/support/request-rules-upstream-headers.md. */
+        EndpointRequestPolicy: {
+            /** @default [] */
+            rules: components["schemas"]["EndpointRequestRule"][];
+            /** @description Name -> encrypted same-upstream unbound upstream_header Credential ID; no plaintext. Reserved names reject. Values 1..4096 printable ASCII bytes, aggregate names+values <=16384 bytes. */
+            headers?: {
+                [key: string]: components["schemas"]["Id"];
+            };
+        };
+        /** @description All matching defaults first (first wins), overrides next (last wins), filters last. Match public model/downstream protocol; fields use target JSON names. Same-rule overlap rejects. LosslessBridge rejects body rules. */
+        EndpointRequestRule: {
+            /** @description Exact resolved public names bound to this endpoint, or sole *. No alias/upstream/suffix matching. */
+            models: string[];
+            protocol?: ("openai/chat-completions" | "openai/responses" | "anthropic/messages") | null;
+            default?: components["schemas"]["EndpointRequestRuleFields"];
+            override?: components["schemas"]["EndpointRequestRuleFields"];
+            /** @description Optional target fields only; Messages max_tokens cannot be filtered. Explicit compatibility conversion. */
+            filter?: ("max_tokens" | "max_completion_tokens" | "max_output_tokens" | "top_k" | "temperature" | "top_p" | "presence_penalty" | "frequency_penalty" | "seed" | "stop_sequences" | "stop")[];
+        };
+        /** @description Target-specific whitelist: Chat sampling/stop/seed/penalties/max_tokens/max_completion_tokens; Responses temperature/top_p/max_output_tokens; Messages temperature<=1/top_p/top_k/stop_sequences/max_tokens. Protected identity/history/metadata/thinking/tier/cache/storage/tool controls reject. Final protocol validation still applies. */
+        EndpointRequestRuleFields: {
+            max_tokens?: number;
+            max_completion_tokens?: number;
+            max_output_tokens?: number;
+            top_k?: number;
+            temperature?: number;
+            top_p?: number;
+            presence_penalty?: number;
+            frequency_penalty?: number;
+            /** Format: int64 */
+            seed?: number;
+            stop_sequences?: string[];
+            stop?: string | string[];
+        };
+        PriceReviewRates: {
+            input?: number | null;
+            output?: number | null;
+            reasoning?: number | null;
+            cache_read?: number | null;
+            cache_creation?: number | null;
+            cached?: number | null;
+        };
+        PriceReviewMapping: {
+            source_provider: string;
+            source_model: string;
+            provider_id: string;
+            channel_id: string;
+            model: string;
+            missing_rates?: components["schemas"]["PriceReviewRates"];
+        };
+        PricePreviewInput: {
+            catalog_version_id: string;
+            effective_at_ms: number;
+            mappings: components["schemas"]["PriceReviewMapping"][];
+        };
+        PricePreviewApply: {
+            preview_id: string;
+            content_digest: string;
+        };
+        PricePreviewChange: {
+            mapping?: components["schemas"]["PriceReviewMapping"];
+            /** @constant */
+            match?: "operator_exact_mapping";
+            source_rates?: components["schemas"]["PriceReviewRates"];
+            rates?: components["schemas"]["PriceReviewRates"];
+            issues?: string[];
+            /** @enum {unknown} */
+            change?: "added" | "changed" | "unchanged" | "removed_from_proposal";
+            before?: components["schemas"]["BillingCatalogEntry"] | null;
+            before_catalog_version_id?: string | null;
+            /** @constant */
+            effect?: "retains_prior_price";
+            provider_id?: string;
+            channel_id?: string;
+            model?: string;
+        };
+        PricePreview: {
+            /** @constant */
+            source: "models.dev";
+            source_digest: string;
+            content_digest: string;
+            observed_at_ms: number;
+            /** @constant */
+            currency: "USD";
+            /** @constant */
+            source_unit: "usd_per_million_tokens";
+            /** @constant */
+            unit: "microunits_per_million_tokens";
+            config_version_id: string;
+            revision: number;
+            catalog_digest: string;
+            catalog_version_id: string;
+            effective_at_ms: number;
+            can_apply: boolean;
+            changes: components["schemas"]["PricePreviewChange"][];
+            preview_id?: string;
+            expires_at_ms?: number;
+            scope: string;
+        };
+        QuotaHistoryEntry: {
+            /** @enum {string} */
+            account_kind: "credential" | "native";
+            config_version_id: string;
+            account_id: string;
+            provider: string;
+            /** @enum {string} */
+            source: "rest" | "billing" | "grpc";
+            window: string;
+            /** @enum {string} */
+            confidence: "observed" | "unknown";
+            /** @enum {string} */
+            completeness: "projected" | "partial" | "unknown";
+            /** @enum {string} */
+            status: "observed" | "exhausted" | "unknown" | "failed";
+            id: number;
+            revision: number;
+            observed_at_ms: number;
+            valid_until_ms: number;
+            used_percent: number | null;
+            used: number | null;
+            limit: number | null;
+            reset_at_ms: number | null;
+            duration_seconds: number | null;
+            /** @enum {string|null} */
+            unit: null | "percent" | "requests" | "credits" | "tokens";
+            stale: boolean;
+            reported_reset_changed: boolean;
+            gap_before: number[] | null;
+        };
+        QuotaHistoryPage: {
+            as_of_ms: number;
+            has_more: boolean;
+            next_after_id: number | null;
+            coverage: string;
+            entries: components["schemas"]["QuotaHistoryEntry"][];
+        };
         AdministratorLoginInput: {
             username: string;
             /** Format: password */
@@ -2573,6 +2860,7 @@ export interface components {
             /** @enum {string} */
             transport: "https";
             enabled: boolean;
+            request_policy?: components["schemas"]["EndpointRequestPolicy"];
         };
         Endpoint: {
             id: components["schemas"]["Id"];
@@ -2586,6 +2874,7 @@ export interface components {
             /** @enum {string} */
             transport: "https";
             enabled: boolean;
+            request_policy: components["schemas"]["EndpointRequestPolicy"];
         };
         CredentialInput: {
             id: components["schemas"]["Id"];
@@ -2614,6 +2903,8 @@ export interface components {
             observed_at_ms: number;
             profile_available: boolean;
             quota_available: boolean;
+            /** @description Supplied quota windows were invalid or omitted by the projection bound */
+            quota_partial?: boolean;
             identity: components["schemas"]["AccountDisplayIdentity"];
             plan: string | null;
             quota_windows: {
@@ -2817,6 +3108,8 @@ export interface components {
         PublicModel: components["schemas"]["PublicModelInput"];
         AliasInput: {
             alias: string;
+            /** @description Optional explicit prefix. Trim surrounding whitespace/slashes; one ASCII alphanumeric/dot/underscore/hyphen segment. Materializes prefix/alias in the existing version-scoped Alias graph; final UTF-8 name at most 256 bytes. Response/list/delete use the resulting exact alias. Does not add a route or access grant. */
+            prefix?: string;
         };
         BillingProcessingStatus: {
             /** @enum {string} */
@@ -2922,7 +3215,7 @@ export interface components {
             id: components["schemas"]["Id"];
             public_model_id: components["schemas"]["Id"];
             /** @enum {string} */
-            policy: "smooth_weighted_round_robin" | "round_robin" | "priority_failover";
+            policy: "smooth_weighted_round_robin" | "round_robin" | "priority_failover" | "weighted_round_robin" | "fill_first";
             max_attempts: number;
             bootstrap_timeout_ms: number;
         };
@@ -3030,7 +3323,7 @@ export interface components {
         RouteInput: {
             id: components["schemas"]["Id"];
             /** @enum {string} */
-            policy: "smooth_weighted_round_robin";
+            policy: "smooth_weighted_round_robin" | "round_robin" | "weighted_round_robin" | "fill_first";
             max_attempts: number;
             bootstrap_timeout_ms: number;
         };
@@ -3038,7 +3331,7 @@ export interface components {
             id: components["schemas"]["Id"];
             public_model_id: components["schemas"]["Id"];
             /** @enum {string} */
-            policy: "smooth_weighted_round_robin";
+            policy: "smooth_weighted_round_robin" | "round_robin" | "weighted_round_robin" | "fill_first";
             max_attempts: number;
             bootstrap_timeout_ms: number;
         };
@@ -3213,6 +3506,11 @@ export interface components {
             retry_decision: "completed" | "retry_eligible" | "non_retryable" | "retry_closed" | "cancelled" | "infrastructure_failure";
         };
         RouteExplain: {
+            /**
+             * @description Actual candidate strategy. Explain projects stable input and does not advance live candidate or credential cursors or reserve a lease.
+             * @enum {string}
+             */
+            selection_policy: "provider_scoped_legacy" | "round_robin" | "weighted_round_robin" | "fill_first" | "priority_failover";
             route_id: components["schemas"]["Id"];
             price_policy: components["schemas"]["RouteExplainPricePolicy"] | null;
             candidates: {
@@ -3416,6 +3714,158 @@ export interface components {
             confidence: "exact" | "partial" | "unknown";
             /** @enum {string} */
             provenance?: "measured" | "estimated" | "unknown";
+        };
+        /**
+         * @description Inclusive UTC Unix milliseconds; maximum 366-day span and 1000 buckets. Exact filters. Time selects Attempt end, or Request start only if no terminal Attempt exists. Missing historical time is outside this bounded scope.
+         * @example {
+         *       "from_ms": 1792848000000,
+         *       "to_ms": 1792934399999,
+         *       "bucket_ms": 3600000,
+         *       "client_key_id": "example-client",
+         *       "access_group_id": "example-group"
+         *     }
+         */
+        UsageSnapshotQuery: {
+            from_ms: number;
+            to_ms: number;
+            bucket_ms: number;
+            provider_id?: string | null;
+            channel_id?: string | null;
+            account_id?: string | null;
+            model?: string | null;
+            client_key_id?: string | null;
+            access_group_id?: string | null;
+            protocol?: string | null;
+        };
+        UsageSnapshotTokenTotal: {
+            total: number | null;
+            observed: number;
+            missing: number;
+            measured: number;
+            estimated: number;
+            unknown: number;
+            /** @enum {string} */
+            confidence: "exact" | "partial" | "unknown";
+        };
+        /** @description Entire frozen filter before pagination; requests are distinct IDs, attempts are terminal Attempt facts. Mixed/unknown input accounting makes top-level input_tokens.total null; use the per-accounting subtotals. Cost is copied only from existing ledger rows. Missing amounts are null, never zero. */
+        UsageSnapshotTotals: {
+            requests: number;
+            attempts: number;
+            usage_observations: number;
+            failed_usage_observations: number;
+            cancelled_usage_observations: number;
+            requests_without_terminal: number;
+            input_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            output_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            reasoning_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cache_read_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cache_creation_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cached_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            /** @enum {string} */
+            input_accounting: "inclusive" | "exclusive" | "unknown" | "mixed";
+            input_tokens_by_accounting: {
+                [key: string]: components["schemas"]["UsageSnapshotTokenTotal"];
+            };
+            cost_records: {
+                exact: number;
+                partial: number;
+                unknown: number;
+                unpriced: number;
+                pending: number;
+                unavailable: number;
+            };
+            known_cost_microunits: number | null;
+            /** @enum {string} */
+            cost_status: "exact" | "partial" | "unknown" | "unpriced" | "pending" | "unavailable";
+        };
+        /** @description Nonempty bucket aligned to query.from_ms. Request counts may overlap across buckets and must not be summed. Missing buckets are not fabricated zero-usage observations. */
+        UsageSnapshotBucket: {
+            from_ms: number;
+            to_ms: number;
+            requests: number;
+            attempts: number;
+            usage_observations: number;
+            failed_usage_observations: number;
+            cancelled_usage_observations: number;
+            requests_without_terminal: number;
+            input_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            output_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            reasoning_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cache_read_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cache_creation_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            cached_tokens: components["schemas"]["UsageSnapshotTokenTotal"];
+            /** @enum {string} */
+            input_accounting: "inclusive" | "exclusive" | "unknown" | "mixed";
+            input_tokens_by_accounting: {
+                [key: string]: components["schemas"]["UsageSnapshotTokenTotal"];
+            };
+            cost_records: {
+                exact: number;
+                partial: number;
+                unknown: number;
+                unpriced: number;
+                pending: number;
+                unavailable: number;
+            };
+            known_cost_microunits: number | null;
+            /** @enum {string} */
+            cost_status: "exact" | "partial" | "unknown" | "unpriced" | "pending" | "unavailable";
+        };
+        UsageSnapshotDetail: {
+            /** @enum {string} */
+            row_kind: "attempt" | "request_without_attempt";
+            request_id: string;
+            model: string;
+            protocol: string;
+            client_key_id: string;
+            attempt_id: string | null;
+            access_group_id: string | null;
+            provider_id: string | null;
+            channel_id: string | null;
+            account_id: string | null;
+            request_outcome: string | null;
+            attempt_outcome: string | null;
+            usage_outcome: string | null;
+            catalog_version_id: string | null;
+            attempt_number: number | null;
+            ledger_id: number | null;
+            input_tokens: number | null;
+            output_tokens: number | null;
+            reasoning_tokens: number | null;
+            cache_read_tokens: number | null;
+            cache_creation_tokens: number | null;
+            cached_tokens: number | null;
+            cost_microunits: number | null;
+            occurred_at_ms: number;
+            usage_observed: boolean;
+            /** @enum {string} */
+            provenance: "measured" | "estimated" | "unknown";
+            /** @enum {string} */
+            input_accounting: "inclusive" | "exclusive" | "unknown";
+            /** @enum {string} */
+            cost_status: "exact" | "partial" | "unknown" | "unpriced" | "pending" | "unavailable";
+        };
+        UsageSnapshotMetadata: {
+            /** @constant */
+            schema_version: "usage-snapshot-v1";
+            snapshot_id: string;
+            expires_at_ms: number;
+            query: components["schemas"]["UsageSnapshotQuery"];
+            event_ordinal: number;
+            ledger_id: number;
+            detail_rows: number;
+            bucket_rows: number;
+            summary: components["schemas"]["UsageSnapshotTotals"];
+        };
+        UsageSnapshotPage: {
+            /** @constant */
+            schema_version: "usage-snapshot-v1";
+            snapshot_id: string;
+            /** @enum {unknown} */
+            grain: "details" | "buckets";
+            items: (components["schemas"]["UsageSnapshotDetail"] | components["schemas"]["UsageSnapshotBucket"])[];
+            next_cursor: string | null;
+            total_rows: number;
         };
         OperationalUsagePage: {
             observed_through_ms: number | null;
@@ -4498,6 +4948,7 @@ export interface components {
                 };
             };
         };
+        /** @description Encrypted v1 artifact (16 MiB legacy limit) or disk-backed v2 artifact (128 MiB SQLite plaintext; at most 134250541 artifact bytes). One restore upload/validation operation per process; busy returns 503. Complete authentication, SQLite integrity and migration checks precede empty-target publication. No in-place replacement or automatic adoption. */
         BackupMaterial: {
             content: {
                 "application/octet-stream": string;
@@ -4509,6 +4960,57 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listAccountQuotaHistory: {
+        parameters: {
+            query: {
+                from_ms: number;
+                to_ms: number;
+                limit: number;
+                after_id?: number;
+                account_kind?: string;
+                config_version_id?: string;
+                account_id?: string;
+                provider?: string;
+                window?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bounded samples; Cache-Control: no-store */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuotaHistoryPage"];
+                };
+            };
+            /** @description Invalid filters or bounds */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Management authorization denied */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description History storage unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     refreshPriceSource: {
         parameters: {
             query?: never;
@@ -4539,7 +5041,7 @@ export interface operations {
                         /** @constant */
                         unit: "microunits_per_million_tokens";
                         items: {
-                            provider: string;
+                            provider: string | null;
                             model: string;
                             tiered: boolean;
                             input_microunits_per_million: number | null;
@@ -4548,7 +5050,10 @@ export interface operations {
                             cache_read_microunits_per_million: number | null;
                             cache_creation_microunits_per_million: number | null;
                             cached_microunits_per_million: number | null;
+                            issues?: string[];
                         }[];
+                        source_digest: string;
+                        observed_at_ms: number;
                     };
                 };
             };
@@ -4559,20 +5064,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Authentication required */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description CSRF rejected */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
+            404: components["responses"]["Error"];
             /** @description Read capacity exceeded */
             429: {
                 headers: {
@@ -8073,6 +8565,173 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    createUsageSnapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UsageSnapshotQuery"];
+            };
+        };
+        responses: {
+            /** @description Frozen snapshot result */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSnapshotMetadata"];
+                };
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            410: components["responses"]["Error"];
+            413: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    getUsageSnapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Frozen snapshot result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSnapshotMetadata"];
+                };
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            410: components["responses"]["Error"];
+            413: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    cancelUsageSnapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Snapshot cancelled */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            410: components["responses"]["Error"];
+            413: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    listUsageSnapshotRows: {
+        parameters: {
+            query?: {
+                grain?: "details" | "buckets";
+                limit?: number;
+                /** @description Opaque next position bound to snapshot and grain; exact retry is safe. Never change filters during a batch. */
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Frozen snapshot result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageSnapshotPage"];
+                };
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            410: components["responses"]["Error"];
+            413: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    exportUsageSnapshot: {
+        parameters: {
+            query?: {
+                grain?: "details" | "buckets";
+                limit?: number;
+                /** @description Opaque next position bound to snapshot and grain; exact retry is safe. Never change filters during a batch. */
+                cursor?: string;
+                format?: "csv" | "jsonl";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One complete bounded page */
+            200: {
+                headers: {
+                    /** @description Frozen batch identity */
+                    "X-Usage-Snapshot"?: string;
+                    /** @description usage-snapshot-v1 */
+                    "X-Usage-Schema"?: string;
+                    /** @description Total rows in the chosen grain */
+                    "X-Usage-Total-Rows"?: string;
+                    /** @description Next page; absent on final page */
+                    "X-Next-Cursor"?: string;
+                    /** @description no-store */
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                    "application/x-ndjson": string;
+                };
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            410: components["responses"]["Error"];
+            413: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
     listOperationalUsage: {
         parameters: {
             query?: {
@@ -8120,6 +8779,95 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: components["responses"]["OperationalBillingPage"];
+            default: components["responses"]["Error"];
+        };
+    };
+    previewPriceSource: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PricePreviewInput"];
+            };
+        };
+        responses: {
+            /** @description Reviewed price content; null and issues never become zero */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PricePreview"];
+                };
+            };
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            502: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    applyPriceSourcePreview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PricePreviewApply"];
+            };
+        };
+        responses: {
+            201: components["responses"]["BillingCatalogMutation"];
+            400: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            502: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    getBillingCatalogReview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+            };
+            path: {
+                catalog_version_id: components["parameters"]["BillingCatalogVersionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Reviewed price content; null and issues never become zero */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PricePreview"];
+                };
+            };
+            404: components["responses"]["Error"];
             default: components["responses"]["Error"];
         };
     };
@@ -8551,6 +9299,13 @@ export interface operations {
             };
             /** @description Account revision changed */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Quota history or native account storage unavailable; no successful recorded observation */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

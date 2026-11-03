@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "vite",
     "dev:mock": "VITE_CONSOLE_MOCK=1 vite",
+    "start": "node scripts/serve-csp.mjs",
     "build": "vite build",
     "build:mock": "VITE_CONSOLE_MOCK=1 vite build --outDir dist-mock",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:server": "node --test scripts/serve-csp.node-test.mjs",
     "gen:types": "node scripts/gen-types.mjs",
     "check": "node scripts/check.mjs"
   },

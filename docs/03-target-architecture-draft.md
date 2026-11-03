@@ -38,7 +38,8 @@ CPA 的 MIT 代码和测试可以按许可证移植并保留署名，不必为�
 ```
 
 公开推理和管理使用两个监听器。管理接口的认证、Origin/CSRF、权限及配置 revision
-继续由后端执行。当前没有 `/admin-ui` 页面、静态文件服务器或 npm 构建步骤。
+由后端执行。`web/console` 独立构建并通过仅绑定回环的 Node 服务提供 `/admin-ui/`，
+其同源代理连接管理监听器。Rust 构建独立于 npm。
 
 ## Go 与 Rust 的职责对应
 
@@ -91,7 +92,7 @@ CPA 的 xAI/Grok Build 执行器和 Device OAuth 对应
 - **管理接口**：维护 `docs/openapi/management-v1.json`、HTTP handler 和对应 control/store 用例。
   运行态查询与显式恢复在 `runtime/management.rs`，不再混在请求执行实现中。
 - **启动、重载、部署**：分别进入 `deployment.rs`、`runtime/reload.rs` 和 `deploy/`。
-- **新前端**：以后独立设计；从 OpenAPI、登录和权限契约开始，不恢复旧 Prism 构建耦合。
+- **管理控制台**：`web/console`，从 OpenAPI 生成接口类型和操作头；运行与验收见其 README。
 
 ## 2026-10-23 已实施的架构整理
 

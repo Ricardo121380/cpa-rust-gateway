@@ -10,13 +10,13 @@
 
 - 数据面与管理面都只绑回环：`gateway serve --data-listen 127.0.0.1:18180 --management-listen 127.0.0.1:18181 --state-dir /var/lib/cpa-rust-gateway --credential-dir %d`。两个监听器必须不同、非零端口、回环地址，否则拒绝启动（`deployment.rs` parse）。
 - 凭据目录须含五个文件（直属常规文件、非符号链接、`O_NOFOLLOW` 打开）：`management-key`（`mgmt_` 前缀，32–512 字节 ASCII）、`management-csrf`（`csrf_` 前缀）、`master-key`（恰 32 原始字节）、`backup-key`（恰 32 原始字节）、`client-key-pepper`（恰 32 原始字节）。服务器上 root:root 0600 存于 `/etc/cpa-rust-gateway/credentials/`，经 systemd `LoadCredential=` 交付。
-- **发布后无热加载**：数据面在进程启动时从 active 配置版本一次性组合；任何 publish/rollback 之后运行中的进程 fail closed，必须 `systemctl restart cpa-rust-gateway`。每次发布都伴随一个短暂数据面窗口，须排在流量低谷。
+- **管理 API 发布与回滚**：先准备完整运行代，数据库激活成功后原子切换；后续请求采用新运行代。离线 CLI 直接修改数据库及恢复后采用状态另行安排进程重启。
 - **管理面绝不公网暴露**：网络策略按对端地址判定（LoopbackOnly，忽略转发头）。同机 Caddy 若误配一条到 18181 的公网路由，对端会呈现为回环并被放行（仍需管理 Key）——**Caddy 配置审查必须显式断言不存在任何代理到 18181 的公网 vhost/路径**。
 - 管理请求头协议：所有请求带 `X-Management-Key`；图资源读写另带 `X-Config-Version: <版本id>`；所有变更带 `If-Match: rev-N`（成功响应的 `ETag` 给出下一个 rev）；无 `Origin` 头的 curl 不需要 CSRF token。
 
 ## 2. 操作台账（强制）
 
-以下资源**没有 list 端点**：endpoints、credentials、aliases（完全无读端点）、routes（无集合列表）、candidates（完全无读端点）。ID 一旦丢失，API 层无找回路径。**从第一条调用起维护台账**，记录：`config_version_id`、`egress_policy_id`、`upstream_id`、每个 `endpoint_id`、`credential_id`、`public_model_id`、`alias`、`route_id`、`candidate_id`、`access_group_id`、`client_key_id` 与其**公开前缀** `rgw_<16hex>`，以及每次变更后的当前 `rev-N`。
+配置内资源可通过 `GET /admin/endpoints`、`/admin/credentials`、`/admin/model-aliases`、`/admin/routes`、`/admin/route-candidates` 查询，携带对应配置版本并按契约分页。迁移台账记录 `config_version_id`、`egress_policy_id`、`upstream_id`、`endpoint_id`、`credential_id`、`public_model_id`、`alias`、`route_id`、`candidate_id`、`access_group_id`、`client_key_id` 与其**公开前缀** `rgw_<16hex>`，以及每次变更后的当前 `rev-N`。
 
 ## 3. 生产配置图录入序列（空库 → 发布）
 
@@ -31,13 +31,13 @@
 7. `POST /admin/public-models`（每个公开模型一条）
 8. `POST /admin/public-models/{id}/routes`——`policy:"smooth_weighted_round_robin"`、`max_attempts` 在放宽后上限内（重试均发生在首字节前）、`bootstrap_timeout_ms ≤ 15000`
 9. `POST /admin/routes/{id}/candidates`（每条路由的每个上游候选一条；`transform_mode:"canonical"`）
-10. `POST /admin/public-models/{id}/aliases`（如需别名；录入后无读端点，全靠台账）
+10. `POST /admin/public-models/{id}/aliases`（如需别名；通过 `/admin/model-aliases` 核对）
 11. `POST /admin/access-groups` + `POST /admin/access-groups/{id}/routes`
 12. `POST /admin/client-keys` `{id, access_group_id, status:"active"}` → **201 响应含一次性完整 key（`rgw_<16hex>_<64hex>`，85 字符）与非机密前缀**；key 只显示这一次，当场交付客户端并记录前缀
 13. 每条路由 `POST /admin/routes/{id}/validate` + `GET /admin/routes/{id}/explain?requested_model=…&protocol=openai_responses`
 14. `POST /admin/config-versions/{id}/validate` → `{valid:true}`
 15. **发布前备份**（见 §5）
-16. `POST /admin/config-versions/{id}/publish`（带 `If-Match`）→ `systemctl restart cpa-rust-gateway`
+16. `POST /admin/config-versions/{id}/publish`（带 `If-Match`）→ 核对返回发布身份、运行代与可用性
 
 ### 发布后验证
 
@@ -117,8 +117,8 @@ fail-closed：权威 NS 解析、非代理（灰云）、证书主机名匹配�
 | # | 缺口 | 操作对策 |
 |---|---|---|
 | 1 | 无 key 导入路径 | 全员换发 `rgw_` key + §4 客户端交付/回退台账 |
-| 2 | 发布后需重启（无热加载） | 发布排低谷；全量观察窗口内冻结配置变更 |
-| 3 | endpoints/credentials/aliases/routes/candidates 无 list | §2 台账强制 |
+| 2 | API 发布与离线改库的生效方式不同 | API 原子切换运行代；离线改库或恢复采用另行重启 |
+| 3 | 配置资源查询按版本和分页限定 | 使用集合 API 核对，迁移时保留 §2 台账 |
 | 4 | `/admin/endpoints/{id}/test` 在生产组合恒 `rejected` | 真实数据面请求 + explain + availability 验证 |
 | 5 | 无 HTTP 备份创建 | 服务器文件系统级备份（P12-03 流程） |
 | 6 | API 回滚仅单步 | 深回退走文件系统备份 |

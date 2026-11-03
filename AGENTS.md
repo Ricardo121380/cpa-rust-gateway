@@ -11,9 +11,10 @@ For current status, priorities or the upstream reference version, start with
 implementation, production wiring or qualification changes; keep historical
 matrices and receipts bound to their original dates and sources.
 
-The current product is backend-only. The old Prism frontend and Cargo SPA build
-were removed by the user's 2026-10-23 decision. Future UI work starts from
-`docs/openapi/management-v1.json`; its design and build are separate work.
+The Rust backend builds independently. The management console in `web/console`
+uses `docs/openapi/management-v1.json` and has its own build and loopback server.
+For console integration or browser verification, start with `web/console/README.md`.
+The old Prism frontend and Cargo SPA build were retired on 2026-10-23.
 
 ## Working entry points
 

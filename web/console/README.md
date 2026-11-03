@@ -1,35 +1,49 @@
 # CPAR console (`web/console`)
 
-An independent management console for the gateway, built from scratch against
-`docs/openapi/management-v1.json` and the backend source. It does not reuse or replace
-`web/prism`; the gateway still embeds Prism at `/admin-ui/` until a separate decision switches it.
+An independent management console built against `docs/openapi/management-v1.json`.
+The Rust gateway and console have separate builds. The console serves `/admin-ui/`
+and proxies `/admin` to the gateway's loopback management listener.
 
 ## Run
 
 ```bash
-npm ci
-npm run dev:mock      # in-memory API that follows the contract, no gateway needed
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+CONSOLE_GATEWAY=http://127.0.0.1:18181 npm start
 ```
 
-Against a real gateway (see the repository `CLAUDE.md` for building and starting it):
+Open `http://127.0.0.1:8790/admin-ui/`. The gateway must already be running with
+`--management-listen 127.0.0.1:18181` and its default browser origin. Both listeners
+remain on loopback. For a remote host, tunnel console port 8790 over SSH to the
+same local port. The server accepts the console's own browser Origin before
+translating it to the management listener's origin. It preserves authentication,
+CSRF, configuration-version and revision headers, and streams responses directly.
+`CONSOLE_GATEWAY` accepts an HTTP loopback origin. Alternate configured management
+browser origins require a corresponding proxy configuration.
+
+The [systemd template](../../deploy/systemd/cpa-rust-console.service) runs the built
+bundle with Node.js. It expects `dist/` and `scripts/serve-csp.mjs` under
+`/opt/cpa-rust-gateway/console/`, and the existing `cpa-gateway` account.
+
+For frontend development:
 
 ```bash
 CONSOLE_GATEWAY=http://127.0.0.1:18181 npm run dev
+npm run dev:mock      # isolated in-memory demo
 ```
 
-The dev server proxies `/admin` to the management listener and rewrites `Origin` to the
-listener's own address, which is the one browser origin the gateway admits. Log in with the
-administrator account (`gateway admin-login init`) or a `mgmt_` key; the first login forces a
-password change, which revokes every session.
+Initialize an administrator with `gateway admin-login init --state-dir <absolute-dir>
+--password-file <new-private-file>`. Log in with that account or a management key and
+its CSRF token. The first administrator login forces a password change, which revokes
+every session. Credentials stay in the current page's memory.
 
 ## Gates
 
 ```bash
-npm run typecheck && npm test && npm run build && npm run check
+npm run typecheck && npm test && npm run test:server && npm run build && npm run check
 ```
 
-`scripts/check.mjs` enforces the serving constraints the gateway applies today, so the build can
-be embedded without backend changes:
+`scripts/check.mjs` enforces the console's bundle and CSP constraints:
 
 - `dist/` is exactly `index.html`, `assets/index.css`, `assets/main.js`, `assets/vendor.js`;
 - nothing violates the management CSP (`script-src 'self'; style-src 'self'`): no inline
@@ -51,6 +65,9 @@ row-level lists). Components come from shadcn/ui and the beUI and Rare UI regist
 (`components.json`), 21st.dev Agent Elements (`src/components/agent-elements/`, MIT), and
 Transitions.dev CSS (`src/styles/transitions-dev.css`). Licenses of the copied registry
 components other than Agent Elements should be confirmed before release.
+
+After backend contract changes, run `npm run gen:types` before type checking and
+commit the generated schema and operation headers together.
 
 ## Known backend observations
 

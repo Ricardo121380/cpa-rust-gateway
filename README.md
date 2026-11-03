@@ -10,7 +10,8 @@ map into the existing Rust modules. Channels absent from CPA use their dedicated
 > for implemented features, production wiring, qualification, the pinned CPA version and next work.
 > The [architecture map](docs/03-target-architecture-draft.md) locates code; the
 > [candidate inventory](docs/support/first-release-candidates.md) preserves client/release evidence.
-> The old Prism frontend is retired; a future UI will be designed from the management API.
+> The independent [management console](web/console/README.md) connects to the loopback
+> management API and has its own build and start command.
 
 ## Why CPAR
 

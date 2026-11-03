@@ -1,6 +1,11 @@
 // Generated from docs/openapi/management-v1.json by scripts/gen-types.mjs. Do not edit.
 // cv: 0 = no X-Config-Version, 1 = optional, 2 = required. ifMatch: 1 = If-Match required.
 export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> = {
+ "GET /admin/quota-history": {
+  "op": "listAccountQuotaHistory",
+  "cv": 0,
+  "ifMatch": 0
+ },
  "POST /admin/billing/price-source/refresh": {
   "op": "refreshPriceSource",
   "cv": 0,
@@ -651,6 +656,31 @@ export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> 
   "cv": 2,
   "ifMatch": 0
  },
+ "POST /admin/operations/usage-snapshots": {
+  "op": "createUsageSnapshot",
+  "cv": 0,
+  "ifMatch": 0
+ },
+ "GET /admin/operations/usage-snapshots/{id}": {
+  "op": "getUsageSnapshot",
+  "cv": 0,
+  "ifMatch": 0
+ },
+ "DELETE /admin/operations/usage-snapshots/{id}": {
+  "op": "cancelUsageSnapshot",
+  "cv": 0,
+  "ifMatch": 0
+ },
+ "GET /admin/operations/usage-snapshots/{id}/rows": {
+  "op": "listUsageSnapshotRows",
+  "cv": 0,
+  "ifMatch": 0
+ },
+ "GET /admin/operations/usage-snapshots/{id}/export": {
+  "op": "exportUsageSnapshot",
+  "cv": 0,
+  "ifMatch": 0
+ },
  "GET /admin/operations/usage": {
   "op": "listOperationalUsage",
   "cv": 0,
@@ -659,6 +689,21 @@ export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> 
  "GET /admin/operations/billing": {
   "op": "listOperationalBilling",
   "cv": 0,
+  "ifMatch": 0
+ },
+ "POST /admin/billing/price-source/preview": {
+  "op": "previewPriceSource",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "POST /admin/billing/price-source/apply": {
+  "op": "applyPriceSourcePreview",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "GET /admin/billing/catalogs/{catalog_version_id}/review": {
+  "op": "getBillingCatalogReview",
+  "cv": 2,
   "ifMatch": 0
  },
  "GET /admin/billing/catalogs": {

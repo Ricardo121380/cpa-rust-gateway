@@ -1,0 +1,27 @@
+[Unit]
+Description=CPAR management console (loopback)
+After=network.target cpa-rust-gateway.service
+Wants=cpa-rust-gateway.service
+ConditionPathExists=/opt/cpa-rust-gateway/console/dist/index.html
+
+[Service]
+Type=simple
+User=cpa-gateway
+Group=cpa-gateway
+UMask=0077
+WorkingDirectory=/opt/cpa-rust-gateway/console
+Environment=CONSOLE_GATEWAY=http://127.0.0.1:18181
+ExecStart=/usr/bin/node /opt/cpa-rust-gateway/console/scripts/serve-csp.mjs
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
