@@ -1,16 +1,20 @@
-# 首版三客户端候选支持清单（2026-10-29）
+# 首版三客户端候选支持清单（2026-11-03）
+
+**2026-11-03共同集成：** [集成与预发布准备](../reports/release-console-integration-20261103.md)已合入
+#61/#63生产修复、#62有效现场和独立WebUI。后端Full44/44、Rust1754/0/23属于`4714db30`；
+后继`86594f99`仅前端变化。固定服务与三客户端真实资格继续按各自范围验收。
 
 **2026-11-02 #61/#63补充：** [最小目标与准入差额](grok-build-minimum-release.md)按实际请求保留必需声明/历史，
 [独立实施记录](../reports/cpar-61-63-production-20261102.md)新增failed JSON Usage观察，不新增成功字段资格。
 本补充不更新#62并行会话的客户端/退出结论，既有客户版本及每份证据身份继续按下文原日期理解。
 
-## 当前结果：2026-10-29
+## 当前客户端与恢复结果
 
-本地共同基线 `b93d161084ecb242a0523a306353480cc5105c3d` 已合入两条复验分支；[共同来源与验证边界](../reports/client-baseline-convergence-20261029.md)。本次集成只运行driver/格式/文档检查，没有新客户端执行。
+两条复验来源及10月29日受测范围见[原共同收敛](../reports/client-baseline-convergence-20261029.md)。本次新运行是控制台接本机网关，三客户端既有运行身份保持。
 
 | 客户端/恢复切片 | 最新已保存结果 |
 |---|---|
-| Codex0.161.0 | **PARTIAL / NOT_FIXED**；10月29日三次标准流程及跨PID resume通过，未复现EOF，但无有效pending栈；最终修正driver未再跑CLI。10月28日最后完整七场景仍FAIL，不能用历史或窄场景PASS覆盖。[诊断](../reports/cpar-62-eof-pending-diagnostic-20261029.md) |
+| Codex0.161.0 | **PARTIAL / NOT_FIXED**；10月30日在当前driver上两次标准运行一PASS一FAIL，已取得同PID、原deadline与清理前的有效EOF栈，定位到原生watcher/FSEvents等待；根因尚未完整确认。最新完整七场景仍FAIL。[有效现场](../reports/cpar-62-codex-lifecycle-tail-20261030.md) |
 | 原版Pi0.84.3 | 正常/失败/取消三场景已有受控PASS，保留原driver/Node/入口身份；本次合并未重跑。only-my-pi未执行。[完整批次记录](../reports/cpar-62-cpa-reference-driver-fix-20261028.md) |
 | Claude2.1.302 D2 | **PASS_LOCAL_CONTROLLED**，受测6af46192；当前合法effort直接接受，正常5次执行、失败1次、取消1次，真实Read/Bash/问答和summary/M4读回。count_tokens/context_management实际未调用。[报告](../reports/cpar-64-claude-d2-reverification-20261028.md) |
 | 当前M4恢复 | schema37→42，524/524、8个serve PID，C4/M4双版本/轮换/恢复后新进程通过；不是#65全部证据类型。[六项AC映射](../reports/cpar-65-recovery-delta-20261029.md) |

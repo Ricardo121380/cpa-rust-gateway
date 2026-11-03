@@ -1,0 +1,158 @@
+{
+  "date": "2026-11-03",
+  "scope": "local integration and isolated console-gateway acceptance",
+  "backend_full": {
+    "source": "4714db30460734833d8b986e297577a5a483e42b",
+    "steps_passed": 44,
+    "rust_passed": 1754,
+    "rust_failed": 0,
+    "rust_ignored": 23
+  },
+  "frontend": {
+    "source": "86594f99cb2ad13f278795cf41da4cba3dca8acf",
+    "client_tests": 20,
+    "server_tests": 2,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "contract_and_csp": "PASS"
+  },
+  "browser": {
+    "first_login": "PASS",
+    "forced_password_change": "PASS",
+    "relogin": "PASS",
+    "create_first_version": "PASS",
+    "validate_and_publish": "PASS",
+    "fork_draft": "PASS",
+    "revision_update": {
+      "versions": [
+        {
+          "id": "cv-20261103025928",
+          "status": "active",
+          "revision": "rev-0",
+          "created_at_ms": 1793674768576,
+          "description": "初始配置"
+        },
+        {
+          "id": "draft-20261103030446",
+          "parent_id": "cv-20261103025928",
+          "status": "draft",
+          "revision": "rev-0",
+          "created_at_ms": 1793675087094,
+          "description": "控制台编辑"
+        }
+      ],
+      "createStatus": 201,
+      "currentRevision": "\"rev-1\"",
+      "staleStatus": 409,
+      "staleCode": "management_revision_conflict",
+      "resourceCount": 1,
+      "staleResourceCreated": false
+    },
+    "parallel_reads": [
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      },
+      {
+        "status": 200,
+        "code": null
+      }
+    ],
+    "final_view": {
+      "title": "CPAR 控制台",
+      "hasOverview": true,
+      "fabricatesSuccess": false,
+      "storage": [
+        0,
+        0
+      ]
+    },
+    "initial_errors": [],
+    "reload_requires_login": true,
+    "state_adopted_after_restart": true
+  },
+  "npm_audit": {
+    "all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 0,
+      "critical": 0,
+      "total": 3
+    },
+    "production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "review": {
+    "fixed_point": "3fb8bdccb6f27a352a980c99b15137ada6d14368",
+    "head": "4714db30460734833d8b986e297577a5a483e42b",
+    "standards": {
+      "runtime_findings": 0,
+      "documentation_findings": [
+        {
+          "file": "docs/engineering-roadmap.md",
+          "issue": "current frontend status requires update",
+          "status": "corrected_in_closeout"
+        }
+      ]
+    },
+    "spec": {
+      "findings": 0
+    },
+    "scope": "own integration delta; static read-only review"
+  },
+  "not_run": [
+    "real provider",
+    "three actual clients on final candidate",
+    "remote CI",
+    "Linux systemd startup",
+    "production cutover"
+  ],
+  "rust_inputs_unchanged_after_full": true
+}

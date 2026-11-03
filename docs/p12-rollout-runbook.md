@@ -9,7 +9,7 @@
 ## 1. 前提与不变量
 
 - 数据面与管理面都只绑回环：`gateway serve --data-listen 127.0.0.1:18180 --management-listen 127.0.0.1:18181 --state-dir /var/lib/cpa-rust-gateway --credential-dir %d`。两个监听器必须不同、非零端口、回环地址，否则拒绝启动（`deployment.rs` parse）。
-- 凭据目录须含五个文件（直属常规文件、非符号链接、`O_NOFOLLOW` 打开）：`management-key`（`mgmt_` 前缀，32–512 字节 ASCII）、`management-csrf`（`csrf_` 前缀）、`master-key`（恰 32 原始字节）、`backup-key`（恰 32 原始字节）、`client-key-pepper`（恰 32 原始字节）。服务器上 root:root 0600 存于 `/etc/cpa-rust-gateway/credentials/`，经 systemd `LoadCredential=` 交付。
+- 凭据目录须含六个文件（直属常规文件、非符号链接、`O_NOFOLLOW` 打开）：`management-key`（`mgmt_` 前缀，32–512 字节 ASCII）、`management-csrf`（`csrf_` 前缀）、`master-key`、`backup-key`、`client-key-pepper`、`grok-build-cache-key`（后四项各恰 32 原始字节）。服务器上 root:root 0600 存于 `/etc/cpa-rust-gateway/credentials/`，经 systemd `LoadCredential=` 交付。
 - **管理 API 发布与回滚**：先准备完整运行代，数据库激活成功后原子切换；后续请求采用新运行代。离线 CLI 直接修改数据库及恢复后采用状态另行安排进程重启。
 - **管理面绝不公网暴露**：网络策略按对端地址判定（LoopbackOnly，忽略转发头）。同机 Caddy 若误配一条到 18181 的公网路由，对端会呈现为回环并被放行（仍需管理 Key）——**Caddy 配置审查必须显式断言不存在任何代理到 18181 的公网 vhost/路径**。
 - 管理请求头协议：所有请求带 `X-Management-Key`；图资源读写另带 `X-Config-Version: <版本id>`；所有变更带 `If-Match: rev-N`（成功响应的 `ETag` 给出下一个 rev）；无 `Origin` 头的 curl 不需要 CSRF token。

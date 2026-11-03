@@ -1,20 +1,23 @@
 # CPAR 当前状态与开发顺序
 
-更新：2026-10-29（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
+更新：2026-11-03（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
 [架构文档](03-target-architecture-draft.md)负责代码位置，[支持清单](support/first-release-candidates.md)负责客户端与交付证据，
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前本地共同基线：`b93d161084ecb242a0523a306353480cc5105c3d`，schema42。**
-[10月29日客户端分支收敛](reports/client-baseline-convergence-20261029.md)已纳入 #62/#64 的验收代码及报告；没有产品运行链、迁移或依赖增量。Codex EOF尾项仍PARTIAL/NOT_FIXED；Claude D2受控PASS及M4恢复524项按原身份保留。共同树driver回归17+6通过，不宣称本次重跑实际客户端或Full。
+**当前本地共同实现：`86594f99cb2ad13f278795cf41da4cba3dca8acf`，schema42。**
+已集成 #61/#63 的 failed JSON Usage 修复、#62 的10月30日有效EOF现场和 PR #76 的独立控制台。
+[11月3日集成与预发布准备](reports/release-console-integration-20261103.md)记录当前来源和验证。
+后端Full44/44、Rust1754/0/23绑定`4714db30`；后继仅调整前端runner及成功率展示，Rust/Cargo输入相同。
+Codex仍PARTIAL/NOT_FIXED；Claude D2、Pi及M4既有资格按原身份保留。固定Build与真实首版验收继续待完成。
 
-**2026-11-02 #61/#63独立增量：** `feature/61-63-build-production` 从共同HEAD `08e5ed89` 隔离推进，
+**2026-11-02 #61/#63原独立执行记录：** `feature/61-63-build-production` 从共同HEAD `08e5ed89` 隔离推进，
 复现并修复原生failed JSON丢失已接收Usage，进入正式Build adapter，沿用observer/AEAD/reader；
 [本轮来源、AC和验证记录](reports/cpar-61-63-production-20261102.md)。[首版最小目标](support/grok-build-minimum-release.md)
 保留实际Codex正常请求的声明/历史字段及D2四变量。尚无新额外成功字段准入，固定服务可见历史续轮仍UNKNOWN，
 #61/#63继续PARTIAL/BLOCKED；不改变共同分支或#62并行尾项的状态。
 本轮Rust1754/0/23、stock进程差额402/402通过；完整Full停于继承zstd链的4项RustSec漏洞，独立audit另有11条警告。
-lock未改，不继承10月25日Full绿灯；安全维护、固定服务依据及成功字段资格仍分别阻塞。
+该次lock未改；其安全阻断已由11月3日升级消除。原FAIL与原源码保持，固定服务依据及成功字段资格仍待完成。
 
 **以下为生产运行代码祖先 `e06ac169fb8217b00530d9f4e70cfefdd594a513` 的原受测结果：**
 [第三批集成记录](reports/wave3-integration-20261025.md)：Full44/44、Rust1751/0/23、默认gateway联合恢复225/225、Usage517/517、额度21/21、显式备份7/7。八票均已纳入同一后端；GitHub #68–#75已关闭，18份正文与原生关系独立读回通过。首版仍未READY。
@@ -22,19 +25,19 @@ lock未改，不继承10月25日Full绿灯；安全维护、固定服务依据�
 ## 1. 产品方向与当前基线
 
 CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定的 Go 实现，再修改对应 Rust 模块。
-已有 Grok Web/Console、Kiro、持久化管理与账本继续保留。旧 Prism 已退役，新前端以后依据后端 API 重新设计。
+已有 Grok Web/Console、Kiro、持久化管理与账本继续保留。`web/console` 现独立连接管理API，Rust构建保持独立。
 现阶段继续完善已有渠道和 Codex、Claude Code、Pi 的调用闭环；新增 Provider、多模态、插件等按具体需求另排。
 
 | 基线 | 当前身份及用途 |
 |---|---|
-| 当前本地集成 | `feature/parallel-70-71-integration`；合并 `b93d161084ecb242a0523a306353480cc5105c3d`；生产运行代码祖先受测e06ac169，#68–#75和安全维护共存，schema42；[当前集成记录](reports/client-baseline-convergence-20261029.md) |
+| 当前本地集成 | `feature/parallel-70-71-integration`；共同实现`86594f99`；schema42；[当前集成记录](reports/release-console-integration-20261103.md) |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
 | GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 本地验收分支合并、状态整理、#65恢复差额核对；没有新运行实际客户端/恢复/Full、没有push或GitHub写入；develop/main保持 |
+| 本轮交付边界 | 本地集成、安全升级、Full、真实浏览器接本机隔离网关及预发布模板；真实Provider、远端CI与服务器部署待执行 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -68,7 +71,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | HTTP/HTTPS/SOCKS5h/认证代理 | 已有直连/固定/池化出口；当前只接纳限定 SOCKS5 | **范围差异**，后续扩展须保持明确的出站约束 |
 | Gemini 等新增 Provider、图片/音频/视频、Realtime | 当前原生注册/公共路径未发现 | **未实现、尚未列入近期批次**，保留需求选择空间 |
 | 动态插件、Home、多存储后端、对外 SDK/TUI | 未发现 CPA 等价产品功能 | **未实现、按需后置** |
-| 旧 Prism / 新前端 | 旧源码与嵌入构建已按 ADR-0124 退役；管理 API 保留 | **旧项已退役，新项待设计**；不继续排旧 Prism 修补任务 |
+| 管理控制台 | PR #76 的`web/console`已接入；独立构建和回环Node服务，同源代理管理API | 管理员登录/改密/创建和发布配置/新草稿/修订冲突及并发读取已在本机隔离网关验证；运行依赖审计0漏洞，开发生成器仍有一条中危依赖链；见[运行说明](../web/console/README.md) |
 
 主要代码入口：
 
@@ -129,7 +132,9 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 
 ## 5. 下一项与后续顺序
 
-**客户端验收分支已收敛到本地共同基线b93d1610。** 下一步单独处理#62的Codex EOF有效现场/归属，不重做Pi或Claude整票；没有因果修复前不重跑七场景来替代定位。#61有新一手资料时处理固定Build字段准入，之后按实际增量补#65并固定#66候选。
+**当前共同集成与Rust安全门禁已完成。** 控制台可通过本机管理API运行，预发布服务模板已准备。
+#62已取得有效EOF现场，后续沿原生Codex watcher/FSEvents路径定位与修复。
+#61/#63固定服务依据仍待补齐，随后按实际准入增量补#65并固定#66交付候选，真实验收按#67另行执行。
 
 [#65核对](reports/cpar-65-recovery-delta-20261029.md)已确认schema42三namespace同库恢复存在，C4/M4双版本另有524项记录；不把这些计数相加，也不把全组合单次记录列为新增关闭门槛。#62原工作树继续独立处理尾项；共同状态更新由协调会话负责。本轮未push，GitHub最新结果仅准备本地稿。
 

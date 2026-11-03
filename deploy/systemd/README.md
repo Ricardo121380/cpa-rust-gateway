@@ -1,5 +1,14 @@
 # P12-02 systemd deployment envelope
 
+## Independent management console
+
+The [console unit](cpa-rust-console.service) serves the built `web/console` bundle on
+`127.0.0.1:8790` and proxies the existing loopback management API. Install its four
+`dist/` assets, `scripts/serve-csp.mjs` and Node.js before enabling the unit. Runtime
+credentials are entered in the browser. See the [console run guide](../../web/console/README.md)
+for build, administrator bootstrap and SSH tunneling. These templates require target-host
+verification before installation.
+
 This directory is a reviewed **template**, not an instruction that has already changed a server.
 P12-03 must first record a timestamped backup/rollback inventory, and P12-04 alone may install a
 staging instance after that evidence is accepted.
