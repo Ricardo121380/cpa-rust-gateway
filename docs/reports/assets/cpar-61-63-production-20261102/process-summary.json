@@ -1,0 +1,4228 @@
+{
+  "status": "PASS_LOCAL_CONTROLLED",
+  "scope": "stock_schema42_failed_json_summary_delta",
+  "source": "99d07cdacec76af6d8cdfc7fc28562bb1860ab4c",
+  "tree": "fa3a8ae0a6e763a76fa7f828927aa1d41433464c",
+  "stock_binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+  "operator_binary_sha256": "466a4798a5d19f721605d501036ebe16601b427c64098f25d870ff2aa8ad011e",
+  "checks": [
+    {
+      "name": "OS outbound IPv4 IPv6 unrelated loopback denied",
+      "pass": true
+    },
+    {
+      "name": "stock-initial data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "stock process creates schema42",
+      "pass": true
+    },
+    {
+      "name": "configuration publication makes no Provider request",
+      "pass": true
+    },
+    {
+      "name": "ordinary single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "ordinary valid public result",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "usage single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "strict unadmitted Usage still fails",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "summary single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "summary valid public result",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "usage single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "strict unadmitted Usage still fails",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "summary single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "summary valid public result",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "usage single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "strict unadmitted Usage still fails",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "initial failed JSON evidence uses active key1",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "before-restart quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "stock-restarted data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "after-restart quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "restart preserves all captured state",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restarted authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restarted authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restarted authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restarted authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restarted authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-legacy private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-legacy unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restarted-legacy-summary private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restarted-legacy-summary unknown",
+      "pass": true
+    },
+    {
+      "name": "restarted diagnostics have no Provider sends",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "stock-key2 data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-legacy private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-legacy unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-legacy-summary private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old-legacy-summary unknown",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-old diagnostics have no Provider sends",
+      "pass": true
+    },
+    {
+      "name": "usage single complete independent receive",
+      "pass": true
+    },
+    {
+      "name": "strict unadmitted Usage still fails",
+      "pass": true
+    },
+    {
+      "name": "private evidence absent from public bytes",
+      "pass": true
+    },
+    {
+      "name": "known Usage and unpriced ledger preserve exact source",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "capture private authorized output",
+      "pass": true
+    },
+    {
+      "name": "capture retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "new failed JSON evidence uses active key2",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-legacy private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-legacy unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-legacy-summary private authorized output",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new-legacy-summary unknown",
+      "pass": true
+    },
+    {
+      "name": "key2-reads-new diagnostics have no Provider sends",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "backup-source data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "before-backup quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "encrypted_backup value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "restore-host data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "restore creates independent target",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "restored-serving data listener enforces authentication",
+      "pass": true
+    },
+    {
+      "name": "restored-serving quick and foreign key checks",
+      "pass": true
+    },
+    {
+      "name": "new process adopts complete original state",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-legacy private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-legacy unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-legacy-summary private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-legacy-summary unknown",
+      "pass": true
+    },
+    {
+      "name": "restored diagnostics have no Provider sends",
+      "pass": true
+    },
+    {
+      "name": "replay_usage value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "replay_usage value-free operator receipt",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "summary full received content identity hierarchy and order",
+      "pass": true
+    },
+    {
+      "name": "summary source exact owner and execution",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay retained",
+      "pass": true
+    },
+    {
+      "name": "native Usage preserves exact received object bytes",
+      "pass": true
+    },
+    {
+      "name": "native Usage completeness",
+      "pass": true
+    },
+    {
+      "name": "native Usage exact identity source and missing counters",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay authenticated content unchanged",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-foreign unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-legacy private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-legacy unknown",
+      "pass": true
+    },
+    {
+      "name": "reader never emits private plaintext",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-legacy-summary private authorized output",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay-legacy-summary unknown",
+      "pass": true
+    },
+    {
+      "name": "restored-after-replay diagnostics have no Provider sends",
+      "pass": true
+    },
+    {
+      "name": "old serve exited and PID absent",
+      "pass": true
+    },
+    {
+      "name": "graceful writer drain",
+      "pass": true
+    },
+    {
+      "name": "readback and restore never invoke Provider",
+      "pass": true
+    },
+    {
+      "name": "fixed Build requests retain TLS hostname verification",
+      "pass": true
+    }
+  ],
+  "processes": [
+    {
+      "label": "stock-initial",
+      "pid": 22199,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 1,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    },
+    {
+      "label": "stock-restarted",
+      "pid": 22219,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 1,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    },
+    {
+      "label": "stock-key2",
+      "pid": 22237,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 2,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    },
+    {
+      "label": "backup-source",
+      "pid": 22270,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 2,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    },
+    {
+      "label": "restore-host",
+      "pid": 22272,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 2,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    },
+    {
+      "label": "restored-serving",
+      "pid": 22274,
+      "binary_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "active_key": 2,
+      "ready": true,
+      "schema": 42,
+      "exit_code": 0,
+      "reaped": true
+    }
+  ],
+  "reads": [
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "restarted",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "restarted-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "restarted-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "restarted-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "restarted-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 1,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "restarted-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted-legacy",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "ordinary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restarted-legacy-summary",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 1,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "key2-reads-old-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "key2-reads-old-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "key2-reads-old-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "key2-reads-old-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "key2-reads-old-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old-legacy",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "ordinary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-old-legacy-summary",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "capture",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "4f69af1edef44145fd6526fbc24f51d86615d6db306745eb3503a9657a3ee5f3"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "4f69af1edef44145fd6526fbc24f51d86615d6db306745eb3503a9657a3ee5f3"
+    },
+    {
+      "stage": "key2-reads-new-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new-legacy",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "ordinary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "key2-reads-new-legacy-summary",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "4f69af1edef44145fd6526fbc24f51d86615d6db306745eb3503a9657a3ee5f3"
+    },
+    {
+      "stage": "restored-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-legacy",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "ordinary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-legacy-summary",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e36e8adfa3ca12822a716206ef81ec4ec5b6d312a7678a2a035e7c2b82699be3"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "6b5ff149443402157ca2cb81ee52d1c9e0ed8c9828fd289deea49c06105ac2cc"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "db5bdc8f95d2b55d28f2a0f151e2dcc2b56f0015cfad62145904bbc471dee9e2"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "0c011f4c8ff26ef62746ed9a7128424bae3c75c8ff7e036314af40f43132f4ed"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "kind": "summary",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "e566a16b632f1ed84fc973e0deebf0f0dc649ec6859933f8a85254a511e63931"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "retained",
+      "active_key": 2,
+      "output_sha256": "4f69af1edef44145fd6526fbc24f51d86615d6db306745eb3503a9657a3ee5f3"
+    },
+    {
+      "stage": "restored-after-replay-foreign",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "kind": "usage",
+      "owner": "sibling",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay-legacy",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "ordinary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    },
+    {
+      "stage": "restored-after-replay-legacy-summary",
+      "reader_sha256": "3ae3a9df2cc372ee63f482081c28630144b127277bb88854c6e78a5164bd8162",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "kind": "summary",
+      "owner": "owner",
+      "exit_code": 0,
+      "expected": "unknown",
+      "active_key": 2,
+      "output_sha256": "a8e0ba654ce651dc312b81ee49fe54ecc3d8f326dcb8086581341823c2ed4139"
+    }
+  ],
+  "receiver": {
+    "accepts": 8,
+    "snis": [
+      null,
+      "cli-chat-proxy.grok.com",
+      "cli-chat-proxy.grok.com",
+      "cli-chat-proxy.grok.com",
+      "cli-chat-proxy.grok.com",
+      "cli-chat-proxy.grok.com",
+      "cli-chat-proxy.grok.com"
+    ],
+    "receives": [
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": false,
+        "case": "ordinary",
+        "request_sha256": "c0a71111b7c62bf341c7e9a6ef7679ab2d117ed6fe0a54ef8949128d145e3d46",
+        "auth_match": true,
+        "host": "127.0.0.1:62869",
+        "model": "legacy-model",
+        "override": null,
+        "stream": false,
+        "native_auth_header_match": false,
+        "header_names": [
+          "accept",
+          "authorization",
+          "content-length",
+          "content-type",
+          "host",
+          "user-agent"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "usage",
+        "request_sha256": "1bb9d8d91c43b8018212e98184ed8e7603d7c66f1362d0c298cc485a2a5e5423",
+        "auth_match": true,
+        "host": "cli-chat-proxy.grok.com",
+        "model": "grok-4.5",
+        "override": "grok-4.5",
+        "stream": false,
+        "native_auth_header_match": true,
+        "header_names": [
+          "accept",
+          "accept-encoding",
+          "authorization",
+          "content-length",
+          "content-type",
+          "host",
+          "traceparent",
+          "user-agent",
+          "x-authenticateresponse",
+          "x-grok-agent-id",
+          "x-grok-client-identifier",
+          "x-grok-client-mode",
+          "x-grok-client-version",
+          "x-grok-model-override",
+          "x-grok-req-id",
+          "x-xai-token-auth"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "summary",
+        "request_sha256": "438e8af6b647ba0df827419a629d9a65c66c70c63e4878370a4536035b6637c9",
+        "auth_match": true,
+        "host": "cli-chat-proxy.grok.com",
+        "model": "grok-4.5",
+        "override": "grok-4.5",
+        "stream": false,
+        "native_auth_header_match": true,
+        "header_names": [
+          "accept",
+          "accept-encoding",
+          "authorization",
+          "content-length",
+          "content-type",
+          "host",
+          "traceparent",
+          "user-agent",
+          "x-authenticateresponse",
+          "x-grok-agent-id",
+          "x-grok-client-identifier",
+          "x-grok-client-mode",
+          "x-grok-client-version",
+          "x-grok-model-override",
+          "x-grok-req-id",
+          "x-xai-token-auth"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "usage",
+        "request_sha256": "22c508a259760278c27873543e0351064d0374587166f269ffecc63027f14a56",
+        "auth_match": true,
+        "host": "cli-chat-proxy.grok.com",
+        "model": "grok-4.5",
+        "override": "grok-4.5",
+        "stream": true,
+        "native_auth_header_match": true,
+        "header_names": [
+          "accept",
+          "accept-encoding",
+          "authorization",
+          "content-length",
+          "content-type",
+          "host",
+          "traceparent",
+          "user-agent",
+          "x-authenticateresponse",
+          "x-grok-agent-id",
+          "x-grok-client-identifier",
+          "x-grok-client-mode",
+          "x-grok-client-version",
+          "x-grok-model-override",
+          "x-grok-req-id",
+          "x-xai-token-auth"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "summary",
+        "request_sha256": "0626e90f282ad5d253d9b71a5cab7743ae84e747f65bbc29ad8498f0040755db",
+        "auth_match": true,
+        "host": "cli-chat-proxy.grok.com",
+        "model": "grok-4.5",
+        "override": "grok-4.5",
+        "stream": true,
+        "native_auth_header_match": true,
+        "header_names": [
+          "accept",
+          "accept-encoding",
+          "authorization",
+          "content-length",
+          "content-type",
+          "host",
+          "traceparent",
+          "user-agent",
+          "x-authenticateresponse",
+          "x-grok-agent-id",
+          "x-grok-client-identifier",
+          "x-grok-client-mode",
+          "x-grok-client-version",
+          "x-grok-model-override",
+          "x-grok-req-id",
+          "x-xai-token-auth"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "failed_json",
+        "native_status": "failed",
+        "request_sha256": "1bb9d8d91c43b8018212e98184ed8e7603d7c66f1362d0c298cc485a2a5e5423",
+        "model": "grok-4.5",
+        "stream": false
+      },
+      {
+        "method": "POST",
+        "path": "/v1/responses",
+        "native": true,
+        "case": "failed_json",
+        "native_status": "failed",
+        "request_sha256": "1bb9d8d91c43b8018212e98184ed8e7603d7c66f1362d0c298cc485a2a5e5423",
+        "model": "grok-4.5",
+        "stream": false
+      }
+    ]
+  },
+  "public_calls": [
+    {
+      "kind": "ordinary",
+      "stream": false,
+      "status": 200,
+      "body_sha256": "a905e0c8f20430e390cb452966cfcd8b5c5e9ef9cc896001c1b0b6bccef253b0",
+      "receiver_before": 0,
+      "receiver_after": 1
+    },
+    {
+      "kind": "usage",
+      "stream": false,
+      "status": 502,
+      "body_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_before": 1,
+      "receiver_after": 2
+    },
+    {
+      "kind": "summary",
+      "stream": false,
+      "status": 200,
+      "body_sha256": "c133c5060b71290ef71e20e8d3fbe4861184e913a342d9958dfbe347208a7899",
+      "receiver_before": 2,
+      "receiver_after": 3
+    },
+    {
+      "kind": "usage",
+      "stream": true,
+      "status": 200,
+      "body_sha256": "a9a0476afb795442cc9ebefcc1587b2d71a9046f89f5718a2a84c92b03739167",
+      "receiver_before": 3,
+      "receiver_after": 4
+    },
+    {
+      "kind": "summary",
+      "stream": true,
+      "status": 200,
+      "body_sha256": "7b7a602cd77d405871fa166c65c7557c7bec5776097f53488501f0131b53bd0d",
+      "receiver_before": 4,
+      "receiver_after": 5
+    },
+    {
+      "kind": "usage",
+      "stream": false,
+      "status": 502,
+      "body_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_before": 5,
+      "receiver_after": 6
+    },
+    {
+      "kind": "usage",
+      "stream": false,
+      "status": 502,
+      "body_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_before": 6,
+      "receiver_after": 7
+    }
+  ],
+  "metering_receipts": [
+    {
+      "kind": "ordinary",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-0",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-0:1",
+      "stream": false,
+      "owner": "owner",
+      "public_status": 200,
+      "public_sha256": "a905e0c8f20430e390cb452966cfcd8b5c5e9ef9cc896001c1b0b6bccef253b0",
+      "receiver_ordinal": 1,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:3b57100d2ac1ed87a8bd0651fab76eb75469b4af0ec687070a8887c5938febc8"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:3b57100d2ac1ed87a8bd0651fab76eb75469b4af0ec687070a8887c5938febc8",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": null,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "usage",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-1",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-1:1",
+      "stream": false,
+      "owner": "owner",
+      "public_status": 502,
+      "public_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_ordinal": 2,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:94c19447f74b43b4464030ddc64c766a40579e2ead72012e6f815dc26dae2634"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:94c19447f74b43b4464030ddc64c766a40579e2ead72012e6f815dc26dae2634",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": 3,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "summary",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-2",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-2:1",
+      "stream": false,
+      "owner": "owner",
+      "public_status": 200,
+      "public_sha256": "c133c5060b71290ef71e20e8d3fbe4861184e913a342d9958dfbe347208a7899",
+      "receiver_ordinal": 3,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:94165d39a78acc397805f7c598010a3cc99e821874fb301b19a03a0e1e47ba80"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:94165d39a78acc397805f7c598010a3cc99e821874fb301b19a03a0e1e47ba80",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": null,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "usage",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-3",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-3:1",
+      "stream": true,
+      "owner": "owner",
+      "public_status": 200,
+      "public_sha256": "a9a0476afb795442cc9ebefcc1587b2d71a9046f89f5718a2a84c92b03739167",
+      "receiver_ordinal": 4,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:d9b4693900fbc79cc7df477bfb614c86c534d8541cc88c6d8563d7e2e2d9e98b"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:d9b4693900fbc79cc7df477bfb614c86c534d8541cc88c6d8563d7e2e2d9e98b",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": 3,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "summary",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-4",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-4:1",
+      "stream": true,
+      "owner": "owner",
+      "public_status": 200,
+      "public_sha256": "7b7a602cd77d405871fa166c65c7557c7bec5776097f53488501f0131b53bd0d",
+      "receiver_ordinal": 5,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:cc65448dab2ffc81b01e7339378c0845279bd7ae3259b8e67d0068602f04dd4e"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:cc65448dab2ffc81b01e7339378c0845279bd7ae3259b8e67d0068602f04dd4e",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": null,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "usage",
+      "request": "p1-request-344b3328ee873cf382686fcab54fd74f-5",
+      "attempt": "attempt:45:p1-request-344b3328ee873cf382686fcab54fd74f-5:1",
+      "stream": false,
+      "owner": "owner",
+      "public_status": 502,
+      "public_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_ordinal": 6,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:5746ceed855d4fb2ea610fe53b41343b08a827c0dce1e91d8532db8b22eb9c9f"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:5746ceed855d4fb2ea610fe53b41343b08a827c0dce1e91d8532db8b22eb9c9f",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": 3,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    },
+    {
+      "kind": "usage",
+      "request": "p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0",
+      "attempt": "attempt:45:p1-request-72d9a41b495ac717cb1564b7a5b43fb9-0:1",
+      "stream": false,
+      "owner": "owner",
+      "public_status": 502,
+      "public_sha256": "4e984090e574e7d25894bdbfe3e874dcc3cf098889a9c0983406de75ea690b6c",
+      "receiver_ordinal": 7,
+      "Request": 1,
+      "Attempt": 1,
+      "Usage": 1,
+      "ledger": 1,
+      "source_ids": [
+        "usage-attempt:e1d8055b8c7c1954e2d81feeccd343764cf2019392a51d32015309087e3513c7"
+      ],
+      "ledger_rows": [
+        {
+          "source_event_id": "usage-attempt:e1d8055b8c7c1954e2d81feeccd343764cf2019392a51d32015309087e3513c7",
+          "input_tokens": 20,
+          "output_tokens": 7,
+          "reasoning_tokens": 3,
+          "cached_tokens": 0,
+          "cache_read_tokens": null,
+          "cache_creation_tokens": null,
+          "cost_microunits": null,
+          "cost_confidence": "unpriced"
+        }
+      ],
+      "cost": "UNKNOWN",
+      "generated_through": "public_HTTP_production_serve"
+    }
+  ],
+  "snapshots": {
+    "before-restart": {
+      "config_versions": {
+        "columns": [
+          "id",
+          "parent_id",
+          "status",
+          "created_at_ms",
+          "description",
+          "revision"
+        ],
+        "rows": 1,
+        "rows_sha256": "af04102e5213f03ddf0bc59ec07c3dd99525c105dffa183e4fe158498e5a2c88"
+      },
+      "egress_policies": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "allowed_schemes_json",
+          "allowed_hosts_json",
+          "allowed_ports_json",
+          "allowed_cidrs_json",
+          "redirect_mode",
+          "max_redirects"
+        ],
+        "rows": 2,
+        "rows_sha256": "0c2515dd9dd68d69e8a5ced987102aadd4b64aac4f9068b253f3c99213c1b694"
+      },
+      "upstreams": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "kind",
+          "enabled",
+          "tags_json",
+          "egress_policy_id"
+        ],
+        "rows": 2,
+        "rows_sha256": "598ae411b2737e697fc992fbb0d1f2a6cc9b92c8e17801e8240f592f2f4597f6"
+      },
+      "upstream_endpoints": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "adapter_id",
+          "api_format",
+          "base_url",
+          "inference_path",
+          "models_path",
+          "transport",
+          "enabled",
+          "request_policy_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "6fdd8309b62d04c905213b16062106268faa650a7023a0857c42b050191e83cd"
+      },
+      "upstream_credentials": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "kind",
+          "ciphertext",
+          "key_version",
+          "status",
+          "revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "a93758af3201f4be93290b0e034d7bf428bcc1a832e40edaec46f849356b6e52"
+      },
+      "endpoint_credential_bindings": {
+        "columns": [
+          "config_version_id",
+          "endpoint_id",
+          "credential_id",
+          "upstream_id",
+          "enabled",
+          "priority",
+          "weight",
+          "concurrency"
+        ],
+        "rows": 2,
+        "rows_sha256": "f34911e831e7fe56e0f0ba146bb4c5efb70b0473d6aa670886bc5f0d15f92b0d"
+      },
+      "public_models": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "model_name",
+          "status",
+          "display_name",
+          "capabilities_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "92a2234dc5ed42b64e3144b048d62aef6a2d02c4b4265646f8edcc86abd0a166"
+      },
+      "model_routes": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "public_model_id",
+          "policy",
+          "max_attempts",
+          "bootstrap_timeout_ms",
+          "selection_policy"
+        ],
+        "rows": 2,
+        "rows_sha256": "c6c1f56f1a20da3e64ac3f52bfeac330ed4ea679e6cb98cdbd2d24dc7195cb0a"
+      },
+      "route_candidates": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "route_id",
+          "endpoint_id",
+          "upstream_model",
+          "credential_scope",
+          "transform_mode",
+          "enabled",
+          "priority",
+          "weight",
+          "capability_override_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "db3e5e32abd69dcd170ac8c4d0f7eebec86c839a63c2085bd0b5bbe339bc5338"
+      },
+      "access_groups": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "status",
+          "limits_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "9f001717b9c69ac100d2e60a6e7485909605e2940f4d82e10b475c445d91dbb4"
+      },
+      "access_group_routes": {
+        "columns": [
+          "config_version_id",
+          "access_group_id",
+          "route_id",
+          "enabled"
+        ],
+        "rows": 2,
+        "rows_sha256": "ddb3d651c0fcd4b630e428a1557ac8469e760bb88d22091e8426d1559b2f0d68"
+      },
+      "client_keys": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "prefix",
+          "secret_digest",
+          "access_group_id",
+          "status",
+          "expires_at_ms"
+        ],
+        "rows": 3,
+        "rows_sha256": "5b40140383746587143c3c26f0dcdf60245656c21a8ae5a498f0823f1386c28e"
+      },
+      "grok_accounts": {
+        "columns": [
+          "id",
+          "provider",
+          "identity_digest",
+          "credential_ciphertext",
+          "credential_key_version",
+          "auth_status",
+          "enabled",
+          "priority",
+          "weight",
+          "max_concurrency",
+          "refresh_due_at_ms",
+          "last_refresh_at_ms",
+          "refresh_failure_count",
+          "cooldown_until_ms",
+          "revision",
+          "import_batch_id",
+          "created_at_ms",
+          "updated_at_ms",
+          "quota_sync_due_at_ms",
+          "last_quota_sync_at_ms",
+          "quota_sync_failure_count",
+          "worker_claim_kind",
+          "worker_claim_id",
+          "worker_claim_expires_at_ms",
+          "continuation_floor_revision",
+          "continuation_current_revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "ad29f8e9d43d8f83769b034c234b07321b2372a005b274d69b2ee1df4b6b488f"
+      },
+      "native_account_identity_observations": {
+        "columns": [
+          "account_id",
+          "credential_fingerprint",
+          "ciphertext",
+          "key_version",
+          "observed_at_ms"
+        ],
+        "rows": 2,
+        "rows_sha256": "09193637a92dfd5680dac371d36f2f1199cf4de56ede4da65035eb3c76ae52eb"
+      },
+      "gateway_event_log": {
+        "columns": [
+          "event_ordinal",
+          "event_type",
+          "event_id",
+          "request_id",
+          "occurred_at_ms",
+          "payload_json"
+        ],
+        "rows": 24,
+        "rows_sha256": "d01f1f94b0a86d0e4f13665b8bd62eb7a814add009030efc0979abcbc62c48ff"
+      },
+      "gateway_attempt_execution": {
+        "columns": [
+          "event_type",
+          "attempt_id",
+          "request_id",
+          "attempt_payload_sha256",
+          "evidence_json"
+        ],
+        "rows": 6,
+        "rows_sha256": "0fbf752986060ca01391bc8f3cc1b4d7601416f4819f8b2df75fad923294e6d8"
+      },
+      "gateway_request_recording": {
+        "columns": [
+          "request_id",
+          "started_at_ms",
+          "state"
+        ],
+        "rows": 6,
+        "rows_sha256": "efb611677cabee67d5576c977031a5ffbb73a07b7ba5b72b6647c0375d1bc519"
+      },
+      "native_usage_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "source_event_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 3,
+        "rows_sha256": "1f5a2e074ba20e98a858556657d56dbee885a4393f42f8e6f0503f2f2c4228b4"
+      },
+      "messages_summary_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 2,
+        "rows_sha256": "494872912eafd0229bd8e337921ac2155cf1f02af17f25280fbcc21c4b2f3831"
+      },
+      "billing_ledger_entries": {
+        "columns": [
+          "ledger_id",
+          "source_event_id",
+          "source_fingerprint",
+          "request_id",
+          "response_id",
+          "provider_id",
+          "channel_id",
+          "account_id",
+          "model",
+          "occurred_at_ms",
+          "catalog_version_id",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_tokens",
+          "cache_read_tokens",
+          "cache_creation_tokens",
+          "cached_tokens",
+          "cost_microunits",
+          "cost_confidence",
+          "billing_status",
+          "retention_expires_at_ms",
+          "recorded_at_ms",
+          "usage_evidence_json"
+        ],
+        "rows": 6,
+        "rows_sha256": "324d733bb08386e5b8aab1de01012ba2c2d9f864a934826aee33d565a6424a9c"
+      }
+    },
+    "after-restart": {
+      "config_versions": {
+        "columns": [
+          "id",
+          "parent_id",
+          "status",
+          "created_at_ms",
+          "description",
+          "revision"
+        ],
+        "rows": 1,
+        "rows_sha256": "af04102e5213f03ddf0bc59ec07c3dd99525c105dffa183e4fe158498e5a2c88"
+      },
+      "egress_policies": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "allowed_schemes_json",
+          "allowed_hosts_json",
+          "allowed_ports_json",
+          "allowed_cidrs_json",
+          "redirect_mode",
+          "max_redirects"
+        ],
+        "rows": 2,
+        "rows_sha256": "0c2515dd9dd68d69e8a5ced987102aadd4b64aac4f9068b253f3c99213c1b694"
+      },
+      "upstreams": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "kind",
+          "enabled",
+          "tags_json",
+          "egress_policy_id"
+        ],
+        "rows": 2,
+        "rows_sha256": "598ae411b2737e697fc992fbb0d1f2a6cc9b92c8e17801e8240f592f2f4597f6"
+      },
+      "upstream_endpoints": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "adapter_id",
+          "api_format",
+          "base_url",
+          "inference_path",
+          "models_path",
+          "transport",
+          "enabled",
+          "request_policy_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "6fdd8309b62d04c905213b16062106268faa650a7023a0857c42b050191e83cd"
+      },
+      "upstream_credentials": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "kind",
+          "ciphertext",
+          "key_version",
+          "status",
+          "revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "a93758af3201f4be93290b0e034d7bf428bcc1a832e40edaec46f849356b6e52"
+      },
+      "endpoint_credential_bindings": {
+        "columns": [
+          "config_version_id",
+          "endpoint_id",
+          "credential_id",
+          "upstream_id",
+          "enabled",
+          "priority",
+          "weight",
+          "concurrency"
+        ],
+        "rows": 2,
+        "rows_sha256": "f34911e831e7fe56e0f0ba146bb4c5efb70b0473d6aa670886bc5f0d15f92b0d"
+      },
+      "public_models": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "model_name",
+          "status",
+          "display_name",
+          "capabilities_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "92a2234dc5ed42b64e3144b048d62aef6a2d02c4b4265646f8edcc86abd0a166"
+      },
+      "model_routes": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "public_model_id",
+          "policy",
+          "max_attempts",
+          "bootstrap_timeout_ms",
+          "selection_policy"
+        ],
+        "rows": 2,
+        "rows_sha256": "c6c1f56f1a20da3e64ac3f52bfeac330ed4ea679e6cb98cdbd2d24dc7195cb0a"
+      },
+      "route_candidates": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "route_id",
+          "endpoint_id",
+          "upstream_model",
+          "credential_scope",
+          "transform_mode",
+          "enabled",
+          "priority",
+          "weight",
+          "capability_override_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "db3e5e32abd69dcd170ac8c4d0f7eebec86c839a63c2085bd0b5bbe339bc5338"
+      },
+      "access_groups": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "status",
+          "limits_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "9f001717b9c69ac100d2e60a6e7485909605e2940f4d82e10b475c445d91dbb4"
+      },
+      "access_group_routes": {
+        "columns": [
+          "config_version_id",
+          "access_group_id",
+          "route_id",
+          "enabled"
+        ],
+        "rows": 2,
+        "rows_sha256": "ddb3d651c0fcd4b630e428a1557ac8469e760bb88d22091e8426d1559b2f0d68"
+      },
+      "client_keys": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "prefix",
+          "secret_digest",
+          "access_group_id",
+          "status",
+          "expires_at_ms"
+        ],
+        "rows": 3,
+        "rows_sha256": "5b40140383746587143c3c26f0dcdf60245656c21a8ae5a498f0823f1386c28e"
+      },
+      "grok_accounts": {
+        "columns": [
+          "id",
+          "provider",
+          "identity_digest",
+          "credential_ciphertext",
+          "credential_key_version",
+          "auth_status",
+          "enabled",
+          "priority",
+          "weight",
+          "max_concurrency",
+          "refresh_due_at_ms",
+          "last_refresh_at_ms",
+          "refresh_failure_count",
+          "cooldown_until_ms",
+          "revision",
+          "import_batch_id",
+          "created_at_ms",
+          "updated_at_ms",
+          "quota_sync_due_at_ms",
+          "last_quota_sync_at_ms",
+          "quota_sync_failure_count",
+          "worker_claim_kind",
+          "worker_claim_id",
+          "worker_claim_expires_at_ms",
+          "continuation_floor_revision",
+          "continuation_current_revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "ad29f8e9d43d8f83769b034c234b07321b2372a005b274d69b2ee1df4b6b488f"
+      },
+      "native_account_identity_observations": {
+        "columns": [
+          "account_id",
+          "credential_fingerprint",
+          "ciphertext",
+          "key_version",
+          "observed_at_ms"
+        ],
+        "rows": 2,
+        "rows_sha256": "09193637a92dfd5680dac371d36f2f1199cf4de56ede4da65035eb3c76ae52eb"
+      },
+      "gateway_event_log": {
+        "columns": [
+          "event_ordinal",
+          "event_type",
+          "event_id",
+          "request_id",
+          "occurred_at_ms",
+          "payload_json"
+        ],
+        "rows": 24,
+        "rows_sha256": "d01f1f94b0a86d0e4f13665b8bd62eb7a814add009030efc0979abcbc62c48ff"
+      },
+      "gateway_attempt_execution": {
+        "columns": [
+          "event_type",
+          "attempt_id",
+          "request_id",
+          "attempt_payload_sha256",
+          "evidence_json"
+        ],
+        "rows": 6,
+        "rows_sha256": "0fbf752986060ca01391bc8f3cc1b4d7601416f4819f8b2df75fad923294e6d8"
+      },
+      "gateway_request_recording": {
+        "columns": [
+          "request_id",
+          "started_at_ms",
+          "state"
+        ],
+        "rows": 6,
+        "rows_sha256": "efb611677cabee67d5576c977031a5ffbb73a07b7ba5b72b6647c0375d1bc519"
+      },
+      "native_usage_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "source_event_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 3,
+        "rows_sha256": "1f5a2e074ba20e98a858556657d56dbee885a4393f42f8e6f0503f2f2c4228b4"
+      },
+      "messages_summary_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 2,
+        "rows_sha256": "494872912eafd0229bd8e337921ac2155cf1f02af17f25280fbcc21c4b2f3831"
+      },
+      "billing_ledger_entries": {
+        "columns": [
+          "ledger_id",
+          "source_event_id",
+          "source_fingerprint",
+          "request_id",
+          "response_id",
+          "provider_id",
+          "channel_id",
+          "account_id",
+          "model",
+          "occurred_at_ms",
+          "catalog_version_id",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_tokens",
+          "cache_read_tokens",
+          "cache_creation_tokens",
+          "cached_tokens",
+          "cost_microunits",
+          "cost_confidence",
+          "billing_status",
+          "retention_expires_at_ms",
+          "recorded_at_ms",
+          "usage_evidence_json"
+        ],
+        "rows": 6,
+        "rows_sha256": "324d733bb08386e5b8aab1de01012ba2c2d9f864a934826aee33d565a6424a9c"
+      }
+    },
+    "before-backup": {
+      "config_versions": {
+        "columns": [
+          "id",
+          "parent_id",
+          "status",
+          "created_at_ms",
+          "description",
+          "revision"
+        ],
+        "rows": 1,
+        "rows_sha256": "af04102e5213f03ddf0bc59ec07c3dd99525c105dffa183e4fe158498e5a2c88"
+      },
+      "egress_policies": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "allowed_schemes_json",
+          "allowed_hosts_json",
+          "allowed_ports_json",
+          "allowed_cidrs_json",
+          "redirect_mode",
+          "max_redirects"
+        ],
+        "rows": 2,
+        "rows_sha256": "0c2515dd9dd68d69e8a5ced987102aadd4b64aac4f9068b253f3c99213c1b694"
+      },
+      "upstreams": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "kind",
+          "enabled",
+          "tags_json",
+          "egress_policy_id"
+        ],
+        "rows": 2,
+        "rows_sha256": "598ae411b2737e697fc992fbb0d1f2a6cc9b92c8e17801e8240f592f2f4597f6"
+      },
+      "upstream_endpoints": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "adapter_id",
+          "api_format",
+          "base_url",
+          "inference_path",
+          "models_path",
+          "transport",
+          "enabled",
+          "request_policy_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "6fdd8309b62d04c905213b16062106268faa650a7023a0857c42b050191e83cd"
+      },
+      "upstream_credentials": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "kind",
+          "ciphertext",
+          "key_version",
+          "status",
+          "revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "a93758af3201f4be93290b0e034d7bf428bcc1a832e40edaec46f849356b6e52"
+      },
+      "endpoint_credential_bindings": {
+        "columns": [
+          "config_version_id",
+          "endpoint_id",
+          "credential_id",
+          "upstream_id",
+          "enabled",
+          "priority",
+          "weight",
+          "concurrency"
+        ],
+        "rows": 2,
+        "rows_sha256": "f34911e831e7fe56e0f0ba146bb4c5efb70b0473d6aa670886bc5f0d15f92b0d"
+      },
+      "public_models": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "model_name",
+          "status",
+          "display_name",
+          "capabilities_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "92a2234dc5ed42b64e3144b048d62aef6a2d02c4b4265646f8edcc86abd0a166"
+      },
+      "model_routes": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "public_model_id",
+          "policy",
+          "max_attempts",
+          "bootstrap_timeout_ms",
+          "selection_policy"
+        ],
+        "rows": 2,
+        "rows_sha256": "c6c1f56f1a20da3e64ac3f52bfeac330ed4ea679e6cb98cdbd2d24dc7195cb0a"
+      },
+      "route_candidates": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "route_id",
+          "endpoint_id",
+          "upstream_model",
+          "credential_scope",
+          "transform_mode",
+          "enabled",
+          "priority",
+          "weight",
+          "capability_override_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "db3e5e32abd69dcd170ac8c4d0f7eebec86c839a63c2085bd0b5bbe339bc5338"
+      },
+      "access_groups": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "status",
+          "limits_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "9f001717b9c69ac100d2e60a6e7485909605e2940f4d82e10b475c445d91dbb4"
+      },
+      "access_group_routes": {
+        "columns": [
+          "config_version_id",
+          "access_group_id",
+          "route_id",
+          "enabled"
+        ],
+        "rows": 2,
+        "rows_sha256": "ddb3d651c0fcd4b630e428a1557ac8469e760bb88d22091e8426d1559b2f0d68"
+      },
+      "client_keys": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "prefix",
+          "secret_digest",
+          "access_group_id",
+          "status",
+          "expires_at_ms"
+        ],
+        "rows": 3,
+        "rows_sha256": "5b40140383746587143c3c26f0dcdf60245656c21a8ae5a498f0823f1386c28e"
+      },
+      "grok_accounts": {
+        "columns": [
+          "id",
+          "provider",
+          "identity_digest",
+          "credential_ciphertext",
+          "credential_key_version",
+          "auth_status",
+          "enabled",
+          "priority",
+          "weight",
+          "max_concurrency",
+          "refresh_due_at_ms",
+          "last_refresh_at_ms",
+          "refresh_failure_count",
+          "cooldown_until_ms",
+          "revision",
+          "import_batch_id",
+          "created_at_ms",
+          "updated_at_ms",
+          "quota_sync_due_at_ms",
+          "last_quota_sync_at_ms",
+          "quota_sync_failure_count",
+          "worker_claim_kind",
+          "worker_claim_id",
+          "worker_claim_expires_at_ms",
+          "continuation_floor_revision",
+          "continuation_current_revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "ad29f8e9d43d8f83769b034c234b07321b2372a005b274d69b2ee1df4b6b488f"
+      },
+      "native_account_identity_observations": {
+        "columns": [
+          "account_id",
+          "credential_fingerprint",
+          "ciphertext",
+          "key_version",
+          "observed_at_ms"
+        ],
+        "rows": 2,
+        "rows_sha256": "09193637a92dfd5680dac371d36f2f1199cf4de56ede4da65035eb3c76ae52eb"
+      },
+      "gateway_event_log": {
+        "columns": [
+          "event_ordinal",
+          "event_type",
+          "event_id",
+          "request_id",
+          "occurred_at_ms",
+          "payload_json"
+        ],
+        "rows": 28,
+        "rows_sha256": "0e10f4c1b3e0374485d7bf408410fea69c1211e83f5e28b1379a8e9308bbee3c"
+      },
+      "gateway_attempt_execution": {
+        "columns": [
+          "event_type",
+          "attempt_id",
+          "request_id",
+          "attempt_payload_sha256",
+          "evidence_json"
+        ],
+        "rows": 7,
+        "rows_sha256": "bc263f49d494da257328e20d2cae8d223f089f918e21d7f554f24178c0a15414"
+      },
+      "gateway_request_recording": {
+        "columns": [
+          "request_id",
+          "started_at_ms",
+          "state"
+        ],
+        "rows": 7,
+        "rows_sha256": "1602b8c8e30071ae541d33e8905f68ba301faa683d9a8cfd0965465da7c3f8bd"
+      },
+      "native_usage_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "source_event_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 4,
+        "rows_sha256": "0a2ea421ea90aa1ab94630f9c083003e309046d9173be09bbfe3bc6cded8873e"
+      },
+      "messages_summary_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 2,
+        "rows_sha256": "494872912eafd0229bd8e337921ac2155cf1f02af17f25280fbcc21c4b2f3831"
+      },
+      "billing_ledger_entries": {
+        "columns": [
+          "ledger_id",
+          "source_event_id",
+          "source_fingerprint",
+          "request_id",
+          "response_id",
+          "provider_id",
+          "channel_id",
+          "account_id",
+          "model",
+          "occurred_at_ms",
+          "catalog_version_id",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_tokens",
+          "cache_read_tokens",
+          "cache_creation_tokens",
+          "cached_tokens",
+          "cost_microunits",
+          "cost_confidence",
+          "billing_status",
+          "retention_expires_at_ms",
+          "recorded_at_ms",
+          "usage_evidence_json"
+        ],
+        "rows": 7,
+        "rows_sha256": "c3bb81d53db02e002a6bdef9704013bccff4d894c96d5bb30e98a891c65778f0"
+      }
+    },
+    "restored-serving": {
+      "config_versions": {
+        "columns": [
+          "id",
+          "parent_id",
+          "status",
+          "created_at_ms",
+          "description",
+          "revision"
+        ],
+        "rows": 1,
+        "rows_sha256": "af04102e5213f03ddf0bc59ec07c3dd99525c105dffa183e4fe158498e5a2c88"
+      },
+      "egress_policies": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "allowed_schemes_json",
+          "allowed_hosts_json",
+          "allowed_ports_json",
+          "allowed_cidrs_json",
+          "redirect_mode",
+          "max_redirects"
+        ],
+        "rows": 2,
+        "rows_sha256": "0c2515dd9dd68d69e8a5ced987102aadd4b64aac4f9068b253f3c99213c1b694"
+      },
+      "upstreams": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "kind",
+          "enabled",
+          "tags_json",
+          "egress_policy_id"
+        ],
+        "rows": 2,
+        "rows_sha256": "598ae411b2737e697fc992fbb0d1f2a6cc9b92c8e17801e8240f592f2f4597f6"
+      },
+      "upstream_endpoints": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "adapter_id",
+          "api_format",
+          "base_url",
+          "inference_path",
+          "models_path",
+          "transport",
+          "enabled",
+          "request_policy_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "6fdd8309b62d04c905213b16062106268faa650a7023a0857c42b050191e83cd"
+      },
+      "upstream_credentials": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "upstream_id",
+          "kind",
+          "ciphertext",
+          "key_version",
+          "status",
+          "revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "a93758af3201f4be93290b0e034d7bf428bcc1a832e40edaec46f849356b6e52"
+      },
+      "endpoint_credential_bindings": {
+        "columns": [
+          "config_version_id",
+          "endpoint_id",
+          "credential_id",
+          "upstream_id",
+          "enabled",
+          "priority",
+          "weight",
+          "concurrency"
+        ],
+        "rows": 2,
+        "rows_sha256": "f34911e831e7fe56e0f0ba146bb4c5efb70b0473d6aa670886bc5f0d15f92b0d"
+      },
+      "public_models": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "model_name",
+          "status",
+          "display_name",
+          "capabilities_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "92a2234dc5ed42b64e3144b048d62aef6a2d02c4b4265646f8edcc86abd0a166"
+      },
+      "model_routes": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "public_model_id",
+          "policy",
+          "max_attempts",
+          "bootstrap_timeout_ms",
+          "selection_policy"
+        ],
+        "rows": 2,
+        "rows_sha256": "c6c1f56f1a20da3e64ac3f52bfeac330ed4ea679e6cb98cdbd2d24dc7195cb0a"
+      },
+      "route_candidates": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "route_id",
+          "endpoint_id",
+          "upstream_model",
+          "credential_scope",
+          "transform_mode",
+          "enabled",
+          "priority",
+          "weight",
+          "capability_override_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "db3e5e32abd69dcd170ac8c4d0f7eebec86c839a63c2085bd0b5bbe339bc5338"
+      },
+      "access_groups": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "name",
+          "status",
+          "limits_json"
+        ],
+        "rows": 2,
+        "rows_sha256": "9f001717b9c69ac100d2e60a6e7485909605e2940f4d82e10b475c445d91dbb4"
+      },
+      "access_group_routes": {
+        "columns": [
+          "config_version_id",
+          "access_group_id",
+          "route_id",
+          "enabled"
+        ],
+        "rows": 2,
+        "rows_sha256": "ddb3d651c0fcd4b630e428a1557ac8469e760bb88d22091e8426d1559b2f0d68"
+      },
+      "client_keys": {
+        "columns": [
+          "config_version_id",
+          "id",
+          "prefix",
+          "secret_digest",
+          "access_group_id",
+          "status",
+          "expires_at_ms"
+        ],
+        "rows": 3,
+        "rows_sha256": "5b40140383746587143c3c26f0dcdf60245656c21a8ae5a498f0823f1386c28e"
+      },
+      "grok_accounts": {
+        "columns": [
+          "id",
+          "provider",
+          "identity_digest",
+          "credential_ciphertext",
+          "credential_key_version",
+          "auth_status",
+          "enabled",
+          "priority",
+          "weight",
+          "max_concurrency",
+          "refresh_due_at_ms",
+          "last_refresh_at_ms",
+          "refresh_failure_count",
+          "cooldown_until_ms",
+          "revision",
+          "import_batch_id",
+          "created_at_ms",
+          "updated_at_ms",
+          "quota_sync_due_at_ms",
+          "last_quota_sync_at_ms",
+          "quota_sync_failure_count",
+          "worker_claim_kind",
+          "worker_claim_id",
+          "worker_claim_expires_at_ms",
+          "continuation_floor_revision",
+          "continuation_current_revision"
+        ],
+        "rows": 2,
+        "rows_sha256": "ad29f8e9d43d8f83769b034c234b07321b2372a005b274d69b2ee1df4b6b488f"
+      },
+      "native_account_identity_observations": {
+        "columns": [
+          "account_id",
+          "credential_fingerprint",
+          "ciphertext",
+          "key_version",
+          "observed_at_ms"
+        ],
+        "rows": 2,
+        "rows_sha256": "09193637a92dfd5680dac371d36f2f1199cf4de56ede4da65035eb3c76ae52eb"
+      },
+      "gateway_event_log": {
+        "columns": [
+          "event_ordinal",
+          "event_type",
+          "event_id",
+          "request_id",
+          "occurred_at_ms",
+          "payload_json"
+        ],
+        "rows": 28,
+        "rows_sha256": "0e10f4c1b3e0374485d7bf408410fea69c1211e83f5e28b1379a8e9308bbee3c"
+      },
+      "gateway_attempt_execution": {
+        "columns": [
+          "event_type",
+          "attempt_id",
+          "request_id",
+          "attempt_payload_sha256",
+          "evidence_json"
+        ],
+        "rows": 7,
+        "rows_sha256": "bc263f49d494da257328e20d2cae8d223f089f918e21d7f554f24178c0a15414"
+      },
+      "gateway_request_recording": {
+        "columns": [
+          "request_id",
+          "started_at_ms",
+          "state"
+        ],
+        "rows": 7,
+        "rows_sha256": "1602b8c8e30071ae541d33e8905f68ba301faa683d9a8cfd0965465da7c3f8bd"
+      },
+      "native_usage_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "source_event_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 4,
+        "rows_sha256": "0a2ea421ea90aa1ab94630f9c083003e309046d9173be09bbfe3bc6cded8873e"
+      },
+      "messages_summary_evidence": {
+        "columns": [
+          "attempt_id",
+          "request_id",
+          "client_key_id",
+          "created_at_ms",
+          "expires_at_ms",
+          "payload_version",
+          "key_version",
+          "ciphertext"
+        ],
+        "rows": 2,
+        "rows_sha256": "494872912eafd0229bd8e337921ac2155cf1f02af17f25280fbcc21c4b2f3831"
+      },
+      "billing_ledger_entries": {
+        "columns": [
+          "ledger_id",
+          "source_event_id",
+          "source_fingerprint",
+          "request_id",
+          "response_id",
+          "provider_id",
+          "channel_id",
+          "account_id",
+          "model",
+          "occurred_at_ms",
+          "catalog_version_id",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_tokens",
+          "cache_read_tokens",
+          "cache_creation_tokens",
+          "cached_tokens",
+          "cost_microunits",
+          "cost_confidence",
+          "billing_status",
+          "retention_expires_at_ms",
+          "recorded_at_ms",
+          "usage_evidence_json"
+        ],
+        "rows": 7,
+        "rows_sha256": "c3bb81d53db02e002a6bdef9704013bccff4d894c96d5bb30e98a891c65778f0"
+      }
+    }
+  },
+  "snapshot_scope": "Selected original business tables from the unchanged #65 snapshot helper; not every schema42 namespace/cell and not a schema upgrade",
+  "restoration": {
+    "replacement": false,
+    "new_serving_pid": 22274,
+    "source_schema": 42,
+    "restored_schema": 42
+  },
+  "fixture_inputs": {
+    "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-61-63-build-production-20261030/scripts/acceptance/cpar61-63-production.py": "dc6bf418eab1078280e64557ed2ea30ba6056d30ce2389744bb0be9b6c4a18fa",
+    "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-61-63-build-production-20261030/scripts/acceptance/cpar65-process-recovery.py": "b2f90b3839e68ecd2259eca8582016dfbb91285ae359e9b6c79a1d2d50fdd2ff",
+    "/Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-61-63-build-production-20261030/scripts/acceptance/cpar-device-loopback.c": "ebd4f835c1f9c1b82a0c8c6716655031640e8e62f01196fbce22065c56c9f147"
+  },
+  "network_denial": [
+    {
+      "host": "192.0.2.1",
+      "errno": 1
+    },
+    {
+      "host": "2001:db8::1",
+      "errno": 1
+    },
+    {
+      "host": "127.0.0.1",
+      "errno": 1
+    }
+  ],
+  "acceptance_boundary": {
+    "owned_TLS_and_CA": true,
+    "DNS_connect_interposition": true,
+    "fixed_public_DNS_Provider_TLS_or_auth_qualified": false,
+    "test_qualification_in_serving_binary": false
+  },
+  "raw_private_state_or_keys_included": false
+}

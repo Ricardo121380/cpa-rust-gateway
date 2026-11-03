@@ -1,0 +1,120 @@
+{
+  "result": "PARTIAL_BLOCKED",
+  "full": {
+    "lock_identical_to_baseline": true,
+    "baseline_lock_sha256": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+    "candidate_lock_sha256": "3b0c82a72bea2fba0b9de42ff4fa6083d08b42fb2a7ba1a33d007807079de445",
+    "full_steps_executed": 43,
+    "full_steps_passed": 42,
+    "full_steps_failed": 1,
+    "full_following_step_not_run": "RustSec audit (run separately)",
+    "argv": [
+      "scripts/check.sh",
+      "full"
+    ],
+    "source": "e8439251472e7e711472372cdcb7d37272f794b5",
+    "exit": 1,
+    "elapsed": 783.4261128902435,
+    "test_runner": "repository_default",
+    "rust": {
+      "groups": 137,
+      "passed": 1754,
+      "failed": 0,
+      "ignored": 23
+    },
+    "standalone_audit": {
+      "argv": [
+        "cargo",
+        "audit"
+      ],
+      "exit": 1,
+      "elapsed": 6.706363201141357
+    },
+    "vulnerability_ids": [
+      "RUSTSEC-2026-0391",
+      "RUSTSEC-2026-0398",
+      "RUSTSEC-2026-0403",
+      "RUSTSEC-2026-0410"
+    ],
+    "audit_allowed_warnings": 11,
+    "audit_warning_handling": "cargo-audit default label, not a project-approved exception"
+  },
+  "new_regression_tests": 3,
+  "new_regression_cases": 28,
+  "process_checks": 402,
+  "process_reads": 72,
+  "process_count": 6,
+  "independent_full_requests": 7,
+  "prior_failures": [
+    {
+      "file": "failed-json-red.log",
+      "reason": "baseline loses received Usage: 0 versus 1"
+    },
+    {
+      "file": "failed-json-green.log",
+      "reason": "development compile error: private core method"
+    },
+    {
+      "file": "failed-json-green-03.log",
+      "reason": "new test initially expected 502 for missing key; actual contracted RecordingUnavailable is 503"
+    },
+    {
+      "file": "full.log",
+      "reason": "additional sandbox runner cannot exec platform ps; minimum probe confirmed"
+    },
+    {
+      "file": "full-02.log",
+      "reason": "new test helper too_many_lines; helper split without weaker assertions"
+    },
+    {
+      "file": "clippy-helper-split.log",
+      "reason": "helper still 107/100; separated ledger assertions"
+    }
+  ],
+  "NOT_RUN": [
+    "real Provider/account requests",
+    "new actual clients",
+    "release build/OCI",
+    "deployment",
+    "push/PR",
+    "GitHub writes"
+  ],
+  "historical_reused_only": [
+    "prior actual Codex/Pi/D2 client records",
+    "prior schema35/37/39 upgrade and recovery matrices",
+    "prior Full44/44"
+  ],
+  "external_blockers": [
+    "61 AC7 actual extra field qualification and success persistence",
+    "63 fixed Build visible-history continuation proof",
+    "Codex required declarations/history fixed profile qualification",
+    "inherited zstd supply-chain gate"
+  ],
+  "lock_updated": false,
+  "ignore_added": false,
+  "final_docs_check": {
+    "argv": [
+      "scripts/check.sh",
+      "docs"
+    ],
+    "exit": 0,
+    "elapsed": 114.27470993995667,
+    "result": "PASS",
+    "steps_passed": 7,
+    "report": "docs-final-check-report.md",
+    "log": "docs-final-log.txt",
+    "report_sha256": "94a5ad5669c7bed3b5c6d3ac27647b770bd10b9bf0c9fb9c5fe12ae6db9d811a",
+    "log_sha256": "65f4d7654018aa04caac0244f4e8b543b81ce55ca17c26673ce7699fae3be8d4",
+    "scope": "Final staged documentation before receipt insertion and audit-warning wording clarification; follow-up static checks cover these documentation-only additions.",
+    "follow_up_static_checks": {
+      "document_links": "PASS, 1370 Markdown files",
+      "contract_test_references": "PASS, 435 references",
+      "staged_secret_scan": "PASS",
+      "staged_whitespace": "PASS",
+      "json_parse": "PASS",
+      "log_archive_integrity": "PASS, 15 members",
+      "binary_and_current_input_hashes": "PASS",
+      "scope": "receipt insertion, warning wording clarification, and evidence manifest clarification only; no production-source changes"
+    }
+  }
+}

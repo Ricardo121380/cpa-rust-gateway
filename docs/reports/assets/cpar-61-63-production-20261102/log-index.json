@@ -1,0 +1,67 @@
+{
+  "archive": "verification-logs.tar.gz",
+  "sha256": "5fe546cada17768fc0e8c7f1ff266afa39f27bb9cd9fbad2211b0c258c57ae7b",
+  "members": {
+    "failed-json-red.log": {
+      "sha256": "97bfea58aa6edae4c29eb0b991146c27eb5173ab3009ae2df162571364ac2995",
+      "bytes": 1264
+    },
+    "failed-json-green.log": {
+      "sha256": "d0e8869c145fb3391a32dbafdbddd65a92754e3e2282a04a1891c313e16ec049",
+      "bytes": 744
+    },
+    "failed-json-green-02.log": {
+      "sha256": "81c8371d84d4942c31d73b138ed7fd26f2fc035010260ebdc18d639b0ec0a205",
+      "bytes": 1050
+    },
+    "failed-json-green-03.log": {
+      "sha256": "475a93edb3661e3f42f0313d085babf7b79424e963d3220af510a783a6ac72ea",
+      "bytes": 1490
+    },
+    "failed-json-green-04.log": {
+      "sha256": "90d5005971940e6c87f76000f96a1d6f339e55243879bdfa6452dbacf5de5d8d",
+      "bytes": 893
+    },
+    "clippy-helper-split.log": {
+      "sha256": "d55bf79c24af80780e76191e4330b88b6f08f052801412fdb601aa6f703ce710",
+      "bytes": 1806
+    },
+    "clippy-helper-split-02.log": {
+      "sha256": "5c170d016ec3345c8731dd396f091c88fb85d395b9864ac7b0d857a76f025709",
+      "bytes": 349
+    },
+    "full.log": {
+      "sha256": "123ef694fbe9ff2d1fe8803f6a31dceaef9952fb178a8a8f69e7bcaca679e7f2",
+      "bytes": 6690
+    },
+    "full-02.log": {
+      "sha256": "1437751a2013986d9dd7497001665642004475b1d843dbc1ee86e68010a37b93",
+      "bytes": 19984
+    },
+    "full-03.log": {
+      "sha256": "e4810bf377ab4f157f176dc1a8cdd71533d14743fe5c6a8b439da3a39f224348",
+      "bytes": 353796
+    },
+    "audit.log": {
+      "sha256": "eba41eb43961d31844578e44ce6e735fd3faca1d3f335c3eaedd1a7ccf34ee2f",
+      "bytes": 3881
+    },
+    "process-01.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "full-check-report.md": {
+      "sha256": "203b2ecc2c74ca5989900f296e37dab49fecd19d94e7c0584fd955a80ff8c9da",
+      "bytes": 524
+    },
+    "full-02-check-report.md": {
+      "sha256": "aeb5ac0e76127d38f0d56064712be4dbc0a4e8a5b49f11cdd4c6036b766d9aeb",
+      "bytes": 1351
+    },
+    "full-03-check-report.md": {
+      "sha256": "f787ca382965f2c47a58f964768003e5e6da0da93f9192336878683c400b2a51",
+      "bytes": 1757
+    }
+  },
+  "excluded": "Private DB, keys, raw reader outputs and private provider/client captures are not in archive"
+}

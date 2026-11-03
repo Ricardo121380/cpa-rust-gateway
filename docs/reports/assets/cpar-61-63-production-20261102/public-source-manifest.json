@@ -1,0 +1,182 @@
+{
+  "retrievals": [
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampler/src/client.rs",
+      "retrieved_at_utc": "2026-11-02T05:27:20.288853+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampler/src/client.rs",
+      "bytes": 143544,
+      "sha256": "5b9ff7c6fbbb7eddbda9877539e66d6a8214e508201da7a7d0e60d6f3ab650ab",
+      "file": "build-client.rs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampling-types/src/conversation.rs",
+      "retrieved_at_utc": "2026-11-02T05:27:22.144000+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampling-types/src/conversation.rs",
+      "bytes": 200909,
+      "sha256": "3037023d7dd661b187134dbd4872ae66d7931b75bc3849367bc9b4875735399f",
+      "file": "build-conversation.rs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampler/src/stream/responses.rs",
+      "retrieved_at_utc": "2026-11-02T05:27:24.399249+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-sampler/src/stream/responses.rs",
+      "bytes": 70118,
+      "sha256": "d32bf24f6985abc3e78d3f761c82a0cf292b7942ee2adf7be78757010cc9c56a",
+      "file": "build-stream.rs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-version/src/lib.rs",
+      "retrieved_at_utc": "2026-11-02T05:27:26.230590+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-version/src/lib.rs",
+      "bytes": 3720,
+      "sha256": "e48e64f30b2ba8061d0c68bc7140849f27f287a2ee40c3261d29ea4c8862ce06",
+      "file": "build-version.rs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/runtime/executor/xai_executor.go",
+      "retrieved_at_utc": "2026-11-02T05:27:27.570608+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/runtime/executor/xai_executor.go",
+      "bytes": 5112,
+      "sha256": "9d43b6767eaab27f32626d7bf81ed1693957bd01b895c9774a00a2daddd2dd8d",
+      "file": "cpa-xai.go"
+    },
+    {
+      "url": "https://docs.x.ai/build/cli/headless-scripting.md",
+      "retrieved_at_utc": "2026-11-02T05:27:28.650341+00:00",
+      "status": 200,
+      "final_url": "https://docs.x.ai/build/cli/headless-scripting.md",
+      "bytes": 5304,
+      "sha256": "a4f39daf25f81aba5dba79265d12d0e4ec444e6b28dcbe3c2335c05401052097",
+      "file": "headless.md"
+    },
+    {
+      "url": "https://docs.x.ai/build/features/sessions.md",
+      "retrieved_at_utc": "2026-11-02T05:27:29.750659+00:00",
+      "status": 200,
+      "final_url": "https://docs.x.ai/build/features/sessions.md",
+      "bytes": 2893,
+      "sha256": "1bb367bcc0f77a5e5800e9a84ab7220853ae23872eb615908ff338488ec7d366",
+      "file": "sessions.md"
+    },
+    {
+      "url": "https://docs.x.ai/developers/cost-tracking.md",
+      "retrieved_at_utc": "2026-11-02T05:27:30.845340+00:00",
+      "status": 200,
+      "final_url": "https://docs.x.ai/developers/cost-tracking.md",
+      "bytes": 10400,
+      "sha256": "c88fe3940f28a06c73d45228006a147ad8eaabe8684d6ef8266655867a5f4f23",
+      "file": "cost-tracking.md"
+    },
+    {
+      "url": "https://x.ai/changelog/build",
+      "retrieved_at_utc": "2026-11-02T05:27:31.921870+00:00",
+      "status": 403
+    },
+    {
+      "url": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/runtime/executor/xai_executor_execute.go",
+      "file": "xai_executor_execute.go",
+      "sha256": "deeb78d68ffdbe5a7920415c7f03276217793a6e159ea9c6cb6a29aef9c7e44b",
+      "bytes": 18828,
+      "status": 200,
+      "note": "retrieved earlier in this run"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/runtime/executor/xai_executor_response.go",
+      "file": "xai_executor_response.go",
+      "sha256": "3ddb6864d4921259931f9eb26a25d8b279f50f5a0d52a9dad437cf15f3aa97ea",
+      "bytes": 38300,
+      "status": 200,
+      "note": "retrieved earlier in this run"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/router-for-me/CLIProxyAPI/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683/internal/runtime/executor/xai_executor_stream.go",
+      "file": "xai_executor_stream.go",
+      "sha256": "f2e896910fabd42c5a51770784248ef253e3cfdd6ea3bc5dcc4aee71421e515a",
+      "bytes": 9431,
+      "status": 200,
+      "note": "retrieved earlier in this run"
+    },
+    {
+      "url": "https://x.ai/cli/stable",
+      "retrieved_at_utc": "2026-11-02T05:52:33.982214+00:00",
+      "status": 200,
+      "bytes": 6,
+      "sha256": "f56579b5dab68a821e662fbe9c4d132a68422f1e79f6fc88cba3116017e80980",
+      "observed_version": "1.0.70"
+    },
+    {
+      "url": "https://storage.googleapis.com/grok-build-public-artifacts/cli/stable",
+      "retrieved_at_utc": "2026-11-02T05:52:35.061200+00:00",
+      "status": 200,
+      "bytes": 6,
+      "sha256": "f56579b5dab68a821e662fbe9c4d132a68422f1e79f6fc88cba3116017e80980",
+      "observed_version": "1.0.70"
+    }
+  ],
+  "web_queries": [
+    "site:docs.x.ai/build \"cost_in_usd_ticks\"",
+    "site:github.com/xai-org/grok-build \"cli-chat-proxy.grok.com\" \"usage\"",
+    "site:docs.x.ai/build reasoning summary tool history",
+    "\"cost_in_usd_ticks\" \"grok-build\" site:x.ai",
+    "\"cli-chat-proxy.grok.com/v1/responses\" schema site:github.com/xai-org",
+    "\"grok\" \"1.0.50\" summary site:x.ai",
+    "site:docs.x.ai/build reasoning \"history\""
+  ],
+  "excluded": "Third-party search results and public api.x.ai schemas do not grant fixed Build qualification",
+  "grok_build_public_main": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+  "tags": [],
+  "releases": [],
+  "fixed_profile_unchanged": "1.0.50",
+  "observed_stable_only": "1.0.70",
+  "cost_in_usd_ticks": "NOT_ADMITTED",
+  "visible_history_continuation": "UNKNOWN",
+  "github_snapshots": {
+    "issue-58-blocked_by.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "issue-58-blocking.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "issue-58.json": {
+      "sha256": "c9f018c1f6a7104dd6e0edb3a173933bae360221832c0725201076fad6f3bb2b",
+      "bytes": 47562
+    },
+    "issue-61-blocked_by.json": {
+      "sha256": "8a2bb7d30a787f319d369045437961bb99ae68c45b6e053cb33f885ba8a71be0",
+      "bytes": 29008
+    },
+    "issue-61-blocking.json": {
+      "sha256": "af8a0b1bd83685b2ec89b6deeba12f5c4d0db70d84c41c20741189b4756944b4",
+      "bytes": 34345
+    },
+    "issue-61.json": {
+      "sha256": "5e2290a39b59ac744549fbac1f7c0658d86ca7187625f7ac4f61045c766a9897",
+      "bytes": 24127
+    },
+    "issue-63-blocked_by.json": {
+      "sha256": "63354a9bc575d9a2c3e95cd828266eb9703a0966687173da3199da062608652d",
+      "bytes": 17755
+    },
+    "issue-63-blocking.json": {
+      "sha256": "e813708866f351d9ac938f8a69004cdb5f5f8e820282d739b4bc6c5ed4f82f3a",
+      "bytes": 33363
+    },
+    "issue-63.json": {
+      "sha256": "da315d2ac1bd27423465fbc3d52f7a70461b938889364df408140ff507181af1",
+      "bytes": 11211
+    }
+  },
+  "rustsec_primary_urls": [
+    "https://rustsec.org/advisories/RUSTSEC-2026-0391.html",
+    "https://rustsec.org/advisories/RUSTSEC-2026-0398.html",
+    "https://rustsec.org/advisories/RUSTSEC-2026-0403.html",
+    "https://rustsec.org/advisories/RUSTSEC-2026-0410.html"
+  ]
+}

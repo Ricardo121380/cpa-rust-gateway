@@ -1,0 +1,156 @@
+{
+  "61": {
+    "state": "OPEN",
+    "updatedAt": "2026-10-24T14:12:59Z",
+    "body_sha256": "28fa7cd05db30a0b8a38516211673eae291f5d70aaa7ebbb764580998baa1c15",
+    "criteria": [
+      {
+        "id": "AC1",
+        "original_text": "先明确实际字段的来源渠道、位置、值形状、适用协议/模式、语义依据及标准语义不受影响的理由；覆盖响应根对象、item/part 与 Usage，不仅移除 Usage 扩展检查。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "AC2",
+        "original_text": "从公共 Responses JSON 入口贯通真实应用装配、Build 解码、标准投影、exact Attempt 加密保存和授权读回；成功 bytes 交付前完成所承诺证据持久化及投影核对。",
+        "result": "BLOCKED"
+      },
+      {
+        "id": "AC3",
+        "original_text": "回答、工具名称/ID/完整参数、结果关联、原生 summary 与已知 Usage 保持；覆盖至少两次相关工具循环及中间问答，所有成功场景都核对模型身份。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "AC4",
+        "original_text": "对发送前可判定的已知不兼容请求控制，经公共入口准确拒绝，独立受控接收数为零；不能先发送一次再以响应失败代替请求准入。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "AC5",
+        "original_text": "未知字段、未审查形状、身份/顺序/终态矛盾、精度损失和加密写入失败不产生成功；相同请求不透明重发，不以保存任意 JSON 为放行依据。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "AC6",
+        "original_text": "普通 metadata 与 reasoning 语义保持区分；本票不应用 Messages summary 省略规则，不加入 native-v1 封套。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "AC7",
+        "original_text": "至少一项实际获准字段有适用证据，并通过公共正反例和完整读回；测试专用允许名单或纯合成字段不能冒充实际字段资格。没有适用证据则保留 BLOCKED，不能关闭本票。",
+        "result": "BLOCKED"
+      },
+      {
+        "id": "AC8",
+        "original_text": "原未解释 Usage object 和真实模型别名不因其他字段获准而自动解除阻断；本票不是原真实样本或首版客户端的真实通过证明。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "AC9",
+        "original_text": "复用本票 JSON 路径的已审查字段与标准语义，贯通公共 SSE、实际 Build 装配、增量解码和证据写入；不形成第二套字段准入规则。已知不兼容请求在发送前拒绝，独立受控接收数为零。",
+        "result": "BLOCKED"
+      },
+      {
+        "id": "AC10",
+        "original_text": "使用真实分片的文本、summary 与工具参数事件，覆盖任意分块和合法交错；工具参数完整合法才成为可执行调用，增量/终态内容与 JSON 结果一致。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "AC11",
+        "original_text": "成功终态之前完成证据持久化确认；HTTP headers 已发送后遇到写入失败、确认超时、未知字段或终态冲突时，以合法且唯一的失败收口。",
+        "result": "BLOCKED"
+      },
+      {
+        "id": "AC12",
+        "original_text": "取消、断流和超时停止后续工作并释放占用，不为保存证据继续 read-ahead；已经验证的 Usage 保留，未完成信息标明完整性，不制造成功记录。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "AC13",
+        "original_text": "独立接收数和 Attempt/Usage/账本核对证明无语义输出后的重试、额外发送或重复计数；已知计数与非结算费用边界保持。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "AC14",
+        "original_text": "至少两次工具循环与后续问答经过公共 SSE；原未获准字段仍拒绝，既有标准 JSON 行为回归。",
+        "result": "PARTIAL"
+      }
+    ]
+  },
+  "63": {
+    "state": "OPEN",
+    "updatedAt": "2026-10-25T14:04:32Z",
+    "body_sha256": "515339aa77e667ea0c572d42dd2f8ad772ab9e11900ad4e7f7e5bae582581c03",
+    "criteria": [
+      {
+        "id": "J1",
+        "original_text": "在#61的获准元数据、证据和模型边界上，贯通公共 Messages JSON、生产 Build 装配、摘要校验、加密保存、标准响应与授权读回。",
+        "result": "PARTIAL_BLOCKED_BY_61"
+      },
+      {
+        "id": "J2",
+        "original_text": "summary 及其 item/part 身份、层级、顺序完整保留；缺失 body 保持缺失。不拼入回答、不伪装成完整 thinking、不伪造 signature。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "J3",
+        "original_text": "在最终限定交付策略与现有转换模式间明确契约；不以 User-Agent 跳过规则，不将省略摘要宣称为完整 LosslessBridge，不改变 Passthrough exact。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "J4",
+        "original_text": "以两次工具循环、结果回传与后续问答证明所测续轮路径连续；如果模式依赖未保留的上游摘要/身份，则该模式仍拒绝，不能用已存数据库代替续轮证明。",
+        "result": "PARTIAL_UNKNOWN_FIXED_SERVICE"
+      },
+      {
+        "id": "J5",
+        "original_text": "Messages 已知不兼容的请求控制或历史在发送前准确拒绝，独立受控接收数为零；响应之后才可发现的冲突则准确失败且不重发。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "J6",
+        "original_text": "未知 part、空摘要相关非法状态、重复/冲突身份、done/terminal 矛盾和写入失败都保留准确失败；其他 reasoning、密文、签名、引用不自动取得省略资格。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "J7",
+        "original_text": "回答、工具、标准 Usage 与模型身份正确；额外 Usage 继续逐字段准入，成功响应前已确认完整加密保存。",
+        "result": "PARTIAL_BLOCKED_BY_61"
+      },
+      {
+        "id": "J8",
+        "original_text": "公开支持说明注明此路径不显示 Grok 思考摘要；Responses 仍保留 summary，Chat/其他 Provider 不继承例外。此票为受控协议行为，Claude Code 实际兼容另验。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "S1",
+        "original_text": "复用本票 JSON 路径的摘要、元数据、模型与模式契约，贯通公共 Messages SSE 和生产 Build 装配；summary 仍完整解码与校验，仅按已确认规则不进入客户端展示。",
+        "result": "PARTIAL_BLOCKED_BY_61"
+      },
+      {
+        "id": "S2",
+        "original_text": "验证合法 message/content-block 生命周期、增量文本、分片工具参数和唯一终态；两个工具循环的 ID、参数、结果与后续回答准确关联。对同一合法上游内容，Messages SSE 与 Messages JSON 的回答、工具关联、完整 summary 留存及已知 Usage 语义一致。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "S3",
+        "original_text": "完整加密证据与标准投影确认先于成功终态；未知内容、摘要冲突、加密/写入/确认失败不得产生 message_stop 等成功收口。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "S4",
+        "original_text": "取消、断连、超时及上游畸形事件停止工作，保留已经验证的 Usage，不额外读 ahead、重发或重复计费。",
+        "result": "PASS_SCOPED"
+      },
+      {
+        "id": "S5",
+        "original_text": "受控上游独立计数、授权证据读回和 Request/Attempt/Usage/账本核对一起证明结果；已知不兼容请求在发送前拒绝并验证接收数为零；JSON 和 Responses summary 保留行为回归。",
+        "result": "PARTIAL"
+      },
+      {
+        "id": "S6",
+        "original_text": "本票覆盖流式协议行为，不借此宣称 Claude Code 实际客户端或真实渠道已经通过。",
+        "result": "PASS_SCOPE_STATEMENT"
+      }
+    ]
+  }
+}

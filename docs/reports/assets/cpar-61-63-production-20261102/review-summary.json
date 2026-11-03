@@ -1,0 +1,31 @@
+{
+  "base": "08e5ed89c66965c5cdcdb1692ac533003ede72a6",
+  "initial_candidate": "54f23f189d441d0c8dd4a405cc16de8d599043b1",
+  "final_candidate": "e8439251472e7e711472372cdcb7d37272f794b5",
+  "standards": {
+    "initial": {
+      "hard_findings": 0,
+      "judgement_findings": 0,
+      "agent": "/root/review_standards"
+    },
+    "final_delta": {
+      "findings": 0,
+      "agent": "/root/final_standards_delta"
+    }
+  },
+  "spec": {
+    "initial": {
+      "new_implementation_findings": 0,
+      "completion_blockers": [
+        "61 AC7 actual additional field qualification and successful persistence",
+        "63 fixed Build visible-history continuation proof"
+      ],
+      "agent": "/root/review_spec"
+    },
+    "final_delta": {
+      "findings": 0,
+      "agent": "/root/final_spec_delta"
+    }
+  },
+  "dynamic_test_coverage": "not established by review"
+}

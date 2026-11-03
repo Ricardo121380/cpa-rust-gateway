@@ -185,3 +185,5 @@ P0 期间不创建重复描述开发计划技术基线的 ADR。P1 开始只对�
 - [ADR-0134 Versioned request rules and encrypted upstream headers](ADR-0134-versioned-request-rules-upstream-headers.md) — Accepted; #71 / OPT-04; bounded Endpoint policy; original standalone schema41, integrated42 per ADR-0135.
 
 - [ADR-0135 Integrated schema identity and atomic downgrade](ADR-0135-integrated-schema-identity-and-atomic-downgrade.md) — Accepted; combined42, historical41 identity checks and guarded atomic downgrade.
+
+- [ADR-0136 Received Usage on failed Build JSON](ADR-0136-failed-build-json-usage.md) — Accepted; #61/#63 failed JSON observation reuses the SSE validator and existing evidence path; metadata success admission remains blocked.

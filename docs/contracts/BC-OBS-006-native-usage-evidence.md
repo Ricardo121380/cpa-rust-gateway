@@ -123,6 +123,14 @@ remains blocked. Schema, payload, reader, keys, TTL and settlement are unchanged
 
 ## Corresponding tests
 
+[ADR-0136](../adr/ADR-0136-failed-build-json-usage.md) additionally applies the same confirmed
+failure-observation contract to native failed JSON on the production adapter. It does not
+admit any successful extra Usage field; public success-only finite decoding remains strict.
+
+- `public_build_failed_json_retains_received_usage_on_exact_attempt`
+- `public_build_failed_json_keeps_invalid_usage_and_identity_unavailable`
+- `public_build_failed_json_missing_private_key_preserves_known_counters`
+
 - `public_build_disconnect_releases_upstream_before_pending_usage_receipt`
 - `public_build_evidence_conflict_fails_once_and_keeps_original_exact_usage`
 
