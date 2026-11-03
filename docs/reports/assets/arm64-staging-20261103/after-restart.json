@@ -1,0 +1,74 @@
+{
+  "phase": "after-restart",
+  "status": "PASS",
+  "resume_after_harness_etag_fix": false,
+  "scope": "native ARM64 isolated systemd staging; no inference",
+  "real_provider": "NOT_RUN",
+  "at": "2026-11-03T05:35:40.110932+00:00",
+  "checks": [
+    {
+      "name": "data listener healthy within 20 seconds",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19180",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19181",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 8790",
+      "passed": true
+    },
+    {
+      "name": "running executable matches staging manifest",
+      "passed": true
+    },
+    {
+      "name": "non-root capability-free no-new-privileges gateway",
+      "passed": true
+    },
+    {
+      "name": "restart created a new gateway process",
+      "passed": true
+    },
+    {
+      "name": "new process adopted persisted key and model",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/config-versions returns 200",
+      "passed": true
+    },
+    {
+      "name": "published version remains active after restart",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/backups/preflight returns 200",
+      "passed": true
+    },
+    {
+      "name": "schema42 persists after restart",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/requests?limit=5 returns 200",
+      "passed": true
+    },
+    {
+      "name": "no inference Request history created by acceptance",
+      "passed": true
+    }
+  ],
+  "gateway_pid": 838874,
+  "binary_sha256": "04a58f0785a0caf50590057a30c329792c07526580570c188def2f1905f1b80e",
+  "last_http": {
+    "method": "GET",
+    "path": "/admin/requests?limit=5",
+    "status": 200,
+    "expected": 200
+  }
+}

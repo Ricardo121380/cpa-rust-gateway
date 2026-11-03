@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": {
+    "production_current": true,
+    "production_binary_sha256": true,
+    "production_unit_sha256": true,
+    "caddy_config_sha256": true,
+    "production_process_and_restart_identity_unchanged": true
+  },
+  "before_at": "2026-11-03T05:12:22.335632+00:00",
+  "after_at": "2026-11-03T05:38:21.564568+00:00"
+}

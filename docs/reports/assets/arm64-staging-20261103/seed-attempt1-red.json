@@ -1,0 +1,114 @@
+{
+  "phase": "seed",
+  "status": "FAIL",
+  "scope": "native ARM64 isolated systemd staging; no inference",
+  "real_provider": "NOT_RUN",
+  "at": "2026-11-03T05:28:06.574163+00:00",
+  "checks": [
+    {
+      "name": "data listener healthy within 20 seconds",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19180",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19181",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 8790",
+      "passed": true
+    },
+    {
+      "name": "running executable matches staging manifest",
+      "passed": true
+    },
+    {
+      "name": "non-root capability-free no-new-privileges gateway",
+      "passed": true
+    },
+    {
+      "name": "management absent key returns 404",
+      "passed": true
+    },
+    {
+      "name": "management wrong key returns 404",
+      "passed": true
+    },
+    {
+      "name": "management unavailable on data listener",
+      "passed": true
+    },
+    {
+      "name": "data model list requires client authentication",
+      "passed": true
+    },
+    {
+      "name": "retired gateway UI route absent on 19180",
+      "passed": true
+    },
+    {
+      "name": "retired gateway UI route absent on 19181",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/config-versions returns 200",
+      "passed": true
+    },
+    {
+      "name": "new staging starts with empty configuration",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/backups/preflight returns 200",
+      "passed": true
+    },
+    {
+      "name": "current schema42 in management preflight",
+      "passed": true
+    },
+    {
+      "name": "standalone console serves hardened built page",
+      "passed": true
+    },
+    {
+      "name": "console rejects foreign Host",
+      "passed": true
+    },
+    {
+      "name": "console rejects cross-site Origin",
+      "passed": true
+    },
+    {
+      "name": "console proxy preserves management denial",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/config-versions returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/egress-policies returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/upstreams returns 201",
+      "passed": false
+    }
+  ],
+  "gateway_pid": 824083,
+  "binary_sha256": "04a58f0785a0caf50590057a30c329792c07526580570c188def2f1905f1b80e",
+  "last_http": {
+    "method": "POST",
+    "path": "/admin/upstreams",
+    "status": 409,
+    "expected": 201,
+    "error_code": "management_revision_conflict"
+  },
+  "failure": {
+    "type": "AssertionError",
+    "last_check": "POST /admin/upstreams returns 201"
+  }
+}

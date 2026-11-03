@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "units": {
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "838874",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "UnitFileState": "disabled"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "838875",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "UnitFileState": "disabled"
+    }
+  },
+  "versions": [
+    {
+      "id": "draft-20261103053652",
+      "status": "active",
+      "revision": "rev-0"
+    },
+    {
+      "id": "staging-20261103-v1",
+      "status": "archived",
+      "revision": "rev-11"
+    }
+  ],
+  "active_version": "draft-20261103053652",
+  "models": [
+    "staging-synthetic-model"
+  ],
+  "request_history_count": 0,
+  "binary_sha256": "04a58f0785a0caf50590057a30c329792c07526580570c188def2f1905f1b80e"
+}

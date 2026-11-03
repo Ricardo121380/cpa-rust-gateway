@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "browser": "Ego Lite",
+  "task_space": 4,
+  "target": "http://127.0.0.1:8790/admin-ui/",
+  "real_gateway": "native ARM64 staging over SSH tunnel",
+  "real_provider": "NOT_RUN",
+  "active_config_version": "draft-20261103053652",
+  "checks": [
+    "initial administrator login requires password change",
+    "password changed and saved only in private operator files",
+    "changed password login succeeds after a new Linux gateway process",
+    "published synthetic configuration visible",
+    "fork draft, validate and publish through browser session and same-origin proxy",
+    "empty history success rate remains unknown",
+    "page runtime errors and CSP violations absent",
+    "localStorage and sessionStorage empty"
+  ],
+  "runtime": {
+    "errors": [],
+    "csp": [],
+    "localStorage": 0,
+    "sessionStorage": 0,
+    "showsPublishedVersion": true,
+    "fabricatesSuccess": false
+  },
+  "interaction_notes": [
+    "host iCloud password autofill popup temporarily intercepted a button; extension settings were not changed; ordinary click succeeded after the overlay was absent",
+    "asynchronous dialog rerender invalidated one snapshot ref; a fresh snapshot and stable semantic selector completed publication"
+  ],
+  "screenshot": "browser-staging-final.png",
+  "kept_result_page": "p1"
+}

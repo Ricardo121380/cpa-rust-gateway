@@ -4,6 +4,9 @@
 工作树为`worktrees/cpar-parallel-70-71-integration-20261025`，分支为
 `feature/parallel-70-71-integration`，schema42。
 
+同日后继已从`d07d897c`完成native ARM64 release和`new-vps`独立staging安装、退出/重启、data运行代采用及WebUI发布。
+[目标主机记录](arm64-staging-20261103.md)另行固定本次binary和验收身份；下述本地Full与浏览器证据继续绑定原执行来源。
+
 ## 来源与交付
 
 | 来源 | 固定身份 |
@@ -75,8 +78,8 @@ Full结果仍绑定原执行身份，前端后继使用自己的检查记录。
 - #61成功额外字段与Codex必需声明/历史的固定Build资格、#63可见历史续轮仍待补齐。
   #65的本次failed JSON来源恢复已有原402项记录，成功元数据差额按后续实际准入处理。
 - #62原生Codex watcher/FSEvents退出问题仍待解决；当前没有重跑三客户端真实资格。
-- #66最终Linux制品/远端门禁、#67真实Provider验收、目标主机安装和现有CPAR升级切换待执行。
-  本轮操作为本地合并、构建、隔离验证和部署准备，GitHub远端内容保持原状态。
+- 后继已完成独立ARM64 staging安装；#66正式交付/远端门禁、#67真实Provider验收和现有CPAR生产升级切换待执行。
+  本报告原操作为本地合并、构建、隔离验证和部署准备；后继主机运行以单独回执为准，GitHub远端内容保持原状态。
 
 容器维护目录`maintenance/2026-11-03-release-console-integration/`保留完整日志、源码/制品摘要、
 截图和工作树保全记录。合成状态和测试凭据仅在本地私有output目录，未进入Git。

@@ -5,6 +5,10 @@
 This guide describes how to build and operate CPAR without weakening its listener, credential or
 Provider-isolation contracts. It is written for the current repository state as of 2026-09-02.
 
+Configuration publication and independent console entry points were updated on 2026-11-03.
+See the [console README](../web/console/README.md) for its build, administrator bootstrap and
+runtime. Existing platform qualifications retain their original tested scope.
+
 ## 1. Support matrix
 
 | Platform | Native source build | Container | Recommended role | Status |
@@ -95,6 +99,7 @@ backup. Never put values in Compose files, environment variables, shell argument
 The writable state directory contains at least:
 
 - `control.sqlite3` — control plane, encrypted credentials and event/operations state;
+- `admin-auth.sqlite3` — password hashes and account state when administrator login is initialized;
 - `backups/` — reviewed backup artifacts;
 - `restore-target.sqlite3` when a restore is staged.
 
@@ -154,7 +159,7 @@ The repository includes a synthetic, loopback-only smoke test:
 ```
 
 It creates temporary synthetic keys, starts both listeners, checks `/healthz`, management
-separation and the embedded UI, then destroys the temporary state. It does not contact a Provider.
+separation and the retired UI routes returning 404, then destroys the temporary state. It does not contact a Provider.
 
 ## 5. Docker source build
 
@@ -291,7 +296,7 @@ credential directory, runs without capabilities and applies filesystem/kernel/sy
 3. configures egress policy, Upstream, Endpoint, Credential and exact binding;
 4. creates public models, routes/candidates, access groups and Client Keys;
 5. validates and publishes the Config Version;
-6. restarts CPAR so the active immutable runtime graph is composed;
+6. confirms the management HTTP publication adopted a new runtime generation; an offline CLI publication requires a new process;
 7. verifies `/v1/models`, then one bounded request for the intended Provider/Channel.
 
 For remote administration, tunnel rather than publish management:
@@ -300,7 +305,10 @@ For remote administration, tunnel rather than publish management:
 ssh -L 18181:127.0.0.1:18181 operator@your-server
 ```
 
-Use the protected API below `http://127.0.0.1:18181/admin/`; no management page is currently served.
+Use the protected API below `http://127.0.0.1:18181/admin/`. The independent `web/console`
+provides a management page and same-origin proxy. Follow its [runtime instructions](../web/console/README.md),
+tunnel remote port 8790 to the same local port, then open `http://127.0.0.1:8790/admin-ui/`.
+The gateway itself continues to return 404 for retired UI routes.
 The detailed resource order, opaque-ID ledger,
 canary and rollback rules are in `docs/p12-rollout-runbook.md`.
 
@@ -440,10 +448,10 @@ deployment generation. Never expose the management listener to obtain catalog di
 
 | Symptom | Check |
 |---|---|
-| `/admin-ui/` returns 404 | The old frontend is retired; use the management API or local CLI. |
+| `/admin-ui/` returns 404 | The gateway serves no UI; build/start the independent console and reach port 8790 through a same-port SSH tunnel. |
 | Container starts but host cannot connect | Confirm Linux `--network host`; bridge `ports:` is incompatible with loopback-only bind. |
 | Credential rejected | Verify exact filename, direct regular file, size/prefix, permissions and no symlink. |
-| `/healthz` works but inference does not | Publish a complete Config Version, issue a Client Key and restart. |
+| `/healthz` works but inference does not | Publish a complete Config Version, issue a Client Key and verify runtime adoption and authorized models; restart after offline CLI publication. |
 | Management returns not found | Confirm Management Key, loopback peer/origin and exact Config Version headers. |
 | Expected upstream model is absent | Check protected catalog freshness/failure for the exact Endpoint/Credential; do not add a frontend constant. |
 | SSE appears buffered | Disable reverse-proxy buffering/compression and inspect idle/read timeouts. |

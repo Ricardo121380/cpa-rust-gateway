@@ -1,0 +1,182 @@
+{
+  "phase": "seed",
+  "status": "PASS",
+  "resume_after_harness_etag_fix": true,
+  "scope": "native ARM64 isolated systemd staging; no inference",
+  "real_provider": "NOT_RUN",
+  "at": "2026-11-03T05:30:30.309834+00:00",
+  "checks": [
+    {
+      "name": "data listener healthy within 20 seconds",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19180",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 19181",
+      "passed": true
+    },
+    {
+      "name": "listener bound only to loopback with expected PID: 8790",
+      "passed": true
+    },
+    {
+      "name": "running executable matches staging manifest",
+      "passed": true
+    },
+    {
+      "name": "non-root capability-free no-new-privileges gateway",
+      "passed": true
+    },
+    {
+      "name": "management absent key returns 404",
+      "passed": true
+    },
+    {
+      "name": "management wrong key returns 404",
+      "passed": true
+    },
+    {
+      "name": "management unavailable on data listener",
+      "passed": true
+    },
+    {
+      "name": "data model list requires client authentication",
+      "passed": true
+    },
+    {
+      "name": "retired gateway UI route absent on 19180",
+      "passed": true
+    },
+    {
+      "name": "retired gateway UI route absent on 19181",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/config-versions returns 200",
+      "passed": true
+    },
+    {
+      "name": "only the preserved partial synthetic draft exists",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/backups/preflight returns 200",
+      "passed": true
+    },
+    {
+      "name": "current schema42 in management preflight",
+      "passed": true
+    },
+    {
+      "name": "standalone console serves hardened built page",
+      "passed": true
+    },
+    {
+      "name": "console rejects foreign Host",
+      "passed": true
+    },
+    {
+      "name": "console rejects cross-site Origin",
+      "passed": true
+    },
+    {
+      "name": "console proxy preserves management denial",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/egress-policies returns 200",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/upstreams returns 200",
+      "passed": true
+    },
+    {
+      "name": "resume keeps exact synthetic egress and no upstream",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/upstreams returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/upstreams/staging-upstream/endpoints returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/upstreams/staging-upstream/account-import returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/endpoints/staging-endpoint/credential-bindings returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/public-models returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/public-models/staging-model/routes returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/routes/staging-route/candidates returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/access-groups returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/access-groups/staging-group/routes returns 201",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/client-keys returns 201",
+      "passed": true
+    },
+    {
+      "name": "unpublished key not yet accepted by data runtime",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/config-versions/staging-20261103-v1/validate returns 200",
+      "passed": true
+    },
+    {
+      "name": "synthetic graph validates",
+      "passed": true
+    },
+    {
+      "name": "POST /admin/config-versions/staging-20261103-v1/publish returns 200",
+      "passed": true
+    },
+    {
+      "name": "published key and model adopted by live runtime",
+      "passed": true
+    },
+    {
+      "name": "publication retained same gateway PID",
+      "passed": true
+    },
+    {
+      "name": "GET /admin/requests?limit=5 returns 200",
+      "passed": true
+    },
+    {
+      "name": "no inference Request history created by acceptance",
+      "passed": true
+    }
+  ],
+  "gateway_pid": 824083,
+  "binary_sha256": "04a58f0785a0caf50590057a30c329792c07526580570c188def2f1905f1b80e",
+  "last_http": {
+    "method": "GET",
+    "path": "/admin/requests?limit=5",
+    "status": 200,
+    "expected": 200
+  }
+}

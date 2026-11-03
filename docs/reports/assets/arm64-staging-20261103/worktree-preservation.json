@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "worktrees_checked": 24,
+  "unrelated_unchanged": 23,
+  "comparison": "HEAD, porcelain-v1 untracked-all NUL status SHA256, binary HEAD diff SHA256"
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "independent empty staging only",
+  "revision": "d07d897c6dc4eb2df80d4563b3c6d2ac9dab8186",
+  "target": "aarch64-unknown-linux-gnu",
+  "binary_sha256": "04a58f0785a0caf50590057a30c329792c07526580570c188def2f1905f1b80e",
+  "console_archive_sha256": "5e3854205fc4c73431a9112406dd79d08b3a24980051cbfe1235ed26530ba762",
+  "new_credentials": 6,
+  "production_touched": false,
+  "enabled_at_boot": false,
+  "state": "/var/lib/cpa-rust-gateway-staging",
+  "units": [
+    "cpa-rust-gateway-staging.service",
+    "cpa-rust-console-staging.service"
+  ]
+}

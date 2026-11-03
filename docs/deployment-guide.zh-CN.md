@@ -5,6 +5,9 @@
 本文说明如何在不削弱 Listener、Credential 和 Provider 隔离契约的前提下构建、部署、升级和回滚
 CPAR。内容以 2026-09-02 的仓库状态为基线。
 
+配置发布和独立控制台入口于2026-11-03更新。控制台构建、管理员初始化和运行方式见
+[控制台说明](../web/console/README.md)；既有平台资格仍按各自受测记录理解。
+
 ## 1. 系统与架构支持矩阵
 
 | 平台 | 原生源码构建 | 容器 | 建议用途 | 状态 |
@@ -87,6 +90,7 @@ Key Material 与 SQLite State 必须分别备份：没有匹配 Key Ring 的数�
 可写 State Directory 至少包含：
 
 - `control.sqlite3`：控制面、加密 Credential、事件和运维状态；
+- `admin-auth.sqlite3`：启用管理员账号登录时的密码哈希及账号状态；
 - `backups/`：已审查的 Backup Artifact；
 - 执行 Restore Staging 时的 `restore-target.sqlite3`。
 
@@ -144,7 +148,7 @@ Rust Build 只构建后端。旧 Prism 已移除，管理 API 及其 OpenAPI 契
 ./scripts/test-p12-02-serve.sh
 ```
 
-它会创建临时 synthetic key，启动两个 Listener，检查 `/healthz`、管理面隔离和内嵌 UI，然后删除
+它会创建临时 synthetic key，启动两个 Listener，检查 `/healthz`、管理面隔离和旧 UI 路由的404，然后删除
 临时状态；不会访问真实 Provider。
 
 ## 5. Docker 源码构建
@@ -279,7 +283,7 @@ Capability 身份下运行，并应用文件系统、Kernel 和 Syscall Hardenin
 3. 配置 Egress Policy、Upstream、Endpoint、Credential 与 Exact Binding；
 4. 创建 Public Model、Route/Candidate、Access Group 和 Client Key；
 5. Validate 并 Publish Config Version；
-6. 重启 CPAR，组合 Active Immutable Runtime Graph；
+6. 管理 HTTP API 发布成功时采用新运行代；离线 CLI 发布需要重新启动进程以采用配置；
 7. 先验证 `/v1/models`，再对目标 Provider/Channel 做一次有界请求。
 
 远程管理必须使用 Tunnel，而不是公开管理端口：
@@ -288,7 +292,9 @@ Capability 身份下运行，并应用文件系统、Kernel 和 Syscall Hardenin
 ssh -L 18181:127.0.0.1:18181 operator@your-server
 ```
 
-然后通过 `http://127.0.0.1:18181/admin/` 下的受保护 API 操作；当前没有管理页面。详细资源顺序、Opaque ID 台账、Canary 和
+然后通过 `http://127.0.0.1:18181/admin/` 下的受保护 API 操作。`web/console` 提供独立管理页面及同源代理；
+按[运行说明](../web/console/README.md)启动后，将远端8790转发到本机同一端口，访问`http://127.0.0.1:8790/admin-ui/`。
+网关本身继续对旧UI路由返回404。详细资源顺序、Opaque ID 台账、Canary 和
 Rollback 规则见 `docs/p12-rollout-runbook.md`。
 
 ## 9. 反向代理与 TLS
@@ -412,10 +418,10 @@ freshness、成功版本、是否应刷新、保留数量和安全失败分类�
 
 | 现象 | 检查项 |
 |---|---|
-| `/admin-ui/` 返回 404 | 旧前端已移除，使用管理 API 或本地 CLI。 |
+| `/admin-ui/` 返回 404 | 网关不提供UI；确认独立控制台已构建/启动，并通过8790的同端口SSH tunnel访问。 |
 | 容器启动但宿主无法连接 | 确认 Linux `--network host`；Bridge `ports:` 与 loopback-only bind 不兼容。 |
 | Credential 被拒绝 | 检查精确文件名、普通文件、大小/前缀、Permission 且不能是 Symlink。 |
-| `/healthz` 正常但不能推理 | Publish 完整 Config Version、签发 Client Key 并重启。 |
+| `/healthz` 正常但不能推理 | Publish完整Config Version、签发Client Key，验证运行代采用及授权模型；离线CLI发布后重启。 |
 | Management 返回 not found | 检查 Management Key、loopback peer/origin 和精确 Config Version Header。 |
 | 预期上游模型缺失 | 检查 exact Endpoint/Credential 的受保护 catalog freshness/failure；不要添加前端常量。 |
 | SSE 被缓冲 | 禁止 Proxy Buffer/Compression，并检查 Idle/Read Timeout。 |

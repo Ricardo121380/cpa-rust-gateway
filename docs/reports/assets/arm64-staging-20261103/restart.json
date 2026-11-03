@@ -1,0 +1,64 @@
+{
+  "scope": "staging only",
+  "status": "PASS",
+  "before": {
+    "cpa-rust-console-staging.service": {
+      "MainPID": "824084",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "active"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "824083",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "active"
+    }
+  },
+  "after_stop": {
+    "cpa-rust-console-staging.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive"
+    }
+  },
+  "listeners_released": {
+    "19180": true,
+    "19181": true,
+    "8790": true
+  },
+  "stop_seconds": 0.415,
+  "after_start": {
+    "cpa-rust-console-staging.service": {
+      "MainPID": "838875",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "active"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "838874",
+      "Result": "success",
+      "NRestarts": "0",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ActiveState": "active"
+    }
+  }
+}

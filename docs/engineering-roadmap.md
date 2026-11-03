@@ -8,6 +8,8 @@
 **当前本地共同实现：`86594f99cb2ad13f278795cf41da4cba3dca8acf`，schema42。**
 已集成 #61/#63 的 failed JSON Usage 修复、#62 的10月30日有效EOF现场和 PR #76 的独立控制台。
 [11月3日集成与预发布准备](reports/release-console-integration-20261103.md)记录当前来源和验证。
+后继已从`d07d897c`构建Linux ARM64 release并安装独立staging，实际网关与WebUI管理闭环通过；
+[ARM64安装与运行记录](reports/arm64-staging-20261103.md)固定binary、状态、进程与验收范围。原生产实例保持运行，尚未切流。
 后端Full44/44、Rust1754/0/23绑定`4714db30`；后继仅调整前端runner及成功率展示，Rust/Cargo输入相同。
 Codex仍PARTIAL/NOT_FIXED；Claude D2、Pi及M4既有资格按原身份保留。固定Build与真实首版验收继续待完成。
 
@@ -31,13 +33,14 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | 基线 | 当前身份及用途 |
 |---|---|
 | 当前本地集成 | `feature/parallel-70-71-integration`；共同实现`86594f99`；schema42；[当前集成记录](reports/release-console-integration-20261103.md) |
+| 当前Linux ARM64 staging | 构建来源`d07d897c`；binary SHA `04a58f07…f1b80e`；独立gateway/console active，19180/19181/8790仅回环；[安装与实际运行证据](reports/arm64-staging-20261103.md) |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
 | GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 本地集成、安全升级、Full、真实浏览器接本机隔离网关及预发布模板；真实Provider、远端CI与服务器部署待执行 |
+| 本轮交付边界 | 本地集成、安全升级、Full，以及独立ARM64 staging安装/重启/热采用和WebUI发布；真实Provider、远端CI、生产数据升级及切流待执行 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -60,7 +63,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | 模型发现和目录 | Build、官方 Codex、Kiro，以及配置 models_path 的兼容 endpoint 已有 runtime source | 其余渠道未因此自动获得 discovery；模型发现不自动授予 Key 权限 |
 | 账号池、路由、重试和权限组 | #70显式RR/WRR/fill-first已进入共同后端，沿用候选/credential租约，旧默认和priority方向保持 | [共同Full和进程验证](reports/wave3-integration-20261025.md)，原独立分支报告保留 |
 | Build 普通 cache affinity | 同一运行代与普通请求规则共存；实际请求生成绑定，发布后重绑，恢复后保留 | [第三批证据](reports/wave3-integration-20261025.md)；15分钟TTL/4096边界，严格lineage不软切换；不据此扩大Provider/固定服务资格 |
-| 管理 API、配置发布/回滚 | /admin 已有；管理 API 发布时装配新运行代 | 本地离线 admin CLI 与运行中管理 API 的生效方式分开；无需重建控制面 |
+| 管理 API、配置发布/回滚 | /admin 已有；管理 API 发布时装配新运行代 | ARM64 staging已验证同PID发布前key401、发布后模型200，以及新进程采用；离线CLI发布仍需新进程，见[运行记录](reports/arm64-staging-20261103.md) |
 | Request/Attempt/Usage、账本和加密恢复 | 持久化与查询/恢复已有；#72 新增统一过滤、全范围汇总、冻结快照和 CSV/JSONL 分页导出，已接入管理 API | 见 [#72 实施记录](reports/issue-72-usage-query-export-20261025.md)；未知费用及 cost_in_usd_ticks 未准入保持；后续[独立安全升级](reports/crypto-bigint-security-fix-20261025-issue72.md)已消除 RUSTSEC-2026-0387 阻塞，原分支本地 Full 44/44 通过；本轮集成结果单独记录。有限快照不代表大规模性能或实际生产数据；#75 容量扩展见 [ADR-0132](adr/ADR-0132-bounded-disk-backed-backup.md)，[本轮容量验收](reports/issue-75-history-backup-capacity-20261025.md)单独记录 |
 | 价格获取、审阅与版本化应用（#73） | 已纳入本批共同基线：来源预览、内容/revision及全局目录围栏确认、schema40审阅证据；保留不可变目录与向前回滚 | [第二批集成](reports/wave2-integration-20261025.md)：非空review大备份/恢复、source/content digest及旧ledger/冻结导出保持；[原分支记录](reports/issue-73-price-preview-20261025.md)保留历史身份。真实来源、复杂tier另验；远端已CLOSED |
 | 账号配额观察历史（#74） | 独立历史表、现有额度读取/Kimi后台观察接线、有界管理查询已实现 | 本地功能验收通过；[原交付记录](reports/issue-74-quota-history-20261025.md)保留Full供应链失败；集成验证见[集成记录](reports/parallel-integration-20261025.md)，原安全后继见[历史记录](reports/rustsec-2026-0387-from74-20261025.md)；真实Provider、部署未运行；与Token Usage/费用分离 |
@@ -71,7 +74,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | HTTP/HTTPS/SOCKS5h/认证代理 | 已有直连/固定/池化出口；当前只接纳限定 SOCKS5 | **范围差异**，后续扩展须保持明确的出站约束 |
 | Gemini 等新增 Provider、图片/音频/视频、Realtime | 当前原生注册/公共路径未发现 | **未实现、尚未列入近期批次**，保留需求选择空间 |
 | 动态插件、Home、多存储后端、对外 SDK/TUI | 未发现 CPA 等价产品功能 | **未实现、按需后置** |
-| 管理控制台 | PR #76 的`web/console`已接入；独立构建和回环Node服务，同源代理管理API | 管理员登录/改密/创建和发布配置/新草稿/修订冲突及并发读取已在本机隔离网关验证；运行依赖审计0漏洞，开发生成器仍有一条中危依赖链；见[运行说明](../web/console/README.md) |
+| 管理控制台 | PR #76 的`web/console`已接入；独立构建和回环Node服务，同源代理管理API | 本机修订冲突/并发读取及ARM64 staging首次改密/新进程登录/fork验证发布已验；staging结果页和SSH tunnel保留。运行依赖审计0漏洞，开发生成器中危链和复制组件许可待处理；[运行说明](../web/console/README.md)及[目标主机记录](reports/arm64-staging-20261103.md) |
 
 主要代码入口：
 
@@ -114,7 +117,7 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 | [#61](https://github.com/Ricardo121380/cpa-rust-gateway/issues/61) | OPEN | 11月2日独立分支补failed JSON Usage失败观察；[记录](reports/cpar-61-63-production-20261102.md)。适用字段/固定服务依据仍有限，cost_in_usd_ticks为NOT_ADMITTED；无新增获准成功字段 |
 | [#62](https://github.com/Ricardo121380/cpa-rust-gateway/issues/62)、[#63](https://github.com/Ricardo121380/cpa-rust-gateway/issues/63) | OPEN | Responses 客户端与 Messages 本地实现/受控证据已有；各自依赖和完整验收未解除 |
 | [#64](https://github.com/Ricardo121380/cpa-rust-gateway/issues/64)、[#65](https://github.com/Ricardo121380/cpa-rust-gateway/issues/65) | OPEN | 当前D2与M4 schema42恢复已有受控结果；[#65六项差额](reports/cpar-65-recovery-delta-20261029.md)明确成功Responses元数据仍受#61阻塞 |
-| [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 同源候选和真实验收前置；已有 OCI 生命周期 PASS 不代替目标制品上的三客户端执行 |
+| [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 当前`d07d897c`已有native ARM64构建和独立systemd staging通过；没有该binary的正式GitHub签名/OCI或三客户端复验，不关闭本票。历史OCI资格保留原制品身份 |
 | [#67](https://github.com/Ricardo121380/cpa-rust-gateway/issues/67) | OPEN，未开始 | #66 条件满足后，按明确账号/环境/预算和新 epoch 执行真实 Grok Build 验收 |
 | [#58](https://github.com/Ricardo121380/cpa-rust-gateway/issues/58) | OPEN | 首版 Codex、Claude D2、Pi 均通过 Grok Build 的产品范围保持，尚未 READY |
 | [#9](https://github.com/Ricardo121380/cpa-rust-gateway/issues/9)、[#47](https://github.com/Ricardo121380/cpa-rust-gateway/issues/47)、[#57](https://github.com/Ricardo121380/cpa-rust-gateway/issues/57) | OPEN | 现有渠道和全范围收口义务保留，不用局部兼容改动关闭总项 |
@@ -132,7 +135,9 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 
 ## 5. 下一项与后续顺序
 
-**当前共同集成与Rust安全门禁已完成。** 控制台可通过本机管理API运行，预发布服务模板已准备。
+**当前共同集成、Rust安全门禁及独立ARM64 staging安装已完成。** 控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
+staging使用合成状态，后台Provider任务关闭，原生产未切流。详见[目标主机记录](reports/arm64-staging-20261103.md)。
+真实启用还需明确账号/模型/预算，满足正式候选与实际验收要求，并对原实例完成受保护备份、恢复演练及获准的升级切流；不新增无关功能作为前置。
 #62已取得有效EOF现场，后续沿原生Codex watcher/FSEvents路径定位与修复。
 #61/#63固定服务依据仍待补齐，随后按实际准入增量补#65并固定#66交付候选，真实验收按#67另行执行。
 
