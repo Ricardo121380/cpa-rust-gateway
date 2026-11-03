@@ -38,14 +38,14 @@ export function ConfigBar({ compact }: { compact?: boolean }) {
   }
 
   if (ctx.loaded && versions.isSuccess && !list.length) return (
-    <div className="flex min-w-0 items-center gap-1 rounded-xl border bg-card px-1 py-1 text-xs shadow-xs">
+    <div className="flex min-w-0 items-center gap-1 rounded-lg border bg-card px-1 py-1 text-xs shadow-xs">
       <span className="hidden items-center gap-1.5 px-2 sm:inline-flex"><i className="size-2 rounded-full border border-dashed" style={{ borderColor: "var(--muted-foreground)" }} /><span className="text-muted-foreground">没有配置版本</span></span>
       <Button size="sm" variant="ghost" className="h-7" onClick={() => go("versions")} aria-label="创建第一个配置版本"><Plus /><span className="hidden md:inline">创建配置版本</span></Button>
     </div>
   );
 
   return (
-    <div className="flex min-w-0 items-center gap-1 rounded-xl border bg-card px-1 py-1 text-xs shadow-xs">
+    <div className="flex min-w-0 items-center gap-1 rounded-lg border bg-card px-1 py-1 text-xs shadow-xs">
       <span className="hidden items-center gap-1.5 px-2 sm:inline-flex" title="当前生效的配置版本"><i className="size-2 rounded-full" style={{ background: "var(--ok)" }} /><span className="text-muted-foreground">生效</span><b className="font-mono">{ctx.active ?? "—"}</b></span>
       <span className="hidden text-muted-foreground sm:inline" aria-hidden>→</span>
       <DropdownMenu>

@@ -1,5 +1,5 @@
 // Management credentials live in memory only (never browser storage); a reload requires signing in again.
-import { useSyncExternalStore } from "react";
+import { create } from "zustand";
 
 export type Session =
   | { kind: "none" }
@@ -15,30 +15,29 @@ export type ConfigContext = { active: string | null; working: string | null; wor
 
 type State = { session: Session; config: ConfigContext };
 const EMPTY_CONFIG: ConfigContext = { active: null, working: null, workingStatus: null, revision: null, loaded: false };
-let state: State = { session: { kind: "none" }, config: EMPTY_CONFIG };
-const listeners = new Set<() => void>();
-const emit = () => listeners.forEach((l) => l());
+// Memory only: no persist middleware, so a reload signs out by design.
+const useStore = create<State>(() => ({ session: { kind: "none" }, config: EMPTY_CONFIG }));
 
 export const store = {
-  get: () => state,
-  subscribe: (l: () => void) => { listeners.add(l); return () => listeners.delete(l); },
-  setSession(session: Session) { state = { ...state, session }; emit(); },
-  setConfig(patch: Partial<ConfigContext>) { state = { ...state, config: { ...state.config, ...patch } }; emit(); },
-  signOut() { state = { session: { kind: "none" }, config: EMPTY_CONFIG }; emit(); },
+  get: () => useStore.getState(),
+  subscribe: (l: () => void) => useStore.subscribe(l),
+  setSession(session: Session) { useStore.setState({ session }); },
+  setConfig(patch: Partial<ConfigContext>) { useStore.setState((s) => ({ config: { ...s.config, ...patch } })); },
+  signOut() { useStore.setState({ session: { kind: "none" }, config: EMPTY_CONFIG }); },
   /** Resolves once the version list has been read for this session; rejects if the session ends first. */
   whenConfigLoaded(): Promise<void> {
-    if (state.config.loaded) return Promise.resolve();
+    if (useStore.getState().config.loaded) return Promise.resolve();
     return new Promise((resolve, reject) => {
-      const off = store.subscribe(() => {
-        if (state.config.loaded) { off(); resolve(); }
-        else if (state.session.kind === "none") { off(); reject(new Error("signed out")); }
+      const off = useStore.subscribe((s) => {
+        if (s.config.loaded) { off(); resolve(); }
+        else if (s.session.kind === "none") { off(); reject(new Error("signed out")); }
       });
     });
   },
 };
 
-export function useSession() { return useSyncExternalStore(store.subscribe, () => state.session); }
-export function useConfigContext() { return useSyncExternalStore(store.subscribe, () => state.config); }
+export const useSession = () => useStore((s) => s.session);
+export const useConfigContext = () => useStore((s) => s.config);
 
 /** Values follow the contract patterns: mgmt_ key (32–512 safe chars), session_/csrf_ + 64 hex. */
 export const KEY_PATTERN = /^mgmt_[A-Za-z0-9._~-]{32,512}$/;

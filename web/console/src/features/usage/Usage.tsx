@@ -53,7 +53,7 @@ export function Usage() {
     { key: "out", head: "输出", align: "right", sort: (r) => r.output, cell: (r) => fmt.n(r.output) },
     { key: "rs", head: "推理", align: "right", sort: (r) => r.reasoning, cell: (r) => fmt.n(r.reasoning) },
     { key: "cache", head: "缓存读", align: "right", sort: (r) => r.cache, cell: (r) => fmt.n(r.cache) },
-    { key: "conf", head: "置信度", cell: (r) => <span className="inline-flex items-center gap-1.5"><Conf c={r.conf} />{r.unknownReq > 0 && <span className="text-[11px] text-muted-foreground">{fmt.int(r.unknownReq)} 请求无 usage</span>}</span> },
+    { key: "conf", head: "置信度", cell: (r) => <span className="inline-flex items-center gap-1.5"><Conf c={r.conf} />{r.unknownReq > 0 && <span className="text-2xs text-muted-foreground">{fmt.int(r.unknownReq)} 请求无 usage</span>}</span> },
   ];
   const bcols: Col<S<"OperationalBillingItem">>[] = [
     { key: "t", head: "时间", cell: (b) => <Mono className="text-muted-foreground">{fmt.date(b.occurred_at_ms)}</Mono>, sort: (b) => b.occurred_at_ms },
@@ -78,8 +78,8 @@ export function Usage() {
             <Q q={usage} what="用量聚合">{() => {
               const parts = [{ label: "缓存读", v: T.cache, color: "var(--c3)" }, { label: "输入（未缓存）", v: Math.max(0, T.input - T.cache), color: "var(--c1)" }, { label: "输出", v: T.output, color: "var(--c2)" }, { label: "推理", v: T.reasoning, color: "var(--c4)" }];
               const tot = sum(parts, (p) => p.v) || 1;
-              return <><StackBar parts={parts} /><div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">{parts.map((p) => <div key={p.label} className="flex items-baseline gap-2"><span className="flex flex-1 items-center gap-1.5 text-muted-foreground"><i className="size-2.5 rounded-[3px]" style={{ background: p.color }} />{p.label}</span><b className="tabular-nums">{fmt.n(p.v)}</b><span className="w-12 text-right text-xs text-muted-foreground">{fmt.pct(p.v / tot)}</span></div>)}</div>
-                <p className="mt-4 flex gap-2 rounded-xl bg-muted p-3 text-xs text-muted-foreground"><Info className="mt-0.5 size-3.5 shrink-0" />输入按上游口径计（input_accounting）。缓存写 {fmt.n(T.creation)}；被排除的用量事件 {fmt.int(usage.data?.excluded_usage_events)} 条、请求组 {fmt.int(usage.data?.excluded_request_groups)} 个。</p></>;
+              return <><StackBar parts={parts} /><div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">{parts.map((p) => <div key={p.label} className="flex items-baseline gap-2"><span className="flex flex-1 items-center gap-1.5 text-muted-foreground"><i className="size-2.5 rounded-sm" style={{ background: p.color }} />{p.label}</span><b className="tabular-nums">{fmt.n(p.v)}</b><span className="w-12 text-right text-xs text-muted-foreground">{fmt.pct(p.v / tot)}</span></div>)}</div>
+                <p className="mt-4 flex gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground"><Info className="mt-0.5 size-3.5 shrink-0" />输入按上游口径计（input_accounting）。缓存写 {fmt.n(T.creation)}；被排除的用量事件 {fmt.int(usage.data?.excluded_usage_events)} 条、请求组 {fmt.int(usage.data?.excluded_request_groups)} 个。</p></>;
             }}</Q>
           </Panel>
           <Panel title="按上游的请求" desc="颜色表示账号类别">
@@ -92,7 +92,7 @@ export function Usage() {
       </>)}
 
       {tab === "billing" && (<>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3 xl:grid-cols-6">
           {[["已知成本", fmt.money(bs?.known_cost_microunits)], ["账单记录", fmt.int(bs?.records)], ["精确", fmt.int(bs?.exact_records)], ["部分", fmt.int(bs?.partial_records)], ["未知", fmt.int(bs?.unknown_records)], ["未定价", fmt.int(bs?.unpriced_records)]].map(([a, b]) => <div key={a} className="bg-card px-4 py-3"><div className="text-xs text-muted-foreground">{a}</div><b className="text-lg tabular-nums">{b}</b></div>)}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -132,10 +132,10 @@ function Pricing() {
         <Panel title="路由价格策略" desc="按价格目录比较候选，不改变优先级分层">
           <Q q={policy} what="路由价格策略">{(p) => p ? <KV rows={[["目录", <Mono>{p.catalog_version_id}</Mono>], ["比较方式", <Mono>{p.comparison}</Mono>]]} /> : <p className="text-sm text-muted-foreground">未设置。路由不参考价格。</p>}</Q>
         </Panel>
-        <Panel title="价格目录" desc="单位：每百万 Token 的美元" action={<Button size="sm" variant="outline" disabled={busy} onClick={refresh}><DownloadCloud />{busy ? "读取中…" : "读取公开价格"}</Button>}>
+        <Panel title="价格目录" desc="单位：每百万 Token 的美元" action={<Button size="sm" variant="outline" loading={busy} onClick={refresh}><DownloadCloud />{busy ? "读取中…" : "读取公开价格"}</Button>}>
           <Q q={catalogs} what="价格目录">{() => <ul className="grid gap-1">{list.map((c) => (
-            <li key={c.catalog_version_id}><button onClick={() => setSel(c.catalog_version_id)} className={`w-full rounded-xl border p-2.5 text-left transition-colors hover:bg-muted ${current?.catalog_version_id === c.catalog_version_id ? "border-border bg-card shadow-sm" : "border-transparent"}`}>
-              <div className="flex items-center gap-2"><Mono className="font-semibold">{c.catalog_version_id}</Mono><Badge variant="outline" className="text-[10px]">{c.source}</Badge><Count n={c.entries.length} /></div>
+            <li key={c.catalog_version_id}><button onClick={() => setSel(c.catalog_version_id)} className={`w-full rounded-lg border p-2.5 text-left transition-colors hover:bg-muted ${current?.catalog_version_id === c.catalog_version_id ? "border-border bg-card shadow-sm" : "border-transparent"}`}>
+              <div className="flex items-center gap-2"><Mono className="font-semibold">{c.catalog_version_id}</Mono><Badge variant="outline" className="text-2xs">{c.source}</Badge><Count n={c.entries.length} /></div>
               <div className="mt-0.5 text-xs text-muted-foreground">生效于 {fmt.date(c.effective_at_ms)}</div>
             </button></li>))}</ul>}</Q>
         </Panel>

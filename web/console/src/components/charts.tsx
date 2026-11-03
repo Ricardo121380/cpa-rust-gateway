@@ -1,6 +1,6 @@
 // Chart building blocks. Single y-axis everywhere; categorical colors follow identity, status colors are reserved.
-import type { ReactNode } from "react";
-import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import { useId, type ReactNode } from "react";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { fmt, sum } from "@/lib/format";
 
@@ -44,6 +44,22 @@ export function LatencyLines({ series, height = 200 }: { series: Bucket[]; heigh
   );
 }
 
+/** Axis-free trend for a KPI tile; one series, decorative (the tile states the number), hidden from AT. */
+export function Spark({ data, color = "var(--c1)", height = 44 }: { data: number[]; color?: string; height?: number }) {
+  const rows = data.map((v, i) => ({ i, v }));
+  const fill = `spark-${useId().replace(/:/g, "")}`;
+  return (
+    <div aria-hidden style={{ height }}>
+      <ChartContainer config={{ v: { label: "", color } }} className="aspect-auto h-full w-full">
+        <AreaChart data={rows} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+          <defs><linearGradient id={fill} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--color-v)" stopOpacity={0.22} /><stop offset="100%" stopColor="var(--color-v)" stopOpacity={0} /></linearGradient></defs>
+          <Area isAnimationActive={false} dataKey="v" type="monotone" stroke="var(--color-v)" strokeWidth={1.75} fill={`url(#${fill})`} dot={false} />
+        </AreaChart>
+      </ChartContainer>
+    </div>
+  );
+}
+
 /** Sequential single-hue grid (Keeper "activity" squares). */
 export function ActivityGrid({ cells, cols, hue = "var(--c1)", tip }: { cells: { v: number; key: string | number }[]; cols: number; hue?: string; tip: (i: number) => string }) {
   const mx = Math.max(1, ...cells.map((c) => c.v));
@@ -66,7 +82,7 @@ export function HealthGrid({ series, cols }: { series: Bucket[]; cols: number })
   );
 }
 export function RampLegend({ from, to, colors }: { from: string; to: string; colors: string[] }) {
-  return <div className="mt-3 flex items-center justify-center gap-1 text-xs text-muted-foreground"><span className="mr-1">{from}</span>{colors.map((c, i) => <i key={i} className="size-3 rounded-[3px]" style={{ background: c }} />)}<span className="ml-1">{to}</span></div>;
+  return <div className="mt-3 flex items-center justify-center gap-1 text-xs text-muted-foreground"><span className="mr-1">{from}</span>{colors.map((c, i) => <i key={i} className="size-3 rounded-sm" style={{ background: c }} />)}<span className="ml-1">{to}</span></div>;
 }
 export function StackBar({ parts }: { parts: { label: string; v: number; color: string }[] }) {
   const t = sum(parts, (p) => p.v) || 1;
@@ -77,7 +93,7 @@ export function HBars({ items, valFmt = fmt.n }: { items: { key: string; label: 
   return (
     <ol className="grid gap-3">
       {items.map((i) => (
-        <li key={i.key} className="grid grid-cols-[minmax(90px,170px)_1fr_64px] items-center gap-3 text-[13px]">
+        <li key={i.key} className="grid grid-cols-[minmax(90px,170px)_1fr_64px] items-center gap-3 text-sm">
           <span className="truncate">{i.label}</span>
           <span className="h-2 overflow-hidden rounded-full bg-muted"><i className="block h-full rounded-full" style={{ width: `${(i.v / mx) * 100}%`, background: i.color }} /></span>
           <b className="text-right tabular-nums">{valFmt(i.v)}</b>

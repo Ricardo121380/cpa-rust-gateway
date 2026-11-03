@@ -65,7 +65,7 @@ function Backup() {
     try { setR(await send<S<"BackupPreflight">>("POST", "/admin/backups/preflight")); } catch (e) { const d = describeError(e); toast({ title: d.title, description: d.detail, status: "error" }); } finally { setBusy(false); }
   }
   return (
-    <Panel title="备份" desc="备份包含配置图和加密凭据；生成备份文件在网关 CLI 上完成" action={<Button size="sm" variant="outline" disabled={busy} onClick={preflight}><ShieldCheck />预检</Button>}>
+    <Panel title="备份" desc="备份包含配置图和加密凭据；生成备份文件在网关 CLI 上完成" action={<Button size="sm" variant="outline" loading={busy} onClick={preflight}><ShieldCheck />预检</Button>}>
       {r ? <KV rows={[["schema_version", r.schema_version], ["需要主密钥", r.secret_key_required ? <Tonal tone="warn">是：恢复时需要同一把外部主密钥</Tonal> : "否"]]} /> : <p className="text-sm text-muted-foreground">预检会确认当前存储可以导出，并说明恢复时需要什么。</p>}
     </Panel>
   );
@@ -86,7 +86,7 @@ function Restore() {
   return (
     <Panel title="恢复" desc="只接受空的目标数据库；先预检再恢复">
       <input ref={input} type="file" accept=".cparbak,application/octet-stream" className="sr-only" tabIndex={-1} aria-label="选择备份文件" onChange={(e) => e.target.files?.[0] && preflight(e.target.files[0])} />
-      <button onClick={() => input.current?.click()} className="grid w-full place-items-center gap-1.5 rounded-2xl border-[1.5px] border-dashed p-6 text-center transition-colors hover:bg-muted" disabled={busy}>
+      <button onClick={() => input.current?.click()} className="grid w-full place-items-center gap-1.5 rounded-lg border-2 border-dashed p-6 text-center transition-colors hover:bg-muted" disabled={busy}>
         <FileUp className="size-5" /><b className="text-sm">{file ? file.name : "选择备份文件"}</b><span className="text-xs text-muted-foreground">文件只作为字节发送给网关做预检，浏览器不读取内容</span>
       </button>
       {busy && <span className="t-shimmer mt-3 block text-xs" data-text="正在预检…">正在预检…</span>}

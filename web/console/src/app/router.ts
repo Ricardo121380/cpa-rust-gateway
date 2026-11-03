@@ -1,6 +1,6 @@
 // Hash routing (#/page?filters) so the embedded SPA needs no server-side fallback route,
 // and filters survive in the URL for drill-down links between pages.
-import { useSyncExternalStore } from "react";
+import { create } from "zustand";
 
 export type Route = { page: string; params: URLSearchParams };
 
@@ -9,13 +9,11 @@ function parse(): Route {
   const [page, query = ""] = raw.split("?");
   return { page: page || "overview", params: new URLSearchParams(query) };
 }
-let current = parse();
-const subs = new Set<() => void>();
-addEventListener("hashchange", () => { current = parse(); subs.forEach((s) => s()); });
+const useRouteStore = create<Route>(parse);
+addEventListener("hashchange", () => useRouteStore.setState(parse(), true));
 
-export function useRoute() {
-  return useSyncExternalStore((s) => { subs.add(s); return () => subs.delete(s); }, () => current);
-}
+export const useRoute = () => useRouteStore();
+
 export function go(page: string, params?: Record<string, string | number | undefined | null>) {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params ?? {})) if (v !== undefined && v !== null && v !== "") q.set(k, String(v));
@@ -24,10 +22,10 @@ export function go(page: string, params?: Record<string, string | number | undef
 }
 /** Replace one query param on the current page without adding a history entry. */
 export function setParam(key: string, value: string | null) {
-  const p = new URLSearchParams(current.params);
+  const { page, params } = useRouteStore.getState();
+  const p = new URLSearchParams(params);
   if (value === null || value === "") p.delete(key); else p.set(key, value);
   const s = p.toString();
-  history.replaceState(null, "", `#/${current.page}${s ? "?" + s : ""}`);
-  current = parse();
-  subs.forEach((f) => f());
+  history.replaceState(null, "", `#/${page}${s ? "?" + s : ""}`);
+  useRouteStore.setState(parse(), true);
 }

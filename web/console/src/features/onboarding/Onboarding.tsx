@@ -54,7 +54,7 @@ export function Onboarding() {
             return (
               <li key={u.id} className="flex flex-wrap items-center gap-x-5 gap-y-3 px-6 py-4 sm:flex-nowrap">
                 <CatDot category={cat} size={40} />
-                <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-[15px] font-semibold">{u.name}{!u.enabled && <Badge variant="outline">已停用</Badge>}</div><div className="mt-0.5 text-[13px] text-muted-foreground">{f.desc}</div></div>
+                <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-base font-semibold">{u.name}{!u.enabled && <Badge variant="outline">已停用</Badge>}</div><div className="mt-0.5 text-sm text-muted-foreground">{f.desc}</div></div>
                 <div className="hidden text-right text-xs text-muted-foreground md:block"><div>{f.label}</div><Mono>{u.kind}</Mono></div>
                 <Button onClick={() => setActive(u)} disabled={!u.enabled}><Plug />接入<ChevronRight className="-mr-1" /></Button>
               </li>
@@ -149,7 +149,7 @@ function FlowDialog({ upstream, reauth, onClose }: { upstream: S<"Upstream">; re
           <DialogTitle className="flex items-center gap-2"><CatDot category={cat} size={24} />{reauth ? "重新授权" : "接入"} {upstream.name}</DialogTitle>
           <DialogDescription>{(FLOW[cat] ?? FLOW.api).label}</DialogDescription>
         </DialogHeader>
-        <ol className="flex items-center gap-2 text-xs" aria-label="步骤">{["填写", flow === "import" ? "导入" : "授权", "完成"].map((l, i) => <li key={l} className="flex items-center gap-2"><span className={`grid size-5 place-items-center rounded-full text-[10px] font-bold ${step > i ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{step > i + 1 ? <Check className="size-3" /> : i + 1}</span><span className={step === i + 1 ? "font-semibold" : "text-muted-foreground"}>{l}</span>{i < 2 && <span className="h-px w-6 bg-border" />}</li>)}</ol>
+        <ol className="flex items-center gap-2 text-xs" aria-label="步骤">{["填写", flow === "import" ? "导入" : "授权", "完成"].map((l, i) => <li key={l} className="flex items-center gap-2"><span className={`grid size-5 place-items-center rounded-full text-2xs font-bold ${step > i ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{step > i + 1 ? <Check className="size-3" /> : i + 1}</span><span className={step === i + 1 ? "font-semibold" : "text-muted-foreground"}>{l}</span>{i < 2 && <span className="h-px w-6 bg-border" />}</li>)}</ol>
         <div className="t-page-slide" data-page={String(step)}>
           <section className="t-page grid gap-3" data-page-id="1" inert={step !== 1} aria-hidden={step !== 1}>
             <div className="grid gap-1.5"><Label htmlFor="cid">凭据 ID</Label><Input id="cid" value={id} disabled={!!reauth} onChange={(e) => setId(e.target.value)} /><span className="text-xs text-muted-foreground">{reauth ? "替换这个凭据的授权，保留绑定和停用状态。" : "在配置图里唯一，之后用于绑定端点。"}</span></div>
@@ -167,7 +167,7 @@ function FlowDialog({ upstream, reauth, onClose }: { upstream: S<"Upstream">; re
             </>}
             {(flow === "device" || flow === "native") && device && <>
               <p className="text-sm">在授权页面输入下面的设备码。完成后这里会自动进入下一步。</p>
-              <div className="grid place-items-center gap-3 rounded-2xl border bg-muted/40 py-6">
+              <div className="grid place-items-center gap-3 rounded-lg border bg-muted/40 py-6">
                 <button onClick={() => copy(device.user_code ?? "")} className="font-mono text-3xl font-bold tracking-[0.25em] hover:opacity-80" title="点击复制">{device.user_code}</button>
                 <Button size="sm" variant="outline" asChild><a href={device.verification_uri ?? "#"} target="_blank" rel="noreferrer noopener"><ExternalLink />打开授权页面</a></Button>
               </div>
@@ -183,8 +183,8 @@ function FlowDialog({ upstream, reauth, onClose }: { upstream: S<"Upstream">; re
         {error && <p role="alert" className="t-shake rounded-lg px-3 py-2 text-sm" style={{ background: "color-mix(in srgb, var(--bad) 10%, transparent)", color: "var(--bad)" }}>{error}</p>}
         <DialogFooter>
           {step < 3 ? <Button variant="outline" onClick={cancel}>取消</Button> : <Button variant="outline" onClick={() => { onClose(); go("upstreams"); }}>去绑定端点</Button>}
-          {step === 1 && <Button disabled={busy || !id || (flow === "import" && !secret)} onClick={start}>{busy ? "正在处理…" : flow === "import" ? "导入" : "开始授权"}</Button>}
-          {step === 2 && flow === "pkce" && <Button disabled={busy || !callback.trim()} onClick={complete}>{busy ? "正在保存…" : "完成授权"}</Button>}
+          {step === 1 && <Button loading={busy} disabled={!id || (flow === "import" && !secret)} onClick={start}>{busy ? "正在处理…" : flow === "import" ? "导入" : "开始授权"}</Button>}
+          {step === 2 && flow === "pkce" && <Button loading={busy} disabled={!callback.trim()} onClick={complete}>{busy ? "正在保存…" : "完成授权"}</Button>}
           {step === 3 && <Button onClick={onClose}>完成</Button>}
         </DialogFooter>
         <p className="sr-only" aria-live="polite">{step === 3 ? `已接入 ${result}` : ""}</p>

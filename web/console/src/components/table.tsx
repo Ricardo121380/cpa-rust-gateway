@@ -65,12 +65,12 @@ export function FilterSelect({ param, label, options, all = "全部" }: { param:
     </Select>
   );
 }
-export function FilterSearch({ param, placeholder }: { param: string; placeholder: string }) {
+export function FilterSearch({ param, placeholder, className }: { param: string; placeholder: string; className?: string }) {
   const v = useParam(param);
   const [text, setText] = useState(v);
   return (
-    <form className="relative" onSubmit={(e) => { e.preventDefault(); setParam(param, text.trim() || null); }}>
-      <Input value={text} onChange={(e) => setText(e.target.value)} onBlur={() => setParam(param, text.trim() || null)} placeholder={placeholder} className="h-8 w-[220px] bg-card pr-7 text-[13px]" aria-label={placeholder} />
+    <form className={cn("relative w-[220px]", className)} onSubmit={(e) => { e.preventDefault(); setParam(param, text.trim() || null); }}>
+      <Input value={text} onChange={(e) => setText(e.target.value)} onBlur={() => setParam(param, text.trim() || null)} placeholder={placeholder} className="h-8 w-full bg-card pr-7 text-sm" aria-label={placeholder} />
       {text && <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="清除" onClick={() => { setText(""); setParam(param, null); }}><X className="size-3.5" /></button>}
     </form>
   );

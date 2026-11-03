@@ -44,7 +44,7 @@ function UpstreamTree() {
           {list.map((u) => {
             const eps = (endpoints.data?.items ?? []).filter((e) => e.upstream_id === u.id).length;
             return (
-              <button key={u.id} onClick={() => setParam("up", u.id)} aria-current={u.id === up?.id} className={cn("flex items-center gap-3 rounded-xl border border-transparent p-2.5 text-left transition-colors hover:bg-muted", u.id === up?.id && "border-border bg-card shadow-sm hover:bg-card", !u.enabled && "opacity-60")}>
+              <button key={u.id} onClick={() => setParam("up", u.id)} aria-current={u.id === up?.id} className={cn("flex items-center gap-3 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-muted", u.id === up?.id && "border-border bg-card shadow-sm hover:bg-card", !u.enabled && "opacity-60")}>
                 <CatDot category={categoryOfKind(u.kind)} size={32} />
                 <div className="min-w-0 flex-1"><b className="block truncate">{u.name}</b><Mono className="block truncate text-xs text-muted-foreground">{u.kind}</Mono></div>
                 <Count n={eps} />
@@ -108,7 +108,7 @@ function ProbeDialog({ e, kind, onClose }: { e: S<"Endpoint">; kind: "test" | "d
         {kind === "test" && <Tabs value={mode} onValueChange={(v) => setMode(v as "sse")}><TabsList><TabsTrigger value="sse">SSE</TabsTrigger><TabsTrigger value="non_streaming">非流式</TabsTrigger></TabsList></Tabs>}
         {state === "run" && <span className="t-shimmer text-sm" data-text={kind === "test" ? "正在请求上游并等待首个事件…" : "正在读取上游模型目录…"}>{kind === "test" ? "正在请求上游并等待首个事件…" : "正在读取上游模型目录…"}</span>}
         {test && <div className="flex items-start gap-3">{test.outcome === "pass" && <span className="t-success-check" data-state="in" style={{ color: "var(--ok)" }}><svg viewBox="0 0 48 48" width="30" height="30" fill="none"><path d="M12 25l8 8 16-17" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}<KV rows={[["outcome", <Status map="test" k={test.outcome} />], ["status_class", <Mono>{test.status_class ?? "—"}</Mono>], ["canonical_lifecycle", String(test.canonical_lifecycle ?? "—")]]} /></div>}
-        {diff && <div className="grid grid-cols-3 gap-2 text-center">{([["新增", diff.added, "var(--ok)"], ["移除", diff.removed, "var(--bad)"], ["不变", diff.unchanged, "inherit"]] as const).map(([l, v, c]) => <div key={l} className="rounded-xl bg-muted p-3"><b className="block text-2xl tabular-nums" style={{ color: c }}>{v}</b><span className="text-xs text-muted-foreground">{l}</span></div>)}</div>}
+        {diff && <div className="grid grid-cols-3 gap-2 text-center">{([["新增", diff.added, "var(--ok)"], ["移除", diff.removed, "var(--bad)"], ["不变", diff.unchanged, "inherit"]] as const).map(([l, v, c]) => <div key={l} className="rounded-lg bg-muted p-3"><b className="block text-2xl tabular-nums" style={{ color: c }}>{v}</b><span className="text-xs text-muted-foreground">{l}</span></div>)}</div>}
         {err && <p role="alert" className="text-sm" style={{ color: "var(--bad)" }}>{err}</p>}
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>关闭</Button>
