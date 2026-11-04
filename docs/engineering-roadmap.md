@@ -1,14 +1,18 @@
 # CPAR 当前状态与开发顺序
 
-更新：2026-11-03（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
+更新：2026-11-04（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
 [架构文档](03-target-architecture-draft.md)负责代码位置，[支持清单](support/first-release-candidates.md)负责客户端与交付证据，
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前共同源码基点：`9c660d54ad08fa191acd1188cf19f530f44f292c`加本轮CommandCode兼容overlay，schema42。**
-本轮已在独立ARM64 staging接入CommandCode，原版Pi、Codex基础工具与Claude D2显式`(none)`配置的
+**当前冻结候选：`9f495cbcbf0a3dcfdc2d8bc89c576a4532215287`，schema42。** CommandCode增量已提交，
+WebUI采用PR #76最新核对head `6a78e189`并保留本地修复；[11月4日候选与演练报告](reports/production-candidate-recovery-20261104.md)
+记录原生binary `812368d6…`及生产schema31副本升级/加密恢复/回退299项PASS。
+**本轮Full仍FAIL：#70并发容量测试向本机服务发送请求失败，根因UNKNOWN；单次定向诊断PASS不替代Full。** 尚未切换生产或更新staging。
+
+11月3日已在独立ARM64 staging接入CommandCode，原版Pi、Codex基础工具与Claude D2显式`(none)`配置的
 工具/续轮、401及同PID取消均通过；[实际客户端与运行记录](reports/commandcode-clients-20261103.md)
-固定源码清单`da6bac98…`及binary`2f19e24f…`。当前Full44/44、Rust1759/0/23；这些结果不授予Grok Build资格。
+固定源码清单`da6bac98…`及binary`2f19e24f…`。该轮Full44/44、Rust1759/0/23；这些结果不授予Grok Build资格，也不改写11月4日Full失败。
 已集成 #61/#63 的 failed JSON Usage 修复、#62 的10月30日有效EOF现场和 PR #76 的独立控制台。
 [11月3日集成与预发布准备](reports/release-console-integration-20261103.md)记录当前来源和验证。
 前一轮已从`d07d897c`构建Linux ARM64 release并安装独立staging，实际网关与WebUI管理闭环通过；
@@ -36,7 +40,8 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 基线 | 当前身份及用途 |
 |---|---|
-| 当前本地集成 | `feature/parallel-70-71-integration`；基点`9c660d54`加ADR-0137增量；schema42；[此前集成记录](reports/release-console-integration-20261103.md)及[本轮绑定](reports/commandcode-clients-20261103.md) |
+| 当前本地集成 | `feature/parallel-70-71-integration`；冻结`9f495cbc`，schema42；CommandCode增量及最新PR WebUI已提交；[当前候选](reports/production-candidate-recovery-20261104.md)；Full仍FAIL |
+| 当前ARM64候选制品 | `9f495cbc`，binary SHA `812368d6…fccd6188`；生产非空副本31→42、加密恢复、新进程采用及旧版回退299项PASS；未安装或切流 |
 | 当前Linux ARM64 staging | `9c660d54`加受测overlay，输入SHA `da6bac98…`；binary SHA `2f19e24f…71f5c9`；独立gateway/console active，19180/19181/8790仅回环；[当前运行证据](reports/commandcode-clients-20261103.md)；原d07制品保留 |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
@@ -44,7 +49,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
 | GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 本地Full、独立ARM64 staging与限定CommandCode真实客户端通过；Grok真实Provider、远端CI、生产数据升级及切流待执行 |
+| 本轮交付边界 | 已固化候选、准备最新PR WebUI、完成生产库副本演练；本轮Full失败待解释。此前staging/限定CommandCode结果保持原身份；新版WebUI目标部署、远端CI、生产原库升级及切流未执行 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -139,11 +144,16 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 
 ## 5. 下一项与后续顺序
 
-**当前共同集成、Rust安全门禁及独立ARM64 staging安装已完成。** 控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
+**候选固化与生产库副本演练已完成，正式切流仍暂停。** [11月4日记录](reports/production-candidate-recovery-20261104.md)
+给出299项升级/恢复/回退证据；先解释#70本轮Full并发发送失败，再通过共同候选完整门禁。
+随后第三项使用PR #76 `6a78e189`的独立WebUI进行目标部署和浏览器验收；原生binary与console部署包已准备。
+当前Caddy的公开管理转发及正式服务disabled状态需按具体切换单处理，不能把副本通过理解为已变更生产。
+
+此前共同集成、Rust安全维护及独立ARM64 staging安装已完成。控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
 staging现已采用`commandcode-20261103`真实渠道，后台Provider任务关闭，原生产未切流。
 [当前测试记录](reports/commandcode-clients-20261103.md)给出三客户端可用配置和明确限制，现可经SSH转发使用。
 默认Claude带thinking的历史桥接另排；已经通过的D2+none不以此为前置。生产启用仍需选定实际切流范围，
-并对原实例完成受保护备份、恢复演练及获准升级；不新增无关功能作为前置。
+采用最终停写时点的新一致备份，并执行获准的原实例升级/回退安排；11月4日完成的是独立副本演练，不是正式升级。不新增无关功能作为前置。
 #62已取得有效EOF现场，后续沿原生Codex watcher/FSEvents路径定位与修复。
 #61/#63固定服务依据仍待补齐，随后按实际准入增量补#65并固定#66交付候选，真实验收按#67另行执行。
 

@@ -1,0 +1,1927 @@
+{
+  "scope": "authorized real production copies; network none; no traffic cutover",
+  "candidate_commit": "9f495cbcbf0a3dcfdc2d8bc89c576a4532215287",
+  "checks": [
+    {
+      "check": "source snapshot is schema31",
+      "pass": true
+    },
+    {
+      "check": "migrate public-library operation on migrated",
+      "pass": true
+    },
+    {
+      "check": "migrate result current",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 schema42 quick_check and foreign keys",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 migration prefix 1..42",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns access_group_routes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities access_group_routes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns access_groups",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities access_groups",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns billing_ledger_entries",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities billing_ledger_entries",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default billing_ledger_entries.usage_evidence_json",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns billing_materializer_checkpoints",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities billing_materializer_checkpoints",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns billing_materializer_failures",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities billing_materializer_failures",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns billing_price_catalog_entries",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities billing_price_catalog_entries",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns billing_price_catalog_versions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities billing_price_catalog_versions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns client_keys",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities client_keys",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns compatible_egress_binding_profiles",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities compatible_egress_binding_profiles",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns compatible_egress_proxy_nodes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities compatible_egress_proxy_nodes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns compatible_egress_proxy_pools",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities compatible_egress_proxy_pools",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns config_versions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities config_versions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns configuration_edit_origins",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities configuration_edit_origins",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns credential_refresh_state",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities credential_refresh_state",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns egress_policies",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities egress_policies",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns endpoint_credential_bindings",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities endpoint_credential_bindings",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns gateway_event_quarantine",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities gateway_event_quarantine",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns gateway_request_recording",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities gateway_request_recording",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_account_entitlements",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_account_entitlements",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_account_import_batches",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_account_import_batches",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default grok_account_import_batches.updated_count",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_account_links",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_account_links",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_account_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_account_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_account_reauth_state",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_account_reauth_state",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_accounts",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_accounts",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_affinity_breaks",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_affinity_breaks",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_billing_profiles",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_billing_profiles",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_cache_affinities",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_cache_affinities",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default grok_build_cache_affinities.binding_fingerprint",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default grok_build_cache_affinities.credential_revision",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_credential_runtime",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_credential_runtime",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_model_catalog",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_model_catalog",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_reasoning_replay",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_reasoning_replay",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns grok_build_response_ownership",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities grok_build_response_ownership",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns management_audit_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities management_audit_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns management_resource_audit_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities management_resource_audit_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns model_aliases",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities model_aliases",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns model_catalog_failures",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities model_catalog_failures",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns model_catalog_models",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities model_catalog_models",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns model_catalog_targets",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities model_catalog_targets",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns model_routes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities model_routes",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default model_routes.selection_policy",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns native_account_authorization_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities native_account_authorization_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns native_account_identity_observations",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities native_account_identity_observations",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns native_account_inventory_generation",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities native_account_inventory_generation",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns native_account_management_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities native_account_management_events",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns public_models",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities public_models",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns route_candidates",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities route_candidates",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns routing_price_policies",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities routing_price_policies",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns schema_migrations",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities schema_migrations",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns stored_response_compactions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities stored_response_compactions",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns stored_responses",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities stored_responses",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 default upstream_endpoints.request_policy_json",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 columns upstreams",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 all original columns and row multiplicities upstreams",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 seven business tables plus documented SQLite bookkeeping",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 new evidence tables empty",
+      "pass": true
+    },
+    {
+      "check": "migration31_to42 new SQLite sequence table empty",
+      "pass": true
+    },
+    {
+      "check": "credential-check public-library operation on migrated",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption data does not expose management",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption management hides without authentication",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption management hides wrong authentication",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption copied management credential authenticates",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption active version projection matches persisted state",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption data requires client key",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption same process remains alive",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption graceful exit, PID gone and listeners closed",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves config_versions",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves upstreams",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves client_keys",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves access_groups",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "upgraded_stock_adoption preserves separate administrator database",
+      "pass": true
+    },
+    {
+      "check": "backup public-library operation on backup-source31",
+      "pass": true
+    },
+    {
+      "check": "encrypted backup retains authenticated schema31 source",
+      "pass": true
+    },
+    {
+      "check": "backup operation does not migrate source",
+      "pass": true
+    },
+    {
+      "check": "tampered artifact rejected before publish",
+      "pass": true
+    },
+    {
+      "check": "authenticated schema31 restore preflight",
+      "pass": true
+    },
+    {
+      "check": "stock HTTP restores to complete target",
+      "pass": true
+    },
+    {
+      "check": "existing restore target refused without replacement",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 schema42 quick_check and foreign keys",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 migration prefix 1..42",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns access_group_routes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities access_group_routes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns access_groups",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities access_groups",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns billing_ledger_entries",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities billing_ledger_entries",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default billing_ledger_entries.usage_evidence_json",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns billing_materializer_checkpoints",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities billing_materializer_checkpoints",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns billing_materializer_failures",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities billing_materializer_failures",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns billing_price_catalog_entries",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities billing_price_catalog_entries",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns billing_price_catalog_versions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities billing_price_catalog_versions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns client_keys",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities client_keys",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns compatible_egress_binding_profiles",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities compatible_egress_binding_profiles",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns compatible_egress_proxy_nodes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities compatible_egress_proxy_nodes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns compatible_egress_proxy_pools",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities compatible_egress_proxy_pools",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns config_versions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities config_versions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns configuration_edit_origins",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities configuration_edit_origins",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns credential_refresh_state",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities credential_refresh_state",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns egress_policies",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities egress_policies",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns endpoint_credential_bindings",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities endpoint_credential_bindings",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns gateway_event_quarantine",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities gateway_event_quarantine",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns gateway_request_recording",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities gateway_request_recording",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_account_entitlements",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_account_entitlements",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_account_import_batches",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_account_import_batches",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default grok_account_import_batches.updated_count",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_account_links",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_account_links",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_account_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_account_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_account_reauth_state",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_account_reauth_state",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_accounts",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_accounts",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_affinity_breaks",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_affinity_breaks",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_billing_profiles",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_billing_profiles",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_cache_affinities",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_cache_affinities",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default grok_build_cache_affinities.binding_fingerprint",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default grok_build_cache_affinities.credential_revision",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_credential_runtime",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_credential_runtime",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_model_catalog",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_model_catalog",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_quota_windows",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_reasoning_replay",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_reasoning_replay",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns grok_build_response_ownership",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities grok_build_response_ownership",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns management_audit_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities management_audit_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns management_resource_audit_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities management_resource_audit_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns model_aliases",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities model_aliases",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns model_catalog_failures",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities model_catalog_failures",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns model_catalog_models",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities model_catalog_models",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns model_catalog_targets",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities model_catalog_targets",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns model_routes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities model_routes",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default model_routes.selection_policy",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns native_account_authorization_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities native_account_authorization_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns native_account_identity_observations",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities native_account_identity_observations",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns native_account_inventory_generation",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities native_account_inventory_generation",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns native_account_management_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities native_account_management_events",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns public_models",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities public_models",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns route_candidates",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities route_candidates",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns routing_price_policies",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities routing_price_policies",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns schema_migrations",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities schema_migrations",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns stored_response_compactions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities stored_response_compactions",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns stored_responses",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities stored_responses",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 default upstream_endpoints.request_policy_json",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 columns upstreams",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 all original columns and row multiplicities upstreams",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 seven business tables plus documented SQLite bookkeeping",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 new evidence tables empty",
+      "pass": true
+    },
+    {
+      "check": "encrypted_restore31_to42 new SQLite sequence table empty",
+      "pass": true
+    },
+    {
+      "check": "restore_host graceful exit, PID gone and listeners closed",
+      "pass": true
+    },
+    {
+      "check": "credential-check public-library operation on restored-serving",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption data does not expose management",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption management hides without authentication",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption management hides wrong authentication",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption copied management credential authenticates",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption active version projection matches persisted state",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption data requires client key",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption same process remains alive",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption graceful exit, PID gone and listeners closed",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves config_versions",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves upstreams",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves client_keys",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves access_groups",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "restored_stock_adoption preserves separate administrator database",
+      "pass": true
+    },
+    {
+      "check": "migrate public-library operation on old-against42",
+      "pass": true
+    },
+    {
+      "check": "old binary rejects42 without mutation",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 data does not expose management",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 management hides without authentication",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 management hides wrong authentication",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 copied management credential authenticates",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 active version projection matches persisted state",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 data requires client key",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 same process remains alive",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 graceful exit, PID gone and listeners closed",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves config_versions",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves upstreams",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves upstream_endpoints",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves upstream_credentials",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves client_keys",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves access_groups",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves gateway_event_log",
+      "pass": true
+    },
+    {
+      "check": "old_stock_rollback31 preserves separate administrator database",
+      "pass": true
+    },
+    {
+      "check": "rollback continues to use schema31",
+      "pass": true
+    },
+    {
+      "check": "original snapshot untouched",
+      "pass": true
+    }
+  ],
+  "processes": [
+    {
+      "phase": "upgraded_stock_adoption",
+      "pid": 9,
+      "binary_sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188",
+      "ready": true,
+      "exit": 0,
+      "pid_gone": true,
+      "listeners_closed": true
+    },
+    {
+      "phase": "restore_host",
+      "pid": 21,
+      "binary_sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188",
+      "ready": true,
+      "exit": 0,
+      "pid_gone": true,
+      "listeners_closed": true
+    },
+    {
+      "phase": "restored_stock_adoption",
+      "pid": 33,
+      "binary_sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188",
+      "ready": true,
+      "exit": 0,
+      "pid_gone": true,
+      "listeners_closed": true
+    },
+    {
+      "phase": "old_stock_rollback31",
+      "pid": 46,
+      "binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+      "ready": true,
+      "exit": 0,
+      "pid_gone": true,
+      "listeners_closed": true
+    }
+  ],
+  "source_tables": 53,
+  "source_rows": {
+    "access_group_routes": 97,
+    "access_groups": 38,
+    "billing_ledger_entries": 728,
+    "billing_materializer_checkpoints": 1,
+    "billing_materializer_failures": 87,
+    "billing_price_catalog_entries": 0,
+    "billing_price_catalog_versions": 0,
+    "client_keys": 38,
+    "compatible_egress_binding_profiles": 0,
+    "compatible_egress_proxy_nodes": 0,
+    "compatible_egress_proxy_pools": 0,
+    "config_versions": 38,
+    "configuration_edit_origins": 9,
+    "credential_refresh_state": 5,
+    "egress_policies": 59,
+    "endpoint_credential_bindings": 56,
+    "gateway_event_log": 2553,
+    "gateway_event_quarantine": 0,
+    "gateway_request_recording": 66,
+    "grok_account_entitlements": 1,
+    "grok_account_import_batches": 9,
+    "grok_account_links": 0,
+    "grok_account_quota_windows": 0,
+    "grok_account_reauth_state": 1,
+    "grok_accounts": 5,
+    "grok_build_affinity_breaks": 0,
+    "grok_build_billing_profiles": 0,
+    "grok_build_cache_affinities": 0,
+    "grok_build_credential_runtime": 0,
+    "grok_build_model_catalog": 0,
+    "grok_build_quota_windows": 0,
+    "grok_build_reasoning_replay": 0,
+    "grok_build_response_ownership": 0,
+    "management_audit_events": 111,
+    "management_resource_audit_events": 8014,
+    "model_aliases": 8,
+    "model_catalog_failures": 16,
+    "model_catalog_models": 339,
+    "model_catalog_targets": 29,
+    "model_routes": 88,
+    "native_account_authorization_events": 0,
+    "native_account_identity_observations": 0,
+    "native_account_inventory_generation": 1,
+    "native_account_management_events": 0,
+    "public_models": 88,
+    "route_candidates": 88,
+    "routing_price_policies": 0,
+    "schema_migrations": 31,
+    "stored_response_compactions": 0,
+    "stored_responses": 0,
+    "upstream_credentials": 41,
+    "upstream_endpoints": 75,
+    "upstreams": 59
+  },
+  "old_binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+  "candidate_binary_sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188",
+  "operator_sha256": "73db67879447b3ab2a68bf1863b9e314301012b7cacae607e5445d6d115697a1",
+  "migration31_to42": {
+    "original_tables_preserved": 53,
+    "old_projection": {
+      "access_group_routes": {
+        "rows": 97,
+        "original_projection_sha256": "18f419081d4d46f6c570d4214afba8bcd3e6800e147615c87b501b6bb52b8228",
+        "preserved": true
+      },
+      "access_groups": {
+        "rows": 38,
+        "original_projection_sha256": "b504693197f558d60cf42620679b67e02a52fc588708fd97f89f6e45fea1452a",
+        "preserved": true
+      },
+      "billing_ledger_entries": {
+        "rows": 728,
+        "original_projection_sha256": "67914f459834ab74ac28b251842ffc77c908e8da8093499b6ab2bdacd3846268",
+        "preserved": true
+      },
+      "billing_materializer_checkpoints": {
+        "rows": 1,
+        "original_projection_sha256": "a249ccd2f62df2a310e9bcb12b580c0e9e0fb17d6d572b2191452f974ffa927d",
+        "preserved": true
+      },
+      "billing_materializer_failures": {
+        "rows": 87,
+        "original_projection_sha256": "8ce7b1dd39030631eeb7e387c8ba99fcd99f538b25f2f284a15be2931d29dec7",
+        "preserved": true
+      },
+      "billing_price_catalog_entries": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "billing_price_catalog_versions": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "client_keys": {
+        "rows": 38,
+        "original_projection_sha256": "e8709b0adee17d0fe5a07b7344d7804af6ed0e01df7c0ea6cec383fc42b4e16d",
+        "preserved": true
+      },
+      "compatible_egress_binding_profiles": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "compatible_egress_proxy_nodes": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "compatible_egress_proxy_pools": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "config_versions": {
+        "rows": 38,
+        "original_projection_sha256": "8b1586fa22bf2f1a71bc04ca007cc7eee374739e66652026a53e0922c1fdbef0",
+        "preserved": true
+      },
+      "configuration_edit_origins": {
+        "rows": 9,
+        "original_projection_sha256": "c1cf5cde77d7591af38cb9e742bcee1a17d4ac4666612031b52731f29b120471",
+        "preserved": true
+      },
+      "credential_refresh_state": {
+        "rows": 5,
+        "original_projection_sha256": "9333bb36fea05db3a362dfa5fd256bce56df19f3f0c62fc17e4fe5131b3bf210",
+        "preserved": true
+      },
+      "egress_policies": {
+        "rows": 59,
+        "original_projection_sha256": "08a0f37eb7256e07790231082162be39b830393fdfad927d2a70873cedc4117b",
+        "preserved": true
+      },
+      "endpoint_credential_bindings": {
+        "rows": 56,
+        "original_projection_sha256": "4c30a3f1755a77ed9ef82047eeb45c784f870453ff8d4ee03cab19633bd69178",
+        "preserved": true
+      },
+      "gateway_event_log": {
+        "rows": 2553,
+        "original_projection_sha256": "60543c1d111a8ae829cf1fb18f87a9357e39d570ac38b749dee443be66ce80e9",
+        "preserved": true
+      },
+      "gateway_event_quarantine": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "gateway_request_recording": {
+        "rows": 66,
+        "original_projection_sha256": "6df8cd0dbd78a254c37c076070e73a1a2e62709d5a2c0c5b03d36cb33d0a02a3",
+        "preserved": true
+      },
+      "grok_account_entitlements": {
+        "rows": 1,
+        "original_projection_sha256": "3786dc1810ed239ae444340b076ce0316fdf7cf99dbf74fe7794a9b0d3695ed9",
+        "preserved": true
+      },
+      "grok_account_import_batches": {
+        "rows": 9,
+        "original_projection_sha256": "b4fad312b8b2398818a98ac3dbfff418f7d54b1bf53053f35f2f3b2280e84787",
+        "preserved": true
+      },
+      "grok_account_links": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_account_quota_windows": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_account_reauth_state": {
+        "rows": 1,
+        "original_projection_sha256": "bde58f854310bfb357487d00a804758fc256d56b3e9a7d5b690015f8cfda06cc",
+        "preserved": true
+      },
+      "grok_accounts": {
+        "rows": 5,
+        "original_projection_sha256": "a5494dddc258af4c4bac052adb8b1d209e0a2c7db80f0620503c53ab69414275",
+        "preserved": true
+      },
+      "grok_build_affinity_breaks": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_billing_profiles": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_cache_affinities": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_credential_runtime": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_model_catalog": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_quota_windows": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_reasoning_replay": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_response_ownership": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "management_audit_events": {
+        "rows": 111,
+        "original_projection_sha256": "dc959a4559574feba7c59f532d9a41d5ee3d97848969a76e96f46d6622b96e72",
+        "preserved": true
+      },
+      "management_resource_audit_events": {
+        "rows": 8014,
+        "original_projection_sha256": "d5025e0d5ae909f9b6636aec775111ead2ad615da3ec217b7b5d65144a7b77e3",
+        "preserved": true
+      },
+      "model_aliases": {
+        "rows": 8,
+        "original_projection_sha256": "d952363f7cd4fe11cb5f621ceebda56782454ef693a953f15e04093700af6c02",
+        "preserved": true
+      },
+      "model_catalog_failures": {
+        "rows": 16,
+        "original_projection_sha256": "b6b6b61aff253352dce745e85885e331ace842f19667c166b65cec7896d70a61",
+        "preserved": true
+      },
+      "model_catalog_models": {
+        "rows": 339,
+        "original_projection_sha256": "cfe082487f1f137736cee2eecfa4484309c02b61b2895959733b9b0153769d71",
+        "preserved": true
+      },
+      "model_catalog_targets": {
+        "rows": 29,
+        "original_projection_sha256": "1196f869eb86b9bd1264d1a25e46727566e02b3639b4686e100a1dcfd6780f41",
+        "preserved": true
+      },
+      "model_routes": {
+        "rows": 88,
+        "original_projection_sha256": "62df1f6010b694420f3720bceafb75a4ce6795e74434f0535270afd7a1103daa",
+        "preserved": true
+      },
+      "native_account_authorization_events": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "native_account_identity_observations": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "native_account_inventory_generation": {
+        "rows": 1,
+        "original_projection_sha256": "add6b217547224d53c61210dc2877eab347e1a09c31cea0430a91b7cb2915e11",
+        "preserved": true
+      },
+      "native_account_management_events": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "public_models": {
+        "rows": 88,
+        "original_projection_sha256": "682fef0d1c130bca0235c6880287f594c23109acb2441242236257c83d49e11e",
+        "preserved": true
+      },
+      "route_candidates": {
+        "rows": 88,
+        "original_projection_sha256": "b9340d2c30f335a1f466a3b613f27ba3de4858cb8bf816d23191b4a9f66f4de0",
+        "preserved": true
+      },
+      "routing_price_policies": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "schema_migrations": {
+        "rows": 31,
+        "original_projection_sha256": "fa87da337c40fb020459d90888564f09f40c251a6d8c8d847313273e72a6c002",
+        "preserved": true
+      },
+      "stored_response_compactions": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "stored_responses": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "upstream_credentials": {
+        "rows": 41,
+        "original_projection_sha256": "20fdb65d6c926aa3cc97070e7f4d6841d6af40e5512707e3c72931c820761dff",
+        "preserved": true
+      },
+      "upstream_endpoints": {
+        "rows": 75,
+        "original_projection_sha256": "fe0627571ef94670946046c404f87cde018082391558f4c4602f3158de91c546",
+        "preserved": true
+      },
+      "upstreams": {
+        "rows": 59,
+        "original_projection_sha256": "00284c4e96ead814822f4c3b5de681e2811c8e806d897928d7fa00a20bbc2d5d",
+        "preserved": true
+      }
+    },
+    "defaults_verified": [
+      "billing_ledger_entries.usage_evidence_json",
+      "grok_account_import_batches.updated_count",
+      "grok_build_cache_affinities.binding_fingerprint",
+      "grok_build_cache_affinities.credential_revision",
+      "model_routes.selection_policy",
+      "upstream_endpoints.request_policy_json"
+    ],
+    "added_migrations": 11,
+    "new_tables_empty": [
+      "billing_catalog_reviews",
+      "gateway_attempt_execution",
+      "messages_summary_evidence",
+      "native_account_import_receipts",
+      "native_usage_evidence",
+      "quota_history",
+      "request_metadata_evidence"
+    ],
+    "new_internal_tables": [
+      "sqlite_sequence"
+    ]
+  },
+  "migrated_credentials": {
+    "action": "credential-check",
+    "decrypted": 41,
+    "plaintext_disclosed": false
+  },
+  "upgraded_stock_adoption": {
+    "schema": 42,
+    "changed_tables_after_workers": [],
+    "external_admin_auth_preserved": true,
+    "client_key_plaintexts_not_available": true
+  },
+  "backup": {
+    "format": 2,
+    "source_schema": 31,
+    "bytes": 5993965,
+    "sha256": "b03ef0e4ebd5db79c73eb6485244aaca9f3861f7ef6fe8c133f7b8bf1563f7ae",
+    "library_operator_not_product_cli": true
+  },
+  "encrypted_restore31_to42": {
+    "original_tables_preserved": 53,
+    "old_projection": {
+      "access_group_routes": {
+        "rows": 97,
+        "original_projection_sha256": "18f419081d4d46f6c570d4214afba8bcd3e6800e147615c87b501b6bb52b8228",
+        "preserved": true
+      },
+      "access_groups": {
+        "rows": 38,
+        "original_projection_sha256": "b504693197f558d60cf42620679b67e02a52fc588708fd97f89f6e45fea1452a",
+        "preserved": true
+      },
+      "billing_ledger_entries": {
+        "rows": 728,
+        "original_projection_sha256": "67914f459834ab74ac28b251842ffc77c908e8da8093499b6ab2bdacd3846268",
+        "preserved": true
+      },
+      "billing_materializer_checkpoints": {
+        "rows": 1,
+        "original_projection_sha256": "a249ccd2f62df2a310e9bcb12b580c0e9e0fb17d6d572b2191452f974ffa927d",
+        "preserved": true
+      },
+      "billing_materializer_failures": {
+        "rows": 87,
+        "original_projection_sha256": "8ce7b1dd39030631eeb7e387c8ba99fcd99f538b25f2f284a15be2931d29dec7",
+        "preserved": true
+      },
+      "billing_price_catalog_entries": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "billing_price_catalog_versions": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "client_keys": {
+        "rows": 38,
+        "original_projection_sha256": "e8709b0adee17d0fe5a07b7344d7804af6ed0e01df7c0ea6cec383fc42b4e16d",
+        "preserved": true
+      },
+      "compatible_egress_binding_profiles": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "compatible_egress_proxy_nodes": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "compatible_egress_proxy_pools": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "config_versions": {
+        "rows": 38,
+        "original_projection_sha256": "8b1586fa22bf2f1a71bc04ca007cc7eee374739e66652026a53e0922c1fdbef0",
+        "preserved": true
+      },
+      "configuration_edit_origins": {
+        "rows": 9,
+        "original_projection_sha256": "c1cf5cde77d7591af38cb9e742bcee1a17d4ac4666612031b52731f29b120471",
+        "preserved": true
+      },
+      "credential_refresh_state": {
+        "rows": 5,
+        "original_projection_sha256": "9333bb36fea05db3a362dfa5fd256bce56df19f3f0c62fc17e4fe5131b3bf210",
+        "preserved": true
+      },
+      "egress_policies": {
+        "rows": 59,
+        "original_projection_sha256": "08a0f37eb7256e07790231082162be39b830393fdfad927d2a70873cedc4117b",
+        "preserved": true
+      },
+      "endpoint_credential_bindings": {
+        "rows": 56,
+        "original_projection_sha256": "4c30a3f1755a77ed9ef82047eeb45c784f870453ff8d4ee03cab19633bd69178",
+        "preserved": true
+      },
+      "gateway_event_log": {
+        "rows": 2553,
+        "original_projection_sha256": "60543c1d111a8ae829cf1fb18f87a9357e39d570ac38b749dee443be66ce80e9",
+        "preserved": true
+      },
+      "gateway_event_quarantine": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "gateway_request_recording": {
+        "rows": 66,
+        "original_projection_sha256": "6df8cd0dbd78a254c37c076070e73a1a2e62709d5a2c0c5b03d36cb33d0a02a3",
+        "preserved": true
+      },
+      "grok_account_entitlements": {
+        "rows": 1,
+        "original_projection_sha256": "3786dc1810ed239ae444340b076ce0316fdf7cf99dbf74fe7794a9b0d3695ed9",
+        "preserved": true
+      },
+      "grok_account_import_batches": {
+        "rows": 9,
+        "original_projection_sha256": "b4fad312b8b2398818a98ac3dbfff418f7d54b1bf53053f35f2f3b2280e84787",
+        "preserved": true
+      },
+      "grok_account_links": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_account_quota_windows": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_account_reauth_state": {
+        "rows": 1,
+        "original_projection_sha256": "bde58f854310bfb357487d00a804758fc256d56b3e9a7d5b690015f8cfda06cc",
+        "preserved": true
+      },
+      "grok_accounts": {
+        "rows": 5,
+        "original_projection_sha256": "a5494dddc258af4c4bac052adb8b1d209e0a2c7db80f0620503c53ab69414275",
+        "preserved": true
+      },
+      "grok_build_affinity_breaks": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_billing_profiles": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_cache_affinities": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_credential_runtime": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_model_catalog": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_quota_windows": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_reasoning_replay": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "grok_build_response_ownership": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "management_audit_events": {
+        "rows": 111,
+        "original_projection_sha256": "dc959a4559574feba7c59f532d9a41d5ee3d97848969a76e96f46d6622b96e72",
+        "preserved": true
+      },
+      "management_resource_audit_events": {
+        "rows": 8014,
+        "original_projection_sha256": "d5025e0d5ae909f9b6636aec775111ead2ad615da3ec217b7b5d65144a7b77e3",
+        "preserved": true
+      },
+      "model_aliases": {
+        "rows": 8,
+        "original_projection_sha256": "d952363f7cd4fe11cb5f621ceebda56782454ef693a953f15e04093700af6c02",
+        "preserved": true
+      },
+      "model_catalog_failures": {
+        "rows": 16,
+        "original_projection_sha256": "b6b6b61aff253352dce745e85885e331ace842f19667c166b65cec7896d70a61",
+        "preserved": true
+      },
+      "model_catalog_models": {
+        "rows": 339,
+        "original_projection_sha256": "cfe082487f1f137736cee2eecfa4484309c02b61b2895959733b9b0153769d71",
+        "preserved": true
+      },
+      "model_catalog_targets": {
+        "rows": 29,
+        "original_projection_sha256": "1196f869eb86b9bd1264d1a25e46727566e02b3639b4686e100a1dcfd6780f41",
+        "preserved": true
+      },
+      "model_routes": {
+        "rows": 88,
+        "original_projection_sha256": "62df1f6010b694420f3720bceafb75a4ce6795e74434f0535270afd7a1103daa",
+        "preserved": true
+      },
+      "native_account_authorization_events": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "native_account_identity_observations": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "native_account_inventory_generation": {
+        "rows": 1,
+        "original_projection_sha256": "add6b217547224d53c61210dc2877eab347e1a09c31cea0430a91b7cb2915e11",
+        "preserved": true
+      },
+      "native_account_management_events": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "public_models": {
+        "rows": 88,
+        "original_projection_sha256": "682fef0d1c130bca0235c6880287f594c23109acb2441242236257c83d49e11e",
+        "preserved": true
+      },
+      "route_candidates": {
+        "rows": 88,
+        "original_projection_sha256": "b9340d2c30f335a1f466a3b613f27ba3de4858cb8bf816d23191b4a9f66f4de0",
+        "preserved": true
+      },
+      "routing_price_policies": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "schema_migrations": {
+        "rows": 31,
+        "original_projection_sha256": "fa87da337c40fb020459d90888564f09f40c251a6d8c8d847313273e72a6c002",
+        "preserved": true
+      },
+      "stored_response_compactions": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "stored_responses": {
+        "rows": 0,
+        "original_projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preserved": true
+      },
+      "upstream_credentials": {
+        "rows": 41,
+        "original_projection_sha256": "20fdb65d6c926aa3cc97070e7f4d6841d6af40e5512707e3c72931c820761dff",
+        "preserved": true
+      },
+      "upstream_endpoints": {
+        "rows": 75,
+        "original_projection_sha256": "fe0627571ef94670946046c404f87cde018082391558f4c4602f3158de91c546",
+        "preserved": true
+      },
+      "upstreams": {
+        "rows": 59,
+        "original_projection_sha256": "00284c4e96ead814822f4c3b5de681e2811c8e806d897928d7fa00a20bbc2d5d",
+        "preserved": true
+      }
+    },
+    "defaults_verified": [
+      "billing_ledger_entries.usage_evidence_json",
+      "grok_account_import_batches.updated_count",
+      "grok_build_cache_affinities.binding_fingerprint",
+      "grok_build_cache_affinities.credential_revision",
+      "model_routes.selection_policy",
+      "upstream_endpoints.request_policy_json"
+    ],
+    "added_migrations": 11,
+    "new_tables_empty": [
+      "billing_catalog_reviews",
+      "gateway_attempt_execution",
+      "messages_summary_evidence",
+      "native_account_import_receipts",
+      "native_usage_evidence",
+      "quota_history",
+      "request_metadata_evidence"
+    ],
+    "new_internal_tables": [
+      "sqlite_sequence"
+    ]
+  },
+  "restored_credentials": {
+    "action": "credential-check",
+    "decrypted": 41,
+    "plaintext_disclosed": false
+  },
+  "restored_stock_adoption": {
+    "schema": 42,
+    "changed_tables_after_workers": [],
+    "external_admin_auth_preserved": true,
+    "client_key_plaintexts_not_available": true
+  },
+  "old_against42": {
+    "exit": 1,
+    "database_unchanged": true,
+    "expected_rejection": true
+  },
+  "old_stock_rollback31": {
+    "schema": 31,
+    "changed_tables_after_workers": [
+      "credential_refresh_state",
+      "model_catalog_failures"
+    ],
+    "external_admin_auth_preserved": true,
+    "client_key_plaintexts_not_available": true
+  },
+  "result": "PASS",
+  "external_provider_qualification": "NOT_RUN; container network none",
+  "existing_client_key_plaintext_check": "NOT_RUN; stored hashes and external pepper preserved"
+}

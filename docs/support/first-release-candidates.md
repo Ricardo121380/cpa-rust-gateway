@@ -1,4 +1,11 @@
-# 首版三客户端候选支持清单（2026-11-03）
+# 首版三客户端候选支持清单（2026-11-04）
+
+**2026-11-04上线准备：** [候选与生产库副本演练](../reports/production-candidate-recovery-20261104.md)
+冻结`9f495cbc`，原生ARM64 binary `812368d6…`；schema31非空副本升级、v2加密恢复、stock新进程采用和旧版回退299项PASS。
+WebUI采用PR #76最新核对head `6a78e189`，前端25项单测、2项服务测试及类型/构建/契约检查通过，部署包已准备。
+**本轮Full在#70并发容量测试FAIL，根因UNKNOWN，单次定向PASS不替代Full；尚未切流或部署新版WebUI。**
+真实客户端结果仍绑定[11月3日CommandCode记录](../reports/commandcode-clients-20261103.md)的原binary和限定配置，
+本轮输入连续性与启动/恢复验证不新增真实Provider或高级Build资格。
 
 **2026-11-03共同集成：** [集成与预发布准备](../reports/release-console-integration-20261103.md)已合入
 #61/#63生产修复、#62有效现场和独立WebUI。后端Full44/44、Rust1754/0/23属于`4714db30`；

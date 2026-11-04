@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "bash",
+      "scripts/test-p12-02-serve.sh"
+    ],
+    "exit": 0,
+    "seconds": 5.55
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/test-agent-roundtrip.py"
+    ],
+    "exit": 0,
+    "seconds": 7.98
+  },
+  {
+    "command": [
+      "ruby",
+      "scripts/check-source-policy.rb"
+    ],
+    "exit": 0,
+    "seconds": 0.25
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/test-secret-scan.sh"
+    ],
+    "exit": 0,
+    "seconds": 0.64
+  },
+  {
+    "command": [
+      "ruby",
+      "scripts/check-crate-boundaries.rb"
+    ],
+    "exit": 0,
+    "seconds": 0.24
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/check.sh",
+      "supply-chain"
+    ],
+    "exit": 0,
+    "seconds": 7.18
+  }
+]

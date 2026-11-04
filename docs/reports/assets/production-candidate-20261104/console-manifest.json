@@ -1,0 +1,43 @@
+{
+  "candidate_commit": "9f495cbcbf0a3dcfdc2d8bc89c576a4532215287",
+  "pr": 76,
+  "pr_head": "6a78e18977648719d9e620ea79140d8d90cb5e59",
+  "source_manifest_sha256": "9c22ba2ee8c678d60372e801c5ba49b88e8f34507bf605ae248e5c27b2ef9676",
+  "package_lock_sha256": "1ce0b994478ac9bb90177cdf8588da74396549069dc96c83331bf8b0a2fdeaf8",
+  "build_node": "v26.8.2",
+  "build_npm": "11.19.1",
+  "runtime": "Node built-ins only; production Node22 runtime validation not performed",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 523,
+      "sha256": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7"
+    },
+    {
+      "path": "assets/index.css",
+      "bytes": 92274,
+      "sha256": "87cd5b1fa11a5a3d688de099ddd4395163dd1c27f0334a765cfe03a8854dc5cf"
+    },
+    {
+      "path": "assets/main.js",
+      "bytes": 217966,
+      "sha256": "781afe33d0b4e936a9ecf9f4cae44dddfceba094f7cb75c8840012802b006999"
+    },
+    {
+      "path": "assets/vendor.js",
+      "bytes": 973222,
+      "sha256": "20782bd9b672cb0adb0e9d5865f6b9858bfd385574644813f9ca1223aaecc2ea"
+    },
+    {
+      "path": "scripts/serve-csp.mjs",
+      "bytes": 4829,
+      "sha256": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4089,
+      "sha256": "ff9ddd5a591ec4103080ef49c99be1c489e3a3b4ee3f9ada922e8c3bc6a77432"
+    }
+  ],
+  "deployment": "NOT_RUN; no production services or proxy changes"
+}

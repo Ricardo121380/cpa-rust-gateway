@@ -1,0 +1,85 @@
+{
+  "scope": "native ARM64 production candidate; not a dual-target release or deployment",
+  "candidate_commit": "9f495cbcbf0a3dcfdc2d8bc89c576a4532215287",
+  "build_source": {
+    "archive_uid_gid": 0,
+    "base_commit": "9f495cbcbf0a3dcfdc2d8bc89c576a4532215287",
+    "cargo_lock_sha256": "6d34f9454586e3e9d27f48cdcc9a44f82c548114248f8b0a5544e2dd473d64ae",
+    "deleted_paths": [],
+    "full_input_manifest_sha256": "9c22ba2ee8c678d60372e801c5ba49b88e8f34507bf605ae248e5c27b2ef9676",
+    "full_source_archive_sha256": "b2b7505e8889092fe55cddeba33cc3a50db1230fcefdf5cfbaa4224bb605deca",
+    "git_status_overlay_files": 0,
+    "included_prefixes": [
+      "apps/",
+      "crates/",
+      "tests/",
+      "scripts/",
+      "tools/",
+      "docs/openapi/",
+      ".cargo/"
+    ],
+    "input_manifest_sha256": "54475c5c851bedb3681373be121141a4185ffb29897f29decf4dfe95420d2978",
+    "inputs": 757,
+    "overlay_files": 2,
+    "overlay_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "permission_overlay_files": 2,
+    "reproducibility": "NOT_RUN",
+    "rust_toolchain": "1.97.1",
+    "schema": "cpar66-local-source-v1",
+    "source_archive_sha256": "22dc0d59b7252dc23977367c976ae2e79d6724def191674300ba09983b71c85a",
+    "source_date_epoch": 1793754774,
+    "source_form": "tracked_build_and_acceptance_subset",
+    "target": "aarch64-unknown-linux-gnu",
+    "tree": "7776de2215da82cd333827dc4dc116680cfca547"
+  },
+  "builder": "cpar-staging-builder:20261103-d07d897c",
+  "builder_id": "sha256:71b7567cd4bc34efbc0bb6ef22bc47c1dda5d8dec1dbdbf77b656ab59f05773a",
+  "files": [
+    {
+      "path": "gateway-aarch64-unknown-linux-gnu",
+      "bytes": 24546736,
+      "sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188"
+    },
+    {
+      "path": "gateway-sbom.cdx.json",
+      "bytes": 219180,
+      "sha256": "b2a9b9cdf12858cbab272e2495752efa46592e7afaa02a21876043820736be2b"
+    },
+    {
+      "path": "production-copy-operator",
+      "bytes": 4639616,
+      "sha256": "73db67879447b3ab2a68bf1863b9e314301012b7cacae607e5445d6d115697a1"
+    },
+    {
+      "path": "elf-header.txt",
+      "bytes": 962,
+      "sha256": "b6ff85b275adfee341a7287b5d8575b74ec6164393ff9684f9d3f3c64cbe9942"
+    },
+    {
+      "path": "ldd.txt",
+      "bytes": 377,
+      "sha256": "63145b91d13b3dab62633b6617d35cc5f240f4f0dfa411f150513fa002e11a27"
+    },
+    {
+      "path": "help.txt",
+      "bytes": 2457,
+      "sha256": "f221ae4895b496c6ef6ee39729f3604cda4f1cc3f894fcf0fcb9ebcb9cdc3a36"
+    }
+  ],
+  "operator_source_sha256": "1c2aef4ae7454116ebcdbb2655f4b0046e272f94a24c39c171aaa32e15ebba47",
+  "full_gate": "FAIL; issue70 concurrent loopback send error; separate targeted diagnostic passed; root cause unknown",
+  "reproducibility": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "embedded_identity": {
+    "expected": {
+      "revision": "9f495cbcbf0a3dcfdc2d8bc89c576a4532215287",
+      "rust-version": "1.97.1",
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "checks": {
+      "revision": true,
+      "rust-version": true,
+      "target": true
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "production_process_unchanged": true,
+    "production_binary_unchanged": true,
+    "production_unit_unchanged": true,
+    "staging_process_unchanged": true,
+    "staging_binary_unchanged": true,
+    "console_staging_same_pid": true,
+    "caddy_same_pid": true,
+    "caddy_file_unchanged": true,
+    "source31_snapshot_unchanged": true,
+    "saved_old_binary_unchanged": true,
+    "live_production_still_schema31": true,
+    "rehearsal_stopped_cleanly": true
+  },
+  "result": "PASS",
+  "production": {
+    "MainPID": "499070",
+    "NRestarts": "0",
+    "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+    "ActiveState": "active",
+    "UnitFileState": "disabled",
+    "ActiveEnterTimestampMonotonic": "5514090365377"
+  },
+  "staging": {
+    "MainPID": "1126820",
+    "NRestarts": "0",
+    "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+    "ActiveState": "active",
+    "UnitFileState": "disabled",
+    "ActiveEnterTimestampMonotonic": "8620422396587"
+  },
+  "console_staging": {
+    "MainPID": "838875",
+    "NRestarts": "0",
+    "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console",
+    "ActiveState": "active",
+    "UnitFileState": "disabled",
+    "ActiveEnterTimestampMonotonic": "8610793830153"
+  },
+  "caddy": {
+    "MainPID": "2048292",
+    "NRestarts": "0",
+    "WorkingDirectory": "",
+    "ActiveState": "active",
+    "UnitFileState": "enabled",
+    "ActiveEnterTimestampMonotonic": "5363408409781"
+  },
+  "live_production_schema": 31,
+  "production_binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+  "source31_sha256": "c9f57d22abb445079eeea53c56d60372eb78bc10d070ff6973401bfeaab298a1",
+  "remote_snapshot_location": "/home/ubuntu/cpar-production-prep-20261104/source31",
+  "real_production_database_or_keys_exported": false,
+  "cutover_performed": false
+}

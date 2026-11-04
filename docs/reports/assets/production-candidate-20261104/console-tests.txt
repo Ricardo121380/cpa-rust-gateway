@@ -1,0 +1,12 @@
+
+> cpar-console@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Volumes/Asgard/Agentprojects/CPA-Rust/worktrees/cpar-parallel-70-71-integration-20261025/web/console
+
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  09:12:32
+   Duration  919ms (transform 358ms, setup 0ms, import 1.16s, tests 168ms, environment 789ms)

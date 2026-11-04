@@ -1,0 +1,11 @@
+{
+  "previous_inputs": 756,
+  "candidate_inputs": 757,
+  "shared_inputs_unchanged": 756,
+  "changed_shared_paths": [],
+  "added": [
+    ".gitattributes"
+  ],
+  "removed": [],
+  "actual_client_binary_qualification_repeated": false
+}

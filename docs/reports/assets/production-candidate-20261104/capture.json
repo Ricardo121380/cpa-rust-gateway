@@ -1,0 +1,32 @@
+{
+  "scope": "authorized production snapshot; no synthetic classification",
+  "source_schema": 31,
+  "database_bytes": 5992448,
+  "database_sha256": "c9f57d22abb445079eeea53c56d60372eb78bc10d070ff6973401bfeaab298a1",
+  "tables": 53,
+  "old_binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+  "credential_files": 6,
+  "runtime_credentials_equal_persistent": true,
+  "keyring_mode": "legacy",
+  "active_key_version": 1,
+  "keyring_versions": [],
+  "admin_auth_present": true,
+  "source_credential_fingerprints_held_private": true,
+  "production_before": {
+    "MainPID": "499070",
+    "NRestarts": "0",
+    "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+    "ActiveState": "active",
+    "ActiveEnterTimestampMonotonic": "5514090365377"
+  },
+  "production_after": {
+    "MainPID": "499070",
+    "NRestarts": "0",
+    "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+    "ActiveState": "active",
+    "ActiveEnterTimestampMonotonic": "5514090365377"
+  },
+  "production_unit_sha256": "271de4000938f133b42ba52cacbf8bd6c296ef99328e88ba7d53ce1a1c7d2d2a",
+  "caddy_file_sha256": "8a93300bdee325114597618613956d5054b6a9841d3b5730fc3ee7e71e439b10",
+  "snapshot_method": "SQLite Online Backup, pinned read transaction, 30s bound"
+}

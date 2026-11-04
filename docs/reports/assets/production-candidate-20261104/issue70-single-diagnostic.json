@@ -1,0 +1,6 @@
+{
+  "test": "runtime::batch_c::grok::routing_affinity::issue70_public_http_concurrent_capacity_releases_every_lease",
+  "exit": 0,
+  "seconds": 39.26,
+  "scope": "one unchanged targeted diagnostic; does not replace failed Full"
+}
