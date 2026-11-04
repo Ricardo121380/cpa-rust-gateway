@@ -1,0 +1,16 @@
+{
+  "login_negative": {
+    "alert": "用户名或密码不正确。management_login_invalid_credentials · HTTP 401",
+    "status": 401
+  },
+  "binding_create_as_update": {
+    "status": 500,
+    "draft_revision_after": "rev-0",
+    "binding_enabled_after": true,
+    "original_receipt_sha256": "164765b4966b08ec7da2a923caa15e3b279d559ec20a3b3b32f514de1839939a"
+  },
+  "corrected_binding_presentation": {
+    "existing_binding_read_only": true,
+    "source_commit": "506a7216b475b2c706d397c0302ecc9c9eacd568"
+  }
+}

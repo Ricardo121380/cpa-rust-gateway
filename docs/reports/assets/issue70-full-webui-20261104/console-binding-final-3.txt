@@ -1,0 +1,14 @@
+
+> cpar-console@0.1.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 3249 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html          0.52 kB │ gzip:   0.31 kB
+dist/assets/index.css   92.27 kB │ gzip:  17.00 kB
+dist/assets/main.js    217.71 kB │ gzip:  61.02 kB
+dist/assets/vendor.js  973.22 kB │ gzip: 303.28 kB
+✓ built in 2.21s

@@ -1,0 +1,56 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit": 0,
+    "seconds": 3.19,
+    "log": "console-binding-final-0.txt",
+    "original_log_sha256": "ece1f9e94953d77f5d2396c56db5b1d3b09d4a1af48939e4442715db4f7947c1"
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit": 0,
+    "seconds": 1.88,
+    "log": "console-binding-final-1.txt",
+    "original_log_sha256": "153a06ab25a5f16fe5138f426565ebc892c1125eaee29f81a4a4430697c1e667"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:server"
+    ],
+    "exit": 0,
+    "seconds": 0.31,
+    "log": "console-binding-final-2.txt",
+    "original_log_sha256": "405b68336b429db8f1d9acaa4e2b0549c5482df7e8cd56fa920c8e8678355849"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit": 0,
+    "seconds": 2.5,
+    "log": "console-binding-final-3.txt",
+    "original_log_sha256": "dac44d3f3fbda5831274ebf2493a25451c8ac387f82d6db96e086999f0d8e83b"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "exit": 0,
+    "seconds": 0.79,
+    "log": "console-binding-final-4.txt",
+    "original_log_sha256": "e5c98dcafd09ddd863da7fb1dfd48ae62bfc503735cb83204d749d3119602d2b"
+  }
+]

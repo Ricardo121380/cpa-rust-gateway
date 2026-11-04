@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "cpa-rust-gateway.service identity unchanged": true,
+    "cpa-rust-gateway.service binary unchanged": true,
+    "cpa-rust-gateway-staging.service identity unchanged": true,
+    "cpa-rust-gateway-staging.service binary unchanged": true,
+    "console current identity": true,
+    "Caddy unchanged": true,
+    "original console retained": true,
+    "previous releases retained": true,
+    "exact runtime files": true,
+    "HTTP dist/index.html": true,
+    "HTTP dist/assets/main.js": true,
+    "HTTP dist/assets/index.css": true,
+    "HTTP dist/assets/vendor.js": true,
+    "original configuration active": true,
+    "acceptance version archived": true,
+    "console loopback only": true
+  },
+  "all_pass": true,
+  "services": {
+    "cpa-rust-gateway.service": {
+      "MainPID": "499070",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "5514090365377"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "1126820",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8620422396587"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "3124390",
+      "NRestarts": "0",
+      "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8687905929376"
+    }
+  },
+  "versions": [
+    {
+      "id": "commandcode-20261103",
+      "status": "active",
+      "revision": 14
+    },
+    {
+      "id": "draft-20261104025326",
+      "status": "archived",
+      "revision": 2
+    }
+  ],
+  "console_source": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "backend_full_source": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+  "archive_sha256": "973aae8d1e74c6a4f0499c5ca8ebaac4e10789ba123a59035c684a50889f3218",
+  "release": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+  "Caddy_sha256": "8a93300bdee325114597618613956d5054b6a9841d3b5730fc3ee7e71e439b10"
+}

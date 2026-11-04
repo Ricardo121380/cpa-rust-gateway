@@ -1,0 +1,87 @@
+{
+  "scope": "staging console only",
+  "status": "DEPLOYED",
+  "release": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+  "before": {
+    "cpa-rust-gateway.service": {
+      "MainPID": "499070",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "5514090365377"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "1126820",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8620422396587"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "3109150",
+      "NRestarts": "0",
+      "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-31cc45911847",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8687392405363"
+    }
+  },
+  "dropin_updated": true,
+  "restart_attempted": true,
+  "target_node_smoke": {
+    "node": "v22.23.1",
+    "assets": 4,
+    "management_unauthenticated": 404,
+    "cross_origin": 403,
+    "data_path": 404
+  },
+  "checks": {
+    "asset dist/index.html": true,
+    "CSP dist/index.html": true,
+    "asset dist/assets/main.js": true,
+    "CSP dist/assets/main.js": true,
+    "asset dist/assets/vendor.js": true,
+    "CSP dist/assets/vendor.js": true,
+    "asset dist/assets/index.css": true,
+    "CSP dist/assets/index.css": true,
+    "management requires authentication": true,
+    "cross origin rejected": true,
+    "data route absent": true,
+    "console new PID": true,
+    "console exact release": true,
+    "production unchanged": true,
+    "staging gateway unchanged": true,
+    "cpa-rust-gateway.service binary unchanged": true,
+    "cpa-rust-gateway-staging.service binary unchanged": true,
+    "Caddy unchanged": true,
+    "loopback owned listener": true
+  },
+  "after": {
+    "cpa-rust-gateway.service": {
+      "MainPID": "499070",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "5514090365377"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "1126820",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8620422396587"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "3124390",
+      "NRestarts": "0",
+      "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "ActiveEnterTimestampMonotonic": "8687905929376"
+    }
+  }
+}

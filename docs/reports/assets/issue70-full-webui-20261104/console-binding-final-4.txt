@@ -1,0 +1,5 @@
+
+> cpar-console@0.1.0 check
+> node scripts/check.mjs
+
+✓ console check passed (70 source files, 4 dist files)

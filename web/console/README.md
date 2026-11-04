@@ -80,3 +80,8 @@ Filed as change requests, worked around on the frontend:
   intermittently return 500.
 - `docs/change-requests/CR-CONSOLE-VALIDATE-RESULT-001.md` — validation reports an invalid graph
   as 409 without reasons instead of `Validation{valid:false}`.
+
+Existing endpoint/credential bindings are displayed read-only: the current management contract only
+provides list/create for this resource, with no update operation. The console does not send a duplicate
+create request to enable or disable an existing binding. New bindings can be created through the
+management API; upstream enable/disable, draft validation, publication and rollback remain available.

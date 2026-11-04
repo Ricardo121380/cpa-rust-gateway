@@ -46,3 +46,12 @@ store error class. If that code becomes part of the answer, please also name it 
 `web/console` retries 500s and `management_operations_busy` twice with backoff and shows a retry
 action when they persist. It treats other 503s as "not enabled in this deployment". It does not hide
 or fabricate data.
+
+## 2026-11-04 staging recheck
+
+Still open. PR #76's console on the existing ARM64 staging gateway reproduced concurrent GET 500s
+for the failed-request list and account inventory. Keeping the overview mounted confirmed a 500
+followed by 200 for the exact same request query; the bounded retry began about 1.70 seconds later.
+Leaving a page before a retry completed is not counted as a recovered query. No backend root cause
+or status mapping was changed. See the [Full and WebUI report](../reports/issue70-full-webui-20261104.md)
+for source, host identity and browser evidence.

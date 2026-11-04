@@ -1,0 +1,26 @@
+{
+  "files": {
+    "binding-deployment-plan.json": "1559446675b71374dc44debdf848447512e13b4c39b146c60367b0db50f61185",
+    "binding-deployment.json": "b7c0b1d1d18e3ec047906b243b0ef0c2ec178fb4e29ccce928656ecc528d9878",
+    "browser-draft-publication.json": "71b2d997a5da509a61f7cb4d9d65adb97c411353ed9e8ae36a4c58e04cebf0d0",
+    "browser-summary.json": "660412c76d200a62e1b664f9855fe769714d59fa8037408a9e605c3ab4e25366",
+    "config-rollback.png": "c1fd807fc9871dae7023193d3e5a8884b7680937cda87fd62441a960d82945c8",
+    "console-binding-final-0.txt": "518438fa17857775860f7dbdc43fcd28be6efb725689d0d6a48bbd4300bb6c58",
+    "console-binding-final-1.txt": "1841fc97473c3ea88d292a3296d21ebad751b0c7472fbf2ea5b6e9305f02995f",
+    "console-binding-final-2.txt": "405b68336b429db8f1d9acaa4e2b0549c5482df7e8cd56fa920c8e8678355849",
+    "console-binding-final-3.txt": "dac44d3f3fbda5831274ebf2493a25451c8ac387f82d6db96e086999f0d8e83b",
+    "console-binding-final-4.txt": "e5c98dcafd09ddd863da7fb1dfd48ae62bfc503735cb83204d749d3119602d2b",
+    "console-binding-final-checks.json": "28291cf89e187ff82043f0e5b226c0043695efe4ef5908109a88b3ab878a8231",
+    "diagnostic-summary.json": "1ccf59403eb1ca23f86e0758cf5f48f36111492bc9d380d1948369bffb669280",
+    "full-result.json": "a28f75d20597d608e9ff8fdfe7733c0289e2635e98d7110dbf270ff7f33d3a62",
+    "full.md": "d8d7e6b4262464b423cdc9ea3b42fd1b6fe270b0f3aa11862a57036423bdb5b6",
+    "input-continuity.json": "9c150a9a91115f89d8e302a58c9ed86eaef911df9db96681fa8fa686ab35b375",
+    "negative-path-summary.json": "838e49955eaafe84a44b414ed639a455014c3bcb4c6af2663f067f51dd93ec7d",
+    "overview-final.png": "1bb54660ad4b93ccdaf30679cac9722e36f18c266b1306a529652484a7ad958e",
+    "private-original-digests.json": "28ac1f0379abd8b7bce15afaae76b9cf2a957848f6e7c9b79fd024d2b1f558e5",
+    "remote-final-check.json": "9ff095cb29aa74dacc83f1bb3ec53a2502c8426042c3927e5fd2c87ea6c2b837",
+    "request-detail-mobile.png": "9fbbd7a9458a11339ce8c022dcae7549425dae5fbb2f7888aa92077e694d5d73",
+    "requests-mobile.png": "4fbe7e7eacab8f4c809e366db49df914e1fd4bc7d1cb1333111afd6b457d3e77",
+    "verification-summary.json": "81a7bcc5a501e515d438d248a0a03b37d367fcd6aac2d1a4d00557d27acfb158"
+  }
+}

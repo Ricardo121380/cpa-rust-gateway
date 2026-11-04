@@ -1,0 +1,70 @@
+{
+  "draft_id": "draft-20261104025326",
+  "before": {
+    "checked": "true",
+    "version": "草稿\ndraft-20261104025326\nrev-0"
+  },
+  "disabled": {
+    "checked": "false",
+    "version": "草稿\ndraft-20261104025326\nrev-1"
+  },
+  "enabled": {
+    "checked": "true",
+    "version": "草稿\ndraft-20261104025326\nrev-2"
+  },
+  "writes": [
+    {
+      "path": "/admin/upstreams/commandcode",
+      "method": "PATCH",
+      "status": 200,
+      "version": "draft-20261104025326",
+      "ifMatch": "\"rev-0\"",
+      "managementKeyPresent": true,
+      "csrfPresent": true
+    },
+    {
+      "path": "/admin/upstreams/commandcode",
+      "method": "PATCH",
+      "status": 200,
+      "version": "draft-20261104025326",
+      "ifMatch": "\"rev-1\"",
+      "managementKeyPresent": true,
+      "csrfPresent": true
+    }
+  ],
+  "published": "查看\ndraft-20261104025326\nrev-2",
+  "publication_requests": [
+    {
+      "path": "/admin/config-versions/draft-20261104025326/publish",
+      "method": "POST",
+      "status": 200,
+      "version": null,
+      "ifMatch": "\"rev-2\"",
+      "managementKeyPresent": true,
+      "csrfPresent": true
+    }
+  ],
+  "rollback_requests": [
+    {
+      "path": "/admin/config-versions/rollback",
+      "method": "POST",
+      "status": 200,
+      "version": null,
+      "ifMatch": "\"rev-2\"",
+      "managementKeyPresent": true,
+      "csrfPresent": true
+    }
+  ],
+  "final_versions": [
+    {
+      "id": "commandcode-20261103",
+      "status": "active",
+      "revision": 14
+    },
+    {
+      "id": "draft-20261104025326",
+      "status": "archived",
+      "revision": 2
+    }
+  ]
+}

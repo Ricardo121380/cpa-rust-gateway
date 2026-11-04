@@ -1,0 +1,11 @@
+{
+  "source_commit": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+  "exit": 0,
+  "seconds": 612.98,
+  "source_manifest_sha256": "994c7c9981f2fdd5db5016758c64f0b1c67da6778909b18895ec05231a0ba20b",
+  "command": [
+    "bash",
+    "scripts/check.sh",
+    "full"
+  ]
+}

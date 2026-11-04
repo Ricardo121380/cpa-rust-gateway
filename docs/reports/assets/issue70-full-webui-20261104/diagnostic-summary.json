@@ -1,0 +1,57 @@
+{
+  "initial_head": "1bd3d7e8789c30e66f4b528b18ce8588fa37330e",
+  "affinity_error": "reqwest Request -> hyper_util SendRequest -> hyper UnexpectedMessage",
+  "affinity_client_scope": "cfg(test), numeric-loopback HTTP only",
+  "sample_observation": "reqwest ClientBuilder build -> rustls_native_certs -> macOS SecTrustSettingsCopyCertificates",
+  "server_initial_request_timeout_seconds": 5,
+  "server_408_packet_observed": false,
+  "affinity_fix_commit": "9ae5c68702598bfe6bc67dd93f285db9c63dd58f",
+  "affinity_targeted": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--workspace",
+      "--all-features",
+      "issue70_public_http",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "seconds": 61.03
+  },
+  "first_full_after_affinity": {
+    "source_commit": "9ae5c68702598bfe6bc67dd93f285db9c63dd58f",
+    "exit": 101,
+    "seconds": 397.15,
+    "source_manifest_sha256": "6dad3be302adf15fb29273e7def7c6261c992ce90fbc0a391eb3b05113361ab8",
+    "command": [
+      "bash",
+      "scripts/check.sh",
+      "full"
+    ]
+  },
+  "deadline_red_delay_ms": 550,
+  "deadline_fix_commit": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+  "red_source_archive_recovery": {
+    "archive_integrity": "PASS",
+    "base_source": "9ae5c68702598bfe6bc67dd93f285db9c63dd58f",
+    "only_changed_input": [
+      "apps/gateway/src/runtime/batch_c/grok/standard_responses/lifecycle.rs"
+    ],
+    "contains_550ms_confirmed_delay": true,
+    "contains_clock_fix": false,
+    "live_freeze_verification": "FAILED: source changed during verification; retained original failure, independently validated archive against prior frozen source"
+  },
+  "final_full": {
+    "source_commit": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+    "exit": 0,
+    "seconds": 612.98,
+    "source_manifest_sha256": "994c7c9981f2fdd5db5016758c64f0b1c67da6778909b18895ec05231a0ba20b",
+    "command": [
+      "bash",
+      "scripts/check.sh",
+      "full"
+    ]
+  }
+}

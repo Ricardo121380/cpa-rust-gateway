@@ -1,5 +1,7 @@
 # 上线候选固化与生产库副本演练（2026-11-04）
 
+> 后继状态见 [#70 Full修复与PR #76 WebUI验收](issue70-full-webui-20261104.md)：b11b2ca8 的 Full44/44通过，新console已部署staging。以下仍是9f495cbc候选、副本演练和原始Full RED的历史记录。
+
 候选源码已固化，生产库独立副本的 **schema31→42 升级、加密恢复、新进程采用与旧版回退共299项检查通过**。
 第三项WebUI采用[PR #76](https://github.com/Ricardo121380/cpa-rust-gateway/pull/76)最新核对版本
 `6a78e18977648719d9e620ea79140d8d90cb5e59`，保留本地修复并已构建部署包。

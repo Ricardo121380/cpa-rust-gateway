@@ -1,0 +1,19 @@
+{
+  "backend_full_source_commit": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+  "full_steps": 44,
+  "full_passed": 44,
+  "full_exit": 0,
+  "rust_summaries": 137,
+  "rust_passed": 1759,
+  "rust_failed": 0,
+  "rust_ignored": 23,
+  "frontend_source_commit": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "frontend_tests_passed": 37,
+  "server_tests_passed": 2,
+  "frontend_check_commands_passed": 5,
+  "deployment_checks_passed": 19,
+  "final_host_checks_passed": 16,
+  "browser_core_flows": "passed",
+  "known_backend_management_read_concurrency": "open; transient GET 500s reproduced and bounded retry recovery observed",
+  "production_cutover": false
+}

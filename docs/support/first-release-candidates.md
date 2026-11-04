@@ -1,6 +1,12 @@
 # 首版三客户端候选支持清单（2026-11-04）
 
-**2026-11-04上线准备：** [候选与生产库副本演练](../reports/production-candidate-recovery-20261104.md)
+**2026-11-04后继：Full通过与新版WebUI部署。** [本轮记录](../reports/issue70-full-webui-20261104.md)
+固定后端Full来源`b11b2ca8`，44/44、Rust1759/0/23；PR #76 `6a78e189`加本地修复的console来源`506a7216`
+已部署现有ARM64 staging，37项前端单测、2项服务测试及浏览器核心流程通过，发布后已回滚原`commandcode-20261103 / rev-14`。
+管理查询并发500仍为已知限制，有限重试恢复已核对；既有凭据绑定仅只读。staging/生产gateway binary与Caddy保持，生产未切流。
+以下“上线准备”保留原受测来源及Full RED，不改写为后继PASS；本轮未新增真实客户端/Provider资格。
+
+**2026-11-04上线准备（本轮后继之前的原始记录）：** [候选与生产库副本演练](../reports/production-candidate-recovery-20261104.md)
 冻结`9f495cbc`，原生ARM64 binary `812368d6…`；schema31非空副本升级、v2加密恢复、stock新进程采用和旧版回退299项PASS。
 WebUI采用PR #76最新核对head `6a78e189`，前端25项单测、2项服务测试及类型/构建/契约检查通过，部署包已准备。
 **本轮Full在#70并发容量测试FAIL，根因UNKNOWN，单次定向PASS不替代Full；尚未切流或部署新版WebUI。**

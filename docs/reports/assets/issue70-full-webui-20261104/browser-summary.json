@@ -1,0 +1,279 @@
+{
+  "verdict": "core_flows_passed_with_known_backend_concurrency_limitation",
+  "browser": "Ego Lite",
+  "space_id": 1,
+  "task_space_finished": true,
+  "target": "http://127.0.0.1:8790/admin-ui/ via existing SSH tunnel to independent staging console",
+  "console_source_commit": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "pages": [
+    {
+      "nav": "总览",
+      "heading": "总览",
+      "rows": 0,
+      "http_errors_observed": [
+        {
+          "path": "/admin/requests",
+          "method": "GET",
+          "status": 500
+        },
+        {
+          "path": "/admin/accounts/inventory",
+          "method": "GET",
+          "status": 500
+        }
+      ]
+    },
+    {
+      "nav": "请求",
+      "heading": "请求",
+      "rows": 33,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "用量与账单",
+      "heading": "用量与账单",
+      "rows": 1,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "账号池",
+      "heading": "账号池",
+      "rows": 1,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "接入账号",
+      "heading": "接入账号",
+      "rows": 0,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "上游与端点",
+      "heading": "上游与端点",
+      "rows": 1,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "模型与路由",
+      "heading": "模型与路由",
+      "rows": 0,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "访问控制",
+      "heading": "访问控制",
+      "rows": 5,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "配置版本",
+      "heading": "配置版本",
+      "rows": 0,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "运行时",
+      "heading": "运行时",
+      "rows": 2,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "审计与备份",
+      "heading": "审计与备份",
+      "rows": 0,
+      "http_errors_observed": []
+    },
+    {
+      "nav": "系统",
+      "heading": "系统",
+      "rows": 0,
+      "http_errors_observed": []
+    }
+  ],
+  "palette_destination": "#/runtime",
+  "healthy_notification": true,
+  "mobile": {
+    "system": {
+      "heading": "系统",
+      "viewport": 375,
+      "documentWidth": 375,
+      "navScrollLeft": 813
+    },
+    "requests": {
+      "heading": "请求",
+      "viewport": 375,
+      "documentWidth": 375,
+      "rows": 33,
+      "summary": "请求\n\n每个客户端请求一行；点击查看 Attempt 时间线。事件链路只保留阶段与分类，不记录正文、Cookie 或上游错误原文。\n\n1 小时\n24 小时\n7 天\n30 天\n请求\n33\n成功率\n63.64%\n失败 / 取消\n8 / 4\n尝试\n27\nP50 / P95 耗时\n2.38s / 4.97s\n平均首字\n2.16s\n请求量\n每 10 分钟\n15:00\n16:10\n16:30\n0\n3\n6\n9\n12\n成功\n失败\n延迟\n同一纵轴：平均耗时与平均首字\n15:00\n16:10\n16:30\n0ms\n900ms\n1.80s"
+    },
+    "detail": {
+      "text": "p1-request-8d925352927057d5eeff18dddcac4780-25\n\n11/3 16:30 · Messages · SSE\n\n模型\ndeepseek/deepseek-v4.1-flash（请求 deepseek/deepseek-v4.1-flash(none)）\n结果\n○\n已取消\nClient Key\ncommandcode-claude\n上游 / 端点\ncommandcode / commandcode-responses\n首字 / 总耗时\n1.98s / 2.38s\nusage\n未报告\n成本\n—\n—\n0 条账单记录\nAttempt 时间线\n#1\nSSE 启动 · 1.97s\n●\ncompleted\n\n网关不保存请求正文和上游错误原文，这里只显示阶段、错误分类和重试决策。\n\nClose",
+      "viewport": 375,
+      "documentWidth": 375
+    }
+  },
+  "signed_out": {
+    "mainAbsent": true,
+    "localStorageKeys": [],
+    "sessionStorageKeys": [],
+    "last": [
+      {
+        "path": "/admin/system",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/admin/auth/logout",
+        "method": "POST",
+        "status": 204,
+        "version": null,
+        "ifMatch": null,
+        "managementKeyPresent": true,
+        "csrfPresent": true
+      }
+    ]
+  },
+  "relogin": {
+    "heading": "系统",
+    "requests": [
+      {
+        "path": "/admin/auth/logout",
+        "method": "POST",
+        "status": 204,
+        "version": null,
+        "ifMatch": null,
+        "managementKeyPresent": true,
+        "csrfPresent": true
+      },
+      {
+        "path": "/admin/auth/login",
+        "method": "POST",
+        "status": 200,
+        "version": null,
+        "ifMatch": null,
+        "managementKeyPresent": false,
+        "csrfPresent": false
+      },
+      {
+        "path": "/admin/config-versions",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/admin/system",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/admin/runtime/availability",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "localStorageKeys": [],
+    "sessionStorageKeys": []
+  },
+  "refresh": {
+    "mainAbsent": true,
+    "localStorageKeys": [],
+    "sessionStorageKeys": [],
+    "qa": {
+      "errors": [],
+      "consoleErrors": [],
+      "csp": [],
+      "requests": [],
+      "pending": 0
+    }
+  },
+  "javascript_errors": [],
+  "console_error_calls": [],
+  "csp_violations": [],
+  "observed_read_500s": [
+    {
+      "path": "/admin/requests",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/admin/accounts/inventory",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/admin/requests",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/admin/accounts/inventory",
+      "method": "GET",
+      "status": 500
+    },
+    {
+      "path": "/admin/requests",
+      "method": "GET",
+      "status": 500
+    }
+  ],
+  "known_limitation": "CR-CONSOLE-REQUESTS-CONCURRENCY-001 remains open. The backend may return 500 under concurrent management reads; UI keeps at most two retries. Leaving a page can cancel further retry observation.",
+  "final_mounted_overview_resources": [
+    {
+      "path": "/admin/requests/summary",
+      "query": "?from_ms=1793156880000&to_ms=1793761680000&bucket_ms=3600000",
+      "status": 200,
+      "start": 395829.90000009537,
+      "duration": 1048.7999997138977
+    },
+    {
+      "path": "/admin/requests/summary",
+      "query": "?from_ms=1793675280000&to_ms=1793761680000&bucket_ms=600000",
+      "status": 200,
+      "start": 395830,
+      "duration": 951
+    },
+    {
+      "path": "/admin/operations/billing",
+      "query": "?from_ms=1793156880000&to_ms=1793761680000&limit=1",
+      "status": 200,
+      "start": 395830.40000009537,
+      "duration": 714.4000000953674
+    },
+    {
+      "path": "/admin/operations/usage",
+      "query": "?from_ms=1793156880000&to_ms=1793761680000&limit=100",
+      "status": 200,
+      "start": 395830.5,
+      "duration": 1060.4000000953674
+    },
+    {
+      "path": "/admin/requests",
+      "query": "?from_ms=1793675280000&to_ms=1793761680000&outcome=failed&limit=6",
+      "status": 500,
+      "start": 395830.90000009537,
+      "duration": 696.0999999046326
+    },
+    {
+      "path": "/admin/runtime/availability",
+      "query": "",
+      "status": 200,
+      "start": 395831,
+      "duration": 1060.3000001907349
+    },
+    {
+      "path": "/admin/accounts/inventory",
+      "query": "?limit=100",
+      "status": 200,
+      "start": 395831,
+      "duration": 1060.6999998092651
+    },
+    {
+      "path": "/admin/requests",
+      "query": "?from_ms=1793675280000&to_ms=1793761680000&outcome=failed&limit=6",
+      "status": 200,
+      "start": 397530.90000009537,
+      "duration": 354.69999980926514
+    }
+  ],
+  "final_overview_error_copy": [],
+  "new_provider_inference_or_probe_triggered": false
+}

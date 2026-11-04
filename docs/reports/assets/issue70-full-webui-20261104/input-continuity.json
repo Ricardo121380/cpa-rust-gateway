@@ -1,0 +1,27 @@
+{
+  "backend_full_source_commit": "b11b2ca8f79a34bc7616db1845674b047dfe24fb",
+  "console_source_commit": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "changed_files_after_full": [
+    "web/console/src/api/__tests__/bindings.test.ts",
+    "web/console/src/api/mock/server.ts",
+    "web/console/src/features/overview/Overview.test.tsx",
+    "web/console/src/features/overview/Overview.tsx",
+    "web/console/src/features/requests/Requests.test.tsx",
+    "web/console/src/features/requests/Requests.tsx",
+    "web/console/src/features/upstreams/Upstreams.test.tsx",
+    "web/console/src/features/upstreams/Upstreams.tsx"
+  ],
+  "backend_files_unchanged": true,
+  "Cargo.lock_sha256": "6d34f9454586e3e9d27f48cdcc9a44f82c548114248f8b0a5544e2dd473d64ae",
+  "backend_full_source_manifest_sha256": "994c7c9981f2fdd5db5016758c64f0b1c67da6778909b18895ec05231a0ba20b",
+  "console_runtime_files": {
+    "README.md": "ff9ddd5a591ec4103080ef49c99be1c489e3a3b4ee3f9ada922e8c3bc6a77432",
+    "RUN.md": "af7cafaa65ea7d1f5703685f53ca76a6b834f70b9139187caa1ffbdcb5d07deb",
+    "dist/assets/index.css": "87cd5b1fa11a5a3d688de099ddd4395163dd1c27f0334a765cfe03a8854dc5cf",
+    "dist/assets/main.js": "4801b68abda1b3c07e3e4a3ef77b6a887d3bab00274490cee92eff4472c8fab9",
+    "dist/assets/vendor.js": "20782bd9b672cb0adb0e9d5865f6b9858bfd385574644813f9ca1223aaecc2ea",
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "package.json": "3084637895875848e7a23f11e1a232f62f1cd10a1ab975f077037e996f76a700",
+    "scripts/serve-csp.mjs": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9"
+  }
+}
