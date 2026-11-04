@@ -26,6 +26,7 @@ function graphWrite(c: Ctx, apply: () => unknown, status = 200): Response {
   const im = (c.headers.get("If-Match") || "").replace(/"/g, "");
   if (im !== `rev-${rev[ver.id]}`) return err(409, "management_revision_conflict", "revision mismatch");
   const out = apply();
+  if (out instanceof Response && !out.ok) return out;
   rev[ver.id] += 1; ver.revision = `rev-${rev[ver.id]}`;
   return json(out, status, etag(ver.id));
 }
@@ -132,7 +133,18 @@ on("PATCH", "/admin/access-groups/{id}", patchList(D.accessGroups, "id"));
 on("PATCH", "/admin/public-models/{id}", patchList(D.publicModels, "id"));
 on("PATCH", "/admin/compatible-proxy-nodes/{id}", patchList(D.proxyNodes, "id"));
 on("PATCH", "/admin/routes/{rid}/candidates/{id}", (c) => graphWrite(c, () => { const x = D.candidates.find((y) => y.id === c.m[2]); if (x) Object.assign(x, c.body); draftChanges.push({ resource_kind: "route_candidate", resource_key: JSON.stringify([c.m[2]]), change: "changed", changed_fields: ["enabled"] }); return x; }));
-on("POST", "/admin/endpoints/{id}/credential-bindings", (c) => graphWrite(c, () => { const b = D.bindings.find((x) => x.endpoint_id === c.m[1] && x.credential_id === c.body.credential_id); if (b) Object.assign(b, c.body); draftChanges.push({ resource_kind: "binding", resource_key: JSON.stringify([c.m[1], c.body.credential_id]), change: "changed", changed_fields: ["enabled"] }); return b; }, 201));
+on("POST", "/admin/endpoints/{id}/credential-bindings", (c) => graphWrite(c, () => {
+  // The real endpoint is create-only; a duplicate does not update the binding or commit its revision.
+  if (D.bindings.some((x) => x.endpoint_id === c.m[1] && x.credential_id === c.body.credential_id)) return err(500, "management_internal_error", "Management operation failed");
+  const endpoint = D.endpoints.find((x) => x.id === c.m[1]);
+  const credential = D.accounts.find((x) => x.id === c.body.credential_id);
+  if (!endpoint || !credential) return err(404, "management_resource_not_found");
+  if (endpoint.upstream_id !== credential.up) return err(400, "invalid_management_request");
+  const binding = { ...c.body, endpoint_id: endpoint.id, upstream_id: endpoint.upstream_id };
+  D.bindings.push(binding);
+  draftChanges.push({ resource_kind: "binding", resource_key: JSON.stringify([endpoint.id, binding.credential_id]), change: "added", changed_fields: [] });
+  return binding;
+}, 201));
 on("POST", "/admin/access-groups/{id}/routes", (c) => graphWrite(c, () => { const g = D.grants.find((x) => x.access_group_id === c.m[1] && x.route_id === c.body.route_id); if (g) g.enabled = c.body.enabled; else D.grants.push({ access_group_id: c.m[1], route_id: c.body.route_id, enabled: c.body.enabled }); draftChanges.push({ resource_kind: "access_group_route", resource_key: JSON.stringify([c.m[1], c.body.route_id]), change: g ? "changed" : "added", changed_fields: ["enabled"] }); return { access_group_id: c.m[1], ...c.body }; }, 201));
 on("POST", "/admin/client-keys", (c) => graphWrite(c, () => { const k = { id: c.body.id, access_group_id: c.body.access_group_id, prefix: "rgw_Q8mT", status: "active" as const, expires_at_ms: c.body.expires_at_ms ?? null, last_request_at_ms: null, _name: c.body.id }; D.clientKeys.unshift(k); draftChanges.push({ resource_kind: "client_key", resource_key: JSON.stringify([k.id]), change: "added", changed_fields: [] }); return { ...k, key: "rgw_Q8mT2vR7xK4nP9wL6cJ3hB5fD1sA0eYuW2" }; }, 201));
 on("DELETE", "/admin/client-keys/{id}", (c) => graphWrite(c, () => { const k = D.clientKeys.find((x) => x.id === c.m[1]); if (k) k.status = "revoked"; draftChanges.push({ resource_kind: "client_key", resource_key: JSON.stringify([c.m[1]]), change: "changed", changed_fields: ["status"] }); return undefined; }));

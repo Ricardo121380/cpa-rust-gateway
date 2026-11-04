@@ -71,16 +71,16 @@ function UpstreamTree() {
 function EndpointCard({ e }: { e: S<"Endpoint"> }) {
   const bindings = useGet<S<"Binding">[]>(["bindings", e.id], "/admin/endpoints/{endpoint_id}/credential-bindings", { path: { endpoint_id: e.id } });
   const [probe, setProbe] = useState<"test" | "discover" | null>(null);
-  const toggle = useDraftMutation(async (b: S<"Binding">) => { await ensureDraft(); await send("POST", "/admin/endpoints/{endpoint_id}/credential-bindings", { path: { endpoint_id: e.id }, body: { credential_id: b.credential_id, enabled: !b.enabled, priority: b.priority, weight: b.weight, concurrency: b.concurrency } }); }, { invalidate: [["bindings", e.id], ["inventory"]], success: (b) => `${b.credential_id} 绑定已${b.enabled ? "停用" : "启用"}（草稿）` });
   return (
     <Panel title={<span className="flex items-center gap-2"><Mono>{e.id}</Mono>{!e.enabled && <Badge variant="outline">已停用</Badge>}</span>} desc={<>{PROTOCOL[e.api_format] ?? e.api_format} · <Mono>{e.adapter_id}</Mono></>}
       action={<div className="flex gap-1.5"><Button size="sm" variant="outline" onClick={() => setProbe("test")}><FlaskConical />测试</Button>{e.models_path && <Button size="sm" variant="outline" onClick={() => setProbe("discover")}><Search />发现模型</Button>}</div>}>
       <KV rows={[["base_url", <Mono>{e.base_url}</Mono>], ["inference_path", <Mono>{e.inference_path}</Mono>], ["models_path", e.models_path ? <Mono>{e.models_path}</Mono> : <span className="text-muted-foreground">无（不支持模型目录）</span>], ["transport", <Mono>{e.transport}</Mono>]]} />
       <h4 className="mb-1 mt-5 text-xs font-semibold text-muted-foreground">凭据绑定</h4>
+      <p className="mb-2 text-xs text-muted-foreground">绑定状态暂为只读；修改既有绑定的管理接口尚未提供。</p>
       <Q q={bindings} what="凭据绑定">{(bs) => bs.length ? (
-        <Table><TableHeader><TableRow><TableHead className="pl-0">凭据</TableHead><TableHead className="text-right">priority</TableHead><TableHead className="text-right">weight</TableHead><TableHead className="text-right">concurrency</TableHead><TableHead className="text-right">启用</TableHead></TableRow></TableHeader>
-          <TableBody>{bs.map((b) => <TableRow key={b.credential_id}><TableCell className="pl-0"><Mono className="font-semibold">{b.credential_id}</Mono></TableCell><TableCell className="text-right tabular-nums">P{b.priority}</TableCell><TableCell className="text-right tabular-nums">{b.weight}</TableCell><TableCell className="text-right tabular-nums">{b.concurrency}</TableCell><TableCell className="text-right"><Switch checked={b.enabled} disabled={toggle.isPending} onCheckedChange={() => toggle.mutate(b)} aria-label={`${b.credential_id} 绑定`} /></TableCell></TableRow>)}</TableBody></Table>
-      ) : <p className="py-3 text-xs text-muted-foreground">还没有凭据绑定到这个端点。在「接入账号」接入后到这里绑定。</p>}</Q>
+        <Table><TableHeader><TableRow><TableHead className="pl-0">凭据</TableHead><TableHead className="text-right">priority</TableHead><TableHead className="text-right">weight</TableHead><TableHead className="text-right">concurrency</TableHead><TableHead className="text-right">状态</TableHead></TableRow></TableHeader>
+          <TableBody>{bs.map((b) => <TableRow key={b.credential_id}><TableCell className="pl-0"><Mono className="font-semibold">{b.credential_id}</Mono></TableCell><TableCell className="text-right tabular-nums">P{b.priority}</TableCell><TableCell className="text-right tabular-nums">{b.weight}</TableCell><TableCell className="text-right tabular-nums">{b.concurrency}</TableCell><TableCell className="text-right"><Tonal tone={b.enabled ? "ok" : "off"}>{b.enabled ? "已启用" : "已停用"}</Tonal></TableCell></TableRow>)}</TableBody></Table>
+      ) : <p className="py-3 text-xs text-muted-foreground">尚未创建凭据绑定。当前页面只展示已有绑定；新增绑定请通过管理 API 完成。</p>}</Q>
       {probe && <ProbeDialog e={e} kind={probe} onClose={() => setProbe(null)} />}
     </Panel>
   );
