@@ -4,6 +4,12 @@
 当前实现、接线、资格和下一项见[当前状态入口](engineering-roadmap.md)；以下阶段行与追加记录按原日期解释。
 新工作应能回溯到适用 Issue/决定/契约；旧矩阵的待定和历史计划状态不覆盖后来已接受的决定。
 
+2026-11-03 用户要求的 CommandCode 普通 Responses 接入与实际客户端测试采用
+[ADR-0137](adr/ADR-0137-ordinary-responses-client-compatibility.md)：复用本地 C4/M4 记录，
+保留有界原生历史并兼容文本 SSE 索引别名。
+[实际客户端与Full记录](reports/commandcode-clients-20261103.md)固定三项可用配置；
+Build 固定服务资格与历史工单验收保持独立。
+
 ## 权威来源
 
 1. [历史开发计划](06-development-plan.md)：原 Task、依赖、Gate 和变更控制。

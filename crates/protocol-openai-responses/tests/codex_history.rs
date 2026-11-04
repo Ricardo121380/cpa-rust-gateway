@@ -1,4 +1,4 @@
-//! Closed unidentified Codex history keeps native presence without generic service admission.
+//! Closed unidentified Codex history keeps native presence; runtime admission is independent.
 use gateway_core::MessageContent;
 use protocol_openai_responses::{decode_request, encode_reasoning_history, input_history};
 use serde_json::{Value, json};
@@ -21,10 +21,7 @@ fn codex_unidentified_reasoning_is_closed_and_preserves_presence()
                 return Err("reasoning representation".into());
             };
             assert_eq!(serde_json::from_str::<Value>(history.raw().get())?, item);
-            assert!(
-                encode_reasoning_history(history).is_err(),
-                "generic encoding is unqualified"
-            );
+            assert_eq!(encode_reasoning_history(history)?, item);
             for (key, value) in [
                 ("id", Value::Null),
                 ("id", json!("")),

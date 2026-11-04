@@ -5,13 +5,17 @@
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前本地共同实现：`86594f99cb2ad13f278795cf41da4cba3dca8acf`，schema42。**
+**当前共同源码基点：`9c660d54ad08fa191acd1188cf19f530f44f292c`加本轮CommandCode兼容overlay，schema42。**
+本轮已在独立ARM64 staging接入CommandCode，原版Pi、Codex基础工具与Claude D2显式`(none)`配置的
+工具/续轮、401及同PID取消均通过；[实际客户端与运行记录](reports/commandcode-clients-20261103.md)
+固定源码清单`da6bac98…`及binary`2f19e24f…`。当前Full44/44、Rust1759/0/23；这些结果不授予Grok Build资格。
 已集成 #61/#63 的 failed JSON Usage 修复、#62 的10月30日有效EOF现场和 PR #76 的独立控制台。
 [11月3日集成与预发布准备](reports/release-console-integration-20261103.md)记录当前来源和验证。
-后继已从`d07d897c`构建Linux ARM64 release并安装独立staging，实际网关与WebUI管理闭环通过；
+前一轮已从`d07d897c`构建Linux ARM64 release并安装独立staging，实际网关与WebUI管理闭环通过；
 [ARM64安装与运行记录](reports/arm64-staging-20261103.md)固定binary、状态、进程与验收范围。原生产实例保持运行，尚未切流。
-后端Full44/44、Rust1754/0/23绑定`4714db30`；后继仅调整前端runner及成功率展示，Rust/Cargo输入相同。
-Codex仍PARTIAL/NOT_FIXED；Claude D2、Pi及M4既有资格按原身份保留。固定Build与真实首版验收继续待完成。
+前轮后端Full44/44、Rust1754/0/23绑定`4714db30`；至d07的后继仅调整前端runner及成功率展示，Rust/Cargo输入相同。
+历史Build配置的Codex仍PARTIAL/NOT_FIXED；Claude D2、Pi及M4既有资格按原身份保留。
+CommandCode的当前限定配置另有上述真实结果；默认带thinking的Claude历史桥接仍失败。固定Build与真实首版验收继续待完成。
 
 **2026-11-02 #61/#63原独立执行记录：** `feature/61-63-build-production` 从共同HEAD `08e5ed89` 隔离推进，
 复现并修复原生failed JSON丢失已接收Usage，进入正式Build adapter，沿用observer/AEAD/reader；
@@ -32,15 +36,15 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 基线 | 当前身份及用途 |
 |---|---|
-| 当前本地集成 | `feature/parallel-70-71-integration`；共同实现`86594f99`；schema42；[当前集成记录](reports/release-console-integration-20261103.md) |
-| 当前Linux ARM64 staging | 构建来源`d07d897c`；binary SHA `04a58f07…f1b80e`；独立gateway/console active，19180/19181/8790仅回环；[安装与实际运行证据](reports/arm64-staging-20261103.md) |
+| 当前本地集成 | `feature/parallel-70-71-integration`；基点`9c660d54`加ADR-0137增量；schema42；[此前集成记录](reports/release-console-integration-20261103.md)及[本轮绑定](reports/commandcode-clients-20261103.md) |
+| 当前Linux ARM64 staging | `9c660d54`加受测overlay，输入SHA `da6bac98…`；binary SHA `2f19e24f…71f5c9`；独立gateway/console active，19180/19181/8790仅回环；[当前运行证据](reports/commandcode-clients-20261103.md)；原d07制品保留 |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
 | GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 本地集成、安全升级、Full，以及独立ARM64 staging安装/重启/热采用和WebUI发布；真实Provider、远端CI、生产数据升级及切流待执行 |
+| 本轮交付边界 | 本地Full、独立ARM64 staging与限定CommandCode真实客户端通过；Grok真实Provider、远端CI、生产数据升级及切流待执行 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -52,10 +56,10 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 功能 | 当前代码与装配 | 验证边界 / 下一动作 |
 |---|---|---|
-| Chat / Responses / Messages，JSON/SSE、常规工具 | 已实现并接入公共 handler 与 runtime | 按所选渠道/模式限制；当前D2/Pi有分项受控结果，Codex尾项未修；固定服务另验，不重开基础协议开发 |
+| Chat / Responses / Messages，JSON/SSE、常规工具 | 已实现并接入公共 handler 与 runtime；ADR-0137补齐普通Responses C4/M4本地记录、有界历史及文本SSE索引别名 | CommandCode真实Pi/Codex基础工具/Claude D2+none闭环通过；默认Claude thinking历史仍有缺口；Build既有范围独立，不重开基础协议开发 |
 | Claude adaptive/effort/cache 兼容 | ADR-0125 已接入 native / CanonicalBridge；ADR-0126 已补齐 v8 显式 effort 提取及优先级 | effort-only、enabled 无预算、预算/disabled 优先级已验证；#69限定后继补充冻结模型范围、0/-1及tier，见新矩阵；D2当前受控复验通过，原始Claude完整范围与固定服务另验 |
 | Messages count_tokens | #68 已按 ADR-0127 接通生产 RuntimeFactory、HTTP、Router 与 executor；适用 Anthropic 第一方 count API，其余支持路径为明确标识的 CPA O200kBase 估算 | [支持范围](support/messages-count-tokens.md)、[本地实施记录](reports/issue-68-count-tokens-20261025.md)；计数不产生推理 Usage/账本；真实 Provider、实际客户端、发布独立验收 |
-| namespace、hosted search、部分 input IDs/history、Build parallel | codec/受控测试已有；适用请求的生产资格分支仍为 false | **待满足明确资格并启用**，不重复造 parser，也不直接删除资格检查 |
+| namespace、hosted search、部分 input IDs/history、Build parallel | codec/受控测试已有；Build资格分支仍为false。ADR-0137单独接纳普通HTTP Responses的消息ID和有界history | 普通渠道有实际Codex结果；namespace/search与Build parallel仍按独立资格，不以普通渠道通过放开 |
 | Responses 查询/删除、续接、compact | 已实现归属保护和存储；StoredResponses按渠道能力及显式配置准入，compact限Build | 本批受控ordinary兼容endpoint显式stored_responses配置的精确lineage恢复/续接已验；按渠道能力和配置限定，不推广到全部adapter |
 | 入站 Responses WebSocket | 已实现并桥接现有 HTTP/SSE 出站 | 原生上游 WS、Realtime 尚未实现；已有入站接口不重复开发 |
 | Claude/Codex/Kimi 账号 | 授权、导入、刷新与兼容 adapter 推理路径已有 | 具体账号/渠道真实调用另验；不是旧矩阵里笼统的“未来 OAuth” |
@@ -136,8 +140,10 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 ## 5. 下一项与后续顺序
 
 **当前共同集成、Rust安全门禁及独立ARM64 staging安装已完成。** 控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
-staging使用合成状态，后台Provider任务关闭，原生产未切流。详见[目标主机记录](reports/arm64-staging-20261103.md)。
-真实启用还需明确账号/模型/预算，满足正式候选与实际验收要求，并对原实例完成受保护备份、恢复演练及获准的升级切流；不新增无关功能作为前置。
+staging现已采用`commandcode-20261103`真实渠道，后台Provider任务关闭，原生产未切流。
+[当前测试记录](reports/commandcode-clients-20261103.md)给出三客户端可用配置和明确限制，现可经SSH转发使用。
+默认Claude带thinking的历史桥接另排；已经通过的D2+none不以此为前置。生产启用仍需选定实际切流范围，
+并对原实例完成受保护备份、恢复演练及获准升级；不新增无关功能作为前置。
 #62已取得有效EOF现场，后续沿原生Codex watcher/FSEvents路径定位与修复。
 #61/#63固定服务依据仍待补齐，随后按实际准入增量补#65并固定#66交付候选，真实验收按#67另行执行。
 

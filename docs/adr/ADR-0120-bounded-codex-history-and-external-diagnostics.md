@@ -53,3 +53,7 @@ listener/compiler/factory/leased adapter/independent receiver. Run original clie
 resume, upstream failure and same-process interrupt, all six gates and Pi regressions. Bind affected
 tests, Full and separate Standards/Spec reviews to immutable inputs/binaries. Restore execution
 rejection to roll back; retain data/keys. No Provider, paid account, remote write or release.
+
+[ADR-0137](ADR-0137-ordinary-responses-client-compatibility.md) separately admits this closed
+history subset for ordinary HTTP Responses. Its generic encoder may preserve absent reasoning
+identity without forwarding opaque ciphertext; Build qualification above remains independent.

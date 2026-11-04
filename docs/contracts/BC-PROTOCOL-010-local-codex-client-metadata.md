@@ -1,5 +1,10 @@
 # BC-PROTOCOL-010: Local Codex client_metadata receipt
 
+> [ADR-0137](../adr/ADR-0137-ordinary-responses-client-compatibility.md) extends the recipient
+> route scope to ordinary Responses Canonical/CanonicalBridge, retaining the closed fields,
+> local encryption and pre-execution confirmation below. Historical Build evidence stays bound
+> to its original adapter and source; ordinary acceptance is verified separately.
+
 | Field | Value |
 | --- | --- |
 | Contract | BC-PROTOCOL-010 |

@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-11-03T08:15:53.872795+00:00",
+  "old_release": "/opt/cpa-rust-gateway-staging/releases/d07d897c6dc4eb2df80d4563b3c6d2ac9dab8186",
+  "new_release": "/opt/cpa-rust-gateway-staging/releases/commandcode-da6bac98",
+  "source": {
+    "archive_uid_gid": 0,
+    "base_commit": "9c660d54ad08fa191acd1188cf19f530f44f292c",
+    "cargo_lock_sha256": "6d34f9454586e3e9d27f48cdcc9a44f82c548114248f8b0a5544e2dd473d64ae",
+    "deleted_paths": [],
+    "full_input_manifest_sha256": "333120df4bc879174854830b464d5ba90eaf397f02d7c568706ad78e3b3430a7",
+    "full_source_archive_sha256": "8d7970f9be601f3c82e401f27f59e3e87ab5ca351ae1732ebbc34c469a279fa3",
+    "git_status_overlay_files": 19,
+    "included_prefixes": [
+      "apps/",
+      "crates/",
+      "tests/",
+      "scripts/",
+      "tools/",
+      "docs/openapi/",
+      ".cargo/"
+    ],
+    "input_manifest_sha256": "da6bac9865b4653b3c27bf4e98ab21c3ab6d5c5fff77c77fcccf4e1f00fc7f3d",
+    "inputs": 756,
+    "overlay_files": 10,
+    "overlay_sha256": "766b0666091d958927cbb629e9f585d73b3713cf255b551a3c6b408e0d08c369",
+    "permission_overlay_files": 2,
+    "reproducibility": "NOT_RUN",
+    "rust_toolchain": "1.97.1",
+    "schema": "cpar66-local-source-v1",
+    "source_archive_sha256": "f06fc213ce93c890eef5a9cf78d10f67b478c398134f3ff6e9acf8ba0ab36ed5",
+    "source_date_epoch": 1793684952,
+    "source_form": "tracked_build_and_acceptance_subset",
+    "target": "aarch64-unknown-linux-gnu",
+    "tree": "19f2959b0e7243a4c4f46cee186c4e03b6cf6d21"
+  },
+  "binary_sha256": "2f19e24fa2b3603fa82bec30c173256a72de12281a6cb1013b4e59c33071f5c9",
+  "backup": "/var/lib/cpa-rust-gateway-staging/operator/pre-commandcode-compat-20261103-v3",
+  "backup_sha256": "7d622cfb7946d38b41c1210f4c1c33e27755cf0aaa440d0dfc6f3af4db02edda",
+  "schema": 42,
+  "production_before": "MainPID=499070\nNRestarts=0\nActiveState=active\nActiveEnterTimestampMonotonic=5514090365377\n",
+  "production_binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+  "services_modified": [
+    "cpa-rust-gateway-staging.service"
+  ],
+  "status": "STAGING_UPGRADED",
+  "staging_after": "MainPID=1126820\nNRestarts=0\nActiveState=active\nActiveEnterTimestampMonotonic=8620422396587\n",
+  "models": [
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "production_after": "MainPID=499070\nNRestarts=0\nActiveState=active\nActiveEnterTimestampMonotonic=5514090365377\n",
+  "production_unchanged": true
+}

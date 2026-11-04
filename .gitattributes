@@ -1,0 +1,2 @@
+# The captured SSE fixture retains the empty line terminating its final event.
+tests/fixtures/openai-responses/commandcode-summary-index-stream.sse whitespace=-blank-at-eof

@@ -76,3 +76,7 @@ down migration refuses while any v2 row or receipt exists; it is not operational
 Recover with a coherent encrypted snapshot, all referenced keys and a compatible binary; test
 adoption by a new real gateway process. No production restore, paid Provider, remote write,
 dependency closeout, release or deployment is authorized.
+
+[ADR-0137](ADR-0137-ordinary-responses-client-compatibility.md) extends only M4's local receipt
+to ordinary Responses CanonicalBridge. M3, native Anthropic metadata and all evidence invariants
+remain under their existing independent rules.

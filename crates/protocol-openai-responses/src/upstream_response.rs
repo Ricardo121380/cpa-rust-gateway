@@ -684,7 +684,26 @@ impl OpenAiResponsesSseDecoder {
         }
         let data = data.join("\n");
         reject_duplicate_json_names(&data).map_err(|_| protocol_error())?;
-        let value: Value = serde_json::from_str(&data).map_err(|_| protocol_error())?;
+        let mut value: Value = serde_json::from_str(&data).map_err(|_| protocol_error())?;
+        // Responses-compatible services may use summary_index on ordinary output_text events.
+        // Translate that one alias before the existing identity/content checks. Two index
+        // names are ambiguous even when equal, and reasoning events keep their native schema.
+        let output_text = matches!(
+            value.get("type").and_then(Value::as_str),
+            Some("response.output_text.delta" | "response.output_text.done")
+        ) || (matches!(
+            value.get("type").and_then(Value::as_str),
+            Some("response.content_part.added" | "response.content_part.done")
+        ) && value.pointer("/part/type").and_then(Value::as_str)
+            == Some("output_text"));
+        if output_text && let Some(index) = value.get("summary_index").cloned() {
+            if value.get("content_index").is_some() {
+                return Err(protocol_error());
+            }
+            let fields = value.as_object_mut().ok_or_else(protocol_error)?;
+            fields.remove("summary_index");
+            fields.insert("content_index".into(), index);
+        }
         let kind = value
             .get("type")
             .and_then(Value::as_str)
@@ -2339,6 +2358,91 @@ mod tests {
         let mut oversized = OpenAiResponsesSseDecoder::new();
         let _ = oversized.push(&vec![b'x'; MAX_FRAME_BYTES])?;
         assert!(oversized.push(b"y").is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn commandcode_summary_index_stream_matches_json() -> Result<(), Box<dyn std::error::Error>> {
+        // Authorized real Responses wire; ids, timestamp and reasoning text are sanitized.
+        let wire = include_str!(
+            "../../../tests/fixtures/openai-responses/commandcode-summary-index-stream.sse"
+        );
+        let mut decoder = OpenAiResponsesSseDecoder::new();
+        let mut events = Vec::new();
+        let mut terminal = None;
+        for (index, frame) in wire
+            .split("\n\n")
+            .filter(|frame| !frame.is_empty())
+            .enumerate()
+        {
+            let value: serde_json::Value =
+                serde_json::from_str(frame.strip_prefix("data: ").ok_or("missing fixture data")?)?;
+            if value["type"] == "response.completed" {
+                terminal = Some(value["response"].to_string());
+            }
+            events.extend(
+                decoder
+                    .push(format!("{frame}\n\n").as_bytes())
+                    .map_err(|error| format!("frame {index} ({}): {error}", value["type"]))?,
+            );
+        }
+        events.extend(decoder.finish()?);
+        let buffered = decode_upstream_response(&terminal.ok_or("missing terminal fixture")?)?;
+        assert_eq!(digest(&events), digest(&buffered));
+        assert_eq!(digest(&events).text, "CPAR_SSE_SUMMARY");
+        for chunk_size in [1, 7, 31] {
+            let mut decoder = OpenAiResponsesSseDecoder::new();
+            let mut chunked = Vec::new();
+            for chunk in wire.as_bytes().chunks(chunk_size) {
+                chunked.extend(decoder.push(chunk)?);
+            }
+            chunked.extend(decoder.finish()?);
+            assert_eq!(digest(&chunked), digest(&buffered));
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn output_part_index_alias_preserves_identity_and_confirmation_checks()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let wire = include_str!(
+            "../../../tests/fixtures/openai-responses/commandcode-summary-index-stream.sse"
+        );
+        for (field, invalid) in [
+            ("content_index", serde_json::json!(0)),
+            ("summary_index", serde_json::json!(-1)),
+            ("summary_index", serde_json::json!(1)),
+            ("item_id", serde_json::json!("unrelated-message")),
+            ("output_index", serde_json::json!(9)),
+            ("sequence_number", serde_json::json!(null)),
+            (
+                "part",
+                serde_json::json!({"type":"reasoning_text","text":""}),
+            ),
+            (
+                "part",
+                serde_json::json!({"type":"output_text","text":"conflicting"}),
+            ),
+        ] {
+            let mut decoder = OpenAiResponsesSseDecoder::new();
+            let mut rejected = false;
+            for frame in wire.split("\n\n").filter(|frame| !frame.is_empty()) {
+                let mut value: serde_json::Value = serde_json::from_str(
+                    frame.strip_prefix("data: ").ok_or("missing fixture data")?,
+                )?;
+                if value["type"] == "response.content_part.done" {
+                    value[field] = invalid.clone();
+                }
+                if decoder
+                    .push(format!("data: {value}\n\n").as_bytes())
+                    .is_err()
+                {
+                    rejected = true;
+                    break;
+                }
+            }
+            assert!(rejected, "accepted invalid {field}={invalid}");
+        }
         Ok(())
     }
 

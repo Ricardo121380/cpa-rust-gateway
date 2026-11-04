@@ -1,0 +1,44 @@
+{
+  "source": {
+    "archive_uid_gid": 0,
+    "base_commit": "9c660d54ad08fa191acd1188cf19f530f44f292c",
+    "cargo_lock_sha256": "6d34f9454586e3e9d27f48cdcc9a44f82c548114248f8b0a5544e2dd473d64ae",
+    "deleted_paths": [],
+    "full_input_manifest_sha256": "333120df4bc879174854830b464d5ba90eaf397f02d7c568706ad78e3b3430a7",
+    "full_source_archive_sha256": "8d7970f9be601f3c82e401f27f59e3e87ab5ca351ae1732ebbc34c469a279fa3",
+    "git_status_overlay_files": 19,
+    "included_prefixes": [
+      "apps/",
+      "crates/",
+      "tests/",
+      "scripts/",
+      "tools/",
+      "docs/openapi/",
+      ".cargo/"
+    ],
+    "input_manifest_sha256": "da6bac9865b4653b3c27bf4e98ab21c3ab6d5c5fff77c77fcccf4e1f00fc7f3d",
+    "inputs": 756,
+    "overlay_files": 10,
+    "overlay_sha256": "766b0666091d958927cbb629e9f585d73b3713cf255b551a3c6b408e0d08c369",
+    "permission_overlay_files": 2,
+    "reproducibility": "NOT_RUN",
+    "rust_toolchain": "1.97.1",
+    "schema": "cpar66-local-source-v1",
+    "source_archive_sha256": "f06fc213ce93c890eef5a9cf78d10f67b478c398134f3ff6e9acf8ba0ab36ed5",
+    "source_date_epoch": 1793684952,
+    "source_form": "tracked_build_and_acceptance_subset",
+    "target": "aarch64-unknown-linux-gnu",
+    "tree": "19f2959b0e7243a4c4f46cee186c4e03b6cf6d21"
+  },
+  "builder": "sha256:71b7567cd4bc34efbc0bb6ef22bc47c1dda5d8dec1dbdbf77b656ab59f05773a",
+  "network": "none",
+  "cpu": 2,
+  "memory_bytes": 6442450944,
+  "files": {
+    "elf-header.txt": "b6ff85b275adfee341a7287b5d8575b74ec6164393ff9684f9d3f3c64cbe9942",
+    "gateway-sbom.cdx.json": "3e721d82fa4699e3ad1c9e82eb9bf4d9566c5a728fa1b2791ab12e94bbb70436",
+    "help.txt": "f221ae4895b496c6ef6ee39729f3604cda4f1cc3f894fcf0fcb9ebcb9cdc3a36",
+    "ldd.txt": "f394756f7ecc3b21999db04751328ecefbfc1c2ef89e57ac8f65c544dfe029b3",
+    "gateway-aarch64-unknown-linux-gnu": "2f19e24fa2b3603fa82bec30c173256a72de12281a6cb1013b4e59c33071f5c9"
+  }
+}

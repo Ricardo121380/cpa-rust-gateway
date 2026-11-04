@@ -271,10 +271,12 @@ async fn public_build_parallel_flag_does_not_qualify_other_adapters_or_passthrou
             } else {
                 (
                     Channel {
-                        adapter: "openai-compatible.responses",
-                        format: "openai/responses",
+                        // Ordinary Responses IDs/parallel function calls are independently
+                        // admitted by ADR-0137; Build flags cannot qualify a Chat projection.
+                        adapter: "openai-compatible.chat-completions",
+                        format: "openai/chat-completions",
                         base: "https://example.invalid",
-                        path: "/v1/responses",
+                        path: "/v1/chat/completions",
                         model: "p12-test-model",
                     },
                     "synthetic-parallel-bearer",

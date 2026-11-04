@@ -2002,7 +2002,7 @@ impl ResponsesExecutor for P12RoutedResponsesExecutor {
             })
             .collect();
         // Native Messages metadata belongs to the selected native protocol. Only the
-        // Build bridge consumes it into a local receipt; mixed recipients remain rejected.
+        // Responses bridges consume it into a local receipt; incompatible recipients reject.
         if messages
             && !candidates.is_empty()
             && candidates.iter().all(|candidate| {
@@ -2040,6 +2040,15 @@ impl ResponsesExecutor for P12RoutedResponsesExecutor {
                         .get(candidate.endpoint_id())
                         .is_some_and(|runtime| {
                             matches!(runtime.adapter, EndpointAdapter::GrokBuildResponses)
+                                || execution
+                                    .request()
+                                    .extensions
+                                    .get(gateway_router::MESSAGES_CONTEXT_MANAGEMENT)
+                                    .is_none()
+                                    && matches!(
+                                        runtime.adapter,
+                                        EndpointAdapter::OpenAiResponses(_)
+                                    )
                         })
             })
         {
@@ -4917,7 +4926,21 @@ impl EndpointAttemptDriver {
                 self.client_protocol,
             )?
             .requires_parallel_tools();
-        if namespaces || search || input_ids || parallel || input_history {
+        // Ordinary Responses already preserves these validated native IDs and closed history.
+        // This does not activate Build, hosted tools or opaque encrypted reasoning.
+        let ordinary_history = matches!(runtime.adapter, EndpointAdapter::OpenAiResponses(_))
+            && !namespaces
+            && !search
+            && self.client_key_id.is_some()
+            && self.client_protocol == ProtocolFormat::OpenAiResponses
+            && target == ProtocolFormat::OpenAiResponses
+            && self.client_transport == ResponsesClientTransport::Http
+            && matches!(
+                candidate.transform_mode(),
+                gateway_router::SnapshotTransformMode::Canonical
+                    | gateway_router::SnapshotTransformMode::CanonicalBridge
+            );
+        if (namespaces || search || input_ids || parallel || input_history) && !ordinary_history {
             #[cfg(not(test))]
             let qualified = false;
             #[cfg(test)]

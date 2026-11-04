@@ -1,0 +1,29 @@
+{
+  "cpar62-cli.py": {
+    "source_sha256": "2c633194130b4dfcee2f887b9caf8c390db245d77da3ca798aabbda301e98059",
+    "live_copy_sha256": "2e08166bf9c658889d532b85780c7c5ba8d178dfb713a76739ce5f7e2477732a",
+    "adaptation": "model name and display labels only; original worker predicates and deadlines retained"
+  },
+  "cpar64-claude.py": {
+    "source_sha256": "aedfe1225dff2e56894d01100feb045276b5fd4f651f144fb10fbc234744a19f",
+    "live_copy_sha256": "b104dd9de0684e49e4bda66c5c0f04f0b52540165b007a300ccb60a4863a1bf8",
+    "adaptation": "model name and display labels only; original worker predicates and deadlines retained"
+  },
+  "source_revision": "9c660d54ad08fa191acd1188cf19f530f44f292c",
+  "current_live_adaptations": [
+    "provider model and labels",
+    "Codex isolated supported config: web_search=disabled, features.multi_agent=false",
+    "bounded long text cancellation prompt; unchanged event/EOF budgets",
+    "Claude cancellation matches any actual nonempty text delta; native interrupt acknowledgement and live-PID barrier retained"
+  ],
+  "current_driver_sha256": {
+    "cpar62-cli.py": "66843b77d89ed5e3d9786ef096c2705edf1bf4b0eca30298db105eff6aebcb72",
+    "cpar64-claude.py": "80478795936a6e94f9577484a75c217dd17468f303374023443e596c2ad57c1f"
+  },
+  "claude_none_profile": {
+    "driver": "/Volumes/Asgard/Agentprojects/CPA-Rust/maintenance/2026-11-03-commandcode-clients/drivers/cpar64-claude-none.py",
+    "sha256": "6338c3e507ccbda9618207c1cc5813646adb35195aeadec5756550a965ff53c4",
+    "delta": "Only explicit client model selection adds existing CPAR (none) suffix; all four D2 variables and installed/frozen binary unchanged",
+    "preserves": "Original ordinary Claude D2 RED, exact responses, history and timeout budgets"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "original": "Required RequestFinished.outcome=cancelled AND error_code=Cancelled",
+  "actual": "outcome=cancelled, error_code=null (valid consumer drop), active_leases=0",
+  "correction": "Accept only explicit cancelled outcome with error_code absent/null or Cancelled and active_leases=0; no finished/succeeded/failed accepted. Keep same-PID observer barrier, interrupt and time budgets. Prior incomplete liveness case remains partial.",
+  "source": "gateway_core::RequestFinishedEvent.error_code is optional; cancellation receipt documents nullable error code."
+}

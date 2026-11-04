@@ -1,0 +1,148 @@
+{
+  "status": "CONFIGURED_AND_PUBLISHED",
+  "at": "2026-11-03T07:04:46.382254+00:00",
+  "scope": "CommandCode ordinary Responses on independent CPAR staging",
+  "provider": "commandcode",
+  "base_url": "https://api.commandcode.ai/provider/v1",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "max_provider_attempts": 24,
+  "attempts_per_request": 1,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/admin/config-versions",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/admin/audit-events",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config-versions",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/egress-policies",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/upstreams",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/upstreams/commandcode/endpoints",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/upstreams/commandcode/account-import",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/endpoints/commandcode-responses/credential-bindings",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/public-models",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/public-models/commandcode-deepseek-v41-flash/routes",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/routes/commandcode-route/candidates",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/access-groups",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/access-groups/commandcode-clients/routes",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/client-keys",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/client-keys",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/client-keys",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/client-keys",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config-versions/commandcode-20261103/validate",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/admin/config-versions/commandcode-20261103/publish",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "previous_active": "draft-20261103053652",
+  "previous_versions": [
+    {
+      "id": "draft-20261103053652",
+      "status": "active",
+      "revision": "rev-0"
+    },
+    {
+      "id": "staging-20261103-v1",
+      "status": "archived",
+      "revision": "rev-11"
+    }
+  ],
+  "preimage_sha256": "30f4a5dd61e5358978220f3e0fbf027d208eede3d314a3eb8ca05a14a737a199",
+  "preimage": "/var/lib/cpa-rust-gateway-staging/operator/pre-commandcode-20261103/control.sqlite3",
+  "active_version": "commandcode-20261103",
+  "client_key_ids": [
+    "commandcode-probe",
+    "commandcode-codex",
+    "commandcode-pi",
+    "commandcode-claude"
+  ]
+}

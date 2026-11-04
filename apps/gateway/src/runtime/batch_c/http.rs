@@ -7,6 +7,7 @@ pub(in crate::runtime) mod bootstrap_usage;
 mod count_tokens;
 mod cpa_compatibility;
 mod model_names;
+mod ordinary_client_metadata;
 mod request_rules;
 mod responses_done;
 mod responses_history;

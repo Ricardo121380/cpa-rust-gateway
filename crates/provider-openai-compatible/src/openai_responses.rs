@@ -26,6 +26,8 @@ const ROOT_RESERVED_FIELDS: &[&str] = &[
     "reasoning",
     "prompt_cache_key",
     "prompt_cache_retention",
+    // The authenticated ingress must confirm and consume this private local receipt.
+    "client_metadata",
 ];
 const MESSAGE_RESERVED_FIELDS: &[&str] = &["type", "role", "content"];
 const TEXT_RESERVED_FIELDS: &[&str] = &["type", "text"];
@@ -1025,6 +1027,26 @@ mod tests {
         assert_eq!(
             foreign_result.err().map(|error| error.code()),
             Some(GatewayErrorCode::UpstreamProtocolError)
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn rejects_unconsumed_local_client_metadata() -> Result<(), Box<dyn Error>> {
+        let decoded = decode_request(
+            r#"{"model":"public-model","input":"question","client_metadata":{"session_id":"private"}}"#,
+        )?;
+        assert_eq!(
+            OpenAiResponsesRequestBuilder::build(
+                &endpoint()?,
+                &api_key()?,
+                "upstream-model",
+                &decoded.request,
+                decoded.mode,
+            )
+            .err()
+            .map(|error| error.code()),
+            Some(GatewayErrorCode::UpstreamProtocolError),
         );
         Ok(())
     }

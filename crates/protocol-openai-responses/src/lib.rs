@@ -77,16 +77,19 @@ pub fn decode_summary_only_reasoning(raw: &RawJson) -> Result<Value, GatewayErro
 ///
 /// # Errors
 ///
-/// Returns an internal error for unidentified local-only history, owned ciphertext or an
-/// invalid representation. Only the independently qualified Build path can encode missing IDs.
+/// Returns an internal error for opaque ciphertext or an invalid representation. Closed
+/// unidentified history retains native presence; candidate admission belongs to the runtime.
 pub fn encode_reasoning_history(
     history: &gateway_core::ReasoningHistory,
 ) -> Result<Value, GatewayError> {
     let mut item: Value =
         serde_json::from_str(history.raw().get()).map_err(|_| internal_error())?;
     // Opaque Build tokens must be opened by their owning adapter, never serialized by a generic one.
-    if item.get("id").is_none() || item.get("encrypted_content").is_some_and(|v| !v.is_null()) {
+    if item.get("encrypted_content").is_some_and(|v| !v.is_null()) {
         return Err(internal_error());
+    }
+    if item.get("id").is_none() {
+        return Ok(item);
     }
     let object = item.as_object_mut().ok_or_else(internal_error)?;
     if object.get("summary").is_none_or(Value::is_null) {

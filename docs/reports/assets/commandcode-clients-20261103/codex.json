@@ -1,0 +1,650 @@
+{
+  "summary": {
+    "client": "codex",
+    "scenario": "standard",
+    "launcher_exit": 0,
+    "driver_error": null,
+    "exit": 0,
+    "turn_outcomes": [
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "result_file": "42\n",
+    "total_http_attempts": 20,
+    "events": {
+      "request": 6,
+      "attempt": 6,
+      "usage": 6,
+      "request_finished": 6
+    },
+    "request_outcomes": [
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+        "started_at_ms": 1793694040847,
+        "finished_at_ms": 1793694045951,
+        "duration_ms": 5104,
+        "first_content_ms": 3362,
+        "outcome": "succeeded",
+        "error_code": null
+      },
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+        "started_at_ms": 1793694046970,
+        "finished_at_ms": 1793694050494,
+        "duration_ms": 3524,
+        "first_content_ms": 2060,
+        "outcome": "succeeded",
+        "error_code": null
+      },
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+        "started_at_ms": 1793694051423,
+        "finished_at_ms": 1793694053685,
+        "duration_ms": 2261,
+        "first_content_ms": 1888,
+        "outcome": "succeeded",
+        "error_code": null
+      },
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+        "started_at_ms": 1793694054604,
+        "finished_at_ms": 1793694057195,
+        "duration_ms": 2590,
+        "first_content_ms": 1836,
+        "outcome": "succeeded",
+        "error_code": null
+      },
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+        "started_at_ms": 1793694068485,
+        "finished_at_ms": 1793694072447,
+        "duration_ms": 3962,
+        "first_content_ms": 1864,
+        "outcome": "succeeded",
+        "error_code": null
+      },
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+        "started_at_ms": 1793694073425,
+        "finished_at_ms": 1793694075490,
+        "duration_ms": 2065,
+        "first_content_ms": 1922,
+        "outcome": "succeeded",
+        "error_code": null
+      }
+    ],
+    "active_leases": 0,
+    "launcher_error": null,
+    "case": "/private/var/folders/tk/90cjjmks0h1b2l13fry36ccm0000gn/T/cpar-commandcode-clients-_gotce45/codex-standard-live3"
+  },
+  "backend": {
+    "observed_at_ms": 1793694078221,
+    "client": "commandcode-codex",
+    "since_ms": 1793694032500,
+    "events": [
+      {
+        "ordinal": 55,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694040847
+        }
+      },
+      {
+        "ordinal": 56,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-10:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694040852,
+          "ended_at_ms": 1793694044203,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 57,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+          "response_id": "resp_01a1a07f0a317d0eb1a0b4345994759d",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 6377,
+            "output_tokens": 334,
+            "reasoning_tokens": 63,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 0
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-10:1"
+        }
+      },
+      {
+        "ordinal": 58,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-10",
+          "started_at_ms": 1793694040847,
+          "finished_at_ms": 1793694045951,
+          "duration_ms": 5104,
+          "first_content_ms": 3362,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      },
+      {
+        "ordinal": 59,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694046970
+        }
+      },
+      {
+        "ordinal": 60,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-11:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694046976,
+          "ended_at_ms": 1793694049025,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 61,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+          "response_id": "resp_01a1a07f1dac70918de8e77d57888883",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 6759,
+            "output_tokens": 282,
+            "reasoning_tokens": 12,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 6272
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-11:1"
+        }
+      },
+      {
+        "ordinal": 62,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-11",
+          "started_at_ms": 1793694046970,
+          "finished_at_ms": 1793694050494,
+          "duration_ms": 3524,
+          "first_content_ms": 2060,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      },
+      {
+        "ordinal": 63,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694051423
+        }
+      },
+      {
+        "ordinal": 64,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-12:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694051436,
+          "ended_at_ms": 1793694053306,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 65,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+          "response_id": "resp_01a1a07f2f17787db738e38388b15550",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 7088,
+            "output_tokens": 40,
+            "reasoning_tokens": 18,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 6656
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-12:1"
+        }
+      },
+      {
+        "ordinal": 66,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-12",
+          "started_at_ms": 1793694051423,
+          "finished_at_ms": 1793694053685,
+          "duration_ms": 2261,
+          "first_content_ms": 1888,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      },
+      {
+        "ordinal": 67,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694054604
+        }
+      },
+      {
+        "ordinal": 68,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-13:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694054609,
+          "ended_at_ms": 1793694056435,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 69,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+          "response_id": "resp_01a1a07f3b9a7e70b362a86fcb08ce89",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 7145,
+            "output_tokens": 84,
+            "reasoning_tokens": 29,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 7040
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-13:1"
+        }
+      },
+      {
+        "ordinal": 70,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-13",
+          "started_at_ms": 1793694054604,
+          "finished_at_ms": 1793694057195,
+          "duration_ms": 2590,
+          "first_content_ms": 1836,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      },
+      {
+        "ordinal": 71,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694068485
+        }
+      },
+      {
+        "ordinal": 72,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-14:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694068500,
+          "ended_at_ms": 1793694070345,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 73,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+          "response_id": "resp_01a1a07f72e278a18d85b8440d71a489",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 7246,
+            "output_tokens": 331,
+            "reasoning_tokens": 52,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 7040
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-14:1"
+        }
+      },
+      {
+        "ordinal": 74,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-14",
+          "started_at_ms": 1793694068485,
+          "finished_at_ms": 1793694072447,
+          "duration_ms": 3962,
+          "first_content_ms": 1864,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      },
+      {
+        "ordinal": 75,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694073425
+        }
+      },
+      {
+        "ordinal": 76,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-15:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694073438,
+          "ended_at_ms": 1793694075276,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 77,
+        "kind": "usage",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+          "response_id": "resp_01a1a07f8555705587331929aeea29db",
+          "usage": {
+            "provenance": "measured",
+            "input_accounting": "inclusive",
+            "input_tokens": 7631,
+            "output_tokens": 28,
+            "reasoning_tokens": 0,
+            "cache_read_tokens": null,
+            "cache_creation_tokens": null,
+            "cached_tokens": 7168
+          },
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-15:1"
+        }
+      },
+      {
+        "ordinal": 78,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-15",
+          "started_at_ms": 1793694073425,
+          "finished_at_ms": 1793694075490,
+          "duration_ms": 2065,
+          "first_content_ms": 1922,
+          "outcome": "succeeded",
+          "error_code": null
+        }
+      }
+    ],
+    "active_leases": 0,
+    "all_commandcode_cpar_attempts": 17,
+    "direct_diagnostic_http_attempts": 3,
+    "total_http_attempts": 20
+  },
+  "cancellation": {
+    "client": "codex",
+    "scenario": "cancel",
+    "launcher_exit": 0,
+    "driver_error": null,
+    "exit": 0,
+    "turn_outcomes": [
+      "interrupted"
+    ],
+    "result_file": null,
+    "total_http_attempts": 29,
+    "events": {
+      "request": 1,
+      "attempt": 1,
+      "usage": 0,
+      "request_finished": 1
+    },
+    "request_outcomes": [
+      {
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+        "started_at_ms": 1793694518634,
+        "finished_at_ms": 1793694521124,
+        "duration_ms": 2489,
+        "first_content_ms": 1310,
+        "outcome": "cancelled",
+        "error_code": null
+      }
+    ],
+    "active_leases": 0,
+    "launcher_error": null,
+    "case": "/private/var/folders/tk/90cjjmks0h1b2l13fry36ccm0000gn/T/cpar-commandcode-clients-_gotce45/codex-cancel-live5"
+  },
+  "abort": {
+    "rpc_alive": true,
+    "pid": 18099,
+    "delta_at_ms": 1793694520941,
+    "abort_sent_at_ms": 1793694520982,
+    "rpc_aborted_at_ms": 1793694521003
+  },
+  "alive_after_backend_observation": {
+    "rpc_alive": true,
+    "pid": 18099,
+    "observed_at_ms": 1793694524619
+  },
+  "backend_cancellation": {
+    "observed_at_ms": 1793694524357,
+    "client": "commandcode-codex",
+    "since_ms": 1793694513723,
+    "events": [
+      {
+        "ordinal": 109,
+        "kind": "request",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+          "client_key_id": "commandcode-codex",
+          "access_group_id": "commandcode-clients",
+          "protocol": "openai_responses",
+          "requested_model": "deepseek/deepseek-v4.1-flash",
+          "public_model": "deepseek/deepseek-v4.1-flash",
+          "route_alias": null,
+          "streaming": true,
+          "started_at_ms": 1793694518634
+        }
+      },
+      {
+        "ordinal": 110,
+        "kind": "attempt",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+          "attempt_id": "attempt:46:p1-request-8d925352927057d5eeff18dddcac4780-24:1",
+          "attempt_number": 1,
+          "route_id": "commandcode-route",
+          "route_candidate_id": "commandcode-candidate",
+          "credential_id": "commandcode-account",
+          "endpoint_id": "commandcode-responses",
+          "upstream_id": "commandcode",
+          "upstream_model": "deepseek/deepseek-v4.1-flash",
+          "started_at_ms": 1793694518641,
+          "ended_at_ms": 1793694519941,
+          "outcome": "succeeded",
+          "retry_decision": "completed"
+        }
+      },
+      {
+        "ordinal": 111,
+        "kind": "request_finished",
+        "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+        "payload": {
+          "request_id": "p1-request-8d925352927057d5eeff18dddcac4780-24",
+          "started_at_ms": 1793694518634,
+          "finished_at_ms": 1793694521124,
+          "duration_ms": 2489,
+          "first_content_ms": 1310,
+          "outcome": "cancelled",
+          "error_code": null
+        }
+      }
+    ],
+    "active_leases": 0,
+    "all_commandcode_cpar_attempts": 26,
+    "direct_diagnostic_http_attempts": 3,
+    "total_http_attempts": 29
+  },
+  "authentication_failure": {
+    "client": "codex",
+    "scenario": "failure",
+    "launcher_exit": 0,
+    "driver_error": null,
+    "exit": 0,
+    "turn_outcomes": [
+      "failed"
+    ],
+    "result_file": null,
+    "total_http_attempts": 30,
+    "events": {
+      "request": 0,
+      "attempt": 0,
+      "usage": 0,
+      "request_finished": 0
+    },
+    "request_outcomes": [],
+    "active_leases": 0,
+    "launcher_error": null,
+    "case": "/private/var/folders/tk/90cjjmks0h1b2l13fry36ccm0000gn/T/cpar-commandcode-clients-_gotce45/codex-failure-live3"
+  },
+  "client_receipt_sha256": "a4456f897fd38280aed19df22deade4d6c561b2258d8333f3ecbf8fe2e1feba1",
+  "cancel_client_receipt_sha256": "8f67d5219a9c59ffeaa087d3f67b87e5037ea707c9301a7a8cd28ac9769d4236",
+  "failure_client_receipt_sha256": "414212ae608be9dbf0a07860a7e54f584c00de235d6c6826198499a1eb3b69e8",
+  "process_exits": [
+    0,
+    0
+  ],
+  "pids": [
+    17649,
+    17685
+  ]
+}

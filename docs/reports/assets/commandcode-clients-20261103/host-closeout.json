@@ -1,0 +1,71 @@
+{
+  "production": {
+    "systemd": "MainPID=499070\nNRestarts=0\nActiveState=active\nActiveEnterTimestampMonotonic=5514090365377\n",
+    "binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b"
+  },
+  "staging": {
+    "systemd": "MainPID=1126820\nNRestarts=0\nActiveState=active\nActiveEnterTimestampMonotonic=8620422396587\n",
+    "binary_sha256": "2f19e24fa2b3603fa82bec30c173256a72de12281a6cb1013b4e59c33071f5c9"
+  },
+  "console_state": "active",
+  "active_versions": [
+    "commandcode-20261103"
+  ],
+  "models": [
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "pools": {
+    "snapshot_id": "runtime-account-pools:5a3c1e4cfecef787aef10c51051bdbca:1793694959185:30",
+    "observed_at_ms": 1793694959185,
+    "items": [
+      {
+        "presentation": {
+          "api_format": "openai/responses",
+          "category": "api",
+          "host": "api.commandcode.ai",
+          "identity": {
+            "email": null,
+            "phone": null,
+            "username": null
+          },
+          "provider": "API",
+          "source": null
+        },
+        "provider_id": "commandcode",
+        "channel_id": "commandcode-responses",
+        "account_id": "commandcode-account",
+        "account_kind": "bearer",
+        "credential_revision": 0,
+        "config_version_id": "commandcode-20261103",
+        "auth_status": "active",
+        "runtime_status": "available",
+        "enabled": true,
+        "priority": 0,
+        "weight": 1,
+        "max_concurrency": 1,
+        "active_leases": 0,
+        "expires_at_ms": null,
+        "refresh_due_at_ms": null,
+        "quota_sync_due_at_ms": null,
+        "entitlement": null
+      }
+    ],
+    "next_cursor": null
+  },
+  "metadata_counts": [
+    [
+      "commandcode-claude",
+      2,
+      11,
+      11
+    ],
+    [
+      "commandcode-codex",
+      1,
+      7,
+      7
+    ]
+  ],
+  "quick_check": "ok",
+  "schema": 42
+}

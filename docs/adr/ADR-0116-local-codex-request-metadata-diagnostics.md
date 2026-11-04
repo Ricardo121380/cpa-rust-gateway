@@ -91,3 +91,7 @@ The independently authorized Claude M4 successor is
 [ADR-0121](ADR-0121-local-messages-request-controls.md). It adds an explicit Messages source,
 payload v2 and schema38 while retaining this Codex v1 payload/AAD unchanged. This is a separate
 limited recipient decision, not a generalization from Codex C4 or ADR-0120.
+
+The ordinary Responses route scope is extended by
+[ADR-0137](ADR-0137-ordinary-responses-client-compatibility.md); the final local recipient,
+closed shapes and confirmation/retention rules remain unchanged.

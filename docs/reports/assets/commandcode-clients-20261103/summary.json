@@ -1,0 +1,66 @@
+{
+  "scope": "CommandCode ordinary Responses on independent CPAR Linux ARM64 staging; not Grok Build release qualification",
+  "base_commit": "9c660d54ad08fa191acd1188cf19f530f44f292c",
+  "source_manifest_sha256": "da6bac9865b4653b3c27bf4e98ab21c3ab6d5c5fff77c77fcccf4e1f00fc7f3d",
+  "binary_sha256": "2f19e24fa2b3603fa82bec30c173256a72de12281a6cb1013b4e59c33071f5c9",
+  "full_steps": 44,
+  "rust_tests": [
+    1759,
+    0,
+    23
+  ],
+  "profiles": {
+    "pi": {
+      "profile": "original Pi",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "standard": "PASS",
+      "requests": 6,
+      "result": "42\n",
+      "cancel": "PASS_SAME_PID_DURABLE_CANCELLED_ZERO_LEASES",
+      "authentication_failure": "PASS_401_ZERO_ATTEMPTS",
+      "historical_limits_preserved": true
+    },
+    "codex": {
+      "profile": "Codex basic tools; web_search disabled, multi_agent false",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "standard": "PASS",
+      "requests": 6,
+      "result": "42\n",
+      "cancel": "PASS_SAME_PID_DURABLE_CANCELLED_ZERO_LEASES",
+      "authentication_failure": "PASS_401_ZERO_ATTEMPTS",
+      "historical_limits_preserved": true
+    },
+    "claude": {
+      "profile": "Claude D2 + explicit (none) model control",
+      "model": "deepseek/deepseek-v4.1-flash(none)",
+      "standard": "PASS",
+      "requests": 6,
+      "result": "42\n",
+      "cancel": "PASS_SAME_PID_DURABLE_CANCELLED_ZERO_LEASES",
+      "authentication_failure": "PASS_401_ZERO_ATTEMPTS",
+      "historical_limits_preserved": true
+    }
+  },
+  "total_provider_http_attempts": 30,
+  "self_imposed_final_limit": 32,
+  "original_internal_estimate": 24,
+  "counting_scope": "27 CPAR upstream attempts + 3 direct diagnostics (including one HTTP403); not a claim that every attempt executed or was billed",
+  "default_claude_with_thinking_history": "FAIL_LOCAL_AFTER_FIRST_READ; original RED retained; explicit none profile is separate",
+  "grok_build_qualification": "UNCHANGED",
+  "production_unchanged": true,
+  "private_evidence_sha256": {
+    "pi-standard-live3/client.json": "1ba48bccf0ed19f644dc3c6ace41c39633b19fbe09c194173910d51ec6e40194",
+    "pi-standard-live3/backend-after.json": "90a2c8e084ba6fcd3a53318ae5e1180e8cdc40c5a0a9581f18a03e8c54e86b5e",
+    "pi-cancel-live5/client.json": "0d621141d022aa9442a32368e2886dbc8f881d396565af513022ff44fcc78069",
+    "pi-failure-live3/client.json": "f45597ab8a911946e912835d08b7dafbf9d0521f0659c190b76efbaa41142b5e",
+    "codex-standard-live3/client.json": "a4456f897fd38280aed19df22deade4d6c561b2258d8333f3ecbf8fe2e1feba1",
+    "codex-standard-live3/backend-after.json": "767f7153a87a3f14d4d7f6485599615789b6edbc61c5db6979ab8b29c422d14e",
+    "codex-cancel-live5/client.json": "8f67d5219a9c59ffeaa087d3f67b87e5037ea707c9301a7a8cd28ac9769d4236",
+    "codex-failure-live3/client.json": "414212ae608be9dbf0a07860a7e54f584c00de235d6c6826198499a1eb3b69e8",
+    "claude/standard-none-live4/client.json": "5fd45c0c1ec7975766d48375ee00e99b8d613103ff04fd506a5da4c64c83c930",
+    "claude/standard-none-live4/backend-after.json": "f0159daf63d987f61aa55f4019b984b95c4cd3ee926b375f9febbb1607c01514",
+    "claude/cancel-none-live5/client.json": "776eba63b740eff31787bdec334650f21d65855fe62fb16be0c09ac32920e102",
+    "claude/failure-none-live4/client.json": "3fb7c848ce58c7d32bd150b5256ddef378d6f86e10cacba98c39c3eb7d08b70e"
+  },
+  "full_log_sha256": "7870a02ac1197d643f8ff5140959ae3ac90405099669cfed47132785c9ab53fb"
+}

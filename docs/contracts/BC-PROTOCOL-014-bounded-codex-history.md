@@ -1,5 +1,10 @@
 # BC-PROTOCOL-014: Bounded original Codex input history
 
+> [ADR-0137](../adr/ADR-0137-ordinary-responses-client-compatibility.md) admits these closed
+> native history shapes for ordinary HTTP Responses Canonical/CanonicalBridge. Generic encoding
+> preserves absent reasoning identity; opaque encrypted content still rejects. The earlier
+> Build qualification and its historical actual-client gates below remain independent.
+
 | Field | Value |
 | --- | --- |
 | Task | #62 combined controlled original Codex acceptance |

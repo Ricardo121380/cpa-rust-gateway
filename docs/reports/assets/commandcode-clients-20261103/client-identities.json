@@ -1,0 +1,26 @@
+{
+  "node": {
+    "entry": "/opt/homebrew/bin/node",
+    "actual": "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+    "sha256": "902b6a6984d5d825829ea9064ab73b734548df37bc0683990dca31c8dc2a9253",
+    "mode": "0o555"
+  },
+  "pi": {
+    "entry": "/opt/homebrew/bin/pi",
+    "actual": "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+    "sha256": "840d1e8e689ed9e4937bcb00b9a810e02a8567d9afb10a47097f11ca93ea1521",
+    "mode": "0o755"
+  },
+  "codex": {
+    "entry": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+    "actual": "/opt/homebrew/lib/node_modules/@openai/codex/vendor/aarch64-apple-darwin/bin/codex",
+    "sha256": "12ac11d2c7eee27cfae34393986d7b7c9ed0dea537cb749831cdd7033893e6de",
+    "mode": "0o755"
+  },
+  "claude": {
+    "entry": "/Users/huangrui/.local/bin/claude",
+    "actual": "/Users/huangrui/.local/share/claude/versions/2.1.302",
+    "sha256": "5262ce9de86243fed0d21edc39b271555d56780d0112e2b194439fe1c6662d37",
+    "mode": "0o755"
+  }
+}

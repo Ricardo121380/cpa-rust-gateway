@@ -275,10 +275,12 @@ async fn public_build_c6_cannot_qualify_other_adapters_or_passthrough() -> TestR
             } else {
                 (
                     Channel {
-                        adapter: "openai-compatible.responses",
-                        format: "openai/responses",
+                        // ADR-0137 separately admits ordinary Responses native IDs. A Chat
+                        // target still cannot acquire them from the Build-only test flag.
+                        adapter: "openai-compatible.chat-completions",
+                        format: "openai/chat-completions",
                         base: "https://example.invalid",
-                        path: "/v1/responses",
+                        path: "/v1/chat/completions",
                         model: "p12-test-model",
                     },
                     "synthetic-c6-bearer",

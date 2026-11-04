@@ -1,5 +1,8 @@
 # BC-PROTOCOL-015: Local Messages request controls
 
+> [ADR-0137](../adr/ADR-0137-ordinary-responses-client-compatibility.md) extends M4's local
+> receipt to ordinary Responses CanonicalBridge. M3 and native Anthropic behavior remain separate.
+
 > #69 limited successor: [ADR-0130](../adr/ADR-0130-cpa-request-controls-model-names.md) and
 > [support matrix](../support/cpa-request-controls-model-names.md) define compatible budgets
 > 0/-1, frozen model controls, explicit qualified Aliases and suffix precedence. Existing
