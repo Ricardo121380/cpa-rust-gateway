@@ -7,7 +7,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { forkDraft, send, useGet, type S } from "@/api/hooks";
 import { store, useConfigContext, useSession } from "@/api/session";
-import { Mono, Status } from "@/components/kit";
+import { Mono, Q, Status } from "@/components/kit";
 import { cn } from "@/lib/utils";
 import { go, useRoute } from "./router";
 import { NAV, type NavItem } from "./nav";
@@ -139,22 +139,23 @@ function Palette({ open, onOpenChange, onLogout }: { open: boolean; onOpenChange
 function AttentionBell() {
   const availability = useGet<S<"RuntimeAvailability">>(["availability"], "/admin/runtime/availability", undefined, { graph: false, refetchInterval: 30_000 });
   const issues = (availability.data ?? []).filter((a) => a.availability !== "available");
+  const label = availability.isError ? "无法确认目标调度状态" : availability.isPending ? "正在读取目标调度状态" : issues.length ? `${issues.length} 个目标不可调度` : "没有需要处理的目标";
   const [open, setOpen] = useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative" aria-label={issues.length ? `${issues.length} 个目标不可调度` : "没有需要处理的目标"}>
+        <Button variant="ghost" size="icon" className="relative" aria-label={label}>
           <Bell />
           {issues.length > 0 && <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-destructive px-1 text-2xs font-semibold leading-4 text-white tabular-nums">{issues.length}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
         <div className="border-b px-4 py-3"><b className="text-sm">需要处理</b><p className="text-xs text-muted-foreground">生效版本中不可调度的端点 × 凭据</p></div>
-        {issues.length ? (
+        <Q q={availability} what="目标调度状态">{() => issues.length ? (
           <ul className="max-h-72 divide-y overflow-y-auto">{issues.slice(0, 6).map((a) => (
             <li key={a.endpoint_id + a.credential_id} className="flex items-center justify-between gap-3 px-4 py-2.5"><div className="min-w-0"><Mono className="block truncate text-sm font-medium">{a.credential_id}</Mono><Mono className="block truncate text-xs text-muted-foreground">{a.endpoint_id}</Mono></div><Status map="availability" k={a.availability} /></li>
           ))}</ul>
-        ) : <p className="px-4 py-6 text-center text-sm text-muted-foreground">{availability.isPending ? "正在读取…" : "所有目标都可调度"}</p>}
+        ) : <p className="px-4 py-6 text-center text-sm text-muted-foreground">所有目标都可调度</p>}</Q>
         <div className="border-t p-2"><Button variant="ghost" size="sm" className="w-full" onClick={() => { setOpen(false); go("runtime"); }}>{issues.length > 6 ? `查看全部 ${issues.length} 个` : "前往运行时"}</Button></div>
       </PopoverContent>
     </Popover>
