@@ -21,6 +21,8 @@ pub mod kiro_device;
 pub mod native_accounts;
 pub mod price_source;
 mod quota_history;
+#[cfg(test)]
+mod read_capacity_tests;
 mod request_history;
 mod resource_inventory;
 mod usage_snapshots;
@@ -8648,7 +8650,8 @@ async fn list_client_keys(
     let activity = if let Some(reader) = reader {
         match read_operations(&state, move || Ok(reader.client_key_activity(&ids))).await {
             Ok(Ok(value)) => value,
-            _ => return internal_error(),
+            Ok(Err(_)) => return internal_error(),
+            Err(error) => return management_error(ManagementResourceError::from(error)),
         }
     } else {
         std::collections::BTreeMap::new()
@@ -9853,11 +9856,15 @@ fn management_error(error: ManagementResourceError) -> HttpResponse {
             )
         }
         ManagementResourceError::Operations(ManagementOperationsError::ReadCapacityExceeded) => {
-            error_response(
+            let mut response = error_response(
                 StatusCode::SERVICE_UNAVAILABLE,
                 "management_operations_busy",
                 "Management read capacity is occupied",
-            )
+            );
+            response
+                .headers_mut()
+                .insert(header::RETRY_AFTER, header::HeaderValue::from_static("1"));
+            response
         }
         ManagementResourceError::Operations(ManagementOperationsError::InvalidQuery) => {
             invalid_input()

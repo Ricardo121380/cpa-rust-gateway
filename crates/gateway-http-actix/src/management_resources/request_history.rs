@@ -1,7 +1,7 @@
 //! Authenticated request history, with literal filters and cursor-bound event snapshots.
 use super::{
-    ManagementResourceHttpState, error_response, internal_error, invalid_input,
-    query_has_duplicate_keys, read_operations, service,
+    ManagementResourceError, ManagementResourceHttpState, error_response, internal_error,
+    invalid_input, management_error, query_has_duplicate_keys, read_operations, service,
 };
 use actix_web::{HttpRequest, HttpResponse, http::StatusCode, web};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -121,6 +121,7 @@ async fn read(
         }
         Ok(Err(gateway_store::StoreError::InvalidPersistedGatewayEvent)) => invalid_input(),
         Ok(Err(gateway_store::StoreError::ConfigVersionRevisionConflict)) => conflict(),
-        _ => internal_error(),
+        Ok(Err(_)) => internal_error(),
+        Err(error) => management_error(ManagementResourceError::from(error)),
     }
 }

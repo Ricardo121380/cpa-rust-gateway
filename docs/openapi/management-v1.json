@@ -890,7 +890,7 @@
       "parameters": [{ "$ref": "#/components/parameters/ConfigVersion" }, { "$ref": "#/components/parameters/PublicModelId" }, { "$ref": "#/components/parameters/IfMatch" }],
       "post": { "tags": ["routing"], "operationId": "createRoute", "requestBody": { "$ref": "#/components/requestBodies/RouteInput" }, "responses": { "201": { "$ref": "#/components/responses/Route" }, "default": { "$ref": "#/components/responses/Error" } } }
     },
-    "/admin/accounts/inventory": {"get":{"operationId":"listAccountInventory","tags":["resources"],"parameters":[{"$ref":"#/components/parameters/ConfigVersion"},{"name":"entry_type","in":"query","schema":{"type":"string","enum":["api","account"]},"description":"Classify actual stored authentication material: api selects configured API keys; account selects OAuth and provider-native accounts. Counts and cursor use the same filter. Omission preserves the unified inventory."},{"name":"q","in":"query","schema":{"type":"string","maxLength":256}},{"name":"category","in":"query","schema":{"type":"string","enum":["api","codex","claude","kimi","kiro","grok"]}},{"name":"status","in":"query","schema":{"type":"string","enum":["enabled","disabled","reauth_required"]}},{"name":"upstream_id","in":"query","schema":{"$ref":"#/components/schemas/Id"}},{"name":"sort","in":"query","schema":{"type":"string","enum":["name","name_desc","provider"],"default":"name"}},{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":100,"default":50}},{"name":"cursor","in":"query","schema":{"type":"string","maxLength":7000}},{"name":"plan","in":"query","schema":{"type":"string","minLength":1,"maxLength":128}},{"name":"without_plan","in":"query","schema":{"type":"boolean"},"description":"Match only unobserved plans; cannot combine with plan."}],"description":"Authenticated unified configured/native account projection. Search matches observed email, phone, username and actual provider/category over the complete bounded inventory, not loaded browser pages. Stable sorting and cursor bind filters, configuration revision, resource audit and native generation. No Provider I/O or secret response. Up to 10000 records per bounded blocking query; capacity returns 503 without partial totals. Historical/missing identity stays empty. Status describes administration/authentication, not runtime health or entitlement. A provider filter selects configured credentials only.","responses":{"200":{"description":"Complete-filter counts and one page","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UnifiedAccountPage"}}}},"default":{"$ref":"#/components/responses/Error"}}}},
+    "/admin/accounts/inventory": {"get":{"operationId":"listAccountInventory","tags":["resources"],"parameters":[{"$ref":"#/components/parameters/ConfigVersion"},{"name":"entry_type","in":"query","schema":{"type":"string","enum":["api","account"]},"description":"Classify actual stored authentication material: api selects configured API keys; account selects OAuth and provider-native accounts. Counts and cursor use the same filter. Omission preserves the unified inventory."},{"name":"q","in":"query","schema":{"type":"string","maxLength":256}},{"name":"category","in":"query","schema":{"type":"string","enum":["api","codex","claude","kimi","kiro","grok"]}},{"name":"status","in":"query","schema":{"type":"string","enum":["enabled","disabled","reauth_required"]}},{"name":"upstream_id","in":"query","schema":{"$ref":"#/components/schemas/Id"}},{"name":"sort","in":"query","schema":{"type":"string","enum":["name","name_desc","provider"],"default":"name"}},{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":100,"default":50}},{"name":"cursor","in":"query","schema":{"type":"string","maxLength":7000}},{"name":"plan","in":"query","schema":{"type":"string","minLength":1,"maxLength":128}},{"name":"without_plan","in":"query","schema":{"type":"boolean"},"description":"Match only unobserved plans; cannot combine with plan."}],"description":"Authenticated unified configured/native account projection. Search matches observed email, phone, username and actual provider/category over the complete bounded inventory, not loaded browser pages. Stable sorting and cursor bind filters, configuration revision, resource audit and native generation. No Provider I/O or secret response. Up to 10000 records per bounded blocking query; capacity returns 503 without partial totals. Historical/missing identity stays empty. Status describes administration/authentication, not runtime health or entitlement. A provider filter selects configured credentials only.","responses":{"503":{"$ref":"#/components/responses/OperationalReadUnavailable"},"200":{"description":"Complete-filter counts and one page","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UnifiedAccountPage"}}}},"default":{"$ref":"#/components/responses/Error"}}}},
     "/admin/credentials": {"parameters": [{"$ref": "#/components/parameters/ConfigVersion"}, {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 100}}, {"name": "cursor", "in": "query", "schema": {"type": "string", "minLength": 1, "maxLength": 2048}}, {"name": "upstream_id", "in": "query", "schema": {"type": "string", "minLength": 1, "maxLength": 128}}, {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 256}}], "get": {"tags": ["resources"], "operationId": "listManagedCredentials", "description": "Complete managed inventory, including unbound and disabled resources. Literal server-side search over identity, owner and kind/adapter. Cursor binds filters, resource, configuration revision and resource-audit sequence (including credential rotations). Restart enumeration on 409. Identity metadata is projected server-side from at most 100 sealed credentials in the same storage snapshot; tokens never enter the response. Search remains over technical identity, owner and kind, not encrypted profile fields. Runs in bounded blocking admission.", "responses": {"200": {"description": "One revision-consistent resource page", "headers": {"ETag": {"schema": {"type": "string"}}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ManagedCredentialPage"}}}}, "default": {"$ref": "#/components/responses/Error"}}}},
     "/admin/endpoints": {"parameters": [{"$ref": "#/components/parameters/ConfigVersion"}, {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 100}}, {"name": "cursor", "in": "query", "schema": {"type": "string", "minLength": 1, "maxLength": 2048}}, {"name": "upstream_id", "in": "query", "schema": {"type": "string", "minLength": 1, "maxLength": 128}}, {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 256}}], "get": {"tags": ["resources"], "operationId": "listManagedEndpoints", "description": "Complete managed inventory, including unbound and disabled resources. Literal server-side search over identity, owner and kind/adapter. Cursor binds filters, resource, configuration revision and resource-audit sequence (including credential rotations). Restart enumeration on 409. Identity metadata is projected server-side from at most 100 sealed credentials in the same storage snapshot; tokens never enter the response. Search remains over technical identity, owner and kind, not encrypted profile fields. Runs in bounded blocking admission.", "responses": {"200": {"description": "One revision-consistent resource page", "headers": {"ETag": {"schema": {"type": "string"}}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ManagedEndpointPage"}}}}, "default": {"$ref": "#/components/responses/Error"}}}},
     "/admin/routes": {"parameters": [{"$ref": "#/components/parameters/ConfigVersion"}, {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 200, "default": 100}}, {"name": "cursor", "in": "query", "schema": {"type": "string", "minLength": 1, "maxLength": 1024}}], "get": {"tags": ["routing"], "operationId": "listRoutes", "description": "Complete bounded enumeration including unbound drafts. Cursor binds resource kind, configuration ID and revision; changes return 409 and require restarting enumeration. No secrets are returned.", "responses": {"200": {"description": "One revision-consistent resource page", "headers": {"ETag": {"schema": {"type": "string"}}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RoutePage"}}}}, "default": {"$ref": "#/components/responses/Error"}}}},
@@ -937,7 +937,7 @@
     },
     "/admin/client-keys": {
       "parameters": [{ "$ref": "#/components/parameters/ConfigVersion" }],
-      "get": { "tags": ["configuration"], "operationId": "listClientKeys", "responses": { "200": { "$ref": "#/components/responses/ClientKeyList" }, "default": { "$ref": "#/components/responses/Error" } } },
+      "get": { "tags": ["configuration"], "operationId": "listClientKeys", "responses": {"503":{"$ref":"#/components/responses/OperationalReadUnavailable"}, "200": { "$ref": "#/components/responses/ClientKeyList" }, "default": { "$ref": "#/components/responses/Error" } } },
       "post": { "tags": ["configuration"], "operationId": "issueClientKey", "parameters": [{ "$ref": "#/components/parameters/IfMatch" }], "x-audit-action": "client_key_issued", "requestBody": { "$ref": "#/components/requestBodies/ClientKeyInput" }, "responses": { "201": { "$ref": "#/components/responses/IssuedClientKey" }, "default": { "$ref": "#/components/responses/Error" } } }
     },
     "/admin/client-keys/{client_key_id}": {
@@ -2974,6 +2974,7 @@
           }
         ],
         "responses": {
+          "503": {"$ref": "#/components/responses/OperationalReadUnavailable"},
           "200": {
             "description": "Bounded request page; summary and series are populated only by the summary operation.",
             "content": {
@@ -3098,6 +3099,7 @@
           }
         ],
         "responses": {
+          "503": {"$ref": "#/components/responses/OperationalReadUnavailable"},
           "200": {
             "description": "Bounded request page; summary and series are populated only by the summary operation.",
             "content": {
@@ -3271,6 +3273,32 @@
       "RestoreOperation": { "description": "Restore operation", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RestoreOperation" } } } },
       "Validation": { "description": "Validation result", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Validation" } } } },
       "Publication": { "description": "Publication result", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Publication" } } } },
+      "OperationalReadUnavailable": {
+        "description": "Management read temporarily unavailable. Exhausted shared blocking-read capacity returns management_operations_busy with Retry-After; retry the same read after the indicated seconds. This is distinct from a feature not enabled in this deployment. Other endpoint-specific 503 errors keep their existing codes.",
+        "headers": {
+          "Retry-After": {
+            "description": "Delay in seconds, present for management_operations_busy.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": {
+                "code": "management_operations_busy",
+                "message": "Management read capacity is occupied"
+              }
+            }
+          }
+        }
+      },
       "Error": { "description": "Safe management error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
     },
     "schemas": {

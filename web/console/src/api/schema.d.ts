@@ -4732,6 +4732,28 @@ export interface components {
                 "application/json": components["schemas"]["Publication"];
             };
         };
+        /** @description Management read temporarily unavailable. Exhausted shared blocking-read capacity returns management_operations_busy with Retry-After; retry the same read after the indicated seconds. This is distinct from a feature not enabled in this deployment. Other endpoint-specific 503 errors keep their existing codes. */
+        OperationalReadUnavailable: {
+            headers: {
+                /**
+                 * @description Delay in seconds, present for management_operations_busy.
+                 * @example 1
+                 */
+                "Retry-After"?: number;
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "error": {
+                 *         "code": "management_operations_busy",
+                 *         "message": "Management read capacity is occupied"
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description Safe management error */
         Error: {
             headers: {
@@ -7084,6 +7106,7 @@ export interface operations {
                     "application/json": components["schemas"]["UnifiedAccountPage"];
                 };
             };
+            503: components["responses"]["OperationalReadUnavailable"];
             default: components["responses"]["Error"];
         };
     };
@@ -7554,6 +7577,7 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: components["responses"]["ClientKeyList"];
+            503: components["responses"]["OperationalReadUnavailable"];
             default: components["responses"]["Error"];
         };
     };
@@ -9491,6 +9515,7 @@ export interface operations {
                     "application/json": components["schemas"]["RequestHistoryPage"];
                 };
             };
+            503: components["responses"]["OperationalReadUnavailable"];
             default: components["responses"]["Error"];
         };
     };
@@ -9525,6 +9550,7 @@ export interface operations {
                     "application/json": components["schemas"]["RequestHistoryPage"];
                 };
             };
+            503: components["responses"]["OperationalReadUnavailable"];
             default: components["responses"]["Error"];
         };
     };

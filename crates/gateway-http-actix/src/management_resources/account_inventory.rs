@@ -1,7 +1,8 @@
 //! Complete identity search across configured and native accounts, never over decrypted secrets.
 use super::{
-    ManagementResourceHttpState, error_response, internal_error, invalid_input,
-    query_has_duplicate_keys, read_context, read_operations, resource_inventory, service,
+    ManagementResourceError, ManagementResourceHttpState, error_response, internal_error,
+    invalid_input, management_error, query_has_duplicate_keys, read_context, read_operations,
+    resource_inventory, service,
 };
 use actix_web::{HttpRequest, HttpResponse, http::StatusCode, web};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -170,7 +171,7 @@ pub(super) async fn list(
             "暂时无法读取完整账号目录，请重试",
         ),
         Ok(Err(_)) => conflict(),
-        Err(_) => internal_error(),
+        Err(error) => management_error(ManagementResourceError::from(error)),
     }
 }
 
