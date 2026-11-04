@@ -15,6 +15,15 @@ use std::{
 
 const SECRET: &[u8] = br#"{"access_token":"synthetic-affinity-a","refresh_token":"synthetic-affinity-refresh-a","expires_in":3600,"token_type":"Bearer"}"#;
 
+fn local_http_client() -> Result<reqwest::Client, reqwest::Error> {
+    // Both fixture listeners use plain HTTP on loopback. Loading system TLS roots here is
+    // synchronous and can stall the Actix runtime between concurrent connection polls.
+    reqwest::Client::builder()
+        .no_proxy()
+        .tls_built_in_native_certs(false)
+        .build()
+}
+
 #[derive(Clone, Debug)]
 struct Received {
     endpoint: String,
@@ -142,7 +151,8 @@ impl GrokBuildTransport for SocketBuildTransport {
             let streaming = serde_json::from_slice::<Value>(request.body())
                 .map_err(|_| internal_error())?["stream"]
                 == true;
-            let reply = reqwest::Client::new()
+            let reply = local_http_client()
+                .map_err(|_| internal_error())?
                 .post(&self.origin)
                 .header(
                     "authorization",
@@ -357,7 +367,7 @@ async fn call(
     input: &str,
     streaming: bool,
 ) -> Result<(u16, Vec<u8>), Box<dyn Error>> {
-    let reply=reqwest::Client::new().post(format!("{origin}/v1/responses")).bearer_auth(key)
+    let reply=local_http_client()?.post(format!("{origin}/v1/responses")).bearer_auth(key)
         .header("content-type","application/json").body(serde_json::to_vec(&json!({"model":"team/grok-4.5", "input":input, "prompt_cache_key":identity, "stream":streaming}))?).send().await?;
     let status = reply.status().as_u16();
     Ok((status, reply.bytes().await?.to_vec()))
@@ -673,7 +683,7 @@ async fn issue70_public_http_concurrent_capacity_releases_every_lease() -> TestR
                 false,
             )
             .await
-            .map_err(|error| error.to_string())
+            .map_err(|error| format!("concurrent-{index}: {error:#?}"))
         }));
     }
     tokio::time::timeout(Duration::from_secs(15), async {
