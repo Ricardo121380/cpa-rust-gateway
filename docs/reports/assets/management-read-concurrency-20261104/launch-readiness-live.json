@@ -1,0 +1,1 @@
+{"production": {"schema": 31, "active_count": 1, "active_revision": 1, "configured_endpoints": 6, "commandcode_endpoints_in_active_graph": 0}, "CPAR_related_Caddy_routes": [{"hosts": ["cpar.142857142.xyz"], "paths": ["/admin", "/admin/*", "/admin-ui", "/admin-ui/*"], "dial": "127.0.0.1:18181"}, {"hosts": ["cpar.142857142.xyz"], "paths": [], "dial": "127.0.0.1:18180"}]}

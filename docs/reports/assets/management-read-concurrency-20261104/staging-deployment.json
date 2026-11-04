@@ -1,0 +1,91 @@
+{
+  "source_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "full_manifest_sha256": "bd63e4bada77e5d220e6a778634bf09503a88cbdd08a18e932b3d4fe0659414e",
+  "binary_sha256": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d",
+  "release": "/opt/cpa-rust-gateway-staging/releases/management-read-19ebdd40-53723188ec27",
+  "old_link": "/opt/cpa-rust-gateway-staging/releases/commandcode-da6bac98",
+  "rollback_dir": "/home/ubuntu/cpar-management-concurrency-20261104-19ebdd40/rollback",
+  "before": {
+    "services": {
+      "cpa-rust-gateway.service": {
+        "MainPID": "499070",
+        "NRestarts": "0",
+        "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+        "ActiveState": "active",
+        "UnitFileState": "disabled",
+        "ActiveEnterTimestampMonotonic": "5514090365377",
+        "binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+        "exe_path": "/opt/cpa-rust-gateway/releases/b0cf36e387b774439acc23830221389eb3ac74d0/gateway",
+        "unit_sha256": "271de4000938f133b42ba52cacbf8bd6c296ef99328e88ba7d53ce1a1c7d2d2a"
+      },
+      "cpa-rust-gateway-staging.service": {
+        "MainPID": "1126820",
+        "NRestarts": "0",
+        "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+        "ActiveState": "active",
+        "UnitFileState": "disabled",
+        "ActiveEnterTimestampMonotonic": "8620422396587",
+        "binary_sha256": "2f19e24fa2b3603fa82bec30c173256a72de12281a6cb1013b4e59c33071f5c9",
+        "exe_path": "/opt/cpa-rust-gateway-staging/releases/commandcode-da6bac98/gateway",
+        "unit_sha256": "780dcb379aad8a37c9cc9911e601233770c6038c1be7f927c09ba3d93a5de646"
+      },
+      "cpa-rust-console-staging.service": {
+        "MainPID": "3124390",
+        "NRestarts": "0",
+        "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+        "ActiveState": "active",
+        "UnitFileState": "disabled",
+        "ActiveEnterTimestampMonotonic": "8687905929376",
+        "unit_sha256": "d04a975f97412f61d34bfbc49755503d14e7337c24f717ccfec180c182471027"
+      }
+    },
+    "staging_options": {
+      "--state-dir": "/var/lib/cpa-rust-gateway-staging",
+      "--credential-dir": "/run/credentials/cpa-rust-gateway-staging.service",
+      "--data-listen": "127.0.0.1:19180",
+      "--management-listen": "127.0.0.1:19181",
+      "--background-provider-tasks": "disabled"
+    },
+    "Caddy_sha256": "8a93300bdee325114597618613956d5054b6a9841d3b5730fc3ee7e71e439b10",
+    "builder_image_id": "sha256:71b7567cd4bc34efbc0bb6ef22bc47c1dda5d8dec1dbdbf77b656ab59f05773a",
+    "host_arch": "aarch64",
+    "active_builds_using_cache": [],
+    "cache_gateway_sha256": "812368d6fc0ed333c107c3f46dc8d5e7a8ae94242d9bbe0966dc1d36fccd6188",
+    "disk_free_bytes": 37772353536
+  },
+  "database_backups": {
+    "control.sqlite3": "227d414d0c7c3aea364c1c76e38f89c9c17b90a442235410ee28392eeb2bcebc",
+    "admin-auth.sqlite3": "94504749d47883b09e1918af672f65ad7a02cf277c003a9614398dcc228195b6"
+  },
+  "production_changed": false,
+  "console_changed": false,
+  "caddy_changed": false,
+  "status": "PASS",
+  "after": {
+    "cpa-rust-gateway.service": {
+      "MainPID": "499070",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b",
+      "unit_sha256": "271de4000938f133b42ba52cacbf8bd6c296ef99328e88ba7d53ce1a1c7d2d2a"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "3433024",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "binary_sha256": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d",
+      "unit_sha256": "780dcb379aad8a37c9cc9911e601233770c6038c1be7f927c09ba3d93a5de646"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "3124390",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "unit_sha256": "d04a975f97412f61d34bfbc49755503d14e7337c24f717ccfec180c182471027"
+    }
+  },
+  "healthz": 200,
+  "credential_values_exported": false
+}

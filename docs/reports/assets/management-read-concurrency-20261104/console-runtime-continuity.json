@@ -1,0 +1,18 @@
+{
+  "previous_source": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "checks": {
+    "dist/assets/index.css": true,
+    "dist/assets/main.js": true,
+    "dist/assets/vendor.js": true,
+    "dist/index.html": true,
+    "scripts/serve-csp.mjs": true
+  },
+  "files": {
+    "dist/assets/index.css": "87cd5b1fa11a5a3d688de099ddd4395163dd1c27f0334a765cfe03a8854dc5cf",
+    "dist/assets/main.js": "4801b68abda1b3c07e3e4a3ef77b6a887d3bab00274490cee92eff4472c8fab9",
+    "dist/assets/vendor.js": "20782bd9b672cb0adb0e9d5865f6b9858bfd385574644813f9ca1223aaecc2ea",
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "scripts/serve-csp.mjs": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9"
+  },
+  "all_identical": true
+}

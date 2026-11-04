@@ -1,0 +1,49 @@
+{
+  "root_cause": "ReadCapacityExceeded from the outer four-permit operational read gate was flattened to generic HTTP 500; overload occurs before the SQLite/store closure runs. SQLite contention was not demonstrated.",
+  "scope": [
+    "GET /admin/requests",
+    "GET /admin/requests/summary",
+    "GET /admin/accounts/inventory",
+    "GET /admin/client-keys"
+  ],
+  "fix_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "baseline_commit": "ba938d38bd09f2a2b826dc9db460567ec745a3e8",
+  "before": {
+    "200": 4,
+    "500": 8
+  },
+  "after": {
+    "200": 4,
+    "503": 8
+  },
+  "burst_concurrency": 12,
+  "automatic_retries": 0,
+  "real_provider_calls": 0,
+  "controls_identical": true,
+  "permit_count": 4,
+  "overload_response": {
+    "status": 503,
+    "code": "management_operations_busy",
+    "Retry-After": "1",
+    "Cache-Control": "no-store"
+  },
+  "unchanged": [
+    "inner store error classification",
+    "read-only SQLite connections and busy timeout",
+    "OwnedSemaphorePermit lifetime through actual blocking work",
+    "production service",
+    "Caddy configuration",
+    "console runtime files"
+  ],
+  "original_test_red": {
+    "passed": 1,
+    "failed": 1,
+    "original_3_routes_were": 500
+  },
+  "final_targeted_test_green": {
+    "passed": 2,
+    "failed": 0,
+    "protected_routes_covered": 4
+  },
+  "independent_review": "Read-only source/spec verification found no actionable findings; it did not execute tests, Full, or services."
+}

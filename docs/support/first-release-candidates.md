@@ -1,6 +1,14 @@
 # 首版三客户端候选支持清单（2026-11-04）
 
-**2026-11-04后继：Full通过与新版WebUI部署。** [本轮记录](../reports/issue70-full-webui-20261104.md)
+**2026-11-04最新后继：管理并发500修复及新ARM64 staging复验通过。**
+[本轮记录](../reports/management-read-concurrency-20261104.md)固定代码`19ebdd40`、Full44/44、Rust1761/0/23，
+新ARM64 binary `53723188…f690d`已安装独立staging；PR #76后继console运行文件与`506a7216`完全相同，未重启console。
+根因是4个共享读取名额耗尽时外层错误被压成500；现在正确返回503 busy与Retry-After，容量和取消时的permit保护保持。
+目标程序12并发为4×200/8×503且随后恢复；正常浏览器114次管理请求全部成功、500为0，12页及配置写入/发布/回滚通过，
+原活动`commandcode-20261103 / rev-14`已恢复。生产仍为旧程序/schema31，活动图尚无CommandCode；Caddy和生产PID未改。
+此前299项副本演练保留原制品身份；本轮未新增真实客户端/Provider、固定Grok Build或远端发布资格。
+
+**此前同日后继：Full通过与新版WebUI部署。** [原记录](../reports/issue70-full-webui-20261104.md)
 固定后端Full来源`b11b2ca8`，44/44、Rust1759/0/23；PR #76 `6a78e189`加本地修复的console来源`506a7216`
 已部署现有ARM64 staging，37项前端单测、2项服务测试及浏览器核心流程通过，发布后已回滚原`commandcode-20261103 / rev-14`。
 管理查询并发500仍为已知限制，有限重试恢复已核对；既有凭据绑定仅只读。staging/生产gateway binary与Caddy保持，生产未切流。
@@ -21,9 +29,10 @@ WebUI采用PR #76最新核对head `6a78e189`，前端25项单测、2项服务测
 [独立实施记录](../reports/cpar-61-63-production-20261102.md)新增failed JSON Usage观察，不新增成功字段资格。
 本补充不更新#62并行会话的客户端/退出结论，既有客户版本及每份证据身份继续按下文原日期理解。
 
-## 当前客户端与恢复结果
+## 客户端与恢复的分项来源
 
-两条复验来源及10月29日受测范围见[原共同收敛](../reports/client-baseline-convergence-20261029.md)。本次新运行是控制台接本机网关，三客户端既有运行身份保持。
+普通CommandCode渠道的最新真实结果见[11月3日记录](../reports/commandcode-clients-20261103.md)：原版Pi、Codex基础工具与Claude D2+显式`(none)`的工具/续轮、401及同PID取消通过，仍绑定原binary `2f19e24f…`。本轮`19ebdd40`只新增管理面与目标进程复验，不把这些历史客户端结果改绑新binary。
+下表保留Grok Build相关受控来源和10月29日恢复范围，见[原共同收敛](../reports/client-baseline-convergence-20261029.md)；其中的Codex PARTIAL不用于概括上述普通渠道已通过的限定结果。
 
 | 客户端/恢复切片 | 最新已保存结果 |
 |---|---|

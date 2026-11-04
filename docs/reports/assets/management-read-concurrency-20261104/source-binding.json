@@ -1,0 +1,20 @@
+{
+  "archive_uid_gid": 0,
+  "base_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "cargo_lock_sha256": "6d34f9454586e3e9d27f48cdcc9a44f82c548114248f8b0a5544e2dd473d64ae",
+  "deleted_paths": [],
+  "git_status_overlay_files": 0,
+  "input_manifest_sha256": "bd63e4bada77e5d220e6a778634bf09503a88cbdd08a18e932b3d4fe0659414e",
+  "inputs": 7496,
+  "overlay_files": 2,
+  "overlay_sha256": "486290e72a66a9380000e410796b5e0e44c671b1896d5667cd71f17f3f952334",
+  "permission_overlay_files": 2,
+  "reproducibility": "NOT_RUN",
+  "rust_toolchain": "1.97.1",
+  "schema": "cpar66-local-source-v1",
+  "source_archive_sha256": "7cf29f6a1ad76cdf080f0ab289b80a7a647a776f2f72b2314b8cad9f8cc5008b",
+  "source_date_epoch": 1793770163,
+  "source_form": "base_commit_plus_overlay",
+  "target": "aarch64-unknown-linux-gnu",
+  "tree": "e0d80dcab5f3ef4532780dde1739770e21dfda41"
+}

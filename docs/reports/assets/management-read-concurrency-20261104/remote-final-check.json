@@ -1,0 +1,94 @@
+{
+  "services": {
+    "cpa-rust-gateway.service": {
+      "MainPID": "499070",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway",
+      "unit_sha256": "271de4000938f133b42ba52cacbf8bd6c296ef99328e88ba7d53ce1a1c7d2d2a",
+      "binary_sha256": "0b516c319d901f5a544f0ca9e10bf0338601ba4dc40c92ea6921bb0706fbc54b"
+    },
+    "cpa-rust-gateway-staging.service": {
+      "MainPID": "3433024",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "NRestarts": "0",
+      "WorkingDirectory": "/var/lib/cpa-rust-gateway-staging",
+      "unit_sha256": "780dcb379aad8a37c9cc9911e601233770c6038c1be7f927c09ba3d93a5de646",
+      "binary_sha256": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d"
+    },
+    "cpa-rust-console-staging.service": {
+      "MainPID": "3124390",
+      "ActiveState": "active",
+      "UnitFileState": "disabled",
+      "NRestarts": "0",
+      "WorkingDirectory": "/opt/cpa-rust-gateway-staging/console-releases/pr76-6a78e189-973aae8d1e74",
+      "unit_sha256": "d04a975f97412f61d34bfbc49755503d14e7337c24f717ccfec180c182471027"
+    }
+  },
+  "Caddy_sha256": "8a93300bdee325114597618613956d5054b6a9841d3b5730fc3ee7e71e439b10",
+  "production": {
+    "schema": 31,
+    "active": [
+      [
+        "kimi-binding-a65aff19-302e-471c-846c-2ed3a6a4af75",
+        1
+      ]
+    ],
+    "commandcode_active_endpoints": 0,
+    "events": {
+      "counts": {
+        "attempt": 789,
+        "request": 926,
+        "request_finished": 99,
+        "usage": 739
+      },
+      "rows_sha256": "0f176be573ca64dcd5f1b8fdb464e705a4fc2f0d39bc87dc424fa03411dc0f44"
+    }
+  },
+  "staging": {
+    "schema": 42,
+    "active": [
+      [
+        "commandcode-20261103",
+        14
+      ]
+    ],
+    "commandcode_active_endpoints": 1,
+    "events": {
+      "counts": {
+        "attempt": 27,
+        "request": 33,
+        "request_finished": 33,
+        "usage": 21
+      },
+      "rows_sha256": "d8fa475755f33092177ff773fb45be66408c064f916b52d3bf197ebeeb7cbb25"
+    },
+    "task_version": [
+      "draft-20261104055705",
+      "archived",
+      2
+    ]
+  },
+  "staging_before_events": {
+    "counts": {
+      "attempt": 27,
+      "request": 33,
+      "request_finished": 33,
+      "usage": 21
+    },
+    "rows_sha256": "d8fa475755f33092177ff773fb45be66408c064f916b52d3bf197ebeeb7cbb25"
+  },
+  "production_pid_preserved": true,
+  "console_pid_preserved": true,
+  "Caddy_preserved": true,
+  "inference_events_unchanged": true,
+  "staging_ports": [
+    "LISTEN 0      1024   127.0.0.1:19180 0.0.0.0:* users:((\"gateway\",pid=3433024,fd=27))",
+    "LISTEN 0      1024   127.0.0.1:19181 0.0.0.0:* users:((\"gateway\",pid=3433024,fd=28))",
+    "LISTEN 0      511    127.0.0.1:8790  0.0.0.0:* users:((\"node\",pid=3124390,fd=21))   "
+  ],
+  "old_artifacts_and_rollback_preserved": true,
+  "status": "PASS"
+}

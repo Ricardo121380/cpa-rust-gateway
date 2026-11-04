@@ -1,0 +1,119 @@
+{
+  "source_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "private_originals": "/Volumes/Asgard/Agentprojects/CPA-Rust/maintenance/2026-11-04-management-concurrency",
+  "contains_credentials": false,
+  "files": {
+    "baseline-burst.json": {
+      "sha256": "b5120fe9c43db199cf8e57806a312b3d40533c17bf55c2002b105377c431f38b",
+      "bytes": 6018
+    },
+    "browser-draft-publication.json": {
+      "sha256": "411fd532ae63238179b080cf0c7a4a8504f3eee372c7ce0e5fe1bb4762d91aab",
+      "bytes": 3226
+    },
+    "browser-management-requests.json": {
+      "sha256": "c18c0c1ab6e570575ad7087341eeed07562d172815febd434437f972bb406870",
+      "bytes": 30199
+    },
+    "browser-summary.json": {
+      "sha256": "302d64d5781b98516b7be0e45993e9b81361fa460a9120c51c3b2d85dc885a71",
+      "bytes": 2676
+    },
+    "config-rollback.png": {
+      "sha256": "f39b7cecef9cf51c9f4e3235158c375580d760d303012b33c1b951fd903f24d5",
+      "bytes": 213424
+    },
+    "console-runtime-continuity.json": {
+      "sha256": "7b55dfab5f08594ee1e802599f508a02230932eacc11c9abfa93f9dc5e1515cc",
+      "bytes": 772
+    },
+    "credential-cleanup.json": {
+      "sha256": "f4f0feb53601cb8ae385a97193fabdde70a59b7a4ccc0ba61ed0552dab7ae536",
+      "bytes": 110
+    },
+    "diagnosis-summary.json": {
+      "sha256": "dc509192927dd5cd991d9ff89a1e2dfa64432e6dc13fa321461bce26e9af387f",
+      "bytes": 1465
+    },
+    "fixed-burst.json": {
+      "sha256": "193348c4cd43476bff809d383a9cf2c5f58919c9f34e4b66faec6218401c4f71",
+      "bytes": 6015
+    },
+    "frontend-checks.json": {
+      "sha256": "659954373dd81d20271772d697978d2f283101cab4a6902a2754cb3e3b44f7ff",
+      "bytes": 684
+    },
+    "full-summary.json": {
+      "sha256": "65086918c0c2ac34bc9f9ed26eac6b517f43fc5dd3e15c76bd202c90684ebcfb",
+      "bytes": 360
+    },
+    "full.md": {
+      "sha256": "2820bf4c725c01f50a47722071822d6993efa0e6dd717e63f37ca6553e355433",
+      "bytes": 1818
+    },
+    "github-readback.json": {
+      "sha256": "e28e242399ca583326e62bb88e4ffb83730806254f38fc4b66eb4eee6a427474",
+      "bytes": 781
+    },
+    "launch-readiness-live.json": {
+      "sha256": "ee919ff45b97ed0d1b98d2df73f882a3e1853602adb2bc5dd52de48ad6f5b677",
+      "bytes": 372
+    },
+    "native-burst.json": {
+      "sha256": "66e1b0346137328d88d4633bae233640967ffd95eb6074985163e463dfb3ae48",
+      "bytes": 6029
+    },
+    "native-evidence.json": {
+      "sha256": "35bef1bb64deeaedc614edef1d98dea0e784644a925381686482312b0b60e2f0",
+      "bytes": 3386
+    },
+    "native-launch2.json": {
+      "sha256": "0b492c7f57eca04197b85facab8bc52b3887a26ea58260a894f046a831096c17",
+      "bytes": 462
+    },
+    "native-preparation.json": {
+      "sha256": "e5af0913a4101e7f06ff3aa4a3b240a40b758141fc64fbd7b14aa8ad34438f85",
+      "bytes": 440
+    },
+    "overview-fixed.png": {
+      "sha256": "958ee816a98643fdb16fcc85c57ab25b601dbba3ffe84a10e868d14f76b7d65a",
+      "bytes": 169417
+    },
+    "private-original-digests.json": {
+      "sha256": "868e51f41a31672633df6f9e05f4aba8d4667f0cc34a5eb563ac9bb0e6a931a4",
+      "bytes": 1039
+    },
+    "recovery-input-continuity.json": {
+      "sha256": "b73e38ae03e9e363b59afe04fb6eab407248a2c03147cf14c165dd5b9b3f9579",
+      "bytes": 581
+    },
+    "remote-final-check.json": {
+      "sha256": "94d0f86f664ee814cfabbe1a44c5901c9acd264bef81f525fc97140594ee60b7",
+      "bytes": 2917
+    },
+    "request-detail-mobile.png": {
+      "sha256": "497c8c17533c382a49b6698ba231eafed1f8a797dceaead2a56d8574f37aa53f",
+      "bytes": 48017
+    },
+    "requests-mobile.png": {
+      "sha256": "0f6678bee057faa8708ec9e71d27aa94759523683be66f0d65c5d433d96c4cf1",
+      "bytes": 50661
+    },
+    "runtime-dark.png": {
+      "sha256": "01e66b5316a95ac1c93ae66252e7bb88edf4f234addd767d9e64760691af49df",
+      "bytes": 196902
+    },
+    "source-binding.json": {
+      "sha256": "3a539ea69df1bac656def32190052dcc4f803074d936a8ed59b98605fd49ca94",
+      "bytes": 861
+    },
+    "staging-deployment.json": {
+      "sha256": "5bfbf3a352aec32ad669b15a2c2b754ba33723d791c9676490a6289ca097d64e",
+      "bytes": 4148
+    },
+    "system-mobile.png": {
+      "sha256": "0554788d5ddcd34507b3eb72b09e5e918700b92919d87db862e958f63ac083f4",
+      "bytes": 61267
+    }
+  }
+}

@@ -5,12 +5,14 @@
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前后端Full已通过：`b11b2ca8`，44/44，Rust1759/0/23，schema42。** #70本机HTTP夹具及后置超时夹具修复见
-[11月4日Full与WebUI记录](reports/issue70-full-webui-20261104.md)，原始RED保留。PR #76最新核对head `6a78e189`加本地修复的
-console来源`506a7216`已部署现有ARM64 staging，37项前端单测、2项服务测试及浏览器核心流程通过。
-**管理查询并发500仍为已知限制，已确认前端有限重试恢复；正式生产尚未切流。**
+**当前后端Full已通过：`19ebdd40`，44/44，Rust1761/0/23，schema42。管理查询并发500已修复并部署独立ARM64 staging。**
+[最新修复与浏览器复验](reports/management-read-concurrency-20261104.md)确认根因是共享读取容量错误被压成500；现在返回503 busy与Retry-After，
+读取上限和取消时permit寿命保持。目标binary `53723188…f690d`的12并发回归为4×200/8×503，随后恢复。
+PR #76最新核对head `6a78e189`加本地修复的console来源`506a7216`运行文件未变；37项前端单测、2项服务测试通过，
+正常浏览器114次管理请求全部成功、500为0，12页及发布/回滚复验通过。生产尚未切换到该版本。
+此前[#70夹具与Full记录](reports/issue70-full-webui-20261104.md)的原始RED、`b11b2ca8` Full和修复前浏览器500均保留。
 [此前冻结候选与副本演练](reports/production-candidate-recovery-20261104.md)仍绑定`9f495cbc`、binary `812368d6…`及299项PASS；
-本轮未替换staging或生产gateway binary，不把console更新当作新后端制品部署。
+本轮替换的是独立staging gateway，保留其旧程序和停写备份；生产PID、原库与Caddy未改。原生产仍schema31，活动图尚无CommandCode。
 
 11月3日已在独立ARM64 staging接入CommandCode，原版Pi、Codex基础工具与Claude D2显式`(none)`配置的
 工具/续轮、401及同PID取消均通过；[实际客户端与运行记录](reports/commandcode-clients-20261103.md)
@@ -42,16 +44,16 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 
 | 基线 | 当前身份及用途 |
 |---|---|
-| 当前本地集成 | `feature/parallel-70-71-integration`；后端Full来源`b11b2ca8`，44/44；console来源`506a7216`；schema42；[本轮修复与部署](reports/issue70-full-webui-20261104.md) |
-| 已构建ARM64候选制品 | `9f495cbc`，binary SHA `812368d6…fccd6188`；生产非空副本31→42、加密恢复、新进程采用及旧版回退299项PASS；仍为原制品，未安装或切流 |
-| 当前Linux ARM64 staging | gateway保持`9c660d54`加受测overlay，输入SHA `da6bac98…`、binary `2f19e24f…71f5c9`；console已更新至`506a7216`；19180/19181/8790仅回环；[原客户端证据](reports/commandcode-clients-20261103.md)与[本轮console证据](reports/issue70-full-webui-20261104.md)分列；旧制品保留 |
+| 当前本地集成 | `feature/parallel-70-71-integration`；后端Full来源`19ebdd40`，44/44；console运行来源`506a7216`；schema42；[本轮修复与部署](reports/management-read-concurrency-20261104.md) |
+| 历史ARM64副本演练制品 | `9f495cbc`，binary SHA `812368d6…fccd6188`；生产非空副本31→42、加密恢复、新进程采用及旧版回退299项PASS；原制品和身份保留，不改绑最新binary |
+| 当前Linux ARM64 staging | gateway来源`19ebdd40`、binary `53723188…f690d`、PID3433024；console仍`506a7216`、PID3124390；19180/19181/8790仅回环；[原真实客户端证据](reports/commandcode-clients-20261103.md)与[本轮管理回归](reports/management-read-concurrency-20261104.md)分列；旧程序和停写备份保留 |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
-| GitHub 状态核对 | 2026-10-29只读核对#58及#61–#67：均OPEN，原生blocked-by保持；本次客户端结果尚未同步，只有本地稿。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 已修复Full并通过44/44，PR #76后继console已部署staging并完成浏览器核心验收；管理并发读500限制保留。此前真实客户端身份不变；远端CI、生产原库升级及切流未执行 |
+| GitHub 状态核对 | 2026-10-29核对#58及#61–#67均OPEN；2026-11-04重新只读核对#66/#67仍OPEN，PR #76仍OPEN、head `6a78e189`，本轮未远端写入。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
+| 本轮交付边界 | 已修复管理容量错误映射，Full44/44，新ARM64 gateway安装独立staging并通过正常WebUI复验。此前真实客户端身份不变；未新增Provider调用、远端CI、生产原库升级或切流 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -74,7 +76,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | 模型发现和目录 | Build、官方 Codex、Kiro，以及配置 models_path 的兼容 endpoint 已有 runtime source | 其余渠道未因此自动获得 discovery；模型发现不自动授予 Key 权限 |
 | 账号池、路由、重试和权限组 | #70显式RR/WRR/fill-first已进入共同后端，沿用候选/credential租约，旧默认和priority方向保持 | [共同Full和进程验证](reports/wave3-integration-20261025.md)，原独立分支报告保留 |
 | Build 普通 cache affinity | 同一运行代与普通请求规则共存；实际请求生成绑定，发布后重绑，恢复后保留 | [第三批证据](reports/wave3-integration-20261025.md)；15分钟TTL/4096边界，严格lineage不软切换；不据此扩大Provider/固定服务资格 |
-| 管理 API、配置发布/回滚 | /admin 已有；管理 API 发布时装配新运行代 | ARM64 staging已验证同PID发布前key401、发布后模型200，以及新进程采用；离线CLI发布仍需新进程，见[运行记录](reports/arm64-staging-20261103.md) |
+| 管理 API、配置发布/回滚 | /admin 已有；管理 API 发布时装配新运行代；四条管理GET容量耗尽现返回503 busy与Retry-After，保留4个读取名额及取消保护 | `19ebdd40`的四路容量回归已纳入Darwin Full；新ARM64程序12并发回归及staging WebUI草稿/修改/验证/发布/回滚通过，见[最新记录](reports/management-read-concurrency-20261104.md)。此前同PID发布前key401、发布后模型200与离线CLI新进程采用仍按[原运行记录](reports/arm64-staging-20261103.md)使用 |
 | Request/Attempt/Usage、账本和加密恢复 | 持久化与查询/恢复已有；#72 新增统一过滤、全范围汇总、冻结快照和 CSV/JSONL 分页导出，已接入管理 API | 见 [#72 实施记录](reports/issue-72-usage-query-export-20261025.md)；未知费用及 cost_in_usd_ticks 未准入保持；后续[独立安全升级](reports/crypto-bigint-security-fix-20261025-issue72.md)已消除 RUSTSEC-2026-0387 阻塞，原分支本地 Full 44/44 通过；本轮集成结果单独记录。有限快照不代表大规模性能或实际生产数据；#75 容量扩展见 [ADR-0132](adr/ADR-0132-bounded-disk-backed-backup.md)，[本轮容量验收](reports/issue-75-history-backup-capacity-20261025.md)单独记录 |
 | 价格获取、审阅与版本化应用（#73） | 已纳入本批共同基线：来源预览、内容/revision及全局目录围栏确认、schema40审阅证据；保留不可变目录与向前回滚 | [第二批集成](reports/wave2-integration-20261025.md)：非空review大备份/恢复、source/content digest及旧ledger/冻结导出保持；[原分支记录](reports/issue-73-price-preview-20261025.md)保留历史身份。真实来源、复杂tier另验；远端已CLOSED |
 | 账号配额观察历史（#74） | 独立历史表、现有额度读取/Kimi后台观察接线、有界管理查询已实现 | 本地功能验收通过；[原交付记录](reports/issue-74-quota-history-20261025.md)保留Full供应链失败；集成验证见[集成记录](reports/parallel-integration-20261025.md)，原安全后继见[历史记录](reports/rustsec-2026-0387-from74-20261025.md)；真实Provider、部署未运行；与Token Usage/费用分离 |
@@ -85,7 +87,7 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | HTTP/HTTPS/SOCKS5h/认证代理 | 已有直连/固定/池化出口；当前只接纳限定 SOCKS5 | **范围差异**，后续扩展须保持明确的出站约束 |
 | Gemini 等新增 Provider、图片/音频/视频、Realtime | 当前原生注册/公共路径未发现 | **未实现、尚未列入近期批次**，保留需求选择空间 |
 | 动态插件、Home、多存储后端、对外 SDK/TUI | 未发现 CPA 等价产品功能 | **未实现、按需后置** |
-| 管理控制台 | PR #76最新核对版本加本地修复，console来源`506a7216`已部署现有ARM64 staging；独立回环Node服务，同源代理管理API | [本轮浏览器验收](reports/issue70-full-webui-20261104.md)：12主页面、草稿修改/验证/发布/回滚、375px、登录会话；37单测/2服务测试通过。并发读取500既有CR仍OPEN且有限重试恢复，既有绑定为只读。运行依赖原审计0漏洞，开发生成器中危链和复制组件许可待处理；[运行说明](../web/console/README.md) |
+| 管理控制台 | PR #76最新核对版本加本地修复，console运行来源`506a7216`保持，独立回环Node服务同源代理最新staging管理API | [最新浏览器复验](reports/management-read-concurrency-20261104.md)：12主页面、草稿修改/验证/发布/回滚、375px、登录会话；114次管理请求全部成功、500为0，37单测/2服务测试通过。并发500 CR已在代码及staging修复，生产部署待做；既有绑定为只读。运行依赖原审计0漏洞，开发生成器中危链和复制组件许可待处理；[运行说明](../web/console/README.md) |
 
 主要代码入口：
 
@@ -114,11 +116,12 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | S5 候选/交付 | 已有 binary/OCI 生命周期证据；同源三客户端、固定服务资格和真实验收仍未完成 |
 
 这些对应关系只纠正开发状态，不抹掉旧失败和未勾选验收。
-具体源码、版本、限制以[候选支持清单](support/first-release-candidates.md)和原报告为准；当前客户端结果见[分支收敛](reports/client-baseline-convergence-20261029.md)。本轮只运行driver回归和静态检查，没有新客户端或制品执行。
+具体源码、版本、限制以[候选支持清单](support/first-release-candidates.md)和原报告为准；10月29日客户端受控结果见[分支收敛](reports/client-baseline-convergence-20261029.md)，该轮只运行driver回归和静态检查。11月3日真实CommandCode结果和11月4日新ARM64管理回归分别按本页顶部来源使用。
 
 ## 4. 工单、生产资格与远端同步状态
 
 八张优化票状态沿用2026-10-25同步；#58及#61–#67于2026-10-29重新只读核对正文/评论与blocked-by。客户端新结果尚未写入远端。
+2026-11-04只重新核对#66/#67与PR #76，三者仍OPEN；没有把这个局部读回称为全部工单的当日核对。
 OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25已关闭8张优化子票，父票与既有阻塞保持。
 
 | 工单 | 远端状态 | 当前使用方式 |
@@ -128,7 +131,7 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 | [#61](https://github.com/Ricardo121380/cpa-rust-gateway/issues/61) | OPEN | 11月2日独立分支补failed JSON Usage失败观察；[记录](reports/cpar-61-63-production-20261102.md)。适用字段/固定服务依据仍有限，cost_in_usd_ticks为NOT_ADMITTED；无新增获准成功字段 |
 | [#62](https://github.com/Ricardo121380/cpa-rust-gateway/issues/62)、[#63](https://github.com/Ricardo121380/cpa-rust-gateway/issues/63) | OPEN | Responses 客户端与 Messages 本地实现/受控证据已有；各自依赖和完整验收未解除 |
 | [#64](https://github.com/Ricardo121380/cpa-rust-gateway/issues/64)、[#65](https://github.com/Ricardo121380/cpa-rust-gateway/issues/65) | OPEN | 当前D2与M4 schema42恢复已有受控结果；[#65六项差额](reports/cpar-65-recovery-delta-20261029.md)明确成功Responses元数据仍受#61阻塞 |
-| [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 当前`d07d897c`已有native ARM64构建和独立systemd staging通过；没有该binary的正式GitHub签名/OCI或三客户端复验，不关闭本票。历史OCI资格保留原制品身份 |
+| [#66](https://github.com/Ricardo121380/cpa-rust-gateway/issues/66) | OPEN | 最新`19ebdd40`已有native ARM64构建、受控读取容量回归和独立systemd staging/WebUI复验；没有该binary的正式GitHub签名/OCI或三客户端Grok Build复验，不关闭本票。历史OCI及普通渠道真实客户端资格保留各自制品身份 |
 | [#67](https://github.com/Ricardo121380/cpa-rust-gateway/issues/67) | OPEN，未开始 | #66 条件满足后，按明确账号/环境/预算和新 epoch 执行真实 Grok Build 验收 |
 | [#58](https://github.com/Ricardo121380/cpa-rust-gateway/issues/58) | OPEN | 首版 Codex、Claude D2、Pi 均通过 Grok Build 的产品范围保持，尚未 READY |
 | [#9](https://github.com/Ricardo121380/cpa-rust-gateway/issues/9)、[#47](https://github.com/Ricardo121380/cpa-rust-gateway/issues/47)、[#57](https://github.com/Ricardo121380/cpa-rust-gateway/issues/57) | OPEN | 现有渠道和全范围收口义务保留，不用局部兼容改动关闭总项 |
@@ -146,10 +149,13 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 
 ## 5. 下一项与后续顺序
 
-**候选固化、生产库副本演练、Full修复与PR #76 WebUI staging部署/核心浏览器验收均已完成，正式切流仍未执行。**
-[原副本记录](reports/production-candidate-recovery-20261104.md)保留299项证据；[后继记录](reports/issue70-full-webui-20261104.md)
-固定Full来源`b11b2ca8`及console来源`506a7216`。下一项优先定位既有管理查询并发500；本轮只证明有限重试恢复，未修复其后端根因。
-随后按具体生产切换单处理最终一致备份、原实例升级/回退、Caddy公开管理入口和服务disabled状态；不能把副本或staging通过理解为已变更生产。
+**候选固化、生产库副本演练、Full修复、管理查询并发500修复及PR #76 WebUI staging复验均已完成，正式生产切换仍未执行。**
+[原副本记录](reports/production-candidate-recovery-20261104.md)保留299项原制品证据；[最新记录](reports/management-read-concurrency-20261104.md)
+固定Full/新ARM64来源`19ebdd40`、binary `53723188…f690d`及不变的console运行来源`506a7216`。
+下一项按具体生产切换单处理：关闭18181的公网管理代理，制作最终停写一致备份并升级原实例31→42，
+通过API接入生产CommandCode/模型/客户端Key，将WebUI接到生产私有管理面并启用正确的生产服务，最后做生产地址的小规模客户端烟测与观察。
+原生产活动图尚无CommandCode，gateway及staging console仍disabled；不能把副本或staging通过理解为已变更生产。
+若先启用已验证的限定CommandCode渠道，沿此最短部署路径推进；原Grok Build首版资格仍按既有工单单独完成，不新增无关功能作为前置。
 
 此前共同集成、Rust安全维护及独立ARM64 staging安装已完成。控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
 staging现已采用`commandcode-20261103`真实渠道，后台Provider任务关闭，原生产未切流。
@@ -258,7 +264,7 @@ README、AGENTS、文档索引保持短入口，不再复制一整份动态进�
 10 月 23 日入口整理保留为文档历史；10 月 24 日 effort 代码与契约变化已按 ADR-0126 登记。
 本轮没有修改 AGENTS/CLAUDE，也没有改写旧失败、原请求计数或已保存的测试源码身份。
 
-当前共同基线以[10月29日收敛记录](reports/client-baseline-convergence-20261029.md)为准；生产运行代码的完整门禁与恢复证据继续属于[第三批集成记录](reports/wave3-integration-20261025.md)。7c16070b、84fbfbf7及444558a8保留为历史祖先，不是重置或重新实现指令。
+10月29日共同基线的历史身份见[当日收敛记录](reports/client-baseline-convergence-20261029.md)；最新本地/staging来源以本页顶部及[11月4日记录](reports/management-read-concurrency-20261104.md)为准。原生产程序的完整门禁与恢复证据继续属于[第三批集成记录](reports/wave3-integration-20261025.md)。7c16070b、84fbfbf7及444558a8保留为历史祖先，不是重置或重新实现指令。
 
 ## 2026-10-25 #69 请求控制 P0 / 模型命名 P1
 

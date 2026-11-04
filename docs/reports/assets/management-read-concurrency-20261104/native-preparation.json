@@ -1,0 +1,8 @@
+{
+  "source_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "remote": "/home/ubuntu/cpar-management-concurrency-20261104-19ebdd40",
+  "build_inputs": 758,
+  "archive_gzip_sha256": "c8853e55715424dd22fe880abad68dc1d55be8f974c4a58b7ce898691ff14f4a",
+  "worker_sha256": "cab542edb471ef965d35f933aba1be042dfeacb1a4b9d021e5e7ce388b84dc35",
+  "builder_image_id": "sha256:71b7567cd4bc34efbc0bb6ef22bc47c1dda5d8dec1dbdbf77b656ab59f05773a"
+}

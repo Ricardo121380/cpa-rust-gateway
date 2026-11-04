@@ -1,0 +1,16 @@
+{
+  "previous_rehearsal_commit": "9f495cbc",
+  "current_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "unchanged_paths": [
+    "crates/gateway-store",
+    "apps/gateway/src/deployment.rs",
+    "apps/gateway/src/runtime.rs",
+    "apps/gateway/src/runtime/reload.rs",
+    "Cargo.lock",
+    "rust-toolchain.toml",
+    "scripts/build-release.sh"
+  ],
+  "differences": [],
+  "previous_rehearsal_assertions": 299,
+  "qualification": "Input continuity only; the 299 assertions still belong to their original binary. This does not claim a rerun or production database upgrade."
+}

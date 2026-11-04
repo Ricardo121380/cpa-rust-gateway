@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit": 0,
+    "seconds": 4.41,
+    "log": "frontend-0.log"
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit": 0,
+    "seconds": 2.38,
+    "log": "frontend-1.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:server"
+    ],
+    "exit": 0,
+    "seconds": 0.29,
+    "log": "frontend-2.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit": 0,
+    "seconds": 3.65,
+    "log": "frontend-3.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "exit": 0,
+    "seconds": 0.71,
+    "log": "frontend-4.log"
+  }
+]

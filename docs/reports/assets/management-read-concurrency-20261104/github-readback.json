@@ -1,0 +1,28 @@
+{
+  "read_at": "2026-11-04",
+  "repository": "Ricardo121380/cpa-rust-gateway",
+  "pr76": {
+    "state": "open",
+    "merged": false,
+    "head_sha": "6a78e18977648719d9e620ea79140d8d90cb5e59",
+    "url": "https://github.com/Ricardo121380/cpa-rust-gateway/pull/76"
+  },
+  "issues": [
+    {
+      "number": 66,
+      "title": "三客户端同源候选与真实验收前置资格",
+      "state": "open",
+      "url": "https://github.com/Ricardo121380/cpa-rust-gateway/issues/66",
+      "checked": 0,
+      "unchecked": 6
+    },
+    {
+      "number": 67,
+      "title": "三客户端真实 Grok Build 验收与首版交付材料",
+      "state": "open",
+      "url": "https://github.com/Ricardo121380/cpa-rust-gateway/issues/67",
+      "checked": 0,
+      "unchecked": 14
+    }
+  ]
+}

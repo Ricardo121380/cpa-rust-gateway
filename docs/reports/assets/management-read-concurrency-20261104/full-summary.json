@@ -1,0 +1,16 @@
+{
+  "source_commit": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "exit": 0,
+  "seconds": 699.11,
+  "source_manifest_sha256": "bd63e4bada77e5d220e6a778634bf09503a88cbdd08a18e932b3d4fe0659414e",
+  "command": [
+    "bash",
+    "scripts/check.sh",
+    "full"
+  ],
+  "test_summaries": 137,
+  "passed": 1761,
+  "failed": 0,
+  "ignored": 23,
+  "steps_passed": 44
+}

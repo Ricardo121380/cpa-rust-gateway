@@ -1,0 +1,189 @@
+{
+  "source_scope": "owned empty synthetic configuration; no upstream endpoint or Provider configured",
+  "binary_sha256": "ae2590ebe3a8a177f852cee4bff43ba4b99f98370711c931b3e8532b1ebfe092",
+  "binary": "/Volumes/Asgard/Agentprojects/CPA-Rust/maintenance/2026-11-04-management-concurrency/gateway-baseline",
+  "data_port": 58986,
+  "management_port": 58987,
+  "automatic_retries": 0,
+  "rows": [
+    {
+      "kind": "unauthenticated",
+      "path": "/admin/requests",
+      "status": 404,
+      "error_code": "management_access_denied",
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "b2e91c9dae167b28a7e3aa215e29ff4d3a01e54f06edb46eb9826fbe67e45eb9"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 500,
+      "error_code": "management_internal_error",
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "8efadd6ce4e05803773637dd12dca46f0258e4644c05a4bea6570990c46f15d1"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    }
+  ],
+  "real_provider_calls": 0,
+  "pid": 85271,
+  "burst_histogram": {
+    "200": 4,
+    "500": 8
+  },
+  "gateway_exit": 0,
+  "listeners_closed": true
+}

@@ -1,0 +1,189 @@
+{
+  "source_scope": "owned empty synthetic configuration; no upstream endpoint or Provider configured",
+  "binary_sha256": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d",
+  "binary": "/home/ubuntu/cpar-management-concurrency-20261104-19ebdd40/work/build-output/gateway-aarch64-unknown-linux-gnu",
+  "data_port": 57583,
+  "management_port": 57295,
+  "automatic_retries": 0,
+  "rows": [
+    {
+      "kind": "unauthenticated",
+      "path": "/admin/requests",
+      "status": 404,
+      "error_code": "management_access_denied",
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "b2e91c9dae167b28a7e3aa215e29ff4d3a01e54f06edb46eb9826fbe67e45eb9"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "serial",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": "no-store",
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/requests/summary",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "burst-12",
+      "path": "/admin/accounts/inventory",
+      "status": 503,
+      "error_code": "management_operations_busy",
+      "retry_after": "1",
+      "cache_control": "no-store",
+      "response_sha256": "52377880146064c48b2248fa365bda0b848ca9201bcb484554981362c039d991"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/requests",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "1fe688a344f54331ed379565f8c6b3c078ad604f8b9e77403cba52d047fbb12d"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/requests/summary",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "78aa02c30231dc99b867426943d07e414447a4d25c6f6575a72ef0a926aa44e6"
+    },
+    {
+      "kind": "after-burst",
+      "path": "/admin/accounts/inventory",
+      "status": 200,
+      "error_code": null,
+      "retry_after": null,
+      "cache_control": null,
+      "response_sha256": "6cc0f36f8cdf7849ef6b35d314ad48b5929b8890547d8428a10fe28d149ac72e"
+    }
+  ],
+  "real_provider_calls": 0,
+  "pid": 3432582,
+  "burst_histogram": {
+    "200": 4,
+    "503": 8
+  },
+  "gateway_exit": 0,
+  "listeners_closed": true
+}

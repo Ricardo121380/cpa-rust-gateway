@@ -1,5 +1,8 @@
 # #70 Full 修复与 PR #76 WebUI staging 验收（2026-11-04）
 
+后续状态：同日已完成[管理并发 500 根因修复及新 ARM64 staging 复验](management-read-concurrency-20261104.md)。
+以下结果及“仍 OPEN”均保留为修复前的原受测时点；本报告的 Full、console 和原 gateway 身份不改绑后继结果。
+
 **后端 Full 已通过：44/44，Rust 1759 passed / 0 failed / 23 ignored。PR #76 新版独立控制台已部署到现有 ARM64 staging，浏览器核心流程通过。**
 管理查询并发 500 的既有问题仍能复现，前端有限重试能够恢复；本报告保留这一限制，不将验收写成零已知问题或生产已切流。
 
