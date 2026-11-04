@@ -91,7 +91,7 @@ export function Overview() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Kpi title="P95 耗时" icon={Gauge} value={sm?.p95_duration_ms != null ? sm.p95_duration_ms / 1000 : null} decimals={2} suffix="s" sub={`P50 ${fmt.ms(sm?.p50_duration_ms)} · 平均首字 ${fmt.ms(sm?.average_first_content_ms)}`} data={series.length ? spark((b) => b.average_duration_ms ?? 0) : undefined} />
         <Kpi title="缓存命中" icon={Percent} value={tokens.cacheRate != null ? +(tokens.cacheRate * 100).toFixed(1) : null} decimals={1} suffix="%" sub="仅统计 confidence = exact 的用量" note={<>缓存读 {fmt.n(tokens.cache)} / 输入 {fmt.n(tokens.input)}</>} />
-        <Kpi title="重试率" icon={RotateCcw} value={sm ? +(((sm.attempts - sm.requests) / Math.max(1, sm.requests)) * 100).toFixed(1) : null} decimals={1} suffix="%" sub={sm ? `${fmt.int(sm.attempts)} 次尝试 / ${fmt.int(sm.requests)} 个请求` : ""} note={<>失败 {fmt.int(sm?.failed)} · 取消 {fmt.int(sm?.cancelled)} · 未知 {fmt.int(sm?.unknown)}</>} />
+        <Kpi title="平均尝试次数" icon={RotateCcw} value={sm && sm.requests > 0 ? sm.attempts / sm.requests : null} decimals={2} suffix="次" sub={sm ? `${fmt.int(sm.attempts)} 次尝试 / ${fmt.int(sm.requests)} 个请求` : ""} note={<>包含未进入上游的请求。失败 {fmt.int(sm?.failed)} · 取消 {fmt.int(sm?.cancelled)} · 未知 {fmt.int(sm?.unknown)}</>} />
         <Kpi title="已知成本" icon={Coins} value={cost?.known_cost_microunits != null ? cost.known_cost_microunits / 1e6 : null} decimals={2} prefix="$" sub={cost ? `精确 ${cost.exact_records} · 部分 ${cost.partial_records} · 未定价 ${cost.unpriced_records} 条` : "账单未接入"} note="只合计能按价格目录计算的记录；未定价和未知记录不估算。" />
       </div>
 
