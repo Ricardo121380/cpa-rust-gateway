@@ -221,6 +221,52 @@ struct SocketTransport {
 }
 
 struct SocketBody(UpstreamHttpResponse);
+
+async fn post_header_setup<T>(
+    request: impl std::future::Future<Output = T>,
+) -> Result<T, Box<dyn Error>> {
+    // These cases test deadlines after valid headers, not local setup latency. Freeze only
+    // this runtime's clock through real I/O and durable Attempt confirmation. The runnable
+    // wall guard prevents Tokio's idle auto-advance and still bounds a broken fixture.
+    tokio::time::pause();
+    let wall_deadline = std::time::Instant::now() + Duration::from_secs(5);
+    let reply = tokio::select! {
+        reply = request => Ok(reply),
+        () = async {
+            while std::time::Instant::now() < wall_deadline {
+                tokio::task::yield_now().await;
+            }
+        } => Err("public header setup exceeded its wall-clock bound".into()),
+    };
+    // The original idle/total values and their start Instant remain intact. Body reads use
+    // the running clock again, so a live heartbeat cannot avoid the total deadline.
+    tokio::time::resume();
+    reply
+}
+
+/// Real local confirmation work may outlast the short transport budget in body-timeout tests.
+struct SlowAttemptReceipt(Arc<dyn GatewayEventSink>);
+impl GatewayEventSink for SlowAttemptReceipt {
+    fn try_emit(&self, event: GatewayEvent) -> EventEmission {
+        self.0.try_emit(event)
+    }
+
+    fn emit_confirmed(&self, event: GatewayEvent) -> gateway_core::EventEmissionFuture<'_> {
+        Box::pin(async move {
+            let attempt = matches!(&event, GatewayEvent::Attempt(_));
+            let result = self.0.emit_confirmed(event).await;
+            if attempt && result == EventEmission::Persisted {
+                let delay = tokio::task::spawn_blocking(|| {
+                    std::thread::sleep(Duration::from_millis(550));
+                });
+                if delay.await.is_err() {
+                    return EventEmission::PersistenceUnavailable;
+                }
+            }
+            result
+        })
+    }
+}
 impl GrokBuildResponseBody for SocketBody {
     fn next_chunk(&mut self) -> BoxFuture<'_, Result<Option<Vec<u8>>, GatewayError>> {
         Box::pin(async move { self.0.next_chunk().await.map(|v| v.map(|b| b.to_vec())) })
@@ -898,15 +944,20 @@ async fn public_build_upstream_eof_idle_and_total_timeout_fail_once_without_rese
         let peer = SocketPeer::start(partial_wire(), end)?;
         let fixture = lifecycle_fixture(peer.transport(idle, total)?)?;
         let recording = Recording::start(&fixture, false)?;
+        if matches!(end, PeerEnd::Heartbeats) {
+            let mut sink = fixture.events.1.lock().map_err(|_| "sink")?;
+            let inner = sink.take().ok_or("recording sink")?;
+            *sink = Some(Arc::new(SlowAttemptReceipt(inner)));
+        }
         let app = test::init_service(
             App::new()
                 .app_data(web::Data::new(fixture.state.clone()))
                 .configure(gateway_http_actix::configure),
         )
         .await;
-        let reply=test::call_service(&app,test::TestRequest::post().uri("/v1/responses")
+        let reply=post_header_setup(test::call_service(&app,test::TestRequest::post().uri("/v1/responses")
             .insert_header(("authorization",format!("Bearer {}",fixture.key)))
-            .set_json(json!({"model":"p12-test-model","input":"bounded upstream failure","stream":true})).to_request()).await;
+            .set_json(json!({"model":"p12-test-model","input":"bounded upstream failure","stream":true})).to_request())).await?;
         let status = reply.status();
         let bytes = tokio::time::timeout(Duration::from_secs(5), test::read_body(reply)).await?;
         if status != StatusCode::OK {

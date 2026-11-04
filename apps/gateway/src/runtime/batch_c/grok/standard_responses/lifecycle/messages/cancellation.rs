@@ -235,15 +235,15 @@ async fn public_build_messages_eof_idle_and_total_deadlines_fail_once_without_re
                 .configure(gateway_http_actix::configure),
         )
         .await;
-        let reply = test::call_service(
+        let reply = post_header_setup(test::call_service(
             &app,
             test::TestRequest::post()
                 .uri("/v1/messages")
                 .insert_header(("authorization", format!("Bearer {}", fixture.key)))
                 .set_json(request())
                 .to_request(),
-        )
-        .await;
+        ))
+        .await?;
         assert_eq!(reply.status(), StatusCode::OK, "headers already committed");
         let id = reply
             .headers()
