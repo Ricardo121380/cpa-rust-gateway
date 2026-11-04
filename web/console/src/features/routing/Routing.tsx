@@ -44,7 +44,7 @@ export function Routing() {
               const n = (cands.data?.items ?? []).filter((c) => c.route_id === r?.id).length;
               const al = (aliases.data?.items ?? []).filter((a) => a.public_model_id === m.id).map((a) => a.alias);
               return (
-                <button key={m.id} onClick={() => setParam("model", m.id)} aria-current={m.id === pm?.id} className={cn("flex items-center gap-3 rounded-xl border border-transparent p-2.5 text-left transition-colors hover:bg-muted", m.id === pm?.id && "border-border bg-card shadow-sm hover:bg-card", m.status !== "active" && "opacity-60")}>
+                <button key={m.id} onClick={() => setParam("model", m.id)} aria-current={m.id === pm?.id} className={cn("flex items-center gap-3 rounded-lg border border-transparent p-2.5 text-left transition-colors hover:bg-muted", m.id === pm?.id && "border-border bg-card shadow-sm hover:bg-card", m.status !== "active" && "opacity-60")}>
                   <div className="min-w-0 flex-1"><Mono className="block truncate font-semibold">{m.model_name}</Mono><span className="block truncate text-xs text-muted-foreground">{m.display_name}{al.length ? ` · 别名 ${al.join(", ")}` : ""}</span></div>
                   {m.status === "active" ? <Count n={n} /> : <Status map="group_status" k="disabled" />}
                 </button>
@@ -77,20 +77,20 @@ function RouteTiers({ route, candidates, epUp, model }: { route: Route; candidat
     <Panel title="分层候选" desc="上层没有可用凭据时才落到下一层；层内按权重平滑轮转。右侧为 Explain 对当前运行时的判断。" action={<Tabs value={protocol} onValueChange={(v) => setProtocol(v as typeof protocol)}><TabsList><TabsTrigger value="openai_responses">Responses</TabsTrigger><TabsTrigger value="openai_chat_completions">Chat</TabsTrigger><TabsTrigger value="anthropic_messages">Messages</TabsTrigger></TabsList></Tabs>}>
       <div className="grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
         {tiers.map((t) => (
-          <div key={t} className="flex flex-col gap-2 rounded-2xl border border-dashed p-2.5">
+          <div key={t} className="flex flex-col gap-2 rounded-lg border border-dashed p-2.5">
             <div className="flex justify-between px-1 text-xs font-semibold text-muted-foreground"><span>Tier P{t}</span><span>{t === tiers[0] ? "优先" : "回退"}</span></div>
             {candidates.filter((c) => c.priority === t).map((c) => {
               const up = epUp.get(c.endpoint_id); const cat = categoryOfKind(up?.kind);
               const x = explain.data?.candidates.find((y) => y.candidate_id === c.id);
               const creds = (availability.data ?? []).filter((a) => a.endpoint_id === c.endpoint_id);
               return (
-                <div key={c.id} className={cn("grid gap-2 rounded-xl border bg-muted/40 p-3 transition-opacity", (x?.decision === "excluded" || !c.enabled) && "opacity-70")} style={x?.decision === "selected" ? { borderColor: "color-mix(in srgb, var(--ok) 45%, transparent)", background: "color-mix(in srgb, var(--ok) 6%, var(--card))" } : undefined}>
+                <div key={c.id} className={cn("grid gap-2 rounded-lg border bg-muted/40 p-3 transition-opacity", (x?.decision === "excluded" || !c.enabled) && "opacity-70")} style={x?.decision === "selected" ? { borderColor: "color-mix(in srgb, var(--ok) 45%, transparent)", background: "color-mix(in srgb, var(--ok) 6%, var(--card))" } : undefined}>
                   <div className="flex items-center justify-between gap-2"><span className="inline-flex min-w-0 items-center gap-1.5"><CatDot category={cat} size={20} /><b className="truncate text-sm">{up?.name ?? c.endpoint_id}</b></span>{x ? <Tonal tone={x.decision === "selected" ? "ok" : "off"}>{x.decision === "selected" ? "选中" : "排除"}</Tonal> : explain.isPending ? <span className="text-xs text-muted-foreground">…</span> : null}</div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs"><Mono>{c.endpoint_id}</Mono><span className="text-muted-foreground">→</span><Mono>{c.upstream_model}</Mono><Badge variant="outline" className="h-4 px-1.5 text-[10px]">{TRANSFORM[c.transform_mode]}</Badge></div>
-                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground"><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" title={`权重 ${c.weight} / ${total(t)}`}><i className="block h-full rounded-full" style={{ width: `${c.enabled ? (c.weight / total(t)) * 100 : 0}%`, background: `var(--c${slotOf(cat)})` }} /></span>权重 {c.weight}</div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs"><Mono>{c.endpoint_id}</Mono><span className="text-muted-foreground">→</span><Mono>{c.upstream_model}</Mono><Badge variant="outline" className="h-4 px-1.5 text-2xs">{TRANSFORM[c.transform_mode]}</Badge></div>
+                  <div className="flex items-center gap-2 text-2xs text-muted-foreground"><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" title={`权重 ${c.weight} / ${total(t)}`}><i className="block h-full rounded-full" style={{ width: `${c.enabled ? (c.weight / total(t)) * 100 : 0}%`, background: `var(--c${slotOf(cat)})` }} /></span>权重 {c.weight}</div>
                   {creds.length > 0 && <div className="flex flex-wrap gap-1">{creds.map((a) => { const [l, tone] = label("availability", a.availability); return <i key={a.credential_id} title={`${a.credential_id} · ${l}`} className="h-1.5 w-4 rounded-sm" style={{ background: toneColor(tone) }} />; })}</div>}
-                  {x?.reason && <Mono className="text-[11px] leading-snug text-muted-foreground">{x.reason}</Mono>}
-                  <label className="flex items-center justify-end gap-2 text-[11px] text-muted-foreground">启用<Switch checked={c.enabled} disabled={toggle.isPending} onCheckedChange={() => toggle.mutate(c)} className="scale-90" /></label>
+                  {x?.reason && <Mono className="text-2xs leading-snug text-muted-foreground">{x.reason}</Mono>}
+                  <label className="flex items-center justify-end gap-2 text-2xs text-muted-foreground">启用<Switch checked={c.enabled} disabled={toggle.isPending} onCheckedChange={() => toggle.mutate(c)} className="scale-90" /></label>
                 </div>
               );
             })}

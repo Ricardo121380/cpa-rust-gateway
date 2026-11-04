@@ -52,7 +52,7 @@ export function Versions() {
                 <i className={cn("absolute left-0.5 top-[7px] size-3.5 rounded-full border-2 bg-card transition-transform", x.id === v?.id && "scale-125")} style={x.status === "active" ? { background: "var(--ok)", borderColor: "var(--ok)", boxShadow: "0 0 0 5px color-mix(in srgb, var(--ok) 20%, transparent)" } : x.status === "draft" ? { borderColor: "var(--info)", borderStyle: "dashed" } : { borderColor: "var(--muted-foreground)" }} />
                 <div className="flex items-center gap-2"><Mono className={cn("font-semibold", x.id === v?.id && "underline underline-offset-4")}>{x.id}</Mono>{x.status !== "archived" && <Status map="cv_status" k={x.status} />}</div>
                 <p className="mr-3 mt-1 line-clamp-2 text-xs text-muted-foreground">{x.description || "无描述"}</p>
-                <span className="text-[11px] text-muted-foreground"><Mono>{x.revision}</Mono> · {fmt.ago(x.created_at_ms)}</span>
+                <span className="text-2xs text-muted-foreground"><Mono>{x.revision}</Mono> · {fmt.ago(x.created_at_ms)}</span>
               </button>
             ))}
           </div>
@@ -66,7 +66,7 @@ export function Versions() {
                 {v.status !== "draft" && <Button size="sm" variant="outline" onClick={() => fork(v.id)}><GitFork />基于此创建草稿</Button>}
               </div>}>
               <KV rows={[["修订号（ETag）", <Mono>{v.revision}</Mono>], ["父版本", v.parent_id ? <button className="font-mono underline decoration-border underline-offset-2" onClick={() => setParam("v", v.parent_id!)}>{v.parent_id}</button> : "—"], ["创建于", <span>{fmt.date(v.created_at_ms)} <Since t={v.created_at_ms} /></span>]]} />
-              {validation?.id === v.id && <div className="mt-4 flex items-start gap-3 rounded-xl p-3" style={{ background: `color-mix(in srgb, var(--${validation.r.valid ? "ok" : "bad"}) 10%, transparent)` }}>{validation.r.valid ? <span className="t-success-check" data-state="in" style={{ color: "var(--ok)" }}><svg viewBox="0 0 48 48" width="24" height="24" fill="none"><path d="M12 25l8 8 16-17" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg></span> : null}<div><b>{validation.r.valid ? "验证通过" : "没有通过验证"}</b><ul className="text-xs text-muted-foreground">{(validation.r.error_codes ?? []).map((c) => <li key={c}>{describeError(new ApiError(409, c, c)).title} <Mono>{c}</Mono></li>)}</ul></div></div>}
+              {validation?.id === v.id && <div className="mt-4 flex items-start gap-3 rounded-lg p-3" style={{ background: `color-mix(in srgb, var(--${validation.r.valid ? "ok" : "bad"}) 10%, transparent)` }}>{validation.r.valid ? <span className="t-success-check" data-state="in" style={{ color: "var(--ok)" }}><svg viewBox="0 0 48 48" width="24" height="24" fill="none"><path d="M12 25l8 8 16-17" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg></span> : null}<div><b>{validation.r.valid ? "验证通过" : "没有通过验证"}</b><ul className="text-xs text-muted-foreground">{(validation.r.error_codes ?? []).map((c) => <li key={c}>{describeError(new ApiError(409, c, c)).title} <Mono>{c}</Mono></li>)}</ul></div></div>}
             </Panel>
             <Diff v={v} base={ctx.active} />
           </div>
@@ -107,7 +107,7 @@ export function FirstVersion() {
       qc.invalidateQueries();
     } catch (e) { const d = describeError(e); toast({ title: d.title, description: d.detail, status: "error" }); } finally { setBusy(false); }
   }
-  return <Empty icon={<GitFork className="size-5" />} title="网关还没有配置版本" body="所有上游、模型、路由和访问组都属于某个配置版本。先创建一个空草稿，填好内容并验证，再发布为生效版本。" action={<Button size="sm" disabled={busy} onClick={create}><Plus />{busy ? "正在创建…" : "创建第一个配置版本"}</Button>} />;
+  return <Empty icon={<GitFork className="size-5" />} title="网关还没有配置版本" body="所有上游、模型、路由和访问组都属于某个配置版本。先创建一个空草稿，填好内容并验证，再发布为生效版本。" action={<Button size="sm" loading={busy} onClick={create}><Plus />{busy ? "正在创建…" : "创建第一个配置版本"}</Button>} />;
 }
 
 function RollbackDialog({ active, onClose }: { active?: V; onClose: () => void }) {
@@ -122,7 +122,7 @@ function RollbackDialog({ active, onClose }: { active?: V; onClose: () => void }
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-[440px]">
         <DialogHeader><DialogTitle>回滚到上一个生效版本</DialogTitle><DialogDescription>当前生效 <Mono>{active?.id}</Mono>，回滚到 <Mono>{active?.parent_id ?? "—"}</Mono>。回滚是一次新的发布，进行中的请求继续使用旧路由快照。</DialogDescription></DialogHeader>
-        <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button variant="destructive" disabled={busy} onClick={rollback}><Undo2 />{busy ? "正在回滚…" : "回滚"}</Button></DialogFooter>
+        <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button variant="destructive" loading={busy} onClick={rollback}><Undo2 />{busy ? "正在回滚…" : "回滚"}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -37,16 +37,16 @@ export function Access() {
       <Panel flush title={<>Client Keys <Count n={keys.data?.length} /></>} desc="服务端只保存 HMAC 摘要与前缀">
         <Q q={keys} what="Client Key">{(ks) => (
           <Table>
-            <TableHeader><TableRow><TableHead className="pl-6">Key</TableHead><TableHead>访问组</TableHead><TableHead>状态</TableHead><TableHead>过期</TableHead><TableHead>最近请求</TableHead><TableHead className="text-right">启用</TableHead><TableHead className="pr-6" /></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead className="pl-6">Key</TableHead><TableHead className="hidden sm:table-cell">访问组</TableHead><TableHead>状态</TableHead><TableHead className="hidden md:table-cell">过期</TableHead><TableHead className="hidden md:table-cell">最近请求</TableHead><TableHead className="text-right">启用</TableHead><TableHead className="pr-6" /></TableRow></TableHeader>
             <TableBody>{ks.map((k) => {
               const st = keyState(k);
               return (
                 <TableRow key={k.id} className={cn(st === "revoked" && "opacity-55")}>
                   <TableCell className="pl-6"><Mono className="font-semibold">{k.id}</Mono><div className="text-xs text-muted-foreground"><Mono>{k.prefix}…</Mono></div></TableCell>
-                  <TableCell>{groups.data?.find((g) => g.id === k.access_group_id)?.name ?? <Mono>{k.access_group_id}</Mono>}</TableCell>
+                  <TableCell className="hidden sm:table-cell">{groups.data?.find((g) => g.id === k.access_group_id)?.name ?? <Mono>{k.access_group_id}</Mono>}</TableCell>
                   <TableCell><Status map="key_status" k={st} /></TableCell>
-                  <TableCell className="text-xs">{k.expires_at_ms ? <span style={k.expires_at_ms < Date.now() ? { color: "var(--bad)" } : undefined}>{fmt.date(k.expires_at_ms)}</span> : <span className="text-muted-foreground">永不</span>}</TableCell>
-                  <TableCell><Since t={k.last_request_at_ms} /></TableCell>
+                  <TableCell className="hidden text-xs md:table-cell">{k.expires_at_ms ? <span style={k.expires_at_ms < Date.now() ? { color: "var(--bad)" } : undefined}>{fmt.date(k.expires_at_ms)}</span> : <span className="text-muted-foreground">永不</span>}</TableCell>
+                  <TableCell className="hidden md:table-cell"><Since t={k.last_request_at_ms} /></TableCell>
                   <TableCell className="text-right"><Switch checked={k.status === "active"} disabled={st === "revoked" || setKeyStatus.isPending} onCheckedChange={() => setKeyStatus.mutate(k)} aria-label={`${k.id} 启用`} /></TableCell>
                   <TableCell className="pr-6 text-right">{st !== "revoked" && <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => setRevoking(k)}>吊销</Button>}</TableCell>
                 </TableRow>
@@ -115,11 +115,11 @@ function IssueDialog({ groups, onClose }: { groups: S<"AccessGroup">[]; onClose:
             <div className="grid gap-1.5"><Label>访问组</Label><Select value={group} onValueChange={setGroup}><SelectTrigger className="w-full"><SelectValue placeholder="选择访问组" /></SelectTrigger><SelectContent>{groups.map((g) => <SelectItem key={g.id} value={g.id} disabled={g.status !== "active"}>{g.name}{g.status !== "active" ? "（已停用）" : ""}</SelectItem>)}</SelectContent></Select></div>
             <div className="grid gap-1.5"><Label>有效期</Label><Select value={days} onValueChange={setDays}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{[["30", "30 天"], ["90", "90 天"], ["365", "1 年"], ["never", "永不过期"]].map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent></Select></div>
           </div>
-          <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button disabled={busy || !id || !group} onClick={issue}><Plus />{busy ? "正在签发…" : "签发"}</Button></DialogFooter>
+          <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button loading={busy} disabled={!id || !group} onClick={issue}><Plus />{busy ? "正在签发…" : "签发"}</Button></DialogFooter>
         </>) : (<>
           <DialogHeader><DialogTitle>Key 已签发</DialogTitle><DialogDescription>关闭后无法再次查看明文。请现在复制并保存到客户端。</DialogDescription></DialogHeader>
-          <div className="flex gap-2.5 rounded-xl p-3 text-sm" style={{ background: "color-mix(in srgb, var(--warn) 12%, transparent)" }}><ShieldAlert className="mt-0.5 size-4 shrink-0" style={{ color: "var(--warn)" }} /><span>这是唯一一次显示。服务端只保存摘要，忘记后只能吊销并重新签发。</span></div>
-          <div className="flex items-center gap-2 rounded-lg bg-muted p-2 pl-3"><Mono className="flex-1 select-all break-all text-[13px] font-semibold">{issued.key}</Mono><Button size="sm" variant={copied ? "secondary" : "default"} onClick={() => navigator.clipboard?.writeText(issued.key).then(() => setCopied(true))}>{copied ? <Check /> : <Copy />}{copied ? "已复制" : "复制"}</Button></div>
+          <div className="flex gap-2.5 rounded-lg p-3 text-sm" style={{ background: "color-mix(in srgb, var(--warn) 12%, transparent)" }}><ShieldAlert className="mt-0.5 size-4 shrink-0" style={{ color: "var(--warn)" }} /><span>这是唯一一次显示。服务端只保存摘要，忘记后只能吊销并重新签发。</span></div>
+          <div className="flex items-center gap-2 rounded-lg bg-muted p-2 pl-3"><Mono className="flex-1 select-all break-all text-sm font-semibold">{issued.key}</Mono><Button size="sm" variant={copied ? "secondary" : "default"} onClick={() => navigator.clipboard?.writeText(issued.key).then(() => setCopied(true))}>{copied ? <Check /> : <Copy />}{copied ? "已复制" : "复制"}</Button></div>
           <div className="flex flex-wrap gap-2 text-xs text-muted-foreground"><Badge variant="outline">{issued.id}</Badge><Badge variant="outline">{issued.prefix}…</Badge><Badge variant="outline">{issued.access_group_id}</Badge><Badge variant="outline">{issued.expires_at_ms ? `至 ${fmt.date(issued.expires_at_ms)}` : "永不过期"}</Badge></div>
           <DialogFooter><Button onClick={onClose} disabled={!copied} title={copied ? undefined : "先复制 Key"}>我已保存</Button></DialogFooter>
         </>)}

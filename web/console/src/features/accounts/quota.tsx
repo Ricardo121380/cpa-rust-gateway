@@ -52,7 +52,7 @@ export function QuotaWindows({ obs, error, compact, loading }: { obs: QuotaObs |
           <div key={w.name} className="min-w-0" title={`${w.name}${w.duration_seconds ? ` · ${w.duration_seconds}s` : ""}\n来源 ${obs.source}${obs.partial ? "（部分）" : ""} · 观测于 ${fmt.date(obs.observed_at_ms)}${w.limit != null ? `\n已用 ${fmt.n(w.used)} / ${fmt.n(w.limit)} ${w.unit ?? ""}` : ""}${w.reset_at_ms ? `\n重置于 ${fmt.date(w.reset_at_ms)}` : ""}`}>
             <div className="flex items-baseline gap-2 text-xs"><span className="flex-1 truncate font-medium text-muted-foreground">{windowLabel(w)}</span><span className="text-muted-foreground">{w.reset_at_ms ? fmt.dur(w.reset_at_ms - now) : ""}</span><b className="tabular-nums">{r == null ? "—" : fmt.pct(r, 0)}</b></div>
             <div className="mt-1"><Meter v={r} /></div>
-            {!compact && <div className="mt-1 flex justify-between gap-2 text-[11px] text-muted-foreground"><Mono className="truncate">{w.name}</Mono><span className="shrink-0">{w.limit != null ? `${fmt.n(w.used)}/${fmt.n(w.limit)} ${w.unit ?? ""}` : "剩余比例"}</span></div>}
+            {!compact && <div className="mt-1 flex justify-between gap-2 text-2xs text-muted-foreground"><Mono className="truncate">{w.name}</Mono><span className="shrink-0">{w.limit != null ? `${fmt.n(w.used)}/${fmt.n(w.limit)} ${w.unit ?? ""}` : "剩余比例"}</span></div>}
           </div>
         );
       })}

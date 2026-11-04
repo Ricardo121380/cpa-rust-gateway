@@ -1,15 +1,14 @@
-// Overview — Ledger's language: daily-average card, gradient KPI tiles with sparklines, Keeper activity
-// squares and a request-health strip, then account-pool water level, model ranking and recent failures.
+// Overview: daily averages, KPI tiles with trends, activity squares and a request-health strip, then the
+// tightest account quotas, model ranking and recent failures. Tiles are neutral; color belongs to the data.
 import { useMemo, useState, type ReactNode } from "react";
-import { Coins, Gauge, KeyRound, Layers, Percent, Zap } from "lucide-react";
+import { Coins, Gauge, KeyRound, Layers, Percent, RotateCcw, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { Sparkline } from "@/components/charts/sparkline";
+import { NumberTicker } from "@/components/motion/number-ticker";
 import { useGet, type S } from "@/api/hooks";
-import { ActivityGrid, HBars, HealthGrid, RampLegend } from "@/components/charts";
-import { CatDot, Mono, Panel, Q, Status, Tonal } from "@/components/kit";
+import { ActivityGrid, HBars, HealthGrid, RampLegend, Spark } from "@/components/charts";
+import { CatDot, Mono, PageHeader, Panel, Q, Status, Tonal } from "@/components/kit";
 import { fmt, sum } from "@/lib/format";
 import { categoryOfKind, slotOf } from "@/lib/labels";
 import { go } from "@/app/router";
@@ -25,14 +24,16 @@ function useWindow(span: "24h" | "7d") {
   }, [span]);
 }
 
-function Kpi({ title, icon: I, k, value, decimals = 0, prefix, suffix, sub, data, children }: { title: string; icon: typeof Zap; k: string; value: number | null; decimals?: number; prefix?: string; suffix?: string; sub: ReactNode; data?: number[]; children?: ReactNode }) {
+const TILE = "flex min-w-0 flex-col rounded-xl border bg-card p-5 shadow-xs";
+
+function Kpi({ title, icon: I, value, decimals = 0, prefix, suffix, sub, data, note }: { title: string; icon: typeof Zap; value: number | null; decimals?: number; prefix?: string; suffix?: string; sub: ReactNode; data?: number[]; note?: ReactNode }) {
   return (
-    <div className="kpi" style={{ ["--k" as string]: `var(--${k})` }}>
-      <div className="flex items-center justify-between text-sm font-semibold text-muted-foreground">{title}<span className="grid size-9 place-items-center rounded-xl text-white" style={{ background: `var(--${k})`, boxShadow: `0 6px 14px -6px var(--${k})` }}><I className="size-[18px]" /></span></div>
-      <div className="mb-1.5 mt-3 text-[32px] font-extrabold leading-none tracking-tight tabular-nums">{value == null ? "—" : <AnimatedCounter value={value} decimals={decimals} prefix={prefix} suffix={suffix} />}</div>
-      <p className="mb-3 text-xs text-muted-foreground">{sub}</p>
-      {data ? <div className="mt-auto rounded-xl border bg-muted/40 px-2 pt-2"><Sparkline data={data} label={title} variant="area" color={`var(--${k})`} height={50} /></div> : children}
-    </div>
+    <section className={TILE} aria-label={title}>
+      <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-medium text-muted-foreground">{title}</h3><span className="grid size-8 place-items-center rounded-lg bg-muted text-muted-foreground"><I className="size-4" /></span></div>
+      <div className="mt-3 text-3xl font-semibold leading-none tracking-tight tabular-nums">{value == null ? "—" : <NumberTicker value={value} decimals={decimals} prefix={prefix} suffix={suffix} locale />}</div>
+      <p className="mt-2 text-xs text-muted-foreground">{sub}</p>
+      <div className="mt-auto pt-4">{data ? <Spark data={data} /> : note && <p className="border-t pt-3 text-xs text-muted-foreground">{note}</p>}</div>
+    </section>
   );
 }
 
@@ -75,37 +76,31 @@ export function Overview() {
 
   return (
     <>
-      <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div><h1 className="text-[24px] font-bold leading-tight">总览</h1><p className="mt-1.5 text-[13px] text-muted-foreground">近 7 天的请求、Token 与账号池状态；时间按本地时区显示。</p></div>
-        <div className="flex gap-2"><Button variant="outline" onClick={() => go("requests")}>请求明细</Button><Button variant="outline" onClick={() => go("usage")}>用量与账单</Button></div>
-      </header>
+      <PageHeader title="总览" desc="近 7 天的请求、Token 与账号池状态；时间按本地时区显示。" actions={<><Button variant="outline" onClick={() => go("requests")}>请求明细</Button><Button variant="outline" onClick={() => go("usage")}>用量与账单</Button></>} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)_minmax(0,1.3fr)]">
-        <section className="kpi" style={{ ["--k" as string]: "var(--c4)" }}>
-          <div className="mb-1 flex items-center justify-between"><b className="text-[15px]">日均</b><Badge variant="outline">范围 7 天</Badge></div>
-          {[["日均请求", sm ? fmt.n(sm.requests / 7) : "—", "c1", Zap], ["日均 Token", fmt.n((tokens.input + tokens.output + tokens.reasoning) / 7), "c4", Layers], ["可调度目标", avail.length ? `${schedulable} / ${avail.length}` : "—", "c3", KeyRound]].map(([l, v, c, I]) => {
-            const Icon = I as typeof Zap;
-            return <div key={l as string} className="flex items-center gap-3 border-b py-3 last:border-0"><span className="grid size-8 place-items-center rounded-[10px]" style={{ background: `color-mix(in srgb, var(--${c}) 14%, transparent)`, color: `var(--${c})` }}><Icon className="size-4" /></span><span className="flex-1 font-semibold text-muted-foreground">{l as string}</span><b className="text-[22px] font-extrabold tabular-nums tracking-tight">{v as string}</b></div>;
-          })}
+        <section className={TILE} aria-label="日均">
+          <div className="mb-1 flex items-center justify-between"><h3 className="text-sm font-medium text-muted-foreground">日均</h3><Badge variant="outline">范围 7 天</Badge></div>
+          {([["日均请求", sm ? fmt.n(sm.requests / 7) : "—", Zap], ["日均 Token", fmt.n((tokens.input + tokens.output + tokens.reasoning) / 7), Layers], ["可调度目标", avail.length ? `${schedulable} / ${avail.length}` : "—", KeyRound]] as const).map(([l, v, Icon]) => (
+            <div key={l} className="flex items-center gap-3 border-b py-3 last:border-0"><span className="grid size-8 place-items-center rounded-lg bg-muted text-muted-foreground"><Icon className="size-4" /></span><span className="flex-1 text-sm text-muted-foreground">{l}</span><b className="text-xl font-semibold tabular-nums">{v}</b></div>
+          ))}
         </section>
-        <Kpi title="请求总数" icon={Zap} k="c1" value={sm?.requests ?? null} sub={sm ? <><span style={{ color: "var(--ok)" }}>●</span> 成功 {fmt.int(sm.succeeded)}　<span style={{ color: "var(--bad)" }}>●</span> 失败 {fmt.int(sm.failed)}　成功率 {fmt.pct(sm.success_rate, 2)}</> : "正在读取…"} data={series.length ? spark((b) => b.requests) : undefined} />
-        <Kpi title="Token（百万）" icon={Layers} k="c4" value={usage.data ? (tokens.input + tokens.output + tokens.reasoning) / 1e6 : null} decimals={1} sub={`缓存读 ${fmt.n(tokens.cache)}　推理 ${fmt.n(tokens.reasoning)}`} data={series.length ? spark((b) => b.succeeded) : undefined} />
+        <Kpi title="请求总数" icon={Zap} value={sm?.requests ?? null} sub={sm ? <><span className="text-[color:var(--ok)]" aria-hidden>●</span> 成功 {fmt.int(sm.succeeded)}　<span className="text-[color:var(--bad)]" aria-hidden>●</span> 失败 {fmt.int(sm.failed)}　成功率 {fmt.pct(sm.success_rate, 2)}</> : "正在读取…"} data={series.length ? spark((b) => b.requests) : undefined} />
+        <Kpi title="Token（百万）" icon={Layers} value={usage.data ? (tokens.input + tokens.output + tokens.reasoning) / 1e6 : null} decimals={1} sub={`缓存读 ${fmt.n(tokens.cache)}　推理 ${fmt.n(tokens.reasoning)}`} data={series.length ? spark((b) => b.succeeded) : undefined} />
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Kpi title="P95 耗时" icon={Gauge} k="c2" value={sm?.p95_duration_ms != null ? sm.p95_duration_ms / 1000 : null} decimals={2} suffix="s" sub={`P50 ${fmt.ms(sm?.p50_duration_ms)} · 平均首字 ${fmt.ms(sm?.average_first_content_ms)}`} data={series.length ? spark((b) => b.average_duration_ms ?? 0) : undefined} />
-        <Kpi title="缓存命中" icon={Percent} k="c3" value={tokens.cacheRate != null ? +(tokens.cacheRate * 100).toFixed(1) : null} decimals={1} suffix="%" sub="仅统计 confidence = exact 的用量"><p className="mt-auto rounded-xl border bg-muted/40 px-3 py-2.5 text-[11.5px] leading-snug text-muted-foreground">缓存读 {fmt.n(tokens.cache)} / 输入 {fmt.n(tokens.input)}</p></Kpi>
-        <Kpi title="重试率" icon={Zap} k="c6" value={sm ? +(((sm.attempts - sm.requests) / Math.max(1, sm.requests)) * 100).toFixed(1) : null} decimals={1} suffix="%" sub={sm ? `${fmt.int(sm.attempts)} 次尝试 / ${fmt.int(sm.requests)} 个请求` : ""}><p className="mt-auto rounded-xl border bg-muted/40 px-3 py-2.5 text-[11.5px] leading-snug text-muted-foreground">失败 {fmt.int(sm?.failed)} · 取消 {fmt.int(sm?.cancelled)} · 未知 {fmt.int(sm?.unknown)}</p></Kpi>
-        <Kpi title="已知成本" icon={Coins} k="c5" value={cost?.known_cost_microunits != null ? cost.known_cost_microunits / 1e6 : null} decimals={2} prefix="$" sub={cost ? `精确 ${cost.exact_records} · 部分 ${cost.partial_records} · 未定价 ${cost.unpriced_records} 条` : "账单未接入"}>
-          <p className="mt-auto rounded-xl border bg-muted/40 px-3 py-2.5 text-[11.5px] leading-snug text-muted-foreground">只合计能按价格目录计算的记录；未定价和未知记录不估算。</p>
-        </Kpi>
+        <Kpi title="P95 耗时" icon={Gauge} value={sm?.p95_duration_ms != null ? sm.p95_duration_ms / 1000 : null} decimals={2} suffix="s" sub={`P50 ${fmt.ms(sm?.p50_duration_ms)} · 平均首字 ${fmt.ms(sm?.average_first_content_ms)}`} data={series.length ? spark((b) => b.average_duration_ms ?? 0) : undefined} />
+        <Kpi title="缓存命中" icon={Percent} value={tokens.cacheRate != null ? +(tokens.cacheRate * 100).toFixed(1) : null} decimals={1} suffix="%" sub="仅统计 confidence = exact 的用量" note={<>缓存读 {fmt.n(tokens.cache)} / 输入 {fmt.n(tokens.input)}</>} />
+        <Kpi title="重试率" icon={RotateCcw} value={sm ? +(((sm.attempts - sm.requests) / Math.max(1, sm.requests)) * 100).toFixed(1) : null} decimals={1} suffix="%" sub={sm ? `${fmt.int(sm.attempts)} 次尝试 / ${fmt.int(sm.requests)} 个请求` : ""} note={<>失败 {fmt.int(sm?.failed)} · 取消 {fmt.int(sm?.cancelled)} · 未知 {fmt.int(sm?.unknown)}</>} />
+        <Kpi title="已知成本" icon={Coins} value={cost?.known_cost_microunits != null ? cost.known_cost_microunits / 1e6 : null} decimals={2} prefix="$" sub={cost ? `精确 ${cost.exact_records} · 部分 ${cost.partial_records} · 未定价 ${cost.unpriced_records} 条` : "账单未接入"} note="只合计能按价格目录计算的记录；未定价和未知记录不估算。" />
       </div>
 
-      <div className="!mt-8 flex flex-wrap items-center justify-between gap-3"><h2 className="text-[19px] font-bold">近期活动</h2><Tabs value={span} onValueChange={(v) => setSpan(v as "24h" | "7d")}><TabsList><TabsTrigger value="24h">24 小时</TabsTrigger><TabsTrigger value="7d">7 天</TabsTrigger></TabsList></Tabs></div>
+      <div className="!mt-8 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">近期活动</h2><Tabs value={span} onValueChange={(v) => setSpan(v as "24h" | "7d")}><TabsList><TabsTrigger value="24h">24 小时</TabsTrigger><TabsTrigger value="7d">7 天</TabsTrigger></TabsList></Tabs></div>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Panel title="请求活跃度" desc={`每格 ${span === "7d" ? "1 小时" : "10 分钟"} 的请求数`} action={<div className="text-right"><span className="text-[11px] text-muted-foreground">请求</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--c1)" }}>{fmt.n(sum(grid, (b) => b.requests))}</b></div>}>
+        <Panel title="请求活跃度" desc={`每格 ${span === "7d" ? "1 小时" : "10 分钟"} 的请求数`} action={<div className="text-right"><span className="text-2xs text-muted-foreground">请求</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--c1)" }}>{fmt.n(sum(grid, (b) => b.requests))}</b></div>}>
           <Q q={span === "7d" ? summary7 : summary24} what="请求历史">{() => <><ActivityGrid cells={grid.slice(-gridCols * Math.floor(grid.length / gridCols)).map((b) => ({ v: b.requests, key: b.at_ms }))} cols={gridCols} tip={(i) => { const b = grid.slice(-gridCols * Math.floor(grid.length / gridCols))[i]; return `${fmt.date(b.at_ms)}\n请求 ${fmt.int(b.requests)}`; }} /><RampLegend from="少" to="多" colors={["var(--muted)", ...[25, 48, 72].map((p) => `color-mix(in srgb, var(--c1) ${p}%, var(--muted))`), "var(--c1)"]} /></>}</Q>
         </Panel>
-        <Panel title="请求健康时间线" desc="每格的成功率，悬停查看请求与失败数" action={<div className="text-right"><span className="text-[11px] text-muted-foreground">成功率</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--ok)" }}>{fmt.pct(gridSummary?.success_rate, 1)}</b></div>}>
+        <Panel title="请求健康时间线" desc="每格的成功率，悬停查看请求与失败数" action={<div className="text-right"><span className="text-2xs text-muted-foreground">成功率</span><b className="block text-2xl font-extrabold tabular-nums" style={{ color: "var(--ok)" }}>{fmt.pct(gridSummary?.success_rate, 1)}</b></div>}>
           <Q q={span === "7d" ? summary7 : summary24} what="请求历史">{() => <><HealthGrid series={grid.slice(-gridCols * Math.floor(grid.length / gridCols))} cols={gridCols} /><RampLegend from="异常" to="健康" colors={["var(--bad)", "var(--serious)", "var(--warn)", "color-mix(in srgb, var(--ok) 55%, var(--warn))", "var(--ok)"]} /></>}</Q>
         </Panel>
       </div>

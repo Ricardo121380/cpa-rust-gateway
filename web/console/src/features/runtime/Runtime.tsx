@@ -42,7 +42,7 @@ export function Runtime() {
         <Q q={availability} what="运行时可用性">{() => !list.length ? <Empty title="生效版本里还没有端点 × 凭据绑定" body="绑定建立并发布后，每个组合的调度状态会显示在这里。" /> : (
           <div className="overflow-x-auto">
             <table className="border-separate border-spacing-1" aria-label="可用性矩阵">
-              <thead><tr><th />{creds.map((c) => <th key={c} scope="col" className="h-24 align-bottom"><span className="inline-block rotate-180 font-mono text-[11px] font-medium text-muted-foreground [writing-mode:vertical-rl]">{c}</span></th>)}</tr></thead>
+              <thead><tr><th />{creds.map((c) => <th key={c} scope="col" className="h-24 align-bottom"><span className="inline-block rotate-180 font-mono text-2xs font-medium text-muted-foreground [writing-mode:vertical-rl]">{c}</span></th>)}</tr></thead>
               <tbody>{endpoints.map((e) => (
                 <tr key={e}><th scope="row" className="whitespace-nowrap pr-3 text-left"><Mono className="text-xs text-muted-foreground">{e}</Mono></th>
                   {creds.map((c) => {
@@ -54,7 +54,7 @@ export function Runtime() {
                 </tr>
               ))}</tbody>
             </table>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{Object.keys(LABELS.availability).map((k) => <span key={k} className="inline-flex items-center gap-1.5"><Status map="availability" k={k} /><Mono className="text-[11px] text-muted-foreground">{k}</Mono></span>)}</div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{Object.keys(LABELS.availability).map((k) => <span key={k} className="inline-flex items-center gap-1.5"><Status map="availability" k={k} /><Mono className="text-2xs text-muted-foreground">{k}</Mono></span>)}</div>
           </div>
         )}</Q>
       </Panel>
@@ -69,13 +69,13 @@ export function Runtime() {
         <Panel flush title="模型目录新鲜度" desc="每个端点 × 凭据最近一次读取上游模型目录的结果">
           <Q q={catalog} what="模型目录状态">{(cs) => !cs.length ? <p className="px-6 py-8 text-center text-sm text-muted-foreground">还没有读取过上游模型目录</p> : (
             <Table><TableHeader><TableRow><TableHead className="pl-6">目标</TableHead><TableHead>新鲜度</TableHead><TableHead className="text-right">模型数</TableHead><TableHead className="pr-6 text-right">最近成功</TableHead></TableRow></TableHeader>
-              <TableBody>{cs.map((c) => <TableRow key={c.endpoint_id + c.credential_id}><TableCell className="pl-6"><Mono className="text-xs">{c.endpoint_id}</Mono><div className="text-xs text-muted-foreground"><Mono>{c.credential_id}</Mono></div></TableCell><TableCell><Status map="freshness" k={c.freshness} />{c.observation_state === "unsupported" && <div className="text-[11px] text-muted-foreground">端点没有 models_path</div>}{c.refresh_due && <Badge variant="outline" className="ml-1 h-4 px-1 text-[10px]">待刷新</Badge>}</TableCell><TableCell className="text-right tabular-nums">{c.model_count}</TableCell><TableCell className="pr-6 text-right text-xs text-muted-foreground">{fmt.ago(c.last_success_at_ms)}</TableCell></TableRow>)}</TableBody></Table>
+              <TableBody>{cs.map((c) => <TableRow key={c.endpoint_id + c.credential_id}><TableCell className="pl-6"><Mono className="text-xs">{c.endpoint_id}</Mono><div className="text-xs text-muted-foreground"><Mono>{c.credential_id}</Mono></div></TableCell><TableCell><Status map="freshness" k={c.freshness} />{c.observation_state === "unsupported" && <div className="text-2xs text-muted-foreground">端点没有 models_path</div>}{c.refresh_due && <Badge variant="outline" className="ml-1 h-4 px-1 text-2xs">待刷新</Badge>}</TableCell><TableCell className="text-right tabular-nums">{c.model_count}</TableCell><TableCell className="pr-6 text-right text-xs text-muted-foreground">{fmt.ago(c.last_success_at_ms)}</TableCell></TableRow>)}</TableBody></Table>
           )}</Q>
         </Panel>
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
         <Panel title="出口状态" desc="Provider 出口会话与清理状态"><Q q={egress} what="出口状态">{(p) => <KV rows={[["快照", <Mono>{p.snapshot_id}</Mono>], ["采样于", fmt.date(p.sampled_at_ms)], ["条目", p.items.length]]} />}</Q></Panel>
-        <Panel title="Prometheus 指标" desc={<><code>GET /admin/observability/metrics</code> · 只有后台计数器，不含请求或目标标签</>}><Q q={metrics} what="指标">{(m) => <pre className="max-h-64 overflow-auto rounded-xl bg-muted p-4 font-mono text-xs leading-relaxed">{m}</pre>}</Q></Panel>
+        <Panel title="Prometheus 指标" desc={<><code>GET /admin/observability/metrics</code> · 只有后台计数器，不含请求或目标标签</>}><Q q={metrics} what="指标">{(m) => <pre className="max-h-64 overflow-auto rounded-lg bg-muted p-4 font-mono text-xs leading-relaxed">{m}</pre>}</Q></Panel>
       </div>
       {target && <RecoverDialog a={target} onClose={() => setTarget(null)} />}
     </>
@@ -98,7 +98,7 @@ function RecoverDialog({ a, onClose }: { a: Avail; onClose: () => void }) {
       <DialogContent className="sm:max-w-[460px]">
         <DialogHeader><DialogTitle>请求恢复探测</DialogTitle><DialogDescription>{WHY[a.availability]}</DialogDescription></DialogHeader>
         <KV rows={[["端点", <Mono>{a.endpoint_id}</Mono>], ["凭据", <Mono>{a.credential_id}</Mono>], ["当前", <Status map="availability" k={a.availability} />]]} />
-        <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button disabled={busy} onClick={go}><Play />{busy ? "正在调度…" : "调度探测"}</Button></DialogFooter>
+        <DialogFooter><Button variant="outline" onClick={onClose}>取消</Button><Button loading={busy} onClick={go}><Play />{busy ? "正在调度…" : "调度探测"}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );

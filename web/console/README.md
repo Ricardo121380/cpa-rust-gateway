@@ -60,11 +60,14 @@ npm run typecheck && npm test && npm run test:server && npm run build && npm run
 - `src/features/<area>/` — overview, requests, usage and billing, accounts, onboarding,
   upstreams, routing, access, versions, runtime, audit and backup, system.
 
-Design direction combines three earlier prototypes (warm "ledger" palette, grouped sidebar,
-row-level lists). Components come from shadcn/ui and the beUI and Rare UI registries
-(`components.json`), 21st.dev Agent Elements (`src/components/agent-elements/`, MIT), and
-Transitions.dev CSS (`src/styles/transitions-dev.css`). Licenses of the copied registry
-components other than Agent Elements should be confirmed before release.
+Design language: a warm neutral palette in light and dark, neutral cards (color is reserved for data
+and status), one type scale (Tailwind plus `text-2xs` for dense metadata), four radii
+(`md` controls, `lg` inner blocks, `xl` cards, `full` pills). Components are shadcn/ui on Radix
+(`components.json`), Lucide icons, Motion for the few transitions, Recharts through shadcn `chart`,
+TanStack Query for server state and Zustand for the small client stores (session, theme, toasts,
+route; memory only). Two beUI pieces remain because nothing equivalent meets the CSP: the toast
+stack (sonner injects `<style>`) and `NumberTicker`. Transitions.dev CSS supplies the onboarding
+page slide. The beUI components' license should be confirmed before release.
 
 After backend contract changes, run `npm run gen:types` before type checking and
 commit the generated schema and operation headers together.
