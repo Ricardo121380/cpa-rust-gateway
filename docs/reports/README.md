@@ -39,6 +39,8 @@
 
 ## 最新交付
 
+- [Antigravity Google 授权与原生接入（2026-11-05）](antigravity-20261105.md)
+
 - [Claude D2首版选择落实与#58/#64/#66本地修订稿（未发送）](cpar-64-66-d2-issue-drafts-20261023.md)
 - [CPAR 剩余规范与验收证据本地收口：S/E/O 批次，E-05 待裁定](cpar-seo-closeout-local-20261009.md)
 - [CPAR S/E/O 批次 #57 本地补充草稿（未发送）](cpar-seo-closeout-issue57-supplement-20261009.md)

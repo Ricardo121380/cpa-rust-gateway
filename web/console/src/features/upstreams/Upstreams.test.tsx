@@ -16,11 +16,12 @@ beforeEach(() => {
   }) as ReturnType<typeof useGet>);
 });
 
-it.each([true, false])("shows binding enabled=%s as read-only instead of offering an unsupported update", (state) => {
+it.each([true, false])("shows binding enabled=%s with explicit edit and unlink actions", (state) => {
   enabled = state;
   const host = document.createElement("div");
   host.innerHTML = renderToStaticMarkup(<Upstreams />);
-  expect(host.querySelector('[aria-label="test-account 绑定"]')).toBeNull();
+  expect(host.querySelector('[aria-label="test-account 编辑绑定"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="test-account 解绑"]')).not.toBeNull();
   expect(host.querySelector("tbody tr")?.textContent).toContain(state ? "已启用" : "已停用");
-  expect(host.textContent).toContain("修改既有绑定的管理接口尚未提供");
+  expect(host.textContent).toContain("解绑保留账号与历史");
 });

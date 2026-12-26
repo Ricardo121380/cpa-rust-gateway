@@ -266,6 +266,8 @@ pub(super) fn endpoint_channel(
         "grok.web.responses" => "grok.web",
         "grok.official.responses" => "grok.official",
         "kiro.messages" => "kiro",
+        "gemini.generate-content" => "gemini-api",
+        "antigravity.generate-content" => "antigravity",
         "openai-compatible.responses"
             if url.starts_with("https://chatgpt.com/backend-api/codex/") =>
         {

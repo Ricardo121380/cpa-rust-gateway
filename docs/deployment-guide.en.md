@@ -9,6 +9,8 @@ Configuration publication and independent console entry points were updated on 2
 See the [console README](../web/console/README.md) for its build, administrator bootstrap and
 runtime. Existing platform qualifications retain their original tested scope.
 
+The [first self-host release plan](deployment-guide.zh-CN.md#self-host-release) describes how users will install the gateway and prebuilt console together. As of 2026-11-04, this repository has no downloadable GitHub Release. The source build and separate console instructions below are the available manual path.
+
 ## 1. Support matrix
 
 | Platform | Native source build | Container | Recommended role | Status |
@@ -465,3 +467,7 @@ management exposure, interactive credential reauthorization/account repair, prod
 clearance, Kubernetes or unsupported architectures. Routine automatic renewal of an imported,
 supported OAuth grant is normal CPAR runtime behavior; it does not authorize registration or repair
 of a revoked refresh grant.
+
+## Antigravity channel
+
+See [Google authorization and native access](support/antigravity.md) for the draft-based console flow, fixed project discovery, automatic refresh and qualification limits. Use `/v1internal` as both action prefixes; do not enter a colon action as a generic endpoint path.

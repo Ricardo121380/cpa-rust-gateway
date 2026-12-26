@@ -6,12 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NumberTicker } from "@/components/motion/number-ticker";
-import { useGet, type S } from "@/api/hooks";
+import { useConfigVersions, useGet, type S } from "@/api/hooks";
 import { ActivityGrid, HBars, HealthGrid, RampLegend, Spark } from "@/components/charts";
 import { CatDot, Mono, PageHeader, Panel, Q, Status, Tonal } from "@/components/kit";
 import { fmt, sum } from "@/lib/format";
 import { categoryOfKind, slotOf } from "@/lib/labels";
 import { go } from "@/app/router";
+import { FirstVersion } from "@/features/versions/Versions";
 import { QuotaWindows, tightest, useQuotas } from "@/features/accounts/quota";
 
 const HOUR = 36e5, DAY = 864e5;
@@ -38,6 +39,13 @@ function Kpi({ title, icon: I, value, decimals = 0, prefix, suffix, sub, data, n
 }
 
 export function Overview() {
+  const versions = useConfigVersions();
+  return <Q q={versions} what="配置版本">{(list) => list.length ? <OverviewMetrics /> : (
+    <><PageHeader title="欢迎使用 CPAR" desc="从第一个配置开始接入自己的上游和客户端。" /><Panel title="开始配置"><FirstVersion /></Panel></>
+  )}</Q>;
+}
+
+function OverviewMetrics() {
   const [span, setSpan] = useState<"24h" | "7d">("7d");
   const week = useWindow("7d");
   const day = useWindow("24h");

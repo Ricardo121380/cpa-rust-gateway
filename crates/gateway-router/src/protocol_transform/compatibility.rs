@@ -18,6 +18,7 @@ pub(super) const fn root_prefix(protocol: ProtocolFormat) -> &'static str {
         ProtocolFormat::AnthropicMessages => "anthropic.messages.",
         ProtocolFormat::OpenAiResponses => "openai.responses.",
         ProtocolFormat::OpenAiChatCompletions => "openai.chat.",
+        ProtocolFormat::GeminiGenerateContent => "gemini.",
     }
 }
 
@@ -357,6 +358,9 @@ fn project_summary(
     target: ProtocolFormat,
 ) -> Result<(), ProtocolTransformRejection> {
     let summary = match source {
+        ProtocolFormat::GeminiGenerateContent => {
+            return Err(ProtocolTransformRejection::PairUnregistered);
+        }
         ProtocolFormat::AnthropicMessages => request
             .thinking
             .as_ref()

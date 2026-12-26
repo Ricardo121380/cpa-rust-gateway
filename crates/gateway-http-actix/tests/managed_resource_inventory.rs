@@ -33,6 +33,13 @@ use std::{
 
 type TestResult = Result<(), Box<dyn Error>>;
 
+#[path = "managed_resource_inventory/antigravity.rs"]
+mod antigravity;
+#[path = "managed_resource_inventory/binding_lifecycle.rs"]
+mod binding_lifecycle;
+#[path = "managed_resource_inventory/channel_presets.rs"]
+mod channel_presets;
+
 #[path = "managed_resource_inventory/device_commit_loss.rs"]
 mod device_commit_loss;
 #[path = "managed_resource_inventory/native_deletion_impact.rs"]
@@ -477,7 +484,7 @@ struct RuntimeApplyFixture(std::sync::Arc<std::sync::atomic::AtomicBool>);
 impl gateway_http_actix::management_resources::native_accounts::NativeAccountRuntime
     for RuntimeApplyFixture
 {
-    fn apply(&self, _: Option<&str>) -> bool {
+    fn apply(&self, _: Option<(&str, u64)>) -> bool {
         self.0.load(std::sync::atomic::Ordering::Acquire)
     }
 }
@@ -1040,7 +1047,15 @@ async fn channel_import_is_scoped_validated_and_visible_before_binding() -> Test
     .await;
     assert_eq!(response.status(), StatusCode::OK);
     let channels: Value = test::read_body_json(response).await;
-    assert_eq!(channels.as_array().ok_or("channels")?.len(), 11);
+    assert_eq!(channels.as_array().ok_or("channels")?.len(), 12);
+    let google = channels
+        .as_array()
+        .ok_or("channels")?
+        .iter()
+        .find(|channel| channel["id"] == "antigravity")
+        .ok_or("Antigravity channel")?;
+    assert_eq!(google["import_available"], true);
+    assert_eq!(google["authorization_available"], false);
     let kimi = channels
         .as_array()
         .ok_or("channels")?
@@ -4193,6 +4208,9 @@ async fn kimi_metadata_is_protected_searchable_and_invalidates_inventory_cursors
     assert_eq!(body["kimi"]["identity"]["email"], "kimi@example.test");
     assert_eq!(body["kimi"]["identity"]["phone"], "+86 176****0000");
     assert_eq!(body["kimi"]["quota_windows"][0]["used_ratio"], 0.4);
+    assert_eq!(body["live_quota"]["source"], "kimi");
+    assert_eq!(body["live_quota"]["windows"][0]["used_percent"], 40.0);
+    assert_eq!(body["live_quota_error"], Value::Null);
     assert!(!body.to_string().contains("must-not-leak"));
     revision.store(3, std::sync::atomic::Ordering::Release);
     let failed_quota: Value = test::read_body_json(
@@ -4205,6 +4223,8 @@ async fn kimi_metadata_is_protected_searchable_and_invalidates_inventory_cursors
     .await;
     assert_eq!(failed_quota["kimi"]["profile_available"], true);
     assert_eq!(failed_quota["kimi"]["quota_available"], false);
+    assert_eq!(failed_quota["live_quota"]["partial"], true);
+    assert_eq!(failed_quota["live_quota"]["windows"], serde_json::json!([]));
     assert_eq!(
         failed_quota["kimi"]["quota_error"],
         serde_json::json!({"code":"http","status":403})

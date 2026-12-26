@@ -550,6 +550,7 @@ fn extend_bearer_channels(
         let channel = match upstream.kind.as_str() {
             "claude" => Channel::Claude,
             "kiro" => Channel::Kiro,
+            "antigravity" => Channel::Antigravity,
             _ => continue,
         };
         for endpoint in configuration
@@ -564,6 +565,12 @@ fn extend_bearer_channels(
                         && endpoint.inference_path == "/messages"
                 }
                 Channel::Kiro => endpoint.adapter_id == "kiro.messages",
+                Channel::Antigravity => {
+                    endpoint.adapter_id == "antigravity.generate-content"
+                        && endpoint.base_url.trim_end_matches('/')
+                            == provider_gemini::antigravity::BASE_URL
+                        && endpoint.inference_path == "/v1internal"
+                }
                 _ => false,
             };
             if !supported {

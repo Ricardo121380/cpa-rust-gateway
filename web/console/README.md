@@ -55,8 +55,8 @@ npm run typecheck && npm test && npm run test:server && npm run build && npm run
 
 - `src/api/` — typed client (`openapi-fetch`), header rules generated from the contract
   (`X-Management-Key`, CSRF, `X-Config-Version`, `If-Match`), in-memory session, mock transport.
-- `src/app/` — shell, hash router, configuration-version bar (active → draft, fork, validate,
-  publish), theme, toasts.
+- `src/app/` — shell, hash router, theme and toasts. Use the Versions page to select, fork,
+  validate or publish a configuration. The global header has no version selector.
 - `src/features/<area>/` — overview, requests, usage and billing, accounts, onboarding,
   upstreams, routing, access, versions, runtime, audit and backup, system.
 
@@ -81,7 +81,24 @@ Filed as change requests, worked around on the frontend:
 - `docs/change-requests/CR-CONSOLE-VALIDATE-RESULT-001.md` — validation reports an invalid graph
   as 409 without reasons instead of `Validation{valid:false}`.
 
-Existing endpoint/credential bindings are displayed read-only: the current management contract only
-provides list/create for this resource, with no update operation. The console does not send a duplicate
-create request to enable or disable an existing binding. New bindings can be created through the
-management API; upstream enable/disable, draft validation, publication and rollback remain available.
+Existing endpoint/credential bindings support editing enabled, priority, weight and concurrency,
+and explicit unlinking through draft PATCH/DELETE. Unlinking preserves credentials/history and
+removes the binding-specific egress profile. A form pins its source revision and survives its own
+active-to-draft fork; a conflict requires reopening against refreshed data. New bindings can be
+created through the management API; publication still validates routes and capacity.
+
+## Supplier onboarding and quota history
+
+The onboarding page reads `/admin/channel-presets` from the backend. A single conditional
+`POST /admin/channel-presets/{preset_id}/connections` creates a complete draft graph.
+Manual model selection explicitly uses the existing unlisted-model admission; it does not
+create fake discovery evidence or qualify provider capabilities. Creation never publishes
+or issues client keys. OpenCode and TypeSafe entries remain unavailable pending their adapters.
+
+Account details display live quota and paginated seven-day observation history. Kimi uses the
+same `live_quota` shape while preserving legacy metadata; managed quota reads and caches are
+configuration/credential-revision scoped. Unknown periods remain unknown. See
+[accepted scope](../../docs/support/provider-expansion-plan.md) for remaining work.
+
+The Gemini API Key preset uses the native `google/generate-content` adapter. Its local and real
+Provider qualification boundaries are in [the second batch report](../../docs/reports/bindings-gemini-20261105.md).

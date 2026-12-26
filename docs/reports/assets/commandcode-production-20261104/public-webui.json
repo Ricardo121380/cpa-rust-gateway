@@ -1,0 +1,103 @@
+{
+  "final": {
+    "before": "4963bef6cde1d5d448e95148d78ed42cff7efe8bf4a6b330708a018189f650b0",
+    "after": "37a8e1c1bfa52759643f70b1463e1a9c6f1afb06a5cc2f6bcba88e09448fa7db",
+    "pids": {
+      "cpa-rust-gateway": "3540808",
+      "cpa-rust-console": "3534421",
+      "caddy": "2048292"
+    },
+    "local_matrix": {
+      "landing": 302,
+      "external navigation": 200,
+      "anonymous system": 404,
+      "anonymous config": 404,
+      "wrong key": 404,
+      "foreign origin": 403,
+      "foreign write": 403,
+      "originless write": 403,
+      "untrusted fetch": 403,
+      "loopback origin spoof": 403,
+      "missing login payload": 400,
+      "data health": 200,
+      "data auth": 401
+    },
+    "rollback": "/var/backups/cpar-public-webui-20261104/Caddyfile.before",
+    "checked_utc": "2026-11-04T08:07:35Z",
+    "loopback_ports": [
+      "127.0.0.1:18180",
+      "127.0.0.1:18181",
+      "127.0.0.1:8791"
+    ]
+  },
+  "public-assets": {
+    "dist/assets/index.css": "87cd5b1fa11a5a3d688de099ddd4395163dd1c27f0334a765cfe03a8854dc5cf",
+    "dist/assets/main.js": "4801b68abda1b3c07e3e4a3ef77b6a887d3bab00274490cee92eff4472c8fab9",
+    "dist/assets/vendor.js": "20782bd9b672cb0adb0e9d5865f6b9858bfd385574644813f9ca1223aaecc2ea",
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7"
+  },
+  "public-http": [
+    [
+      "root",
+      302,
+      "/admin-ui/"
+    ],
+    [
+      "from link",
+      200
+    ],
+    [
+      "js",
+      200
+    ],
+    [
+      "anonymous",
+      404,
+      "management_access_denied"
+    ],
+    [
+      "forged",
+      404
+    ],
+    [
+      "foreign",
+      403
+    ],
+    [
+      "no origin",
+      403
+    ],
+    [
+      "health",
+      200
+    ],
+    [
+      "models",
+      401
+    ]
+  ],
+  "browser-auth": {
+    "authenticatedSystem": 200,
+    "missingCsrf": 404,
+    "csrfError": "management_access_denied",
+    "activeShown": true,
+    "site": "https://cpar.142857142.xyz",
+    "storage": [
+      0,
+      0
+    ]
+  },
+  "browser-logout": {
+    "url": "https://cpar.142857142.xyz/admin-ui/",
+    "status": 404,
+    "code": "management_access_denied",
+    "login": true,
+    "storage": [
+      0,
+      0
+    ]
+  },
+  "browser_invalid_password_status": 401,
+  "positive_login_method": "management key",
+  "active_version": "production-commandcode-20261104"
+}

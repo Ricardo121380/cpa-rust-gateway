@@ -24,16 +24,17 @@ export const LABELS: Record<string, Map> = {
 
 export const label = (map: string, key: string | null | undefined): [string, Tone] => (key ? LABELS[map]?.[key] ?? [key, "off"] : ["—", "off"]);
 
-export const PROTOCOL: Record<string, string> = { openai_chat_completions: "Chat Completions", openai_responses: "Responses", anthropic_messages: "Messages" };
+export const PROTOCOL: Record<string, string> = { "google/generate-content": "Gemini GenerateContent", openai_chat_completions: "Chat Completions", openai_responses: "Responses", anthropic_messages: "Messages" };
 export const STAGE: Record<string, string> = { request_conversion: "请求转换", egress_admission: "出口准入", http_transport: "HTTP 传输", http_status: "HTTP 状态", content_type: "内容类型", body_read: "读取正文", decoder: "解码", sse_bootstrap: "SSE 启动" };
 export const TRANSFORM: Record<string, string> = { passthrough: "直通", canonical: "规范化", lossless_bridge: "无损桥接", canonical_bridge: "规范桥接" };
-export const CATEGORY: Record<string, string> = { api: "API Key", codex: "Codex", claude: "Claude", kimi: "Kimi", kiro: "Kiro", grok: "Grok" };
+export const CATEGORY: Record<string, string> = { antigravity: "Antigravity", api: "API Key", codex: "Codex", claude: "Claude", kimi: "Kimi", kiro: "Kiro", grok: "Grok" };
 
 /** Stable categorical slot per account category / provider family (fixed order, never cycled). */
 const SLOT: Record<string, number> = { codex: 1, grok: 2, claude: 3, api: 4, kiro: 5, kimi: 6 };
 export const slotOf = (category: string | null | undefined) => SLOT[category ?? ""] ?? 4;
 export function categoryOfKind(kind: string | null | undefined): string {
   const k = (kind ?? "").toLowerCase();
+  if (k === "antigravity") return "antigravity";
   if (k.includes("codex") || k.includes("openai_oauth")) return "codex";
   if (k.includes("grok")) return "grok";
   if (k.includes("claude")) return "claude";

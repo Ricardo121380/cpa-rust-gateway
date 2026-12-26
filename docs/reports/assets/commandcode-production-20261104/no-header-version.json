@@ -1,0 +1,212 @@
+{
+  "manifest": {
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "dist/assets/index.css": "33319dbe630bdd8eca0664ec7619eacc9f63524e490e9d192c6a9e841afa95f3",
+    "dist/assets/main.js": "64624525969101ea31f0d4cc262af88399f8fc3bc785afaf805cc3679bbd84e1",
+    "dist/assets/vendor.js": "00195a2f3cf253bd2d614964fb18fe6aa02b3c127245940f2a50d35bd237a1ea",
+    "scripts/serve-csp.mjs": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9"
+  },
+  "public-assets": {
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "dist/assets/main.js": "64624525969101ea31f0d4cc262af88399f8fc3bc785afaf805cc3679bbd84e1",
+    "dist/assets/index.css": "33319dbe630bdd8eca0664ec7619eacc9f63524e490e9d192c6a9e841afa95f3",
+    "dist/assets/vendor.js": "00195a2f3cf253bd2d614964fb18fe6aa02b3c127245940f2a50d35bd237a1ea"
+  },
+  "before": {
+    "active": [
+      [
+        "production-commandcode-20261104",
+        "rev-13"
+      ]
+    ],
+    "counts": {
+      "draft": 4,
+      "archived": 34,
+      "active": 1
+    },
+    "versions_sha256": "743c55f81199d19a6150f85dbfb8ec0848e62267beaba12c6c462f7b50591013",
+    "pids": {
+      "cpa-rust-console": "3727737",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    }
+  },
+  "after": {
+    "active": [
+      [
+        "production-commandcode-20261104",
+        "rev-13"
+      ]
+    ],
+    "counts": {
+      "draft": 4,
+      "archived": 34,
+      "active": 1
+    },
+    "versions_sha256": "743c55f81199d19a6150f85dbfb8ec0848e62267beaba12c6c462f7b50591013",
+    "pids": {
+      "cpa-rust-console": "3750124",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    }
+  },
+  "browser": {
+    "domain": "https://cpar.142857142.xyz/",
+    "oldMenuReproduced": true,
+    "hasVersionSelectorInActiveHeader": false,
+    "hasVersionSelectorInDraftHeader": false,
+    "mobileHeaderWidth": 375,
+    "currentVersions": 5,
+    "archived": 34,
+    "switchedDraftAndBackOnVersionsPage": true,
+    "statuses": [
+      {
+        "path": "/admin/config-versions",
+        "status": 200
+      },
+      {
+        "path": "/admin/runtime/availability",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 200
+      },
+      {
+        "path": "/admin/operations/billing",
+        "status": 503
+      },
+      {
+        "path": "/admin/operations/usage",
+        "status": 503
+      },
+      {
+        "path": "/admin/requests",
+        "status": 200
+      },
+      {
+        "path": "/admin/accounts/inventory",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions/production-commandcode-20261104/diff",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions/edit-c4675789-570b-4af6-b585-b7c86a528c00/diff",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions",
+        "status": 200
+      },
+      {
+        "path": "/admin/runtime/availability",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 503
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 503
+      },
+      {
+        "path": "/admin/operations/billing",
+        "status": 200
+      },
+      {
+        "path": "/admin/operations/usage",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests",
+        "status": 200
+      },
+      {
+        "path": "/admin/accounts/inventory",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions/production-commandcode-20261104/diff",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions",
+        "status": 200
+      },
+      {
+        "path": "/admin/config-versions/production-commandcode-20261104/diff",
+        "status": 200
+      },
+      {
+        "path": "/admin/runtime/availability",
+        "status": 200
+      },
+      {
+        "path": "/admin/native-accounts/grok-54cc0e2e8ecdfbbf8bf78dba37ca3b6f/usage",
+        "status": 200
+      },
+      {
+        "path": "/admin/native-accounts/grok-02298bd4cef35b4a27a5066ad5e5a971/usage",
+        "status": 200
+      },
+      {
+        "path": "/admin/native-accounts/grok-0c45a6551491b73687308cba97de4f29/usage",
+        "status": 200
+      },
+      {
+        "path": "/admin/accounts/inventory",
+        "status": 200
+      },
+      {
+        "path": "/admin/native-accounts/grok-94ad58bcb057e7c7cc437ae991ecae77/usage",
+        "status": 200
+      },
+      {
+        "path": "/admin/credentials/kimi-e9c6f42b-a94d-4d92-a825-dca5fa76aecf/metadata",
+        "status": 200
+      },
+      {
+        "path": "/admin/credentials/p12-06-codex-bridge-credential/metadata",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 200
+      },
+      {
+        "path": "/admin/requests/summary",
+        "status": 200
+      }
+    ],
+    "logout": {
+      "http": 404,
+      "code": "management_access_denied"
+    }
+  },
+  "targeted-reads": [
+    {
+      "read": "summary7",
+      "status": 200
+    },
+    {
+      "read": "summary24",
+      "status": 200
+    },
+    {
+      "read": "cost",
+      "status": 200
+    },
+    {
+      "read": "usage",
+      "status": 200
+    }
+  ],
+  "rollback": "sudo python3 /var/backups/cpar-console-header-646245259691/switch.py rollback"
+}

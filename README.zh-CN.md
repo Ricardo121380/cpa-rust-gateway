@@ -122,7 +122,7 @@ Cargo workspace 按 Canonical 类型、协议、路由、凭据/运行时状态�
 
 CPAR 将 Provider Credential、账号 Cookie、OAuth Token 和生产数据库都视为高价值 Secret。
 
-1. 五个部署 bootstrap credential 以直接普通文件注入，不通过环境变量或命令行值传递；
+1. 六个部署 bootstrap credential 以直接普通文件注入，不通过环境变量或命令行值传递；
 2. Provider Credential 和受保护 runtime payload 使用 domain-separated AEAD，并把 owner/revision
    纳入 associated data；
 3. 公共推理和受保护管理使用两个不同的 loopback listener；
@@ -178,6 +178,7 @@ Full Gate 会安装或要求固定版本的供应链工具，成本高于日常�
 
 完整部署步骤单独维护：
 
+- [普通用户如何安装带 WebUI 的 CPAR（首发方案与交付进度）](docs/deployment-guide.zh-CN.md#self-host-release)
 - [部署指南 — 简体中文](docs/deployment-guide.zh-CN.md)
 - [Deployment Guide — English](docs/deployment-guide.en.md)
 
@@ -215,6 +216,7 @@ Credential directory 必须包含以下精确命名的直接普通文件：
 | `master-key` | 恰好 32 个原始字节 |
 | `backup-key` | 恰好 32 个原始字节 |
 | `client-key-pepper` | 恰好 32 个原始字节 |
+| `grok-build-cache-key` | 恰好 32 个原始字节 |
 
 不要通过 Caddy、Nginx、云负载均衡器或 Docker 端口映射暴露管理监听器。配置 Route 和 Client Key
 后，只允许通过 HTTPS 反向代理公开数据监听器。
@@ -381,6 +383,8 @@ D2 产品选择保持；当前源码的原版客户端与固定服务验收待�
 - [质量门禁](docs/quality-gates.md)
 - [Crate 边界](docs/crate-boundaries.md)
 - [第三方声明](THIRD_PARTY_NOTICES.md)
+
+- Antigravity Google 授权与原生接入：[接入步骤与范围](docs/support/antigravity.md)。
 
 ## 贡献
 

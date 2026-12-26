@@ -34,7 +34,9 @@ pub fn ordinary_channel<'a>(
         kiro |= adapter.starts_with("kiro");
         claude |= adapter.starts_with("anthropic");
     }
-    if kimi {
+    if upstream == "antigravity" {
+        ("antigravity", "Antigravity")
+    } else if kimi {
         ("kimi", "Kimi")
     } else if kind == "oauth_json" && ["codex", "chatgpt", "openai-compatible"].contains(&upstream)
     {

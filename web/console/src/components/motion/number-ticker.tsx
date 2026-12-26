@@ -93,6 +93,9 @@ export function NumberTicker({
     return () => window.clearTimeout(t);
   }, [armed, entered, duration, stagger, glyphs.length]);
 
+  // Without an observer, keep the ref detached and render the actual metric as text.
+  if (typeof IntersectionObserver !== "function") return <span className={className}>{readableText}</span>;
+
   return (
     <span
       ref={containerRef}

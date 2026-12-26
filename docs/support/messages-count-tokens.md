@@ -1,6 +1,6 @@
 # Messages 输入计数支持范围
 
-2026-10-25；#68；决定为 [ADR-0127](../adr/ADR-0127-cpa-compatible-token-counting.md)，
+2026-10-25 原实现；2026-11-05 增补原生 Gemini；#68；决定为 [ADR-0127](../adr/ADR-0127-cpa-compatible-token-counting.md)，
 行为契约为 [BC-PROTOCOL-003](../contracts/BC-PROTOCOL-003-exact-token-count-capability.md)。
 本页描述生产代码的装配与限制。本地受控验证不代表实际客户端、真实 Provider 或发布资格。
 
@@ -24,7 +24,11 @@
   路径为 `/v1/messages` 的候选，调用 `/v1/messages/count_tokens?beta=true`。使用已选凭据的
   API key 或 OAuth 授权，固定 Anthropic version 和 counting beta。标准路径可以由 base/path
   两段组成。第一方非标准路径明确拒绝，不改成估算。
-- 自定义 Anthropic origin 以及现有其他已注册渠道，采用本地估算；包括映射到 Chat/Responses、
+- 对 `gemini.generate-content`，调用已选模型的 `:countTokens`，使用 `x-goog-api-key`
+  和 `generateContentRequest` envelope，包含 system、文字/函数历史、工具声明和实际模型。
+  结果标记为 `provider-reported`；不调用生成接口、不产生推理账本。本批 Gemini 原生计数
+  不支持签名 thinking 历史和媒体；详细边界见 [ADR-0139](../adr/ADR-0139-gemini-native-and-binding-lifecycle.md)。
+- 自定义 Anthropic origin 以及上述两种原生计数之外的其他已注册渠道，采用本地估算；包括映射到 Chat/Responses、
   Grok、Kiro 的 Messages 输入。只要模型通过现有开放范围与运行态候选/凭据检查就可估算，
   不以名称猜测 tokenizer 精度，也不因此宣称该渠道所有推理能力已获得资格。
 - 原始 upstream model 与其 Alias 保留 exact-model 筛选。普通映射继续使用现有 Provider-scoped

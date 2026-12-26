@@ -28,8 +28,8 @@ pub trait NativeAccountRuntime: Send + Sync {
         None
     }
     /// Rebuilds the current configuration with current native accounts, without Provider requests.
-    /// `recovered` identifies an account whose new authorization was actually verified.
-    fn apply(&self, recovered: Option<&str>) -> bool;
+    /// `recovered` identifies the account and committed revision of the authorization being recovered.
+    fn apply(&self, recovered: Option<(&str, u64)>) -> bool;
 }
 impl NativeAccountManagement {
     pub(super) fn accepting_requests(&self) -> Option<bool> {
@@ -43,10 +43,24 @@ impl NativeAccountManagement {
         self.runtime = Some(runtime);
         self
     }
-    pub(super) fn apply_runtime(&self, recovered: Option<&str>) -> bool {
+    pub(super) fn apply_runtime(&self, recovered: Option<(&str, u64)>) -> bool {
         self.runtime
             .as_ref()
             .is_some_and(|runtime| runtime.apply(recovered))
+    }
+    /// Reads the immutable target of this import, even if the account has since changed.
+    pub(super) fn imported_credential(
+        &self,
+        batch: &str,
+    ) -> Result<(String, u64), GrokAccountPoolError> {
+        let receipt = self.store.managed_import_receipt(batch)?;
+        let id = receipt["account_id"]
+            .as_str()
+            .ok_or(GrokAccountPoolError::InvalidPersistedState)?;
+        let revision = receipt["credential_revision"]
+            .as_u64()
+            .ok_or(GrokAccountPoolError::InvalidPersistedState)?;
+        Ok((id.to_owned(), revision))
     }
     /// Attaches the serving environment's fixed-target SSO identity transport.
     #[must_use]
@@ -366,12 +380,15 @@ pub(super) async fn import(
                 identity.as_ref(),
                 now,
             )?;
-            let imported = native.store.single_import_account(&input.id)?;
+            let (imported, revision) = native.imported_credential(&input.id)?;
             let observed = !native.store.observed_identity(&imported, now)?.is_empty();
             Ok::<_, GrokAccountPoolError>((
                 outcome,
-                native
-                    .apply_runtime((outcome.updated > 0 && observed).then_some(imported.as_str())),
+                native.apply_runtime(
+                    (outcome.updated > 0
+                        && identity.as_ref().is_some_and(|value| !value.is_empty()))
+                    .then_some((imported.as_str(), revision)),
+                ),
                 observed,
             ))
         })())
@@ -426,15 +443,16 @@ async fn import_build(
             let value = native
                 .store
                 .import_managed_account(&input.id, &account, now)?;
-            let id = native.store.single_import_account(&input.id)?;
-            Ok::<_, GrokAccountPoolError>((value, id))
+            let target = native.imported_credential(&input.id)?;
+            Ok::<_, GrokAccountPoolError>((value, target))
         })())
     })
     .await;
     match result {
-        Ok(Ok((value, id))) => {
+        Ok(Ok((value, (id, revision)))) => {
             let runtime_applied = read_operations(&state, move || {
-                Ok(runtime_native.apply_runtime((value.updated > 0).then_some(id.as_str())))
+                Ok(runtime_native
+                    .apply_runtime((value.updated > 0).then_some((id.as_str(), revision))))
             })
             .await
             .unwrap_or(false);

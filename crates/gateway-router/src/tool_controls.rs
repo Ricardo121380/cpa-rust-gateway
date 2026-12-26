@@ -143,7 +143,10 @@ impl ToolExecutionConstraints {
             (_, ToolSelection::Auto) => json!("auto"),
             (_, ToolSelection::None) => json!("none"),
             (_, ToolSelection::Required) => json!("required"),
-            (ProtocolFormat::OpenAiChatCompletions, ToolSelection::Named(name)) => {
+            (
+                ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::GeminiGenerateContent,
+                ToolSelection::Named(name),
+            ) => {
                 json!({"type":"function","function":{"name":name}})
             }
             (ProtocolFormat::OpenAiResponses, ToolSelection::Named(name)) => {
@@ -177,6 +180,7 @@ pub(crate) const fn parallel_name(source: ProtocolFormat) -> &'static str {
         ProtocolFormat::OpenAiChatCompletions => "openai.chat.parallel_tool_calls",
         ProtocolFormat::OpenAiResponses => "openai.responses.parallel_tool_calls",
         ProtocolFormat::AnthropicMessages => "anthropic.messages.parallel_tool_calls",
+        ProtocolFormat::GeminiGenerateContent => "gemini.parallel_tool_calls",
     }
 }
 
@@ -185,6 +189,7 @@ pub(crate) const fn choice_name(source: ProtocolFormat) -> &'static str {
         ProtocolFormat::OpenAiChatCompletions => "openai.chat.tool_choice",
         ProtocolFormat::OpenAiResponses => "openai.responses.tool_choice",
         ProtocolFormat::AnthropicMessages => "anthropic.messages.tool_choice",
+        ProtocolFormat::GeminiGenerateContent => "gemini.tool_choice",
     }
 }
 

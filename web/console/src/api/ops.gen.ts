@@ -1,6 +1,16 @@
 // Generated from docs/openapi/management-v1.json by scripts/gen-types.mjs. Do not edit.
 // cv: 0 = no X-Config-Version, 1 = optional, 2 = required. ifMatch: 1 = If-Match required.
 export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> = {
+ "GET /admin/channel-presets": {
+  "op": "listChannelPresets",
+  "cv": 0,
+  "ifMatch": 0
+ },
+ "POST /admin/channel-presets/{preset_id}/connections": {
+  "op": "createPresetConnection",
+  "cv": 2,
+  "ifMatch": 1
+ },
  "GET /admin/quota-history": {
   "op": "listAccountQuotaHistory",
   "cv": 0,
@@ -273,6 +283,16 @@ export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> 
  },
  "POST /admin/endpoints/{endpoint_id}/credential-bindings": {
   "op": "createEndpointCredentialBinding",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "PATCH /admin/endpoints/{endpoint_id}/credential-bindings/{credential_id}": {
+  "op": "updateEndpointCredentialBinding",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "DELETE /admin/endpoints/{endpoint_id}/credential-bindings/{credential_id}": {
+  "op": "deleteEndpointCredentialBinding",
   "cv": 2,
   "ifMatch": 1
  },
@@ -845,5 +865,30 @@ export const OPS: Record<string, { op: string; cv: 0 | 1 | 2; ifMatch: 0 | 1 }> 
   "op": "getCredentialDeletionImpact",
   "cv": 2,
   "ifMatch": 0
+ },
+ "POST /admin/account-channels/antigravity/prepare-target": {
+  "op": "prepareAntigravityAccountTarget",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "POST /admin/upstreams/{upstream_id}/antigravity-authorization/start": {
+  "op": "startAntigravityEnrollment",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "POST /admin/upstreams/{upstream_id}/antigravity-authorization/cancel": {
+  "op": "cancelAntigravityEnrollment",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "POST /admin/upstreams/{upstream_id}/antigravity-authorization/callback": {
+  "op": "completeAntigravityEnrollment",
+  "cv": 2,
+  "ifMatch": 1
+ },
+ "POST /admin/account-channels/antigravity/connections": {
+  "op": "connectAntigravityModel",
+  "cv": 2,
+  "ifMatch": 1
  }
 };

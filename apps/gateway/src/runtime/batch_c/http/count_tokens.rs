@@ -698,3 +698,117 @@ async fn request_rules_count_uses_only_headers_and_never_infers_or_bills() -> Te
     }
     Ok(())
 }
+
+#[actix_web::test]
+async fn gemini_native_count_uses_production_factory_without_usage_or_billing() -> TestResult {
+    let peer = Peer::start(false, None)?;
+    let mut fixture = production_fixture(peer.clone(), false, false, |config| {
+        config.endpoints[0].adapter_id = "gemini.generate-content".into();
+        config.endpoints[0].api_format = "google/generate-content".into();
+        config.endpoints[0].base_url = "https://generativelanguage.googleapis.com".into();
+        config.endpoints[0].inference_path = "/v1beta/models".into();
+        config.egress_policies[0].allowed_hosts_json =
+            json!(["generativelanguage.googleapis.com"]).to_string();
+        config.route_candidates[0].upstream_model = "gemini-test".into();
+        Ok(())
+    })?;
+    let (origin, handle) = serve(fixture.state.clone())?;
+    let client = reqwest::Client::builder().no_proxy().build()?;
+    let mut body = payload("count-alias");
+    body["tools"] = json!([{"name":"lookup","input_schema":{"type":"object","properties":{}}}]);
+    let response = call(&client, &origin, &fixture.key, body).await?;
+    assert_eq!(response.status(), 200);
+    assert_eq!(
+        response
+            .headers()
+            .get("x-cpar-token-count-method")
+            .ok_or("method")?,
+        "provider-reported"
+    );
+    assert_eq!(
+        serde_json::from_slice::<Value>(&response.bytes().await?)?["input_tokens"],
+        23
+    );
+    {
+        let requests = peer.requests.lock().map_err(|_| "requests")?;
+        assert_eq!(requests.len(), 1);
+        assert_eq!(
+            requests[0].url,
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-test:countTokens"
+        );
+        assert!(requests[0].headers.contains_key("x-goog-api-key"));
+        let body = &requests[0].body["generateContentRequest"];
+        assert_eq!(body["model"], "models/gemini-test");
+        assert!(body.get("generationConfig").is_none());
+        assert!(body.get("tools").is_some());
+        assert!(body.get("systemInstruction").is_some());
+    }
+    assert_no_usage(&mut fixture).await?;
+    handle.stop(false).await;
+    peer.server.stop(false).await;
+    Ok(())
+}
+
+#[actix_web::test]
+async fn antigravity_native_count_uses_production_factory_without_usage_or_billing() -> TestResult {
+    let peer = Peer::start(false, None)?;
+    let mut fixture = production_fixture(peer.clone(), false, false, |config| {
+        config.endpoints[0].adapter_id = "antigravity.generate-content".into();
+        config.endpoints[0].api_format = "google/generate-content".into();
+        config.endpoints[0].base_url = provider_gemini::antigravity::BASE_URL.into();
+        config.endpoints[0].inference_path = "/v1internal".into();
+        config.endpoints[0].models_path = Some("/v1internal".into());
+        config.egress_policies[0].allowed_hosts_json =
+            json!(["daily-cloudcode-pa.googleapis.com"]).to_string();
+        config.route_candidates[0].upstream_model = "gemini-test".into();
+        config.credentials[0].encrypted_secret = test_secret_store()?.seal(
+            antigravity::MATERIAL,
+            &credential_associated_data(
+                &config.version.id,
+                &config.credentials[0].id,
+                &config.credentials[0].upstream_id,
+            )?,
+        )?;
+        Ok(())
+    })?;
+    let (origin, handle) = serve(fixture.state.clone())?;
+    let client = reqwest::Client::builder().no_proxy().build()?;
+    let mut body = payload("count-alias");
+    body["tools"] = json!([{"name":"lookup","input_schema":{"type":"object","properties":{}}}]);
+    let response = call(&client, &origin, &fixture.key, body).await?;
+    assert_eq!(response.status(), 200);
+    assert_eq!(
+        response
+            .headers()
+            .get("x-cpar-token-count-method")
+            .ok_or("method")?,
+        "provider-reported"
+    );
+    assert_eq!(
+        serde_json::from_slice::<Value>(&response.bytes().await?)?["input_tokens"],
+        23
+    );
+    {
+        let requests = peer.requests.lock().map_err(|_| "requests")?;
+        assert_eq!(requests.len(), 1);
+        assert_eq!(
+            requests[0].url,
+            "https://daily-cloudcode-pa.googleapis.com/v1internal:countTokens"
+        );
+        assert_eq!(
+            requests[0].headers.get("authorization").map(String::as_str),
+            Some("Bearer synthetic-google")
+        );
+        assert!(!requests[0].headers.contains_key("x-goog-api-key"));
+        assert_eq!(requests[0].body.as_object().ok_or("object")?.len(), 1);
+        let body = &requests[0].body["request"];
+        assert!(body.get("model").is_none());
+        assert!(body.get("generationConfig").is_none());
+        assert!(body.get("tools").is_some());
+        assert!(body.get("systemInstruction").is_some());
+    }
+    assert_no_usage(&mut fixture).await?;
+    handle.stop(false).await;
+    peer.server.stop(false).await;
+    Ok(())
+}

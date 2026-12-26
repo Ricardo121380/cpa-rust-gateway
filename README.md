@@ -131,7 +131,7 @@ consulted for ordinary request-time route selection; the data plane uses compile
 CPAR assumes that Provider credentials, account cookies, OAuth tokens and production databases are
 high-value secrets.
 
-1. Five deployment bootstrap credentials are supplied as direct regular files, never environment
+1. Six deployment bootstrap credentials are supplied as direct regular files, never environment
    variables or command-line values.
 2. Provider credentials and protected runtime payloads are sealed with domain-separated AEAD and
    revision/owner-bound associated data.
@@ -190,6 +190,7 @@ than normal development checks.
 
 The complete deployment instructions are separate from this README:
 
+- [First self-host release plan for Linux, including the WebUI](docs/deployment-guide.zh-CN.md#self-host-release)
 - [Deployment Guide — English](docs/deployment-guide.en.md)
 - [部署指南 — 简体中文](docs/deployment-guide.zh-CN.md)
 
@@ -227,6 +228,7 @@ The credential directory must contain exactly named direct regular files:
 | `master-key` | exactly 32 raw bytes |
 | `backup-key` | exactly 32 raw bytes |
 | `client-key-pepper` | exactly 32 raw bytes |
+| `grok-build-cache-key` | exactly 32 raw bytes |
 
 Never expose the management listener through Caddy, Nginx, a cloud load balancer or Docker port
 publishing. Expose only the data listener through an HTTPS reverse proxy after configuring routes
@@ -419,6 +421,8 @@ merged.
 - [Quality gates](docs/quality-gates.md)
 - [Crate boundaries](docs/crate-boundaries.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+- Antigravity Google OAuth / native access: [setup and scope](docs/support/antigravity.md).
 
 ## Contributing
 

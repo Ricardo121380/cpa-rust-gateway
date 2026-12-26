@@ -3,9 +3,11 @@ use super::*;
 use actix_web::{HttpRequest, HttpResponse, HttpServer, dev::ServerHandle};
 use gateway_upstream::EgressDnsError;
 use std::net::{IpAddr, Ipv4Addr, TcpListener};
+mod antigravity;
 pub(in crate::runtime) mod bootstrap_usage;
 mod count_tokens;
 mod cpa_compatibility;
+mod gemini;
 mod model_names;
 mod ordinary_client_metadata;
 mod request_rules;
@@ -75,6 +77,7 @@ impl Peer {
                 .app_data(web::Data::new(reject_limit))
                 .app_data(web::Data::new(responses_output.clone()))
                 .app_data(web::Data::new(chunks.clone()))
+                .route("/v1beta/models", web::get().to(gemini::catalog_reply))
                 .default_service(web::post().to(reply))
         })
         .disable_signals()
@@ -117,6 +120,7 @@ impl Peer {
             "anthropic-version",
             "anthropic-beta",
             "x-api-key",
+            "x-goog-api-key",
             "chatgpt-account-id",
             "openai-beta",
             "originator",
@@ -144,7 +148,12 @@ impl Peer {
                 body: serde_json::from_slice(request.body()).map_err(|_| internal_error())?,
                 headers: headers.clone(),
             });
-        let local = format!("{}{}", self.origin, request.target().request_url().path());
+        let remote = request.target().request_url();
+        let mut local = format!("{}{}", self.origin, remote.path());
+        if let Some(query) = remote.query() {
+            local.push('?');
+            local.push_str(query);
+        }
         let target = self
             .policy
             .admit_url(&local, &SystemEgressDnsResolver)
@@ -204,6 +213,12 @@ async fn reply(
         .lock()
         .map_err(|_| actix_web::error::ErrorInternalServerError("received requests"))?
         .push(body.0.clone());
+    if request.path().starts_with("/v1internal:") {
+        return antigravity::reply(&request, &body, output.get_ref().as_ref());
+    }
+    if request.path().starts_with("/v1beta/models/") {
+        return gemini::reply(&request, &body, output.get_ref().as_ref());
+    }
     if let Some(chunks) = chunks.get_ref() {
         let count = received
             .lock()

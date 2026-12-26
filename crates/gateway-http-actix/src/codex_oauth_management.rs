@@ -170,6 +170,16 @@ impl CodexOAuthSession {
         Ok(())
     }
 
+    /// Rejects a provider error only before a valid callback owns completion.
+    /// # Errors
+    /// Returns `Terminal` after a claim, otherwise the same errors as `fail`.
+    pub fn reject(&mut self, now_ms: i64) -> Result<(), CodexOAuthSessionError> {
+        if self.completion_claimed {
+            return Err(CodexOAuthSessionError::Terminal);
+        }
+        self.fail(now_ms, "provider_rejected")
+    }
+
     /// Cancels a pending session before callback completion is claimed.
     ///
     /// # Errors

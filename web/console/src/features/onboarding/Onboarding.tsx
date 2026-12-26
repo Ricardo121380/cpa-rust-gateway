@@ -21,10 +21,15 @@ import { go } from "@/app/router";
 import { CatDot, Mono, PageHeader, Panel, Q, Status } from "@/components/kit";
 import { useParam } from "@/components/table";
 import { categoryOfKind } from "@/lib/labels";
+import { AntigravityConnectionDialog } from "./AntigravityConnectionDialog";
+import { PresetConnectionDialog } from "./PresetConnectionDialog";
+import { useConfigContext } from "@/api/session";
+import { FirstVersion } from "@/features/versions/Versions";
 
 type Flow = "pkce" | "device" | "native" | "import";
 const FLOW: Record<string, { flow: Flow; label: string; desc: string }> = {
   codex: { flow: "pkce", label: "OAuth 授权（PKCE）", desc: "在浏览器里登录 ChatGPT 账号，然后把回调地址粘贴回来。" },
+  antigravity: { flow: "pkce", label: "Google 授权", desc: "授权 Google 账号后，配置原生模型与访问权限。" },
   claude: { flow: "pkce", label: "OAuth 授权（PKCE）", desc: "在浏览器里登录 Claude 账号，然后把回调地址粘贴回来。" },
   kiro: { flow: "device", label: "设备码授权", desc: "在 AWS Builder ID 页面输入设备码，完成后自动保存。" },
   kimi: { flow: "device", label: "设备码授权", desc: "在 Kimi 页面输入设备码，完成后自动保存。" },
@@ -35,6 +40,9 @@ const CHANNELS = ["openai-compatible", "anthropic-compatible", "codex", "claude"
 const newId = (cat: string) => `cr-${cat}-${Date.now().toString(36).slice(-5)}`;
 
 export function Onboarding() {
+  const config = useConfigContext();
+  const [presetOpen, setPresetOpen] = useState(false);
+  const [googleOpen, setGoogleOpen] = useState(false);
   const upstreams = useGet<S<"Upstream">[]>(["upstreams"], "/admin/upstreams");
   const reauth = useParam("reauth");
   const [active, setActive] = useState<S<"Upstream"> | null>(null);
@@ -47,6 +55,7 @@ export function Onboarding() {
   return (
     <>
       <PageHeader title="接入账号" desc="按上游选择接入方式。授权、设备码和导入都写入当前草稿，发布后才参与调度。" />
+      {config.loaded && !config.working && !config.active ? <FirstVersion /> : <div className="flex flex-wrap gap-2"><Button onClick={() => setPresetOpen(true)} disabled={!config.loaded}><Plug />添加 API 渠道</Button><Button variant="outline" onClick={() => setGoogleOpen(true)} disabled={!config.loaded}>接入 Antigravity</Button></div>}
       <Panel flush>
         <Q q={upstreams} what="上游列表">{(list) => (
           <ul className="divide-y">{list.map((u) => {
@@ -56,14 +65,16 @@ export function Onboarding() {
                 <CatDot category={cat} size={40} />
                 <div className="min-w-0 flex-1"><div className="flex items-center gap-2 text-base font-semibold">{u.name}{!u.enabled && <Badge variant="outline">已停用</Badge>}</div><div className="mt-0.5 text-sm text-muted-foreground">{f.desc}</div></div>
                 <div className="hidden text-right text-xs text-muted-foreground md:block"><div>{f.label}</div><Mono>{u.kind}</Mono></div>
-                <Button onClick={() => setActive(u)} disabled={!u.enabled}><Plug />接入<ChevronRight className="-mr-1" /></Button>
+                <Button onClick={() => setActive(u)} disabled={!u.enabled || (u.kind === "antigravity" && u.id !== "antigravity")} title={u.kind === "antigravity" && u.id !== "antigravity" ? "当前向导仅支持标准 Antigravity 上游；自定义上游请使用管理 API" : undefined}><Plug />接入<ChevronRight className="-mr-1" /></Button>
               </li>
             );
           })}</ul>
         )}</Q>
       </Panel>
       <p className="flex gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" />控制台不会读取或缓存授权码、令牌和密钥；关闭页面会丢弃未完成的授权会话。</p>
-      {active && <FlowDialog upstream={active} reauth={reauth || undefined} onClose={() => setActive(null)} />}
+      {active && (active.kind === "antigravity" ? <AntigravityConnectionDialog reauth={reauth ? { upstream: active.id, credential: reauth } : undefined} onClose={() => setActive(null)} /> : <FlowDialog upstream={active} reauth={reauth || undefined} onClose={() => setActive(null)} />)}
+      {googleOpen && <AntigravityConnectionDialog onClose={() => setGoogleOpen(false)} />}
+      {presetOpen && <PresetConnectionDialog onClose={() => setPresetOpen(false)} />}
     </>
   );
 }

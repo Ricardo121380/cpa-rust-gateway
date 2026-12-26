@@ -23,6 +23,7 @@ pub(super) enum Channel {
     Kimi,
     Claude,
     Kiro,
+    Antigravity,
 }
 
 #[cfg(test)]
@@ -33,11 +34,17 @@ pub(super) enum Material {
     OpenAi(OpenAiCompatibleRuntimeCredential),
     Claude(ClaudeRuntimeCredential),
     Kiro(KiroCredential),
+    Antigravity(provider_gemini::antigravity::AntigravityCredential),
 }
 impl Material {
     fn read(channel: Channel, bytes: &[u8], now: i64) -> Result<Self, RefreshFailure> {
         let invalid = |_| RefreshFailure::InvalidResponse;
         match channel {
+            Channel::Antigravity => {
+                provider_gemini::antigravity::AntigravityCredential::import(bytes)
+                    .map(Self::Antigravity)
+                    .map_err(|_| RefreshFailure::InvalidResponse)
+            }
             Channel::Codex | Channel::Kimi => {
                 let value = OpenAiCompatibleRuntimeCredential::import_compatible(bytes, now)
                     .map_err(invalid)?;
@@ -77,6 +84,7 @@ impl Material {
             Self::OpenAi(v) => v.expires_at_ms(),
             Self::Claude(v) => v.expires_at_ms(),
             Self::Kiro(v) => v.expires_at_ms(),
+            Self::Antigravity(v) => Some(v.expires_at_ms()),
         }
     }
 }
@@ -187,6 +195,22 @@ impl Exchange for HttpExchange {
     ) -> Result<Zeroizing<Vec<u8>>, RefreshFailure> {
         let invalid = |_| RefreshFailure::InvalidResponse;
         match (channel, material) {
+            (Channel::Antigravity, Material::Antigravity(value)) => {
+                let form = value
+                    .refresh_form()
+                    .map_err(|_| RefreshFailure::InvalidResponse)?;
+                let body = self.post(
+                    provider_gemini::antigravity::TOKEN_URL,
+                    "application/x-www-form-urlencoded",
+                    form.as_bytes(),
+                    None,
+                    false,
+                )?;
+                value
+                    .apply_refresh(&body, now)
+                    .map_err(|_| RefreshFailure::InvalidResponse)?;
+                value.export().map_err(|_| RefreshFailure::InvalidResponse)
+            }
             (Channel::Codex, Material::OpenAi(value)) => {
                 let request = value.refresh_request().map_err(invalid)?;
                 let body = self.post(
@@ -661,7 +685,9 @@ mod tests {
                         .export_oauth_json()
                         .map_err(|_| RefreshFailure::InvalidResponse)
                 }
-                Material::OpenAi(_) => Err(RefreshFailure::InvalidResponse),
+                Material::OpenAi(_) | Material::Antigravity(_) => {
+                    Err(RefreshFailure::InvalidResponse)
+                }
             }
         }
     }
@@ -829,6 +855,69 @@ mod tests {
         let mut pass = fixture.pass();
         pass.stopped = Some(&stopped);
         assert_eq!(pass.run_with(&Stop(&stopped), &|| Ok(2000))?.succeeded, 1);
+        Ok(())
+    }
+
+    #[test]
+    fn antigravity_refresh_http_uses_google_form_and_retains_refresh_identity() -> TestResult {
+        use std::{io::Write, net::TcpListener};
+        let listener = TcpListener::bind("127.0.0.1:0")?;
+        let address = listener.local_addr()?;
+        let server = std::thread::spawn(move || -> Result<(), String> {
+            let (mut stream, _) = listener.accept().map_err(|_| "accept")?;
+            stream
+                .set_read_timeout(Some(Duration::from_secs(5)))
+                .map_err(|_| "timeout")?;
+            let mut input = Vec::new();
+            let mut buf = [0; 4096];
+            loop {
+                let n = stream.read(&mut buf).map_err(|_| "read")?;
+                if n == 0 {
+                    return Err("closed".into());
+                }
+                input.extend_from_slice(&buf[..n]);
+                let text = String::from_utf8_lossy(&input);
+                if let Some((headers, body)) = text.split_once("\r\n\r\n") {
+                    let len = headers
+                        .lines()
+                        .find_map(|line| {
+                            line.to_ascii_lowercase()
+                                .strip_prefix("content-length: ")
+                                .and_then(|n| n.parse::<usize>().ok())
+                        })
+                        .ok_or("length")?;
+                    if body.len() >= len {
+                        if !body.contains("grant_type=refresh_token")
+                            || !body.contains("client_id=")
+                            || !body.contains("refresh_token=retained")
+                        {
+                            return Err("wrong form".into());
+                        }
+                        break;
+                    }
+                }
+                if input.len() > 65_536 {
+                    return Err("bound".into());
+                }
+            }
+            let body = br#"{"access_token":"rotated","expires_in":3600,"token_type":"Bearer"}"#;
+            write!(stream,"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",body.len()).map_err(|_| "write")?;
+            stream.write_all(body).map_err(|_| "body".into())
+        });
+        let mut material = Material::read(Channel::Antigravity, br#"{"kind":"antigravity_oauth","access_token":"old","refresh_token":"retained","expires_at_ms":1000,"account_id":"account","email":"a@example.test","project_id":"project"}"#, 2000).map_err(|_| "material")?;
+        let http = HttpExchange {
+            codex_proxy: UpstreamProxy::Direct,
+            token_url_override: Some(format!("http://{address}/token")),
+        };
+        let output = http
+            .exchange(Channel::Antigravity, &mut material, 2000)
+            .map_err(|_| "exchange")?;
+        server.join().map_err(|_| "server")?.map_err(|_| "wire")?;
+        let value: serde_json::Value = serde_json::from_slice(&output)?;
+        assert_eq!(value["refresh_token"], "retained");
+        assert_eq!(value["account_id"], "account");
+        assert_eq!(value["project_id"], "project");
+        assert_eq!(material.expiry(), Some(3_602_000));
         Ok(())
     }
 

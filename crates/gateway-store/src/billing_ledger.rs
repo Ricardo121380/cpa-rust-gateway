@@ -663,13 +663,13 @@ impl SqliteBillingLedger {
                 input.model,
                 i64_from_u64(input.occurred_at_ms)?,
                 input.catalog_version_id,
-                optional_i64(input.usage.input_tokens)?,
-                optional_i64(input.usage.output_tokens)?,
-                optional_i64(input.usage.reasoning_tokens)?,
-                optional_i64(input.usage.cache_read_tokens)?,
-                optional_i64(input.usage.cache_creation_tokens)?,
-                optional_i64(input.usage.cached_tokens)?,
-                optional_i64(input.cost_microunits)?,
+                ledger_amount_i64(input.usage.input_tokens)?,
+                ledger_amount_i64(input.usage.output_tokens)?,
+                ledger_amount_i64(input.usage.reasoning_tokens)?,
+                ledger_amount_i64(input.usage.cache_read_tokens)?,
+                ledger_amount_i64(input.usage.cache_creation_tokens)?,
+                ledger_amount_i64(input.usage.cached_tokens)?,
+                ledger_amount_i64(input.cost_microunits)?,
                 input.cost_confidence.as_sql(),
                 input.cost_confidence.billing_status(),
                 i64_from_u64(input.retention_expires_at_ms)?,
@@ -1012,8 +1012,11 @@ fn i64_from_u64(value: u64) -> StoreResult<i64> {
     i64::try_from(value).map_err(|_| StoreError::InvalidPersistedBillingRecord)
 }
 
-fn optional_i64(value: Option<u64>) -> StoreResult<Option<i64>> {
-    value.map(i64_from_u64).transpose()
+fn ledger_amount_i64(value: Option<u64>) -> StoreResult<Option<i64>> {
+    value
+        .map(i64::try_from)
+        .transpose()
+        .map_err(|_| StoreError::BillingAmountOutOfRange)
 }
 
 fn u64_from_i64(value: i64) -> StoreResult<u64> {

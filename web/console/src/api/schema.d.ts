@@ -1,5 +1,52 @@
 // Generated from docs/openapi/management-v1.json by scripts/gen-types.mjs. Do not edit.
 export interface paths {
+    "/admin/channel-presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List backend-owned supplier and plan recipes
+         * @description Static reference recipes, not a live capability or qualification claim. Unavailable entries cannot create connections. Does not need a selected configuration.
+         */
+        get: operations["listChannelPresets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/channel-presets/{preset_id}/connections": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                preset_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a complete connection in the current draft
+         * @description One revision and transaction creates a strict egress policy, upstream, endpoint, sealed API Key, binding, public model, route, candidate and group grant. Existing active group may be selected; otherwise creates a dedicated group. A manually supplied model explicitly sets allow_unlisted_model=true without fabricating catalog evidence. Does not publish, call the Provider or issue client keys. Failure leaves all resources and revision unchanged. Secrets never appear in responses or audit.
+         */
+        post: operations["createPresetConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/quota-history": {
         parameters: {
             query?: never;
@@ -891,6 +938,32 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/admin/endpoints/{endpoint_id}/credential-bindings/{credential_id}": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                endpoint_id: components["parameters"]["EndpointId"];
+                credential_id: components["parameters"]["CredentialId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Unlink the exact draft pair and its binding-specific egress profile. Preserve Credential, Endpoint, catalog evidence and request/billing history. Publication remains explicit. */
+        delete: operations["deleteEndpointCredentialBinding"];
+        options?: never;
+        head?: never;
+        /** @description Replace enabled, priority, weight and concurrency on an exact draft binding. Body credential_id must match the path; Endpoint and Upstream ownership are immutable. Mutation and audit commit atomically. */
+        patch: operations["updateEndpointCredentialBinding"];
         trace?: never;
     };
     "/admin/endpoints/{endpoint_id}/test": {
@@ -2622,10 +2695,165 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/account-channels/antigravity/prepare-target": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve or prepare Antigravity account target
+         * @description Resolves or prepares the fixed Antigravity Cloud Code target in a draft. No credential or route is fabricated.
+         */
+        post: operations["prepareAntigravityAccountTarget"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/upstreams/{upstream_id}/antigravity-authorization/start": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Revision-bound Google authorization with PKCE, fixed origins, project discovery and an encrypted credential. Callback codes are consumed once; uncertain completion must read the authorization receipt. */
+        post: operations["startAntigravityEnrollment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/upstreams/{upstream_id}/antigravity-authorization/cancel": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Revision-bound Google authorization with PKCE, fixed origins, project discovery and an encrypted credential. Callback codes are consumed once; uncertain completion must read the authorization receipt. */
+        post: operations["cancelAntigravityEnrollment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/upstreams/{upstream_id}/antigravity-authorization/callback": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Revision-bound Google authorization with PKCE, fixed origins, project discovery and an encrypted credential. Callback codes are consumed once; uncertain completion must read the authorization receipt. */
+        post: operations["completeAntigravityEnrollment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/account-channels/antigravity/connections": {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect an authorized Antigravity account to a model
+         * @description One conditional draft transaction adds a binding when absent, a public model, route and group grant. The encrypted credential already exists and belongs to the native endpoint owner. Existing enabled binding settings are preserved; disabled bindings fail. No token is returned and publication remains explicit.
+         */
+        post: operations["connectAntigravityModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ChannelPresetEndpoint: {
+            id: string;
+            adapter_id: string;
+            api_format: string;
+            /** Format: uri */
+            base_url: string;
+            inference_path: string;
+            models_path: string | null;
+        };
+        ChannelPreset: {
+            id: string;
+            name: string;
+            note: string;
+            endpoints: components["schemas"]["ChannelPresetEndpoint"][];
+            unavailable_reason: string | null;
+        };
+        PresetConnectionInput: {
+            id: string;
+            name: string;
+            endpoint: string;
+            api_key: string;
+            upstream_model: string;
+            public_model_name: string;
+            access_group_id?: string | null;
+        };
+        PresetConnectionReceipt: {
+            upstream_id: string;
+            endpoint_id: string;
+            credential_id: string;
+            public_model_id: string;
+            route_id: string;
+            access_group_id: string;
+        };
         /** @description Versioned endpoint channel/target protocol scope. Empty/omitted preserves behavior. Three ordinary compatible adapters; dedicated Grok/Kiro reject nonempty policy. Header values use existing write-only Credential API. See docs/support/request-rules-upstream-headers.md. */
         EndpointRequestPolicy: {
             /** @default [] */
@@ -4208,6 +4436,15 @@ export interface components {
             retained_routes: string[];
             retained_client_keys: string[];
         };
+        AuthorizedModelConnectionInput: {
+            id: string;
+            name: string;
+            upstream_model: string;
+            public_model_name: string;
+            access_group_id?: string | null;
+            credential_id: string;
+            endpoint_id: string;
+        };
     };
     responses: {
         /** @description Version metadata */
@@ -4982,6 +5219,67 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listChannelPresets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Supplier presets */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelPreset"][];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createPresetConnection: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                preset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresetConnectionInput"];
+            };
+        };
+        responses: {
+            /** @description Created draft graph; validate and publish explicitly */
+            201: {
+                headers: {
+                    ETag?: string;
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PresetConnectionReceipt"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
     listAccountQuotaHistory: {
         parameters: {
             query: {
@@ -6848,6 +7146,56 @@ export interface operations {
         requestBody: components["requestBodies"]["BindingInput"];
         responses: {
             201: components["responses"]["Binding"];
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteEndpointCredentialBinding: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                endpoint_id: components["parameters"]["EndpointId"];
+                credential_id: components["parameters"]["CredentialId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Unlinked */
+            204: {
+                headers: {
+                    ETag?: string;
+                    "Cache-Control"?: "no-store";
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateEndpointCredentialBinding: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                endpoint_id: components["parameters"]["EndpointId"];
+                credential_id: components["parameters"]["CredentialId"];
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["BindingInput"];
+        responses: {
+            200: components["responses"]["Binding"];
             default: components["responses"]["Error"];
         };
     };
@@ -9640,6 +9988,207 @@ export interface operations {
                     "application/json": components["schemas"]["CredentialDeletionImpact"];
                 };
             };
+            default: components["responses"]["Error"];
+        };
+    };
+    prepareAntigravityAccountTarget: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["KimiPreparedTarget"];
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description CSRF rejected */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Draft changed or Antigravity target is incompatible */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    startAntigravityEnrollment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    id: string;
+                    /**
+                     * @description Explicitly reauthorize the same owned credential instead of creating one.
+                     * @default false
+                     */
+                    replace_existing?: boolean;
+                };
+            };
+        };
+        responses: {
+            202: components["responses"]["OAuthOperation"];
+            default: components["responses"]["Error"];
+        };
+    };
+    cancelAntigravityEnrollment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    id: string;
+                    /**
+                     * @description Explicitly reauthorize the same owned credential instead of creating one.
+                     * @default false
+                     */
+                    replace_existing?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Transient authorization cancelled; no account created */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    completeAntigravityEnrollment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                upstream_id: components["parameters"]["UpstreamId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    id: string;
+                    callback: {
+                        state?: string;
+                        code?: string;
+                        error?: string;
+                        /** Format: uri */
+                        callback_url?: string;
+                    };
+                    /**
+                     * @description Explicitly reauthorize the same owned credential instead of creating one.
+                     * @default false
+                     */
+                    replace_existing?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Authorized credential saved; identical credential material may reuse an existing credential */
+            200: {
+                headers: {
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Credential"];
+                };
+            };
+            /** @description Authorized credential saved; identical credential material may reuse an existing credential */
+            201: {
+                headers: {
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Credential"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    connectAntigravityModel: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Explicit draft or active configuration graph identity. */
+                "X-Config-Version": components["parameters"]["ConfigVersion"];
+                /** @description Opaque configuration revision token; a mismatch returns 409 without partial mutation. */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthorizedModelConnectionInput"];
+            };
+        };
+        responses: {
+            /** @description Created draft graph; validate and publish explicitly */
+            201: {
+                headers: {
+                    ETag?: string;
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PresetConnectionReceipt"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            503: components["responses"]["Error"];
             default: components["responses"]["Error"];
         };
     };

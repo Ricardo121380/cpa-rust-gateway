@@ -7,9 +7,13 @@
 mod account_channels;
 mod account_inventory;
 pub mod account_quota;
+/// Google authorization and native project discovery.
+pub mod antigravity_authorization;
 mod authorization_receipts;
+mod binding_lifecycle;
 mod catalog_inventory;
 pub mod catalog_refresh;
+mod channel_presets;
 pub mod claude_authorization;
 mod codex_enrollment;
 mod configuration_diff;
@@ -35,6 +39,7 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
+use account_quota::AccountQuotaObservation;
 use actix_web::{
     HttpMessage, HttpRequest, HttpResponse,
     http::{StatusCode, header},
@@ -141,6 +146,7 @@ pub struct ManagementResourceHttpState {
     service: Mutex<ManagementMutationService>,
     workflow: Mutex<Box<dyn ManagementEndpointWorkflow>>,
     claude_workflow: Mutex<Box<dyn ManagementEndpointWorkflow>>,
+    antigravity_workflow: Mutex<Box<dyn ManagementEndpointWorkflow>>,
     kiro_workflow: Option<std::sync::Arc<Mutex<kiro_device::KiroDeviceWorkflow>>>,
     kimi_workflow: Option<std::sync::Arc<Mutex<kimi_device::KimiDeviceWorkflow>>>,
     runtime: Mutex<Box<dyn ManagementRuntimeFacade>>,
@@ -434,6 +440,7 @@ impl ManagementResourceHttpState {
             service: Mutex::new(service),
             workflow: Mutex::new(workflow),
             claude_workflow: Mutex::new(Box::new(RejectingManagementEndpointWorkflow::new())),
+            antigravity_workflow: Mutex::new(Box::new(RejectingManagementEndpointWorkflow::new())),
             kiro_workflow: None,
             kimi_workflow: None,
             runtime: Mutex::new(runtime),
@@ -470,6 +477,16 @@ impl ManagementResourceHttpState {
     #[must_use]
     pub fn with_claude_workflow(mut self, workflow: Box<dyn ManagementEndpointWorkflow>) -> Self {
         self.claude_workflow = Mutex::new(workflow);
+        self
+    }
+
+    /// Installs the bounded Google authorization workflow independently of Claude/Codex.
+    #[must_use]
+    pub fn with_antigravity_workflow(
+        mut self,
+        workflow: Box<dyn ManagementEndpointWorkflow>,
+    ) -> Self {
+        self.antigravity_workflow = Mutex::new(workflow);
         self
     }
 
@@ -2597,7 +2614,7 @@ impl ManagementEndpointWorkflow for CodexOAuthManagementWorkflow {
         if !session.verify_state(state) {
             return false;
         }
-        session.fail(now, "provider_rejected").is_ok()
+        session.reject(now).is_ok()
     }
 
     fn complete_oauth(
@@ -2873,6 +2890,14 @@ fn configure_upstream_resource_routes(config: &mut web::ServiceConfig) {
         .route(
             "/endpoints/{endpoint_id}/credential-bindings",
             web::post().to(create_endpoint_credential_binding),
+        )
+        .route(
+            "/endpoints/{endpoint_id}/credential-bindings/{credential_id}",
+            web::patch().to(binding_lifecycle::update),
+        )
+        .route(
+            "/endpoints/{endpoint_id}/credential-bindings/{credential_id}",
+            web::delete().to(binding_lifecycle::delete),
         );
 }
 
@@ -2937,6 +2962,31 @@ fn configure_inventory_resource_routes(config: &mut web::ServiceConfig) {
             web::post().to(native_accounts::import),
         )
         .route("/account-channels", web::get().to(account_channels::list))
+        .route("/channel-presets", web::get().to(channel_presets::list))
+        .route(
+            "/channel-presets/{preset_id}/connections",
+            web::post().to(channel_presets::connect),
+        )
+        .route(
+            "/account-channels/antigravity/connections",
+            web::post().to(channel_presets::connect_antigravity),
+        )
+        .route(
+            "/account-channels/antigravity/prepare-target",
+            web::post().to(account_channels::prepare_antigravity_target),
+        )
+        .route(
+            "/upstreams/{upstream_id}/antigravity-authorization/start",
+            web::post().to(codex_enrollment::start_antigravity),
+        )
+        .route(
+            "/upstreams/{upstream_id}/antigravity-authorization/cancel",
+            web::post().to(codex_enrollment::cancel_antigravity),
+        )
+        .route(
+            "/upstreams/{upstream_id}/antigravity-authorization/callback",
+            web::post().to(codex_enrollment::complete_antigravity),
+        )
         .route(
             "/account-channels/codex/prepare-target",
             web::post().to(account_channels::prepare_codex_target),
@@ -7237,8 +7287,9 @@ async fn get_credential_metadata(
     } else {
         (None, None)
     };
+    let kimi_quota = kimi.as_ref().map(AccountQuotaObservation::from_kimi);
     let (live_quota, live_quota_error) = if is_kimi {
-        (None, None)
+        (kimi_quota, kimi_error)
     } else {
         account_quota::read(&state, context.version.clone(), credential_id).await
     };
@@ -9418,12 +9469,7 @@ fn binding(
     endpoint_id: EndpointId,
     upstream_id: UpstreamId,
 ) -> Result<EndpointCredentialBindingConfiguration, HttpResponse> {
-    if input.priority < 0
-        || !(1..=10_000).contains(&input.weight)
-        || !(1..=100_000).contains(&input.concurrency)
-    {
-        return Err(invalid_input());
-    }
+    validate_binding_fields(&input)?;
     Ok(EndpointCredentialBindingConfiguration {
         endpoint_id,
         upstream_id,
@@ -9433,6 +9479,16 @@ fn binding(
         weight: input.weight,
         concurrency: input.concurrency,
     })
+}
+
+fn validate_binding_fields(input: &BindingInput) -> Result<(), HttpResponse> {
+    if input.priority < 0
+        || !(1..=10_000).contains(&input.weight)
+        || !(1..=100_000).contains(&input.concurrency)
+    {
+        return Err(invalid_input());
+    }
+    Ok(())
 }
 
 fn public_model(input: PublicModelInput) -> Result<PublicModelConfiguration, HttpResponse> {
@@ -9801,6 +9857,10 @@ fn empty_with_revision(revision: ConfigRevision) -> HttpResponse {
 
 fn management_error(error: ManagementResourceError) -> HttpResponse {
     let response = match &error {
+        ManagementResourceError::InvalidChannelPreset
+        | ManagementResourceError::ChannelPresetConflict => {
+            channel_presets::connection_error(&error)
+        }
         ManagementResourceError::InvalidRequestPolicy(code) => error_response(
             StatusCode::BAD_REQUEST,
             code,

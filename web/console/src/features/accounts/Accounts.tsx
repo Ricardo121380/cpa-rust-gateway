@@ -22,6 +22,7 @@ import { fmt } from "@/lib/format";
 import { CATEGORY } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { QuotaWindows, useQuota, useQuotas } from "./quota";
+import { QuotaHistory } from "./QuotaHistory";
 
 type Item = S<"UnifiedAccountItem">;
 type Pool = S<"ProviderAccountPoolItem">;
@@ -173,6 +174,7 @@ function AccountSheet({ item, pool, onClose, onAction, onEnable }: { item?: Item
           <div className="flex flex-wrap gap-3"><Status map="account_status" k={item.status} />{pool && <><Status map="auth_status" k={pool.auth_status} /><Status map="runtime_status" k={pool.runtime_status} /></>}</div>
           <section><h4 className="mb-2 text-xs font-semibold text-muted-foreground">身份</h4><KV rows={[["email", item.identity.email ?? "—"], ["username", item.identity.username ?? "—"], ["套餐", item.plan ? <span>{item.plan} <span className="text-xs text-muted-foreground">（{item.plan_source}）</span></span> : "未观测"], ["授权方式", item.managed?.authentication ?? (item.native ? "native OAuth" : "—")], ["凭据", item.managed ? <span>revision {item.managed.credential.revision} · <Badge variant="outline">AEAD · 只写</Badge></span> : item.native_account ? `revision ${item.native_account.revision}` : "—"]]} /></section>
           <section><h4 className="mb-2 text-xs font-semibold text-muted-foreground">配额窗口</h4><QuotaWindows obs={quota.data?.obs} error={quota.data?.error} loading={quota.isPending} />{quota.data?.obs && <p className="mt-2 text-xs text-muted-foreground">来源 {quota.data.obs.source} · 观测于 {fmt.ago(quota.data.obs.observed_at_ms)}{quota.data.obs.partial ? " · 部分窗口" : ""}</p>}</section>
+          <QuotaHistory key={`${item.native}-${item.id}`} account={item} />
           {pool && <section><h4 className="mb-2 text-xs font-semibold text-muted-foreground">调度</h4><KV rows={[["端点", <Mono>{pool.channel_id}</Mono>], ["优先级 / 权重", `P${pool.priority} · ${pool.weight}`], ["并发", `${pool.active_leases} 进行中 / 上限 ${pool.max_concurrency}`], ["权益", pool.entitlement ? `${pool.entitlement.tier} · ${pool.entitlement.confidence}` : "—"], ["凭据到期", pool.expires_at_ms ? fmt.date(pool.expires_at_ms) : "—"], ["下次配额同步", pool.quota_sync_due_at_ms ? fmt.date(pool.quota_sync_due_at_ms) : "—"]]} /></section>}
           {item.managed && <section><h4 className="mb-2 text-xs font-semibold text-muted-foreground">连接</h4><ul className="grid gap-1.5">{item.managed.connections.map((c) => <li key={c.id} className="flex items-center gap-2 text-sm"><Mono>{c.id}</Mono><span className="text-xs text-muted-foreground">{c.api_format} · {c.host ?? "—"}</span><span className="ml-auto"><Status map="group_status" k={c.enabled ? "active" : "disabled"} /></span></li>)}</ul></section>}
           <div className="flex flex-wrap gap-2">

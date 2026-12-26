@@ -148,6 +148,26 @@ on("POST", "/admin/endpoints/{id}/credential-bindings", (c) => graphWrite(c, () 
 on("POST", "/admin/access-groups/{id}/routes", (c) => graphWrite(c, () => { const g = D.grants.find((x) => x.access_group_id === c.m[1] && x.route_id === c.body.route_id); if (g) g.enabled = c.body.enabled; else D.grants.push({ access_group_id: c.m[1], route_id: c.body.route_id, enabled: c.body.enabled }); draftChanges.push({ resource_kind: "access_group_route", resource_key: JSON.stringify([c.m[1], c.body.route_id]), change: g ? "changed" : "added", changed_fields: ["enabled"] }); return { access_group_id: c.m[1], ...c.body }; }, 201));
 on("POST", "/admin/client-keys", (c) => graphWrite(c, () => { const k = { id: c.body.id, access_group_id: c.body.access_group_id, prefix: "rgw_Q8mT", status: "active" as const, expires_at_ms: c.body.expires_at_ms ?? null, last_request_at_ms: null, _name: c.body.id }; D.clientKeys.unshift(k); draftChanges.push({ resource_kind: "client_key", resource_key: JSON.stringify([k.id]), change: "added", changed_fields: [] }); return { ...k, key: "rgw_Q8mT2vR7xK4nP9wL6cJ3hB5fD1sA0eYuW2" }; }, 201));
 on("DELETE", "/admin/client-keys/{id}", (c) => graphWrite(c, () => { const k = D.clientKeys.find((x) => x.id === c.m[1]); if (k) k.status = "revoked"; draftChanges.push({ resource_kind: "client_key", resource_key: JSON.stringify([c.m[1]]), change: "changed", changed_fields: ["status"] }); return undefined; }));
+on("PATCH", "/admin/endpoints/{id}/credential-bindings/{cid}", (c) => graphWrite(c, () => {
+  const b = D.bindings.find((x) => x.endpoint_id === c.m[1] && x.credential_id === c.m[2]);
+  if (!b) return err(404, "management_resource_not_found");
+  if (c.body.credential_id !== c.m[2] || typeof c.body.enabled !== "boolean" ||
+      Object.keys(c.body).some((k) => !["credential_id", "enabled", "priority", "weight", "concurrency"].includes(k)) ||
+      !Number.isInteger(c.body.priority) || c.body.priority < 0 ||
+      !Number.isInteger(c.body.weight) || c.body.weight < 1 || c.body.weight > 10000 ||
+      !Number.isInteger(c.body.concurrency) || c.body.concurrency < 1 || c.body.concurrency > 100000)
+    return err(400, "invalid_management_request");
+  Object.assign(b, c.body);
+  draftChanges.push({ resource_kind: "binding", resource_key: JSON.stringify([c.m[1], c.m[2]]), change: "changed", changed_fields: ["enabled", "priority", "weight", "concurrency"] });
+  return b;
+}));
+on("DELETE", "/admin/endpoints/{id}/credential-bindings/{cid}", (c) => graphWrite(c, () => {
+  const index = D.bindings.findIndex((x) => x.endpoint_id === c.m[1] && x.credential_id === c.m[2]);
+  if (index < 0) return err(404, "management_resource_not_found");
+  D.bindings.splice(index, 1);
+  draftChanges.push({ resource_kind: "binding", resource_key: JSON.stringify([c.m[1], c.m[2]]), change: "removed", changed_fields: [] });
+  return undefined;
+}));
 on("POST", "/admin/endpoints/{id}/test", (c) => (c.m[1] === "ep-kimi" ? { outcome: "rejected", status_class: "4xx", canonical_lifecycle: false } : { outcome: "pass", status_class: "2xx", canonical_lifecycle: true }));
 on("POST", "/admin/endpoints/{id}/models/discover-preview", () => ({ added: 3, removed: 1, unchanged: 14 }));
 on("POST", "/admin/endpoints/{id}/models/discover-apply", (c) => graphWrite(c, () => ({ added: 3, removed: 1, unchanged: 14 })));

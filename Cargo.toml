@@ -19,6 +19,7 @@ members = [
     "crates/protocol-openai-responses",
     "crates/provider-anthropic-compatible",
     "crates/provider-grok",
+    "crates/provider-gemini",
     "crates/provider-kiro",
     "crates/provider-openai-compatible",
     "tests/differential",

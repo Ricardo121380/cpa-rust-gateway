@@ -1,0 +1,136 @@
+{
+  "publication": {
+    "active": [
+      "production-commandcode-only-20261104",
+      10
+    ],
+    "previous": [
+      "production-commandcode-20261104",
+      13
+    ],
+    "retained_key_identities": 6,
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "public_clients": [
+      "claude",
+      "codex",
+      "pi"
+    ],
+    "upstreams": [
+      "commandcode"
+    ],
+    "endpoints": [
+      "commandcode-responses"
+    ],
+    "routes": [
+      "commandcode-route"
+    ],
+    "oldKeyVisibleCountsBefore": [
+      0,
+      3,
+      3
+    ],
+    "oldKeyVisibleCountsAfter": [
+      0,
+      0,
+      0
+    ],
+    "preservedRows": {
+      "gateway_event_log": 2637,
+      "billing_ledger_entries": 746
+    },
+    "oldKeyEffectiveContext": {
+      "p12-08g1-client-key": "empty",
+      "key-3ae45544-988d-44ae-994b-2ca59576422b": "expired",
+      "pi-cpar-grok-build": "empty"
+    },
+    "publicationEvent": 115,
+    "backup": "/var/backups/cpar-commandcode-only-20261104/pre-publication",
+    "binarySha256": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d",
+    "gatewayPidBefore": "3540808",
+    "gatewayPidAfter": "3540808"
+  },
+  "rehearsal": {
+    "active": [
+      "production-commandcode-only-20261104",
+      10
+    ],
+    "previous": [
+      "production-commandcode-20261104",
+      13
+    ],
+    "retained_key_identities": 6,
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "public_clients": [
+      "claude",
+      "codex",
+      "pi"
+    ],
+    "upstreams": [
+      "commandcode"
+    ],
+    "endpoints": [
+      "commandcode-responses"
+    ],
+    "routes": [
+      "commandcode-route"
+    ],
+    "oldKeyVisibleCountsBefore": [
+      0,
+      3,
+      3
+    ],
+    "oldKeyVisibleCountsAfter": [
+      0,
+      0,
+      0
+    ],
+    "preservedRows": {
+      "gateway_event_log": 2637,
+      "billing_ledger_entries": 746
+    },
+    "oldKeyEffectiveContext": {
+      "key-3ae45544-988d-44ae-994b-2ca59576422b": "expired",
+      "pi-cpar-grok-build": "empty",
+      "p12-08g1-client-key": "empty"
+    },
+    "publicationEvent": 115,
+    "rollbackVerified": true
+  },
+  "public-clients": {
+    "codex": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "pi": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "claude": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "anonymousModels": 401,
+    "health": 200
+  },
+  "browser": {
+    "upstreams": [
+      "CommandCode"
+    ],
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "endpoint": "commandcode-responses",
+    "route": "commandcode-route",
+    "signedOutAfterReload": true
+  }
+}

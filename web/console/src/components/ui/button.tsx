@@ -65,8 +65,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }), loading && "[&>svg:not([data-spinner])]:hidden")}
       {...props}
     >
-      {loading && !asChild && <Loader2 data-spinner className="animate-spin" aria-hidden />}
-      {children}
+      {asChild ? children : <>{loading && <Loader2 data-spinner className="animate-spin" aria-hidden />}{children}</>}
     </Comp>
   )
 }

@@ -25,6 +25,10 @@ Validation and rollback
 
 ## 当前索引
 
+- [ADR-0139 Native Gemini and binding lifecycle](ADR-0139-gemini-native-and-binding-lifecycle.md) — 原生 Google wire、计数、签名工具缓存和草稿绑定编辑/解绑。
+
+- [ADR-0138 Backend channel presets and atomic onboarding](ADR-0138-channel-presets-and-atomic-onboarding.md) — 厂商目录、完整草稿事务、手工模型准入及配额接线；原生渠道单独实施。
+
 - [ADR-0137 Ordinary Responses client compatibility](ADR-0137-ordinary-responses-client-compatibility.md) — CommandCode 普通渠道、C4/M4本地记录及有界历史；Build资格独立。
 
 P0 期间不创建重复描述开发计划技术基线的 ADR。P1 开始只对具体实现选择建立记录，并在 [需求追踪索引](../traceability.md) 中登记。
@@ -189,3 +193,5 @@ P0 期间不创建重复描述开发计划技术基线的 ADR。P1 开始只对�
 - [ADR-0135 Integrated schema identity and atomic downgrade](ADR-0135-integrated-schema-identity-and-atomic-downgrade.md) — Accepted; combined42, historical41 identity checks and guarded atomic downgrade.
 
 - [ADR-0136 Received Usage on failed Build JSON](ADR-0136-failed-build-json-usage.md) — Accepted; #61/#63 failed JSON observation reuses the SSE validator and existing evidence path; metadata success admission remains blocked.
+
+- [ADR-0140: Antigravity Google OAuth and native Cloud Code envelope](ADR-0140-antigravity-google-oauth-and-native-envelope.md) — Google enrollment/refresh, native envelope and isolated validation boundary.

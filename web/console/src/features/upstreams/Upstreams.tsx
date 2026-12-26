@@ -16,6 +16,7 @@ import { CatDot, Count, Empty, KV, Mono, PageHeader, Panel, Q, Status, Tonal } f
 import { useParam } from "@/components/table";
 import { categoryOfKind, PROTOCOL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
+import { BindingDialog } from "./BindingDialog";
 
 export function Upstreams() {
   const tab = useParam("tab", "upstreams");
@@ -31,6 +32,7 @@ export function Upstreams() {
 }
 
 function UpstreamTree() {
+  const [editing, setEditing] = useState<{ binding: S<"Binding">; remove: boolean } | null>(null);
   const upstreams = useGet<S<"Upstream">[]>(["upstreams"], "/admin/upstreams");
   const endpoints = useGet<S<"ManagedEndpointPage">>(["endpoints"], "/admin/endpoints");
   const sel = useParam("up");
@@ -38,6 +40,7 @@ function UpstreamTree() {
   const up = list.find((u) => u.id === sel) ?? list[0];
   const toggle = useDraftMutation(async (u: S<"Upstream">) => { await ensureDraft(); await send("PATCH", "/admin/upstreams/{upstream_id}", { path: { upstream_id: u.id }, body: { ...u, enabled: !u.enabled } }); }, { invalidate: [["upstreams"]], success: (u) => `${u.name} 已${u.enabled ? "停用" : "启用"}（草稿）` });
   return (
+    <>
     <Q q={upstreams} what="上游">{() => (
       <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
         <nav className="grid content-start gap-1 lg:sticky lg:top-20" aria-label="上游列表">
@@ -59,16 +62,18 @@ function UpstreamTree() {
             </Panel>
             <Q q={endpoints} what="端点">{(d) => {
               const eps = d.items.filter((e) => e.upstream_id === up.id);
-              return eps.length ? <>{eps.map((e) => <EndpointCard key={e.id} e={e} />)}</> : <Panel><Empty title="这个上游还没有端点" body="端点决定协议、地址和适配器。在 API 或 CLI 中创建后会显示在这里。" /></Panel>;
+              return eps.length ? <>{eps.map((e) => <EndpointCard key={e.id} e={e} onEdit={(binding, remove) => setEditing({ binding, remove })} />)}</> : <Panel><Empty title="这个上游还没有端点" body="端点决定协议、地址和适配器。在 API 或 CLI 中创建后会显示在这里。" /></Panel>;
             }}</Q>
           </div>
         )}
       </div>
     )}</Q>
+    {editing && <BindingDialog {...editing} onClose={() => setEditing(null)} />}
+    </>
   );
 }
 
-function EndpointCard({ e }: { e: S<"Endpoint"> }) {
+function EndpointCard({ e, onEdit }: { e: S<"Endpoint">; onEdit: (binding: S<"Binding">, remove: boolean) => void }) {
   const bindings = useGet<S<"Binding">[]>(["bindings", e.id], "/admin/endpoints/{endpoint_id}/credential-bindings", { path: { endpoint_id: e.id } });
   const [probe, setProbe] = useState<"test" | "discover" | null>(null);
   return (
@@ -76,10 +81,10 @@ function EndpointCard({ e }: { e: S<"Endpoint"> }) {
       action={<div className="flex gap-1.5"><Button size="sm" variant="outline" onClick={() => setProbe("test")}><FlaskConical />测试</Button>{e.models_path && <Button size="sm" variant="outline" onClick={() => setProbe("discover")}><Search />发现模型</Button>}</div>}>
       <KV rows={[["base_url", <Mono>{e.base_url}</Mono>], ["inference_path", <Mono>{e.inference_path}</Mono>], ["models_path", e.models_path ? <Mono>{e.models_path}</Mono> : <span className="text-muted-foreground">无（不支持模型目录）</span>], ["transport", <Mono>{e.transport}</Mono>]]} />
       <h4 className="mb-1 mt-5 text-xs font-semibold text-muted-foreground">凭据绑定</h4>
-      <p className="mb-2 text-xs text-muted-foreground">绑定状态暂为只读；修改既有绑定的管理接口尚未提供。</p>
+      <p className="mb-2 text-xs text-muted-foreground">编辑或解绑写入草稿，发布后生效；解绑保留账号与历史。</p>
       <Q q={bindings} what="凭据绑定">{(bs) => bs.length ? (
-        <Table><TableHeader><TableRow><TableHead className="pl-0">凭据</TableHead><TableHead className="text-right">priority</TableHead><TableHead className="text-right">weight</TableHead><TableHead className="text-right">concurrency</TableHead><TableHead className="text-right">状态</TableHead></TableRow></TableHeader>
-          <TableBody>{bs.map((b) => <TableRow key={b.credential_id}><TableCell className="pl-0"><Mono className="font-semibold">{b.credential_id}</Mono></TableCell><TableCell className="text-right tabular-nums">P{b.priority}</TableCell><TableCell className="text-right tabular-nums">{b.weight}</TableCell><TableCell className="text-right tabular-nums">{b.concurrency}</TableCell><TableCell className="text-right"><Tonal tone={b.enabled ? "ok" : "off"}>{b.enabled ? "已启用" : "已停用"}</Tonal></TableCell></TableRow>)}</TableBody></Table>
+        <Table><TableHeader><TableRow><TableHead className="pl-0">凭据</TableHead><TableHead className="text-right">priority</TableHead><TableHead className="text-right">weight</TableHead><TableHead className="text-right">concurrency</TableHead><TableHead className="text-right">状态</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader>
+          <TableBody>{bs.map((b) => <TableRow key={b.credential_id}><TableCell className="pl-0"><Mono className="font-semibold">{b.credential_id}</Mono></TableCell><TableCell className="text-right tabular-nums">P{b.priority}</TableCell><TableCell className="text-right tabular-nums">{b.weight}</TableCell><TableCell className="text-right tabular-nums">{b.concurrency}</TableCell><TableCell className="text-right"><Tonal tone={b.enabled ? "ok" : "off"}>{b.enabled ? "已启用" : "已停用"}</Tonal></TableCell><TableCell className="text-right whitespace-nowrap"><Button size="sm" variant="ghost" aria-label={`${b.credential_id} 编辑绑定`} onClick={() => onEdit(b, false)}>编辑</Button><Button size="sm" variant="ghost" aria-label={`${b.credential_id} 解绑`} onClick={() => onEdit(b, true)}>解绑</Button></TableCell></TableRow>)}</TableBody></Table>
       ) : <p className="py-3 text-xs text-muted-foreground">尚未创建凭据绑定。当前页面只展示已有绑定；新增绑定请通过管理 API 完成。</p>}</Q>
       {probe && <ProbeDialog e={e} kind={probe} onClose={() => setProbe(null)} />}
     </Panel>

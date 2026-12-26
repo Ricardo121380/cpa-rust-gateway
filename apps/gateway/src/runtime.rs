@@ -511,6 +511,7 @@ mod execution_identity;
 mod kimi_metadata;
 mod management;
 use management::SnapshotManagementRuntimeFacade;
+mod gemini;
 mod reload;
 mod request_policy;
 mod token_count;
@@ -558,34 +559,16 @@ type P12ExecutorComposition = (
     Option<RuntimeModelCatalogWorker>,
 );
 
-/// Returns the fixed compiler evidence for every Endpoint stored in the control database.
-///
-/// Capabilities come only from the reviewed adapter ledger below, never from a credential,
-/// upstream response, model name, or operator-supplied free-form claim. Endpoint and Candidate
-/// administrative state remains a separate scheduling gate: a disabled record cannot become
-/// eligible merely because its implementation has a capability profile. Reusing one Endpoint
-/// identity for two adapters across stored Versions fails closed: a restart must never silently
-/// reinterpret a rollback identity under a different capability set.
-/// The profiles cover the union of Endpoints across every stored Config Version so the bootstrap
-/// Snapshot, its rollback predecessor, and staged drafts compile from one immutable view.
+/// Builds the compiler's capability profiles from the adapters bound by this deployment.
+/// Endpoints created after bootstrap use the same profiles as existing Config Versions.
 pub(crate) fn deployment_route_compiler(
     database: &Path,
 ) -> Result<RouteCompiler, RuntimeCompositionError> {
-    // Opening validates the state database, but capability profiles are bound to adapter
-    // implementations, not whichever endpoint IDs happened to exist at bootstrap.
     SqliteControlPlaneRepository::open(database)
         .map_err(|_| RuntimeCompositionError::Stage(RuntimeCompositionStage::ControlPlane))?;
+    let registry = p12_api_format_adapter_registry()?;
     let mut profiles = BTreeMap::new();
-    for adapter in [
-        "openai-compatible.chat-completions",
-        "openai-compatible.responses",
-        "anthropic-compatible.messages",
-        "grok.official.responses",
-        "grok.build.responses",
-        "grok.console.responses",
-        "kiro.messages",
-        "grok.web.responses",
-    ] {
+    for adapter in registry.bound_adapter_ids() {
         profiles.insert(adapter.to_owned(), p12_adapter_capabilities(adapter)?);
     }
     Ok(
@@ -608,6 +591,9 @@ fn p12_adapter_capabilities(adapter_id: &str) -> Result<CapabilitySet, RuntimeCo
     };
 
     let capabilities: &[SemanticCapability] = match adapter_id {
+        "gemini.generate-content" | "antigravity.generate-content" => {
+            &[Tools, ParallelTools, JsonSchema, Streaming, Reasoning]
+        }
         "openai-compatible.chat-completions" => &[
             Reasoning,
             Tools,
@@ -1542,9 +1528,9 @@ impl P12RoutedResponsesExecutor {
         let probe_limit = RawJson::from_json_string("8".to_owned())
             .map_err(|_| ManagementChannelPinError::Unavailable)?;
         let bounded_probe = match &endpoint_runtime.adapter {
-            EndpointAdapter::OpenAiChatCompletions(_) | EndpointAdapter::AnthropicMessages(_) => {
-                true
-            }
+            EndpointAdapter::OpenAiChatCompletions(_)
+            | EndpointAdapter::AnthropicMessages(_)
+            | EndpointAdapter::Gemini(_) => true,
             EndpointAdapter::OpenAiResponses(endpoint) => !endpoint
                 .url()
                 .starts_with("https://chatgpt.com/backend-api/codex/"),
@@ -1558,6 +1544,9 @@ impl P12RoutedResponsesExecutor {
                 }
                 ProtocolFormat::OpenAiResponses => P12_OPENAI_MAX_OUTPUT_TOKENS_EXTENSION,
                 ProtocolFormat::AnthropicMessages => P12_ANTHROPIC_MAX_TOKENS_EXTENSION,
+                ProtocolFormat::GeminiGenerateContent => {
+                    return Err(ManagementChannelPinError::InvalidTarget);
+                }
             };
             canonical
                 .extensions
@@ -1892,6 +1881,7 @@ fn channel_pin_single_transport_adapter(adapter: &EndpointAdapter) -> bool {
             | EndpointAdapter::GrokOfficialResponses
             | EndpointAdapter::GrokBuildResponses
             | EndpointAdapter::KiroMessages(_)
+            | EndpointAdapter::Gemini(_)
     )
 }
 
@@ -2390,6 +2380,16 @@ type P12ApiFormatAdapterRegistry = ApiFormatAdapterRegistry<P12EndpointAdapterFa
 fn p12_api_format_adapter_registry() -> Result<P12ApiFormatAdapterRegistry, RuntimeCompositionError>
 {
     ApiFormatAdapterRegistry::try_new([
+        (
+            ApiFormat::GeminiGenerateContent,
+            "antigravity.generate-content",
+            gemini::build_antigravity as P12EndpointAdapterFactory,
+        ),
+        (
+            ApiFormat::GeminiGenerateContent,
+            "gemini.generate-content",
+            gemini::build as P12EndpointAdapterFactory,
+        ),
         (
             ApiFormat::OpenAiChatCompletions,
             "openai-compatible.chat-completions",
@@ -3931,6 +3931,11 @@ fn ordinary_credential_expiry(
                 .ok()
                 .and_then(|value| value.expires_at_ms())
         }
+        "antigravity.generate-content" => {
+            provider_gemini::antigravity::AntigravityCredential::import(bytes)
+                .ok()
+                .map(|v| v.expires_at_ms())
+        }
         "kiro.messages" => KiroCredential::import_for_refresh(bytes)
             .ok()
             .and_then(|value| value.expires_at_ms()),
@@ -3942,6 +3947,8 @@ const MODEL_CATALOG_RUNTIME_INTERVAL: Duration = Duration::from_hours(1);
 
 #[derive(Clone)]
 enum RuntimeCatalogProvider {
+    Antigravity(reqwest::Url),
+    Gemini(gateway_upstream::EndpointUrl),
     Kiro(KiroEndpointPolicy),
     GrokBuild,
     Codex,
@@ -4028,6 +4035,9 @@ impl RuntimeModelCatalogWorker {
                 });
             }
             let provider = match &runtime.adapter {
+                EndpointAdapter::Gemini(gemini) if endpoint.models_path.is_some() => {
+                    gemini.catalog_provider(endpoint)?
+                }
                 EndpointAdapter::KiroMessages(policy) => {
                     RuntimeCatalogProvider::Kiro(policy.clone())
                 }
@@ -4220,6 +4230,10 @@ impl RuntimeModelCatalogWorker {
         observed_at_ms: i64,
     ) -> Result<Vec<gateway_catalog::DiscoveredModel>, GatewayError> {
         match &target.provider {
+            RuntimeCatalogProvider::Antigravity(url) => {
+                self.discover_antigravity(target, url, lease).await
+            }
+            RuntimeCatalogProvider::Gemini(url) => self.discover_gemini(target, url, lease).await,
             RuntimeCatalogProvider::Kiro(policy) => {
                 self.discover_kiro(target, policy, lease, observed_at_ms)
                     .await
@@ -4358,6 +4372,7 @@ const fn catalog_failure_class(code: GatewayErrorCode) -> CatalogDiscoveryFailur
 /// [`ApiFormat`] without adding an arm here fails to compile rather than falling back to a
 /// neighbouring protocol.
 enum EndpointAdapter {
+    Gemini(gemini::GeminiRuntime),
     /// A native OpenAI-compatible Chat Completions path.
     OpenAiChatCompletions(OpenAiChatCompletionsEndpoint),
     /// The unchanged `OpenAI`-compatible Responses path.
@@ -4390,6 +4405,7 @@ impl EndpointAdapter {
     /// Returns the exact API Format this binding serves.
     const fn api_format(&self) -> ApiFormat {
         match self {
+            Self::Gemini(_) => ApiFormat::GeminiGenerateContent,
             Self::OpenAiChatCompletions(_) => ApiFormat::OpenAiChatCompletions,
             Self::OpenAiResponses(_)
             | Self::GrokBuildResponses
@@ -5079,6 +5095,19 @@ impl EndpointAttemptDriver {
         )?)?;
         if let ProjectedProtocolRequest::Canonical(request) = &projected {
             match &runtime.adapter {
+                EndpointAdapter::Gemini(gemini) => {
+                    gemini
+                        .endpoint
+                        .target(candidate.upstream_model(), "generateContent")
+                        .and_then(|_| {
+                            provider_gemini::build_request(
+                                request,
+                                &BTreeMap::new(),
+                                candidate.upstream_model(),
+                            )
+                        })
+                        .map_err(|_| ProtocolTransformRejection::UnknownRequestExtensions)?;
+                }
                 EndpointAdapter::KiroMessages(policy) => {
                     let conversation = KiroConversationContext::new(
                         KiroConversationId::try_new(self.request_id.as_str())
@@ -5161,6 +5190,10 @@ impl AttemptDriver for EndpointAttemptDriver {
             )?;
             let compatible_context = Self::compatible_context(compatible_selection.as_ref());
             let result = match &runtime.adapter {
+                EndpointAdapter::Gemini(endpoint) => {
+                    self.start_gemini(runtime, endpoint, candidate, credential, &projected)
+                        .await
+                }
                 EndpointAdapter::OpenAiChatCompletions(endpoint) => {
                     self.start_openai_chat_completions(
                         runtime,
@@ -6088,7 +6121,16 @@ impl EndpointAttemptDriver {
                 .clone()
                 .with_proxy(context.lease.transport_profile().proxy().clone())
         });
-        let transport_profile = compatible_profile.as_ref().unwrap_or(base_profile);
+        let native_profile = match failure_profile {
+            HttpFailureProfile::Antigravity(scope) => {
+                Some(base_profile.clone().with_http1_account_scope(scope))
+            }
+            _ => None,
+        };
+        let transport_profile = native_profile
+            .as_ref()
+            .or(compatible_profile.as_ref())
+            .unwrap_or(base_profile);
         let Ok(mut response) = self.client_pool.send(request, transport_profile).await else {
             if let Some(context) = compatible {
                 let now_ms = system_now_ms()?;
@@ -6120,6 +6162,14 @@ impl EndpointAttemptDriver {
             status if failure_profile == HttpFailureProfile::AnthropicCompatible => {
                 return Err(classify_anthropic_response_failure(&mut response, status).await);
             }
+            status
+                if matches!(
+                    failure_profile,
+                    HttpFailureProfile::Gemini | HttpFailureProfile::Antigravity(_)
+                ) =>
+            {
+                return Err(gemini::classify(&mut response, status));
+            }
             429 => {
                 return Err(AttemptFailure::RateLimited { retry_after: None });
             }
@@ -6139,6 +6189,8 @@ impl EndpointAttemptDriver {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum HttpFailureProfile {
+    Gemini,
+    Antigravity([u8; 32]),
     OpenAiCompatible,
     AnthropicCompatible,
 }
@@ -8081,8 +8133,10 @@ fn internal_error() -> GatewayError {
 
 #[cfg(test)]
 mod tests {
+    mod response_decoding;
+
     use std::{
-        collections::{BTreeMap, BTreeSet, VecDeque},
+        collections::{BTreeMap, BTreeSet},
         error::Error,
         fs,
         net::{IpAddr, Ipv4Addr},
@@ -8118,12 +8172,12 @@ mod tests {
     };
     use gateway_core::{
         AccessGroupId, AttemptEvent, AttemptOutcome, AttemptRetryDecision, CanonicalEvent,
-        CanonicalEventState, CanonicalRequest, CanonicalResponse, ClientKeyId, CredentialId,
-        EgressPolicyId, EndpointId, ErrorScope, EventEmission, GatewayError, GatewayErrorCode,
-        GatewayEvent, GatewayEventSink, MessageEnd, MessageRole, MessageStart, ProviderId,
-        PublicModelId, RawExtensions, RequestContext, RequestId, ResponseEnd, ResponseId,
-        ResponseStart, RouteCandidateId, RouteId, TextDelta, TransparentRetryGate,
-        TransparentRetryGateFuture, UpstreamId, Usage, UsageDelta,
+        CanonicalRequest, CanonicalResponse, ClientKeyId, CredentialId, EgressPolicyId, EndpointId,
+        ErrorScope, EventEmission, GatewayError, GatewayErrorCode, GatewayEvent, GatewayEventSink,
+        MessageEnd, MessageRole, MessageStart, ProviderId, PublicModelId, RawExtensions,
+        RequestContext, RequestId, ResponseEnd, ResponseId, ResponseStart, RouteCandidateId,
+        RouteId, TextDelta, TransparentRetryGate, TransparentRetryGateFuture, UpstreamId, Usage,
+        UsageDelta,
     };
     use gateway_http_actix::{
         ResponsesHttpState, SystemResponsesMetadataFactory, configure, default_stream_capacity,
@@ -8140,16 +8194,16 @@ mod tests {
     };
     use gateway_protocol::{ApiFormat, ApiFormatAdapterRegistry};
     use gateway_router::{
-        AttemptDriver, AttemptFailure, AttemptOrchestrator, DeterministicMockEmission,
-        DeterministicMockResponsesExecutor, NativePayloadAvailability, ProjectedProtocolRequest,
-        ProtocolFormat, ProtocolTransformInput, ProviderEgressRuntimeError,
-        ResponsesClientTransport, ResponsesEventSource, ResponsesExecution, ResponsesExecutor,
-        ResponsesFuture, ResponsesResponseMode, RouteCredentialScheduler, RouteSnapshot,
-        RouteSnapshotInput, RouteSnapshotRegistry, RuntimeCredentialAccountStatus,
-        RuntimeHealthClock, RuntimeHealthClockError, RuntimeHealthRegistry, RuntimeQuotaRegistry,
-        RuntimeQuotaTarget, SnapshotCatalogAdmission, SnapshotPublicModel, SnapshotRoute,
-        SnapshotRouteCandidate, SnapshotRouteCandidateInput, SnapshotRoutePolicy,
-        SnapshotTransformMode, SnapshotVersion, project_registered_protocol_request,
+        AttemptDriver, AttemptFailure, AttemptOrchestrator, NativePayloadAvailability,
+        ProjectedProtocolRequest, ProtocolFormat, ProtocolTransformInput,
+        ProviderEgressRuntimeError, ResponsesClientTransport, ResponsesEventSource,
+        ResponsesExecution, ResponsesExecutor, ResponsesFuture, ResponsesResponseMode,
+        RouteCredentialScheduler, RouteSnapshot, RouteSnapshotInput, RouteSnapshotRegistry,
+        RuntimeCredentialAccountStatus, RuntimeHealthClock, RuntimeHealthClockError,
+        RuntimeHealthRegistry, RuntimeQuotaRegistry, RuntimeQuotaTarget, SnapshotCatalogAdmission,
+        SnapshotPublicModel, SnapshotRoute, SnapshotRouteCandidate, SnapshotRouteCandidateInput,
+        SnapshotRoutePolicy, SnapshotTransformMode, SnapshotVersion,
+        project_registered_protocol_request,
     };
     use gateway_store::{
         billing_ledger::{BillingCatalogSource, BillingPriceCatalog, BillingPriceEntry},
@@ -8180,9 +8234,7 @@ mod tests {
         EndpointCredentialPools, RedirectPolicy, UpstreamClientPool, UpstreamHttpMethod,
         UpstreamHttpRequest, UpstreamProxy, UpstreamTimeouts, UpstreamTransportProfile,
     };
-    use protocol_openai_responses::{
-        ResponseMode, decode_request, decode_upstream_response as decode_responses_production,
-    };
+    use protocol_openai_responses::{ResponseMode, decode_request};
     use provider_grok::GrokBuildCacheIdentityDeriver;
     use provider_kiro::endpoint_policy::KiroEndpointKind;
     use provider_openai_compatible::{
@@ -8195,10 +8247,10 @@ mod tests {
         FiniteEventSource, GROK_BUILD_RESPONSES_BASE_URL, GROK_BUILD_RESPONSES_PATH,
         GROK_CONSOLE_RESPONSES_BASE_URL, GROK_CONSOLE_RESPONSES_PATH, GROK_OFFICIAL_API_BASE_URL,
         GROK_OFFICIAL_RESPONSES_PATH, GROK_WEB_CANARY_PATH, GROK_WEB_PRODUCTION_BASE_URL,
-        KIMI_OAUTH_PLATFORM, KIMI_OAUTH_USER_AGENT, MAX_SSE_FRAME_BYTES, MAX_SSE_IDENTIFIER_BYTES,
-        MAX_SSE_PROGRESS_FREE_FRAMES, MAX_SSE_TOOL_CALLS, MAX_UPSTREAM_RESPONSE_BYTES,
-        OpenAiSseDecoder, OpenAiSseEventSource, P12_BOOTSTRAP_TIMEOUT_MILLISECONDS,
-        P12_CONNECT_TIMEOUT, P12_KRILL_COMPATIBILITY_USER_AGENT, P12_MAX_ROUTE_ATTEMPTS,
+        KIMI_OAUTH_PLATFORM, KIMI_OAUTH_USER_AGENT, MAX_SSE_FRAME_BYTES,
+        MAX_SSE_PROGRESS_FREE_FRAMES, MAX_UPSTREAM_RESPONSE_BYTES, OpenAiSseDecoder,
+        OpenAiSseEventSource, P12_BOOTSTRAP_TIMEOUT_MILLISECONDS, P12_CONNECT_TIMEOUT,
+        P12_KRILL_COMPATIBILITY_USER_AGENT, P12_MAX_ROUTE_ATTEMPTS,
         P12_MAX_TOTAL_BINDING_CONCURRENCY, P12_NON_STREAMING_TOTAL_TIMEOUT,
         P12_STREAMING_IDLE_TIMEOUT, P12_STREAMING_PROGRESS_TIMEOUT, P12_STREAMING_TOTAL_TIMEOUT,
         P12_STREAMING_TTFB_TIMEOUT, P12AttemptStageStore, P12EndpointAdapterFactory,
@@ -8210,14 +8262,14 @@ mod tests {
         build_grok_web_responses_adapter, build_kiro_messages_adapter,
         build_openai_responses_adapter, channel_pin_single_transport_adapter,
         classify_anthropic_response_failure, classify_openai_response_failure,
-        compatible_egress_runtime_inputs, decode_json_events, decode_sse_events,
-        deployment_route_compiler, endpoint_runtimes, expected_content_type_matches,
-        has_p12_https_only_egress_shape, has_p12_unlisted_model_override, p12_adapter_capabilities,
-        p12_adapter_id_serves, p12_api_format_adapter_registry, p12_attempt_start_timeout,
+        compatible_egress_runtime_inputs, decode_sse_events, deployment_route_compiler,
+        endpoint_runtimes, expected_content_type_matches, has_p12_https_only_egress_shape,
+        has_p12_unlisted_model_override, p12_adapter_capabilities, p12_adapter_id_serves,
+        p12_api_format_adapter_registry, p12_attempt_start_timeout,
         p12_candidate_override_is_admissible, p12_classify_kiro_start_failure,
         p12_kiro_endpoint_shape, p12_openai_compatible_request, p12_transport_headers,
         p12_transport_request, p13_channel_pin_request_id, provider_egress_status_facade,
-        queue_event, validate_endpoint_shape, validate_p12_credential_bindings,
+        validate_endpoint_shape, validate_p12_credential_bindings,
     };
 
     const P12_SINGLETON_TEST_ENDPOINT_ID: &str = "p12-krill-endpoint";
@@ -8372,20 +8424,6 @@ mod tests {
             .collect()
     }
 
-    /// One realistic streamed Responses body whose only visible output item is a Function Call.
-    fn p12_streamed_tool_body() -> String {
-        sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-tool","usage":{"input_tokens":3}}}"#,
-            r#"{"type":"response.in_progress","response":{"id":"response-p12-stream-tool"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-p12-stream","type":"function_call","call_id":"call-p12-stream","name":"echo","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-p12-stream","output_index":0,"delta":"{\"value\":"}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-p12-stream","output_index":0,"delta":"\"ok\"}"}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-p12-stream","output_index":0,"arguments":"{\"value\":\"ok\"}"}"#,
-            r#"{"type":"response.output_item.done","output_index":0,"item":{"id":"fc-p12-stream","type":"function_call","call_id":"call-p12-stream","name":"echo","arguments":"{\"value\":\"ok\"}","status":"completed"}}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-tool","status":"completed","usage":{"input_tokens":3,"output_tokens":5,"output_tokens_details":{"reasoning_tokens":2}}}}"#,
-        ])
-    }
-
     /// One provider-neutral completion containing Text and final Usage semantics.
     fn p12_f2_text_body() -> String {
         sse_stream_body(&[
@@ -8407,552 +8445,6 @@ mod tests {
             r#"{"type":"response.output_item.done","output_index":0,"item":{"id":"fc-p12-f2","type":"function_call","call_id":"call-p12-f2","name":"echo","arguments":"{\"value\":\"ok\"}","status":"completed"}}"#,
             r#"{"type":"response.completed","response":{"id":"response-p12-f2-tool","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
         ])
-    }
-
-    #[test]
-    fn streamed_function_call_emits_a_complete_canonical_tool_lifecycle()
-    -> Result<(), Box<dyn Error>> {
-        let body = p12_streamed_tool_body();
-        let events = decode_sse_events(&body, body.len())?;
-
-        assert_eq!(
-            canonical_event_labels(&events),
-            vec![
-                "response_start",
-                "usage_delta",
-                "message_start",
-                "tool_call_start",
-                "tool_call_arguments_delta",
-                "tool_call_arguments_delta",
-                "tool_call_end",
-                "message_end",
-                "usage_delta",
-                "response_end",
-            ]
-        );
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallStart(start)
-                if start.call_id == "call-p12-stream" && start.name == "echo"
-        )));
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end)
-                if end.call_id == "call-p12-stream" && end.arguments.get() == r#"{"value":"ok"}"#
-        )));
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("tool_use")
-        ));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_text_then_function_call_stays_one_message_and_reports_tool_use()
-    -> Result<(), Box<dyn Error>> {
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-mixed"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"msg-p12","type":"message","role":"assistant","content":[]}}"#,
-            r#"{"type":"response.content_part.added","item_id":"msg-p12","output_index":0}"#,
-            r#"{"type":"response.output_text.delta","item_id":"msg-p12","output_index":0,"delta":"ok"}"#,
-            r#"{"type":"response.output_text.done","item_id":"msg-p12","output_index":0}"#,
-            r#"{"type":"response.content_part.done","item_id":"msg-p12","output_index":0}"#,
-            r#"{"type":"response.output_item.done","output_index":0,"item":{"id":"msg-p12","type":"message","role":"assistant","status":"completed"}}"#,
-            r#"{"type":"response.output_item.added","output_index":1,"item":{"id":"fc-p12","type":"function_call","call_id":"call-p12-mixed","name":"echo","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-p12","output_index":1,"delta":"{\"value\":\"ok\"}"}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-p12","output_index":1,"arguments":"{\"value\":\"ok\"}"}"#,
-            r#"{"type":"response.output_item.done","output_index":1,"item":{"id":"fc-p12","type":"function_call","call_id":"call-p12-mixed","name":"echo","arguments":"{\"value\":\"ok\"}","status":"completed"}}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-mixed","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, body.len())?;
-        let labels = canonical_event_labels(&events);
-
-        assert_eq!(
-            labels
-                .iter()
-                .filter(|label| **label == "message_start")
-                .count(),
-            1
-        );
-        assert_eq!(
-            labels
-                .iter()
-                .filter(|label| **label == "message_end")
-                .count(),
-            1
-        );
-        let text_index = labels
-            .iter()
-            .position(|label| *label == "text_delta")
-            .ok_or("missing text delta")?;
-        let tool_index = labels
-            .iter()
-            .position(|label| *label == "tool_call_start")
-            .ok_or("missing tool call start")?;
-        let message_end_index = labels
-            .iter()
-            .position(|label| *label == "message_end")
-            .ok_or("missing message end")?;
-        assert!(text_index < tool_index);
-        assert!(tool_index < message_end_index);
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("tool_use")
-        ));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_parallel_function_calls_emit_two_independent_tool_lifecycles()
-    -> Result<(), Box<dyn Error>> {
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-parallel"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-alpha","type":"function_call","call_id":"call-alpha","name":"first","arguments":""}}"#,
-            r#"{"type":"response.output_item.added","output_index":1,"item":{"id":"fc-beta","type":"function_call","call_id":"call-beta","name":"second","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-alpha","delta":"{\"x\":"}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-beta","delta":"{\"y\":"}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-alpha","delta":"1}"}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-beta","delta":"2}"}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-alpha","arguments":"{\"x\":1}"}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-beta","arguments":"{\"y\":2}"}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-parallel","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, body.len())?;
-
-        assert_eq!(
-            events
-                .iter()
-                .filter_map(|event| match event {
-                    CanonicalEvent::ToolCallArgumentsDelta(delta) => Some(delta.call_id.as_str()),
-                    _ => None,
-                })
-                .collect::<Vec<_>>(),
-            vec!["call-alpha", "call-beta", "call-alpha", "call-beta"]
-        );
-        assert_eq!(
-            events
-                .iter()
-                .filter_map(|event| match event {
-                    CanonicalEvent::ToolCallEnd(end) =>
-                        Some((end.call_id.as_str(), end.arguments.get())),
-                    _ => None,
-                })
-                .collect::<Vec<_>>(),
-            vec![("call-alpha", r#"{"x":1}"#), ("call-beta", r#"{"y":2}"#)]
-        );
-        assert_eq!(
-            canonical_event_labels(&events)
-                .iter()
-                .filter(|label| **label == "message_start")
-                .count(),
-            1
-        );
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("tool_use")
-        ));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_tool_arguments_are_independent_of_transport_chunk_boundaries()
-    -> Result<(), Box<dyn Error>> {
-        use std::fmt::Write as _;
-
-        // Mixed frame delimiters and interleaved comment frames force every resume path of the
-        // scan cursor: a CRLF delimiter split across appends, several frames inside one chunk,
-        // and no-event frames between event-bearing ones.
-        let frames = [
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-chunks"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-chunks","type":"function_call","call_id":"call-chunks","name":"echo","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-chunks","delta":"{\"value\":\"caf"}"#,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-chunks","delta":"é\"}"}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-chunks","arguments":"{\"value\":\"café\"}"}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-chunks","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ];
-        let body = frames
-            .iter()
-            .enumerate()
-            .fold(String::new(), |mut body, (index, frame)| {
-                let delimiter = if index % 2 == 0 { "\r\n\r\n" } else { "\n\n" };
-                let _ = write!(body, "data: {frame}{delimiter}: keep-alive{delimiter}");
-                body
-            });
-        let reference = decode_sse_events(&body, body.len())?;
-
-        for chunk_size in [1, 3, 29] {
-            assert_eq!(decode_sse_events(&body, chunk_size)?, reference);
-        }
-        assert!(reference.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end) if end.arguments.get() == "{\"value\":\"café\"}"
-        )));
-        assert!(CanonicalResponse::try_new(reference).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_tool_arguments_reported_only_by_the_item_completion_are_preserved()
-    -> Result<(), Box<dyn Error>> {
-        // The dedicated arguments frame reports nothing; the item's own completion carries the
-        // real string. Closing on the earlier frame would deliver a fabricated empty input.
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-late-args"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-late","type":"function_call","call_id":"call-late","name":"echo","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-late"}"#,
-            r#"{"type":"response.output_item.done","output_index":0,"item":{"id":"fc-late","type":"function_call","call_id":"call-late","name":"echo","arguments":"{\"value\":\"ok\"}","status":"completed"}}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-late-args","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, 7)?;
-
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end)
-                if end.call_id == "call-late" && end.arguments.get() == r#"{"value":"ok"}"#
-        )));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn the_decoder_refuses_to_emit_an_illegal_canonical_sequence() {
-        // A text delta before any output item opened would put a TextDelta ahead of MessageStart.
-        // The frame-level guards already reject this shape, so the value of the state machine is
-        // that it holds even if a future frame handler forgets its own guard: no path can queue an
-        // event the canonical grammar forbids.
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-illegal"}}"#,
-            r#"{"type":"response.output_text.delta","item_id":"msg-1","delta":"early"}"#,
-        ]);
-        assert_eq!(
-            decode_sse_events(&body, body.len())
-                .err()
-                .map(|error| (error.code(), error.scope())),
-            Some((GatewayErrorCode::UpstreamProtocolError, ErrorScope::Stream))
-        );
-
-        // Proving the guard is the state machine and not just the lifecycle check: queueing a
-        // terminal ResponseEnd with no open response is refused by the same validator.
-        let mut state = CanonicalEventState::default();
-        let mut pending = VecDeque::new();
-        assert!(
-            queue_event(
-                &mut state,
-                &mut pending,
-                CanonicalEvent::ResponseEnd(ResponseEnd {
-                    stop_reason: Some("end_turn".to_owned()),
-                    stop_sequence: None,
-                    extensions: RawExtensions::default(),
-                }),
-            )
-            .is_err()
-        );
-        assert!(pending.is_empty());
-    }
-
-    #[test]
-    fn streamed_response_incomplete_terminates_with_the_reported_stop_reason()
-    -> Result<(), Box<dyn Error>> {
-        // Every /v1/messages request carries an output limit, so a max_output_tokens cutoff is an
-        // ordinary terminal frame rather than a protocol failure.
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-incomplete"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"msg-1","type":"message","role":"assistant"}}"#,
-            r#"{"type":"response.output_text.delta","item_id":"msg-1","delta":"partial"}"#,
-            r#"{"type":"response.incomplete","response":{"id":"response-p12-incomplete","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, 11)?;
-
-        let labels = canonical_event_labels(&events);
-        assert_eq!(labels.first(), Some(&"response_start"));
-        assert_eq!(labels.get(1), Some(&"message_start"));
-        assert!(labels.ends_with(&["text_delta", "message_end", "usage_delta", "response_end",]));
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ResponseEnd(end) if end.stop_reason.as_deref() == Some("max_tokens")
-        )));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_informational_reasoning_frames_never_abort_a_healthy_stream()
-    -> Result<(), Box<dyn Error>> {
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-reasoning"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"rs-1","type":"reasoning"}}"#,
-            r#"{"type":"response.reasoning_summary_part.added","item_id":"rs-1","summary_index":0}"#,
-            r#"{"type":"response.reasoning_summary_text.delta","item_id":"rs-1","delta":"thinking"}"#,
-            r#"{"type":"response.reasoning_summary_text.done","item_id":"rs-1","text":"thinking"}"#,
-            r#"{"type":"response.output_item.added","output_index":1,"item":{"id":"msg-1","type":"message","role":"assistant"}}"#,
-            r#"{"type":"response.output_text.delta","item_id":"msg-1","delta":"visible"}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-reasoning","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, 13)?;
-
-        assert_eq!(
-            canonical_event_labels(&events),
-            vec![
-                "response_start",
-                "message_start",
-                "text_delta",
-                "message_end",
-                "usage_delta",
-                "response_end",
-            ]
-        );
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_function_call_without_arguments_normalizes_the_empty_input()
-    -> Result<(), Box<dyn Error>> {
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-empty"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-empty","type":"function_call","call_id":"call-empty","name":"enter_plan_mode","arguments":""}}"#,
-            r#"{"type":"response.function_call_arguments.done","item_id":"fc-empty","arguments":""}"#,
-            r#"{"type":"response.output_item.done","output_index":0,"item":{"id":"fc-empty","type":"function_call","call_id":"call-empty","name":"enter_plan_mode","arguments":"","status":"completed"}}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-empty","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, 5)?;
-
-        assert_eq!(
-            canonical_event_labels(&events),
-            vec![
-                "response_start",
-                "message_start",
-                "tool_call_start",
-                "tool_call_end",
-                "message_end",
-                "usage_delta",
-                "response_end",
-            ]
-        );
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end)
-                if end.call_id == "call-empty" && end.arguments.get() == "{}"
-        )));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_text_only_response_ignores_reasoning_items_and_reports_end_turn()
-    -> Result<(), Box<dyn Error>> {
-        let body = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-text"}}"#,
-            r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"rsn-p12","type":"reasoning","summary":[]}}"#,
-            r#"{"type":"response.output_item.added","output_index":1,"item":{"id":"msg-p12","type":"message","role":"assistant","content":[]}}"#,
-            r#"{"type":"response.output_text.delta","item_id":"msg-p12","output_index":1,"delta":"ok"}"#,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-text","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#,
-        ]);
-        let events = decode_sse_events(&body, 11)?;
-
-        assert_eq!(
-            canonical_event_labels(&events),
-            vec![
-                "response_start",
-                "message_start",
-                "text_delta",
-                "message_end",
-                "usage_delta",
-                "response_end",
-            ]
-        );
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("end_turn")
-        ));
-        assert!(CanonicalResponse::try_new(events).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn streamed_tool_frames_reject_unknown_items_duplicate_calls_and_open_completion() {
-        let created =
-            r#"{"type":"response.created","response":{"id":"response-p12-stream-guard"}}"#;
-        let added = r#"{"type":"response.output_item.added","output_index":0,"item":{"id":"fc-guard","type":"function_call","call_id":"call-guard","name":"echo","arguments":""}}"#;
-        let unknown_item = sse_stream_body(&[
-            created,
-            added,
-            r#"{"type":"response.function_call_arguments.delta","item_id":"fc-missing","delta":"{}"}"#,
-        ]);
-        let duplicate_call = sse_stream_body(&[
-            created,
-            added,
-            r#"{"type":"response.output_item.added","output_index":1,"item":{"id":"fc-other","type":"function_call","call_id":"call-guard","name":"echo","arguments":""}}"#,
-        ]);
-        let open_completion = sse_stream_body(&[
-            created,
-            added,
-            r#"{"type":"response.completed","response":{"id":"response-p12-stream-guard","status":"completed"}}"#,
-        ]);
-        let mut overflow = vec![created.to_owned()];
-        for index in 0..=MAX_SSE_TOOL_CALLS {
-            overflow.push(format!(
-                r#"{{"type":"response.output_item.added","item":{{"id":"fc-{index}","type":"function_call","call_id":"call-{index}","name":"echo","arguments":""}}}}"#
-            ));
-        }
-        let overflow = sse_stream_body(&overflow);
-
-        for body in [unknown_item, duplicate_call, open_completion, overflow] {
-            assert_eq!(
-                decode_sse_events(&body, body.len())
-                    .err()
-                    .map(|error| (error.code(), error.scope())),
-                Some((GatewayErrorCode::UpstreamProtocolError, ErrorScope::Stream))
-            );
-        }
-    }
-
-    #[test]
-    fn streamed_tool_identifiers_at_the_bound_decode_and_longer_ones_fail_closed()
-    -> Result<(), Box<dyn Error>> {
-        let bounded_item_id = "i".repeat(MAX_SSE_IDENTIFIER_BYTES);
-        let bounded_call_id = "c".repeat(MAX_SSE_IDENTIFIER_BYTES);
-        let accepted = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-id-bound"}}"#.to_owned(),
-            format!(
-                r#"{{"type":"response.output_item.added","output_index":0,"item":{{"id":"{bounded_item_id}","type":"function_call","call_id":"{bounded_call_id}","name":"echo","arguments":""}}}}"#
-            ),
-            format!(
-                r#"{{"type":"response.function_call_arguments.done","item_id":"{bounded_item_id}","arguments":"{{}}"}}"#
-            ),
-            r#"{"type":"response.completed","response":{"id":"response-p12-id-bound","status":"completed","usage":{"input_tokens":3,"output_tokens":5}}}"#.to_owned(),
-        ]);
-        let events = decode_sse_events(&accepted, 17)?;
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end) if end.call_id == bounded_call_id
-        )));
-
-        let long_item_id = "i".repeat(MAX_SSE_IDENTIFIER_BYTES + 1);
-        let long_call_id = "c".repeat(MAX_SSE_IDENTIFIER_BYTES + 1);
-        let oversized_item = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-id-guard"}}"#.to_owned(),
-            format!(
-                r#"{{"type":"response.output_item.added","output_index":0,"item":{{"id":"{long_item_id}","type":"function_call","call_id":"call-short","name":"echo","arguments":""}}}}"#
-            ),
-        ]);
-        let oversized_call = sse_stream_body(&[
-            r#"{"type":"response.created","response":{"id":"response-p12-id-guard"}}"#.to_owned(),
-            format!(
-                r#"{{"type":"response.output_item.added","output_index":0,"item":{{"id":"fc-short","type":"function_call","call_id":"{long_call_id}","name":"echo","arguments":""}}}}"#
-            ),
-        ]);
-        for body in [oversized_item, oversized_call] {
-            assert_eq!(
-                decode_sse_events(&body, body.len())
-                    .err()
-                    .map(|error| (error.code(), error.scope())),
-                Some((GatewayErrorCode::UpstreamProtocolError, ErrorScope::Stream))
-            );
-        }
-        Ok(())
-    }
-
-    #[actix_web::test]
-    async fn p12_streamed_tool_lifecycle_is_encodable_by_the_openai_responses_boundary()
-    -> Result<(), Box<dyn Error>> {
-        let body = p12_streamed_tool_body();
-        let events = decode_sse_events(&body, 9)?;
-        let app = actix_test::init_service(
-            App::new()
-                .app_data(web::Data::new(p12_decoded_messages_http_state(events)?))
-                .configure(configure),
-        )
-        .await;
-        let request = actix_test::TestRequest::post()
-            .uri("/v1/responses")
-            .insert_header((header::AUTHORIZATION, "Bearer p12-decoder-http-test-key"))
-            .set_payload(r#"{"model":"p12-decoder-http-model","input":"ok"}"#)
-            .to_request();
-
-        let response = actix_test::call_service(&app, request).await;
-        assert_eq!(response.status(), StatusCode::OK);
-        let body: Value = serde_json::from_slice(&actix_test::read_body(response).await)?;
-        assert_eq!(
-            body.pointer("/status").and_then(Value::as_str),
-            Some("completed")
-        );
-        assert_eq!(
-            body.pointer("/output/0/type").and_then(Value::as_str),
-            Some("function_call")
-        );
-        assert_eq!(
-            body.pointer("/output/0/call_id").and_then(Value::as_str),
-            Some("call-p12-stream")
-        );
-        assert_eq!(
-            body.pointer("/output/0/arguments").and_then(Value::as_str),
-            Some(r#"{"value":"ok"}"#)
-        );
-        assert_eq!(
-            body.pointer("/usage/output_tokens_details/reasoning_tokens")
-                .and_then(Value::as_u64),
-            Some(2)
-        );
-        Ok(())
-    }
-
-    #[actix_web::test]
-    async fn p12_streamed_tool_lifecycle_is_encodable_by_the_anthropic_messages_boundary()
-    -> Result<(), Box<dyn Error>> {
-        let body = p12_streamed_tool_body();
-        let events = decode_sse_events(&body, 9)?;
-        let app = actix_test::init_service(
-            App::new()
-                .app_data(web::Data::new(p12_decoded_messages_http_state(events)?))
-                .configure(configure),
-        )
-        .await;
-        let request = actix_test::TestRequest::post()
-            .uri("/v1/messages")
-            .insert_header((header::AUTHORIZATION, "Bearer p12-decoder-http-test-key"))
-            .set_payload(
-                r#"{
-                  "model":"p12-decoder-http-model",
-                  "max_tokens":1,
-                  "messages":[{"role":"user","content":"ok"}],
-                  "tools":[{"name":"echo","input_schema":{"type":"object"}}]
-                }"#,
-            )
-            .to_request();
-
-        let response = actix_test::call_service(&app, request).await;
-        assert_eq!(response.status(), StatusCode::OK);
-        let body: Value = serde_json::from_slice(&actix_test::read_body(response).await)?;
-        assert_eq!(
-            body.pointer("/stop_reason").and_then(Value::as_str),
-            Some("tool_use")
-        );
-        assert_eq!(
-            body.pointer("/content/0/type").and_then(Value::as_str),
-            Some("tool_use")
-        );
-        assert_eq!(
-            body.pointer("/content/0/id").and_then(Value::as_str),
-            Some("call-p12-stream")
-        );
-        assert_eq!(
-            body.pointer("/content/0/input/value")
-                .and_then(Value::as_str),
-            Some("ok")
-        );
-        assert_eq!(
-            body.pointer("/usage/input_tokens").and_then(Value::as_u64),
-            Some(3)
-        );
-        assert_eq!(
-            body.pointer("/usage/output_tokens").and_then(Value::as_u64),
-            Some(5)
-        );
-        Ok(())
     }
 
     #[test]
@@ -10319,32 +9811,6 @@ mod tests {
         })?)
     }
 
-    fn p12_decoded_messages_http_state(
-        events: Vec<CanonicalEvent>,
-    ) -> Result<ResponsesHttpState, Box<dyn Error>> {
-        let emissions = events
-            .into_iter()
-            .map(|event| DeterministicMockEmission::new(Duration::ZERO, event))
-            .collect();
-        let executor = DeterministicMockResponsesExecutor::try_new(
-            ProviderId::try_new("p12-decoder-http-test-provider")?,
-            emissions,
-        )?;
-        let client_key = InMemoryClientKey::try_new(
-            "p12-decoder-http-test-key",
-            ClientKeyId::try_new("p12-decoder-http-test-client")?,
-            true,
-        )?;
-        let authenticator: Arc<dyn ClientKeyAuthenticator> =
-            Arc::new(InMemoryClientKeyAuthenticator::try_new([client_key])?);
-
-        Ok(ResponsesHttpState::new(
-            Arc::new(executor),
-            authenticator,
-            default_stream_capacity()?,
-        ))
-    }
-
     #[derive(Clone, Copy, Debug)]
     enum P12F2Channel {
         OpenAi,
@@ -10561,6 +10027,9 @@ mod tests {
                             ""
                         };
                         let (uri, payload) = match protocol {
+                            ProtocolFormat::GeminiGenerateContent => {
+                                return Err("no public Gemini ingress".into());
+                            }
                             ProtocolFormat::OpenAiChatCompletions => (
                                 "/v1/chat/completions",
                                 format!(
@@ -11696,304 +11165,6 @@ mod tests {
             .map(|error| error.code()),
             Some(GatewayErrorCode::UpstreamProtocolError)
         );
-        Ok(())
-    }
-
-    #[test]
-    fn completed_non_streaming_function_call_is_a_valid_canonical_tool_lifecycle()
-    -> Result<(), Box<dyn Error>> {
-        let events = decode_json_events(
-            br#"{
-              "id":"response-p12-tool",
-              "status":"completed",
-              "output":[{
-                "type":"function_call",
-                "call_id":"call-p12-tool",
-                "name":"echo",
-                "arguments":"{\"value\":\"ok\"}"
-              }]
-            }"#,
-        )?;
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::ToolCallEnd(end)
-                if end.call_id == "call-p12-tool" && end.arguments.get() == r#"{"value":"ok"}"#
-        )));
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("tool_use")
-        ));
-        Ok(())
-    }
-
-    #[test]
-    fn completed_non_streaming_response_seeds_anthropic_initial_usage_and_end_turn()
-    -> Result<(), Box<dyn Error>> {
-        let events = decode_json_events(
-            br#"{
-              "id":"response-p12-anthropic-lifecycle",
-              "status":"completed",
-              "output":[{
-                "id":"message-p12-anthropic-http",
-                "type":"message",
-                "role":"assistant",
-                "status":"completed",
-                "content":[{"type":"output_text","text":"ok"}]
-              }],
-              "usage":{
-                "input_tokens":3,
-                "output_tokens":5,
-                "output_tokens_details":{"reasoning_tokens":2}
-              }
-            }"#,
-        )?;
-        let initial_usage_index = events
-            .iter()
-            .position(|event| {
-                matches!(
-                    event,
-                    CanonicalEvent::UsageDelta(delta)
-                        if !delta.is_final
-                            && delta.usage.input_tokens == Some(3)
-                            && delta.usage.output_tokens.is_none()
-                            && delta.usage.reasoning_tokens.is_none()
-                )
-            })
-            .ok_or("missing input-only initial usage")?;
-        let message_start_index = events
-            .iter()
-            .position(|event| matches!(event, CanonicalEvent::MessageStart(_)))
-            .ok_or("missing message start")?;
-        let message_end_index = events
-            .iter()
-            .position(|event| matches!(event, CanonicalEvent::MessageEnd(_)))
-            .ok_or("missing message end")?;
-        let final_usage_index = events
-            .iter()
-            .position(|event| {
-                matches!(
-                    event,
-                    CanonicalEvent::UsageDelta(delta)
-                        if delta.is_final
-                            && delta.usage.input_tokens == Some(3)
-                            && delta.usage.output_tokens == Some(5)
-                            && delta.usage.reasoning_tokens == Some(2)
-                )
-            })
-            .ok_or("missing final usage")?;
-        assert!(initial_usage_index < message_start_index);
-        assert!(message_end_index < final_usage_index);
-        assert!(matches!(
-            events.last(),
-            Some(CanonicalEvent::ResponseEnd(end)) if end.stop_reason.as_deref() == Some("end_turn")
-        ));
-        Ok(())
-    }
-
-    #[actix_web::test]
-    async fn p12_decoded_completed_response_is_encodable_by_the_anthropic_messages_boundary()
-    -> Result<(), Box<dyn Error>> {
-        let events = decode_json_events(
-            br#"{
-              "id":"response-p12-anthropic-http",
-              "status":"completed",
-              "output":[{
-                "type":"message",
-                "role":"assistant",
-                "content":[{"type":"output_text","text":"ok"}]
-              }],
-              "usage":{
-                "input_tokens":3,
-                "output_tokens":5,
-                "output_tokens_details":{"reasoning_tokens":2}
-              }
-            }"#,
-        )?;
-        let app = actix_test::init_service(
-            App::new()
-                .app_data(web::Data::new(p12_decoded_messages_http_state(events)?))
-                .configure(configure),
-        )
-        .await;
-        let request = actix_test::TestRequest::post()
-            .uri("/v1/messages")
-            .insert_header((header::AUTHORIZATION, "Bearer p12-decoder-http-test-key"))
-            .set_payload(
-                r#"{"model":"p12-decoder-http-model","max_tokens":1,"messages":[{"role":"user","content":"ok"}]}"#,
-            )
-            .to_request();
-
-        let response = actix_test::call_service(&app, request).await;
-        assert_eq!(response.status(), StatusCode::OK);
-        let body: Value = serde_json::from_slice(&actix_test::read_body(response).await)?;
-        assert_eq!(
-            body.pointer("/stop_reason").and_then(Value::as_str),
-            Some("end_turn")
-        );
-        assert_eq!(
-            body.pointer("/usage/input_tokens").and_then(Value::as_u64),
-            Some(3)
-        );
-        assert_eq!(
-            body.pointer("/usage/output_tokens").and_then(Value::as_u64),
-            Some(5)
-        );
-        Ok(())
-    }
-
-    #[actix_web::test]
-    async fn p12_decoded_completed_response_remains_encodable_by_the_openai_responses_boundary()
-    -> Result<(), Box<dyn Error>> {
-        let events = decode_json_events(
-            br#"{
-              "id":"response-p12-openai-http",
-              "status":"completed",
-              "output":[{
-                "type":"message",
-                "role":"assistant",
-                "content":[{"type":"output_text","text":"ok"}]
-              }],
-              "usage":{
-                "input_tokens":3,
-                "output_tokens":5,
-                "output_tokens_details":{"reasoning_tokens":2}
-              }
-            }"#,
-        )?;
-        let app = actix_test::init_service(
-            App::new()
-                .app_data(web::Data::new(p12_decoded_messages_http_state(events)?))
-                .configure(configure),
-        )
-        .await;
-        let request = actix_test::TestRequest::post()
-            .uri("/v1/responses")
-            .insert_header((header::AUTHORIZATION, "Bearer p12-decoder-http-test-key"))
-            .set_payload(r#"{"model":"p12-decoder-http-model","input":"ok"}"#)
-            .to_request();
-
-        let response = actix_test::call_service(&app, request).await;
-        assert_eq!(response.status(), StatusCode::OK);
-        let body: Value = serde_json::from_slice(&actix_test::read_body(response).await)?;
-        assert_eq!(
-            body.pointer("/status").and_then(Value::as_str),
-            Some("completed")
-        );
-        assert_eq!(
-            body.pointer("/usage/input_tokens").and_then(Value::as_u64),
-            Some(3)
-        );
-        assert_eq!(
-            body.pointer("/usage/output_tokens").and_then(Value::as_u64),
-            Some(5)
-        );
-        assert_eq!(
-            body.pointer("/usage/output_tokens_details/reasoning_tokens")
-                .and_then(Value::as_u64),
-            Some(2)
-        );
-        Ok(())
-    }
-
-    #[actix_web::test]
-    async fn p12_decoded_tool_completion_is_encodable_by_the_anthropic_messages_boundary()
-    -> Result<(), Box<dyn Error>> {
-        let events = decode_responses_production(
-            r#"{
-              "id":"response-p12-tool-http",
-              "object":"response",
-              "status":"completed",
-              "created_at":10,
-              "completed_at":11,
-              "error":null,
-              "frequency_penalty":0.0,
-              "presence_penalty":0.0,
-              "moderation":null,
-              "prompt_cache_retention":"in-memory",
-              "tool_usage":{
-                "image_gen":{
-                  "input_tokens":0,
-                  "input_tokens_details":{"image_tokens":0,"text_tokens":0},
-                  "output_tokens":0,
-                  "output_tokens_details":{"image_tokens":0,"text_tokens":0},
-                  "total_tokens":0
-                },
-                "web_search":{"num_requests":0}
-              },
-              "output":[{
-                "id":"item-p12-tool-http",
-                "type":"function_call",
-                "call_id":"call-p12-tool-http",
-                "name":"echo",
-                "status":"completed",
-                "arguments":"{\"value\":\"ok\"}",
-                "metadata":{"turn_id":"turn-p12-tool-http"},
-                "internal_chat_message_metadata_passthrough":{"turn_id":"turn-p12-tool-http"}
-              }],
-              "usage":{
-                "input_tokens":3,
-                "input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},
-                "output_tokens":5,
-                "output_tokens_details":{"reasoning_tokens":0},
-                "total_tokens":8
-              }
-            }"#,
-        )
-        .map_err(|_| std::io::Error::other("production Responses Tool decode failed"))?;
-        let events = gateway_router::project_protocol_response(
-            &CanonicalResponse::try_new(events)?,
-            ProtocolFormat::AnthropicMessages,
-        )?
-        .into_events();
-        let app = actix_test::init_service(
-            App::new()
-                .app_data(web::Data::new(p12_decoded_messages_http_state(events)?))
-                .configure(configure),
-        )
-        .await;
-        let request = actix_test::TestRequest::post()
-            .uri("/v1/messages")
-            .insert_header((header::AUTHORIZATION, "Bearer p12-decoder-http-test-key"))
-            .set_payload(
-                r#"{
-                  "model":"p12-decoder-http-model",
-                  "max_tokens":1,
-                  "messages":[{"role":"user","content":"ok"}],
-                  "tools":[{"name":"echo","input_schema":{"type":"object"}}]
-                }"#,
-            )
-            .to_request();
-
-        let response = actix_test::call_service(&app, request).await;
-        assert_eq!(response.status(), StatusCode::OK);
-        let body: Value = serde_json::from_slice(&actix_test::read_body(response).await)?;
-        assert_eq!(
-            body.pointer("/stop_reason").and_then(Value::as_str),
-            Some("tool_use")
-        );
-        assert_eq!(
-            body.pointer("/content/0/type").and_then(Value::as_str),
-            Some("tool_use")
-        );
-        Ok(())
-    }
-
-    #[test]
-    fn completed_non_streaming_response_ignores_internal_reasoning() -> Result<(), Box<dyn Error>> {
-        let events = decode_json_events(
-            br#"{
-              "id":"response-p12-reasoning",
-              "status":"completed",
-              "output":[
-                {"type":"reasoning","summary":[]},
-                {"type":"message","role":"assistant","content":[{"type":"output_text","text":"ok"}]}
-              ]
-            }"#,
-        )?;
-        assert!(events.iter().any(|event| matches!(
-            event,
-            CanonicalEvent::TextDelta(delta) if delta.text == "ok"
-        )));
         Ok(())
     }
 
@@ -14277,9 +13448,41 @@ mod tests {
             1,
             "the remaining account's own observation restores eligibility"
         );
-        store.manage_account(
+        // The verified apply was delayed until another credential had already committed.
+        let endpoint = &configuration.endpoints[0].id;
+        let credential_id = CredentialId::try_new(second_id.clone())?;
+        let health = composition.reload.runtime_health();
+        health.mark_credential_forbidden(endpoint.clone(), credential_id.clone())?;
+        let replacement = provider_grok::GrokAccountCredential::try_from_sso(
+            provider_grok::GrokAccountProvider::Console,
+            b"synthetic-new-authorization",
+            4,
+        )?;
+        let revision = store.manage_account(
             &second_id,
             0,
+            provider_grok::GrokManagedAccountChange::ReplaceSso {
+                credential: &replacement,
+                identity: None,
+            },
+            "admin",
+            4,
+        )?;
+        assert!(composition.reload.apply(Some((second_id.as_str(), 0))));
+        assert!(
+            !health.endpoint_credential_is_available(endpoint, &credential_id),
+            "old proof cleared a newer authorization's block"
+        );
+        assert!(
+            composition
+                .reload
+                .apply(Some((second_id.as_str(), revision)))
+        );
+        assert!(health.endpoint_credential_is_available(endpoint, &credential_id));
+
+        store.manage_account(
+            &second_id,
+            revision,
             provider_grok::GrokManagedAccountChange::Remove,
             "admin",
             4,

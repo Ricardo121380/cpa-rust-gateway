@@ -1,8 +1,8 @@
 // React Query bindings for the management API. Query keys include the configuration version the read
 // targets, so switching between the active graph and a draft never shows the other graph's cached data.
-import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import type { components, paths } from "./schema";
-import { api, LIVE_READS, unwrap } from "./client";
+import { api, readTarget, unwrap } from "./client";
 import { store, useConfigContext } from "./session";
 import { toast } from "@/app/toast";
 import { ApiError, describeError, isConflict, NO_CONFIG_VERSION } from "./errors";
@@ -11,34 +11,32 @@ import { OPS } from "./ops.gen";
 export type S<K extends keyof components["schemas"]> = components["schemas"][K];
 type GetPath = { [P in keyof paths]: paths[P] extends { get: object } ? P : never }[keyof paths];
 
-/** GET with path/query params; X-Config-Version is attached by the client middleware from the context. */
-export async function get<T>(path: GetPath, params?: { path?: Record<string, string>; query?: Record<string, unknown> }) {
-  await requireVersion(path);
+/** Scoped reads send the same version selected for their cache key, including on retries. */
+export async function get<T>(path: GetPath, params?: { path?: Record<string, string>; query?: Record<string, unknown>; version?: string | null }) {
+  const header = await readHeaders(path, params?.version);
   const query = params?.query ? Object.fromEntries(Object.entries(params.query).filter(([, v]) => v !== undefined && v !== null && v !== "")) : undefined;
-  return unwrap<T>(api.GET(path as never, { params: { ...params, query } } as never) as never);
+  return unwrap<T>(api.GET(path as never, { params: { path: params?.path, query, header } } as never) as never);
 }
-/**
- * Reads whose contract requires X-Config-Version wait for the version list; on a gateway with no version
- * they fail locally instead of sending a request the gateway can only reject with 400.
- */
-async function requireVersion(path: GetPath) {
-  if ((OPS as Record<string, { cv: number }>)[`GET ${path}`]?.cv !== 2) return;
-  await store.whenConfigLoaded();
-  const { config } = store.get();
-  const target = LIVE_READS.has(path) ? config.active : config.working ?? config.active;
-  if (!target) throw new ApiError(0, NO_CONFIG_VERSION, "no configuration version");
+
+async function readHeaders(path: GetPath, pinned?: string | null) {
+  const rule = OPS[`GET ${path}`]?.cv;
+  if (!rule) return;
+  if (rule === 2 && pinned === undefined) await store.whenConfigLoaded();
+  const target = pinned === undefined ? readTarget(path, store.get().config) : pinned;
+  if (rule === 2 && !target) throw new ApiError(0, NO_CONFIG_VERSION, "no configuration version");
+  return target ? { "X-Config-Version": target } : undefined;
 }
+
 /** Plain-text GET (Prometheus exposition). */
 export async function getText(path: GetPath) {
-  await requireVersion(path);
-  return unwrap<string>(api.GET(path as never, { parseAs: "text" } as never) as never);
+  return unwrap<string>(api.GET(path as never, { params: { header: await readHeaders(path) }, parseAs: "text" } as never) as never);
 }
 export function send<T>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: keyof paths, opts?: { path?: Record<string, string>; query?: Record<string, unknown>; body?: unknown; headers?: Record<string, string> }) {
   const call = { POST: api.POST, PUT: api.PUT, PATCH: api.PATCH, DELETE: api.DELETE }[method] as unknown as (p: string, init: unknown) => Promise<never>;
   return unwrap<T>(call(path as string, { params: { path: opts?.path, query: opts?.query, header: opts?.headers }, body: opts?.body }));
 }
 
-export function useVersionKey() { const c = useConfigContext(); return c.working ?? c.active ?? "none"; }
+export function useVersionKey() { const c = useConfigContext(); return c.working ?? c.active; }
 
 /** The contract caps list pages at 100 items. */
 export const PAGE_MAX = 100;
@@ -62,13 +60,16 @@ export async function getAll<T extends Paged>(path: GetPath, params?: Parameters
 }
 
 export function useGet<T>(key: QueryKey, path: GetPath, params?: Parameters<typeof get>[1], opts?: { enabled?: boolean; refetchInterval?: number; graph?: boolean; all?: boolean }) {
-  const v = useVersionKey();
+  const config = useConfigContext();
+  const version = readTarget(path, config);
+  const scoped = !!OPS[`GET ${path}`]?.cv;
+  const readParams = scoped ? { ...params, version } : params;
   return useQuery<T>({
-    queryKey: opts?.graph === false ? key : [...key, v],
-    queryFn: () => (opts?.all ? (getAll(path, params) as Promise<T>) : get<T>(path, params)),
-    enabled: opts?.enabled ?? true,
+    queryKey: opts?.graph === false && !scoped ? key : [...key, version],
+    meta: { followsWorkingVersion: opts?.graph !== false },
+    queryFn: () => (opts?.all ? (getAll(path, readParams) as Promise<T>) : get<T>(path, readParams)),
+    enabled: (opts?.enabled ?? true) && (!scoped || !!version || config.loaded),
     refetchInterval: opts?.refetchInterval,
-    placeholderData: keepPreviousData,
   });
 }
 
@@ -107,7 +108,7 @@ export async function refreshConfigContext() {
   const { config } = store.get();
   const drafts = list.filter((v) => v.status === "draft").sort((a, b) => b.created_at_ms - a.created_at_ms);
   const keep = config.working ? list.find((v) => v.id === config.working && v.status !== "archived") : undefined;
-  const working = keep ?? drafts[0] ?? active;
+  const working = keep ?? active ?? drafts[0];
   store.setConfig({ active: active?.id ?? null, working: working?.id ?? null, workingStatus: working?.status ?? null, revision: working?.revision ?? null, loaded: true });
   return list;
 }
@@ -127,11 +128,15 @@ export function selectWorking(v: S<"ConfigVersion">) {
   store.setConfig({ working: v.id, workingStatus: v.status, revision: v.revision });
 }
 export async function forkDraft(from: string, description: string) {
+  const opening = store.get();
+  const unchanged = () => store.get().session === opening.session && store.get().config.working === opening.config.working;
   const id = `draft-${new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14)}`;
   // Fork is a write against the *source* version: its X-Config-Version and If-Match name the source.
   const src = (await get<S<"ConfigVersion">[]>("/admin/config-versions")).find((v) => v.id === from);
   if (!src) throw new Error(`找不到配置版本 ${from}`);
+  if (!unchanged()) throw new Error("配置已切换，已停止创建草稿");
   const v = await send<S<"ConfigVersion">>("POST", "/admin/config-versions/{config_version_id}/fork", { path: { config_version_id: from }, body: { id, description }, headers: { "X-Config-Version": from, "If-Match": `"${src.revision.replace(/"/g, "")}"` } });
+  if (!unchanged()) throw new Error(`配置已切换，草稿 ${v.id} 已创建；未继续修改`);
   selectWorking(v);
   return v;
 }

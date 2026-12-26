@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { RenderBoundary } from "@/app/RenderBoundary";
 import { App } from "@/app/App";
 import { useTransport } from "@/api/client";
 
@@ -10,4 +11,4 @@ if (import.meta.env.VITE_CONSOLE_MOCK === "1") {
   useTransport((input) => mockFetch(input as Request));
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById("root")!).render(<StrictMode><RenderBoundary><App /></RenderBoundary></StrictMode>);

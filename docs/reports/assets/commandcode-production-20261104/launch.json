@@ -1,0 +1,897 @@
+{
+  "source": "19ebdd40476a882e25ff46183f6f395263c0fa6e",
+  "console_source": "506a7216b475b2c706d397c0302ecc9c9eacd568",
+  "console_pr_head": "6a78e18977648719d9e620ea79140d8d90cb5e59",
+  "migration": {
+    "before": {
+      "schema": 31,
+      "active": [
+        [
+          "kimi-binding-a65aff19-302e-471c-846c-2ed3a6a4af75",
+          1
+        ]
+      ],
+      "events": {
+        "attempt": 789,
+        "request": 926,
+        "request_finished": 99,
+        "usage": 739
+      },
+      "events_digest": "4c29d8a82da9918e4dc24ba5de77fa0b2e9485d0f75ac2de9390618e74e985a5",
+      "ledger_rows": 728
+    },
+    "after": {
+      "schema": 42,
+      "active": [
+        [
+          "kimi-binding-a65aff19-302e-471c-846c-2ed3a6a4af75",
+          1
+        ]
+      ],
+      "events": {
+        "attempt": 789,
+        "request": 926,
+        "request_finished": 99,
+        "usage": 739
+      },
+      "events_digest": "4c29d8a82da9918e4dc24ba5de77fa0b2e9485d0f75ac2de9390618e74e985a5",
+      "ledger_rows": 728
+    },
+    "pid": "3540808",
+    "binary": "53723188ec2770135fa6f9cedded7a85596c8c0ca747967d610e508c042f690d",
+    "backup": "/var/backups/cpar-launch-20261104/final-backup-02",
+    "backup_control_sha256": "1f6279936387a8ab25a55d2841c5c1de7f1d0532f2fea8785480b7a96a5cc786",
+    "backup_admin_auth_sha256": "47e0bdee0c997fff449017f75ed07771ce9f5a53f68c972ffc702ba3ff76c11f",
+    "credential_copies_verified": 6
+  },
+  "copy_rehearsal": {
+    "active": [
+      [
+        "production-commandcode-20261104",
+        13
+      ]
+    ],
+    "preserved": {
+      "upstreams": 5,
+      "upstream_endpoints": 6,
+      "upstream_credentials": 3,
+      "endpoint_credential_bindings": 4,
+      "public_models": 5,
+      "model_routes": 5,
+      "access_groups": 3,
+      "access_group_routes": 6,
+      "client_keys": 3,
+      "egress_policies": 5,
+      "route_candidates": 5,
+      "model_catalog_targets": 5,
+      "model_catalog_failures": 3,
+      "model_catalog_models": 75
+    },
+    "new_clients": [
+      "codex",
+      "pi",
+      "claude"
+    ],
+    "models": [
+      "deepseek/deepseek-v4.1-flash"
+    ],
+    "status": "PASS",
+    "rollback_verified": true
+  },
+  "publication": [
+    [
+      "GET",
+      "/admin/audit-events",
+      200
+    ],
+    [
+      "POST",
+      "/admin/config-versions/kimi-binding-a65aff19-302e-471c-846c-2ed3a6a4af75/fork",
+      201
+    ],
+    [
+      "POST",
+      "/admin/egress-policies",
+      201
+    ],
+    [
+      "POST",
+      "/admin/upstreams",
+      201
+    ],
+    [
+      "POST",
+      "/admin/upstreams/commandcode/endpoints",
+      201
+    ],
+    [
+      "POST",
+      "/admin/upstreams/commandcode/account-import",
+      201
+    ],
+    [
+      "POST",
+      "/admin/endpoints/commandcode-responses/credential-bindings",
+      201
+    ],
+    [
+      "POST",
+      "/admin/public-models",
+      201
+    ],
+    [
+      "POST",
+      "/admin/public-models/commandcode-deepseek-v41-flash/routes",
+      201
+    ],
+    [
+      "POST",
+      "/admin/routes/commandcode-route/candidates",
+      201
+    ],
+    [
+      "POST",
+      "/admin/access-groups",
+      201
+    ],
+    [
+      "POST",
+      "/admin/access-groups/commandcode-clients/routes",
+      201
+    ],
+    [
+      "POST",
+      "/admin/client-keys",
+      201
+    ],
+    [
+      "POST",
+      "/admin/client-keys",
+      201
+    ],
+    [
+      "POST",
+      "/admin/client-keys",
+      201
+    ],
+    [
+      "POST",
+      "/admin/config-versions/production-commandcode-20261104/validate",
+      200
+    ],
+    [
+      "POST",
+      "/admin/config-versions/production-commandcode-20261104/publish",
+      200
+    ]
+  ],
+  "upstream_probe": {
+    "https_status": 200,
+    "marker_matched": true,
+    "request_id": "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-1",
+    "response_sha256": "b771b6dfe5a77508139f561386d7b7f70e8ef0a8cea3265628089f2b1593a8df",
+    "models": {
+      "pi": [
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "codex": [
+        "deepseek/deepseek-v4.1-flash"
+      ],
+      "claude": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "error_code": null
+  },
+  "browser": {
+    "status_counts": {
+      "200": 37
+    },
+    "active": true,
+    "storage": [
+      0,
+      0
+    ],
+    "port": "8791"
+  },
+  "clients": {
+    "pi": {
+      "standard": {
+        "case": "standard",
+        "client": "pi",
+        "events": {
+          "request": 5,
+          "attempt": 5,
+          "usage": 5,
+          "request_finished": 5
+        },
+        "outcomes": [
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-2",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-3",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-4",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-5",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-6"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "result": "42",
+        "driver_ok": true,
+        "pass": true
+      },
+      "failure": {
+        "case": "failure",
+        "client": "pi",
+        "events": {},
+        "outcomes": [],
+        "request_ids": [],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "error"
+        ],
+        "result": null,
+        "driver_ok": true,
+        "pass": true
+      },
+      "cancel": {
+        "case": "cancel",
+        "client": "pi",
+        "events": {
+          "request": 1,
+          "attempt": 1,
+          "request_finished": 1
+        },
+        "outcomes": [
+          [
+            "cancelled",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-13"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "aborted"
+        ],
+        "result": null,
+        "driver_ok": true,
+        "same_pid_through_release": true,
+        "pass": true
+      }
+    },
+    "claude": {
+      "standard": {
+        "case": "standard",
+        "client": "claude",
+        "events": {
+          "request": 6,
+          "attempt": 6,
+          "usage": 6,
+          "request_finished": 6
+        },
+        "outcomes": [
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-10",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-11",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-12",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-7",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-8",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-9"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": null,
+        "result": "42",
+        "driver_ok": true,
+        "tools": [
+          "Read",
+          "Bash",
+          "Read"
+        ],
+        "terminals": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "pass": true
+      },
+      "failure": {
+        "case": "failure",
+        "client": "claude",
+        "events": {},
+        "outcomes": [],
+        "request_ids": [],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": null,
+        "result": null,
+        "driver_ok": true,
+        "tools": [],
+        "terminals": [
+          "api_error"
+        ],
+        "pass": true
+      },
+      "cancel": {
+        "case": "cancel",
+        "client": "claude",
+        "events": {
+          "request": 1,
+          "attempt": 1,
+          "request_finished": 1
+        },
+        "outcomes": [
+          [
+            "cancelled",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-15"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": null,
+        "result": null,
+        "driver_ok": true,
+        "tools": [],
+        "terminals": [
+          "aborted_streaming"
+        ],
+        "same_pid_through_release": true,
+        "pass": true
+      }
+    },
+    "codex": {
+      "standard": {
+        "case": "standard",
+        "client": "codex",
+        "events": {
+          "request": 5,
+          "attempt": 5,
+          "usage": 5,
+          "request_finished": 5
+        },
+        "outcomes": [
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ],
+          [
+            "succeeded",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-16",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-17",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-18",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-19",
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-20"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "result": "42",
+        "driver_ok": true,
+        "pass": true
+      },
+      "failure": {
+        "case": "failure",
+        "client": "codex",
+        "events": {},
+        "outcomes": [],
+        "request_ids": [],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "failed"
+        ],
+        "result": null,
+        "driver_ok": true,
+        "pass": true
+      },
+      "cancel": {
+        "case": "cancel",
+        "client": "codex",
+        "events": {
+          "request": 1,
+          "attempt": 1,
+          "request_finished": 1
+        },
+        "outcomes": [
+          [
+            "cancelled",
+            null
+          ]
+        ],
+        "request_ids": [
+          "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-21"
+        ],
+        "active_leases": 0,
+        "client_exit": 0,
+        "turns": [
+          "interrupted"
+        ],
+        "result": null,
+        "driver_ok": true,
+        "same_pid_through_release": true,
+        "pass": true
+      }
+    }
+  },
+  "macos_codex_before_diagnostic": {
+    "failure": {
+      "case": "failure",
+      "client": "codex",
+      "events": {},
+      "outcomes": [],
+      "request_ids": [],
+      "active_leases": 0,
+      "client_exit": 1,
+      "turns": [],
+      "result": null,
+      "driver_ok": false,
+      "pass": false
+    },
+    "standard": {
+      "case": "standard",
+      "client": "codex",
+      "events": {},
+      "outcomes": [],
+      "request_ids": [],
+      "active_leases": 0,
+      "client_exit": 1,
+      "turns": [],
+      "result": null,
+      "driver_ok": false,
+      "pass": false
+    },
+    "cancel": {
+      "case": "cancel",
+      "client": "codex",
+      "events": {
+        "request": 1,
+        "attempt": 1,
+        "request_finished": 1
+      },
+      "outcomes": [
+        [
+          "cancelled",
+          null
+        ]
+      ],
+      "request_ids": [
+        "p1-request-6e364ca689b22f6b9b3bb92a47c174c4-14"
+      ],
+      "active_leases": 0,
+      "client_exit": 0,
+      "turns": [
+        "interrupted"
+      ],
+      "result": null,
+      "driver_ok": true,
+      "same_pid_through_release": true,
+      "pass": true
+    }
+  },
+  "disabled_plugins_apps_only": {
+    "case": "failure",
+    "client": "codex",
+    "events": {},
+    "outcomes": [],
+    "request_ids": [],
+    "active_leases": 1,
+    "client_exit": 1,
+    "turns": [],
+    "result": null,
+    "driver_ok": false,
+    "pass": false
+  },
+  "final": {
+    "at_utc": "2026-11-04T06:58:40Z",
+    "state": [
+      [
+        "production-commandcode-20261104",
+        13
+      ]
+    ],
+    "schema": 42,
+    "history_prefix_identical": true,
+    "metrics": {
+      "required_queue_full": 0,
+      "sink_closed": 0,
+      "required_quarantined": 0,
+      "write_failed": 0
+    },
+    "units": {
+      "cpa-rust-gateway.service": {
+        "MainPID": "3540808",
+        "UnitFileState": "enabled",
+        "ActiveState": "active",
+        "NRestarts": "0"
+      },
+      "cpa-rust-console.service": {
+        "MainPID": "3534421",
+        "UnitFileState": "enabled",
+        "ActiveState": "active",
+        "NRestarts": "0"
+      },
+      "cpa-rust-gateway-staging.service": {
+        "MainPID": "3433024",
+        "UnitFileState": "disabled",
+        "ActiveState": "active",
+        "NRestarts": "0"
+      },
+      "cpa-rust-console-staging.service": {
+        "MainPID": "3124390",
+        "UnitFileState": "disabled",
+        "ActiveState": "active",
+        "NRestarts": "0"
+      },
+      "caddy.service": {
+        "MainPID": "2048292",
+        "UnitFileState": "enabled",
+        "ActiveState": "active",
+        "NRestarts": "0"
+      }
+    },
+    "events_since_launch": {
+      "attempt": 22,
+      "request": 22,
+      "request_finished": 22,
+      "usage": 18
+    },
+    "original_backup": "/var/backups/cpar-launch-20261104/final-backup-02",
+    "old_graph": {
+      "upstreams": 5,
+      "upstream_endpoints": 6,
+      "upstream_credentials": 3,
+      "endpoint_credential_bindings": 4,
+      "public_models": 5,
+      "model_routes": 5,
+      "access_groups": 3,
+      "access_group_routes": 6,
+      "client_keys": 3,
+      "egress_policies": 5,
+      "route_candidates": 5,
+      "model_catalog_targets": 5,
+      "model_catalog_failures": 3,
+      "model_catalog_models": 75
+    },
+    "caddy_sha256": "4963bef6cde1d5d448e95148d78ed42cff7efe8bf4a6b330708a018189f650b0",
+    "availability": [
+      {
+        "endpoint_id": "commandcode-responses",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "kimi-coding-responses",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "p12-06-codex-bridge-endpoint",
+        "availability": "expired"
+      },
+      {
+        "endpoint_id": "p12-12-production-grok-build-endpoint",
+        "availability": "expired"
+      },
+      {
+        "endpoint_id": "p12-12-production-grok-build-endpoint",
+        "availability": "expired"
+      },
+      {
+        "endpoint_id": "p12-12-production-grok-build-endpoint",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "p12-12-production-grok-console-endpoint",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "p12-12-production-grok-console-endpoint",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "p12-12-production-krill-chat-endpoint",
+        "availability": "available"
+      },
+      {
+        "endpoint_id": "p12-12-production-krill-responses-endpoint",
+        "availability": "available"
+      }
+    ],
+    "backup_db_integrity": "ok",
+    "socket_bindings": [
+      "127.0.0.1:18180",
+      "127.0.0.1:18181",
+      "127.0.0.1:8791"
+    ]
+  },
+  "production_accounting": {
+    "by_key": {
+      "commandcode-codex": {
+        "request": 9,
+        "attempt": 9,
+        "usage": 7,
+        "request_finished": 9
+      },
+      "commandcode-pi": {
+        "request": 6,
+        "attempt": 6,
+        "usage": 5,
+        "request_finished": 6
+      },
+      "commandcode-claude": {
+        "request": 7,
+        "attempt": 7,
+        "usage": 6,
+        "request_finished": 7
+      }
+    },
+    "outcomes": {
+      "succeeded": 18,
+      "cancelled": 4
+    },
+    "active_leases": 0,
+    "uri": "https://cpar.142857142.xyz/v1"
+  },
+  "attempt_definition": "provider attempt recorded by CPAR; explicit invalid client keys generated zero upstream attempts",
+  "relay_tls": [
+    {
+      "id": 1,
+      "status": 401,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 2,
+      "status": 401,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 3,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 4,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 5,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 6,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 7,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 8,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 9,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 10,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 11,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 12,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 13,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 14,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 15,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 16,
+      "status": 200,
+      "path": "/v1/messages",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 1,
+      "status": 401,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 2,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 3,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 4,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 5,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 6,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    },
+    {
+      "id": 7,
+      "status": 200,
+      "path": "/v1/responses",
+      "tlsVerified": true,
+      "hostname": "cpar.142857142.xyz",
+      "protocol": "TLSv1.3"
+    }
+  ]
+}

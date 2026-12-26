@@ -340,11 +340,13 @@ pub struct UpstreamTransportProfile {
     proxy: UpstreamProxy,
     maximum_idle_connections_per_host: NonZeroUsize,
     browser_emulation: BrowserEmulation,
+    account_scope: Option<[u8; 32]>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 enum BrowserEmulation {
     Standard,
+    StandardHttp11,
     Chrome146,
 }
 
@@ -361,7 +363,17 @@ impl UpstreamTransportProfile {
             proxy,
             maximum_idle_connections_per_host,
             browser_emulation: BrowserEmulation::Standard,
+            account_scope: None,
         }
+    }
+
+    /// Uses HTTP/1.1 keep-alive in an account-scoped pool for native installed-app providers.
+    /// The caller supplies an opaque identity digest, never credential material.
+    #[must_use]
+    pub const fn with_http1_account_scope(mut self, scope: [u8; 32]) -> Self {
+        self.browser_emulation = BrowserEmulation::StandardHttp11;
+        self.account_scope = Some(scope);
+        self
     }
 
     /// Returns an isolated copy that uses the Chrome 146 TLS and HTTP/2 fingerprint.
@@ -416,7 +428,7 @@ impl fmt::Debug for UpstreamTransportProfile {
                 &self.maximum_idle_connections_per_host,
             )
             .field("browser_emulation", &self.browser_emulation)
-            .finish()
+            .finish_non_exhaustive()
     }
 }
 
@@ -513,7 +525,9 @@ impl UpstreamClientPool {
         }
 
         let built = Arc::new(match profile.browser_emulation {
-            BrowserEmulation::Standard => TransportClient::Standard(build_client(target, profile)?),
+            BrowserEmulation::Standard | BrowserEmulation::StandardHttp11 => {
+                TransportClient::Standard(build_client(target, profile)?)
+            }
             BrowserEmulation::Chrome146 => {
                 TransportClient::Chrome146(build_chrome_146_client(target, profile)?)
             }
@@ -581,6 +595,9 @@ fn build_client(
         .pool_idle_timeout(Some(profile.timeouts().idle()))
         .pool_max_idle_per_host(profile.maximum_idle_connections_per_host().get());
 
+    if profile.browser_emulation == BrowserEmulation::StandardHttp11 {
+        builder = builder.http1_only();
+    }
     if matches!(target.host(), EgressHost::Domain(_)) {
         let host = target.host().as_str();
         builder = builder.resolve_to_addrs(&host, &addresses);
@@ -1188,6 +1205,25 @@ mod tests {
 
     fn pool() -> Result<UpstreamClientPool, Box<dyn Error>> {
         Ok(UpstreamClientPool::new(non_zero(8)?))
+    }
+
+    #[test]
+    fn antigravity_http1_pool_reuses_only_the_same_account_identity() -> Result<(), Box<dyn Error>>
+    {
+        let target = admitted_target(8080)?;
+        let pool = pool()?;
+        let base = profile(regular_timeouts()?, UpstreamProxy::Direct)?;
+        let account_a = base.clone().with_http1_account_scope([1; 32]);
+        let account_b = base.clone().with_http1_account_scope([2; 32]);
+        let first = pool.client_for(&target, &account_a)?;
+        let same = pool.client_for(&target, &account_a)?;
+        let other = pool.client_for(&target, &account_b)?;
+        let generic = pool.client_for(&target, &base)?;
+        assert!(Arc::ptr_eq(&first, &same));
+        assert!(!Arc::ptr_eq(&first, &other));
+        assert!(!Arc::ptr_eq(&first, &generic));
+        assert!(!format!("{account_a:?}").contains("account_scope"));
+        Ok(())
     }
 
     fn regular_timeouts() -> Result<UpstreamTimeouts, Box<dyn Error>> {

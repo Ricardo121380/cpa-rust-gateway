@@ -33,8 +33,19 @@ pub(super) async fn list(state: web::Data<ManagementResourceHttpState>) -> HttpR
         .claude_workflow
         .lock()
         .is_ok_and(|workflow| workflow.codex_enrollment_available());
+    let antigravity_authorization = state
+        .antigravity_workflow
+        .lock()
+        .is_ok_and(|w| w.codex_enrollment_available());
     let kimi_authorization = state.kimi_workflow.is_some();
     let entries = [
+        (
+            "antigravity",
+            "Antigravity / Google",
+            "antigravity_oauth",
+            true,
+            "authorization_code",
+        ),
         (
             "openai-compatible",
             "OpenAI 兼容 / 中转",
@@ -95,6 +106,7 @@ pub(super) async fn list(state: web::Data<ManagementResourceHttpState>) -> HttpR
             authorization_available: (id == "grok.build" && state.native_accounts.is_some())
                 || (id == "codex" && codex_authorization)
                 || (id == "claude" && claude_authorization)
+                || (id == "antigravity" && antigravity_authorization)
                 || (id == "kimi-coding" && kimi_authorization)
                 || (id == "kiro" && state.kiro_workflow.is_some()),
             upstream_kinds: upstream_kinds(id),
@@ -170,6 +182,28 @@ const CLAUDE_TARGET: FixedAccountTarget = FixedAccountTarget {
     inference_path: "/messages",
     models_path: Some("/models"),
 };
+
+const ANTIGRAVITY_TARGET: FixedAccountTarget = FixedAccountTarget {
+    channel: "antigravity",
+    name: "Antigravity",
+    upstream_id: "antigravity",
+    egress_id: "antigravity-egress",
+    endpoint_id: "antigravity-native",
+    upstream_kind: "antigravity",
+    tags_json: "[\"google\",\"antigravity\"]",
+    host: "daily-cloudcode-pa.googleapis.com",
+    adapter_id: "antigravity.generate-content",
+    api_format: "google/generate-content",
+    base_url: provider_gemini::antigravity::BASE_URL,
+    inference_path: "/v1internal",
+    models_path: Some("/v1internal"),
+};
+pub(super) async fn prepare_antigravity_target(
+    request: HttpRequest,
+    state: web::Data<ManagementResourceHttpState>,
+) -> HttpResponse {
+    prepare_fixed_target(&request, &state, &ANTIGRAVITY_TARGET)
+}
 
 #[derive(Deserialize)]
 struct KimiTargetQuery {
@@ -968,6 +1002,7 @@ fn upstream_kinds(channel: &str) -> Vec<&'static str> {
         // API-key setup has its own explicit channel entries below.
         "codex" => vec!["codex", "chatgpt"],
         "claude" => vec!["claude"],
+        "antigravity" => vec!["antigravity"],
         "kimi-coding" => vec!["kimi-coding"],
         "kimi-api" => vec!["kimi"],
         "openai-compatible" => vec!["openai-compatible"],
@@ -1011,6 +1046,13 @@ fn normalize(
                     .export_json(CodexCredentialExportFormat::Cpa)
                     .map_err(|_| ())?,
             ));
+        }
+        "antigravity" => {
+            let value =
+                provider_gemini::antigravity::AntigravityCredential::import(secret.as_bytes())
+                    .map_err(|_| ())?;
+            value.access_token_at(now).map_err(|_| ())?;
+            return Ok(("bearer", value.export().map_err(|_| ())?));
         }
         "claude" => {
             let value = provider_anthropic_compatible::ClaudeRuntimeCredential::import_at(

@@ -1,0 +1,146 @@
+{
+  "checked_utc": "2026-11-04T08:39:52Z",
+  "source_base": "b9142497e3fd2b095fb03ed0fec696b176e9e8eb",
+  "source_has_local_console_changes": true,
+  "installed_console": "/opt/cpa-rust-gateway/console-releases/webui-908e3a6bc760",
+  "previous_console": "/opt/cpa-rust-gateway/console-releases/pr76-6a78e189-973aae8d1e74",
+  "rollback": "sudo python3 /var/backups/cpar-console-clean-908e3a6bc760/switch.py rollback",
+  "installed_manifest": {
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "dist/assets/index.css": "339545593ebf2ac0df3ebc8be8ab230ba52023677dcac4b33c408cac97eecd1c",
+    "dist/assets/main.js": "908e3a6bc76073adbc75a1b8ef20bd33de6e5eee58e21160fedd4003f8cafc61",
+    "dist/assets/vendor.js": "a396bbb774f526b0f8e97fc1cc85d55de18c145093c268c59b1d82d122324e13",
+    "scripts/serve-csp.mjs": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9"
+  },
+  "public": {
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "dist/assets/index.css": "339545593ebf2ac0df3ebc8be8ab230ba52023677dcac4b33c408cac97eecd1c",
+    "dist/assets/main.js": "908e3a6bc76073adbc75a1b8ef20bd33de6e5eee58e21160fedd4003f8cafc61",
+    "dist/assets/vendor.js": "a396bbb774f526b0f8e97fc1cc85d55de18c145093c268c59b1d82d122324e13",
+    "/admin/system": 404,
+    "/v1/models": 401
+  },
+  "before": {
+    "active": [
+      [
+        "production-commandcode-20261104",
+        "rev-13"
+      ]
+    ],
+    "counts": {
+      "draft": 4,
+      "archived": 34,
+      "active": 1
+    },
+    "versions_sha256": "743c55f81199d19a6150f85dbfb8ec0848e62267beaba12c6c462f7b50591013",
+    "pids": {
+      "cpa-rust-console": "3534421",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    }
+  },
+  "after": {
+    "active": [
+      [
+        "production-commandcode-20261104",
+        "rev-13"
+      ]
+    ],
+    "counts": {
+      "draft": 4,
+      "archived": 34,
+      "active": 1
+    },
+    "versions_sha256": "743c55f81199d19a6150f85dbfb8ec0848e62267beaba12c6c462f7b50591013",
+    "pids": {
+      "cpa-rust-console": "3727737",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    }
+  },
+  "browser": {
+    "origin": "https://cpar.142857142.xyz/admin-ui/#/versions",
+    "authentication": "management key, read only",
+    "default": "生效配置",
+    "hiddenInternalHeader": true,
+    "active": "production-commandcode-20261104",
+    "revision": "rev-13",
+    "defaultVersionCount": 5,
+    "expandedVersionCount": 39,
+    "archivedVersionCount": 34,
+    "draftSwitchAndReturn": true,
+    "mobileHeaderFits375": true,
+    "managementResourceStatusCounts": {
+      "200": 19,
+      "503": 1
+    },
+    "logout": {
+      "status": 404,
+      "code": "management_access_denied",
+      "localStorage": 0,
+      "sessionStorage": 0
+    }
+  },
+  "overview_read_check": {
+    "concurrent": [
+      {
+        "read": "summary7",
+        "status": 200
+      },
+      {
+        "read": "summary24",
+        "status": 200
+      },
+      {
+        "read": "cost",
+        "status": 200
+      },
+      {
+        "read": "usage",
+        "status": 200
+      },
+      {
+        "read": "inventory",
+        "status": 200
+      },
+      {
+        "read": "runtime",
+        "status": 200
+      },
+      {
+        "read": "failures",
+        "status": 200
+      }
+    ],
+    "sequential": [
+      {
+        "read": "summary7",
+        "status": 200
+      },
+      {
+        "read": "summary24",
+        "status": 200
+      },
+      {
+        "read": "cost",
+        "status": 200
+      },
+      {
+        "read": "usage",
+        "status": 200
+      },
+      {
+        "read": "inventory",
+        "status": 200
+      },
+      {
+        "read": "runtime",
+        "status": 200
+      },
+      {
+        "read": "failures",
+        "status": 200
+      }
+    ]
+  }
+}

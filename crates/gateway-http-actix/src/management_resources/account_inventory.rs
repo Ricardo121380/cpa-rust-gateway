@@ -96,6 +96,10 @@ pub(super) async fn list(
         .claude_workflow
         .lock()
         .is_ok_and(|workflow| workflow.codex_enrollment_available());
+    let antigravity_authorization = state
+        .antigravity_workflow
+        .lock()
+        .is_ok_and(|w| w.codex_enrollment_available());
     let result=read_operations(&state,move ||{
   let mut items=Vec::new();let mut after=None;let mut stamp=cursor.as_ref().map(|c|(c.revision,c.audit));
   loop {
@@ -109,7 +113,7 @@ pub(super) async fn list(
     // Actions describe actual existing management capabilities. Unsupported OAuth entry points
     // are not advertised as available simply because a credential contains a token.
     let mut operations=vec!["details","update_credential","enable","disable","remove","models"];
-    if (kind=="oauth_json"&&matches!(text(&value,"category"),"codex"|"kimi"))||(claude_authorization&&text(&value,"category")=="claude"&&text(&value,"authentication")=="oauth")||(kiro_authorization&&text(&value,"category")=="kiro"&&text(&value,"authentication")=="oauth"){operations.push("reauthorize")}
+    if (antigravity_authorization&&text(&value,"category")=="antigravity")||(kind=="oauth_json"&&matches!(text(&value,"category"),"codex"|"kimi"))||(claude_authorization&&text(&value,"category")=="claude"&&text(&value,"authentication")=="oauth")||(kiro_authorization&&text(&value,"category")=="kiro"&&text(&value,"authentication")=="oauth"){operations.push("reauthorize")}
     items.push(json!({"id":value["credential"]["id"],"native":false,"identity":value["identity"],"name":identity_name(&value["identity"]),"category":value["category"],"provider":value["provider"],"status":status,"plan":value["plan"],"plan_source":value["plan_source"],"operations":operations,"managed":value,"native_account":null}));
    }
    after=page.next_after;if items.len()>10000||(items.len()==10000&&after.is_some()){return Ok(Err("capacity"))}

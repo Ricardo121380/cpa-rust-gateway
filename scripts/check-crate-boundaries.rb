@@ -24,7 +24,7 @@ allowed = {
   # workspace primitive; the domain identity contains only the bounded digest.
   # B-02 uses the existing tokio-tungstenite workspace client only in dev-dependencies to
   # exercise the production composition over a real loopback Responses WebSocket.
-  "gateway" => %w[actix-web arc-swap futures-util gateway-auth gateway-catalog gateway-control gateway-core gateway-http-actix gateway-observability gateway-protocol gateway-router gateway-store gateway-upstream getrandom libc protocol-anthropic protocol-openai-chat protocol-openai-responses provider-anthropic-compatible provider-grok provider-kiro provider-openai-compatible reqwest rustix serde serde_json sha2 tokio tokio-tungstenite tracing zeroize],
+  "gateway" => %w[actix-web arc-swap futures-util gateway-auth gateway-catalog gateway-control gateway-core gateway-http-actix gateway-observability gateway-protocol gateway-router gateway-store gateway-upstream getrandom libc protocol-anthropic protocol-openai-chat protocol-openai-responses provider-anthropic-compatible provider-gemini provider-grok provider-kiro provider-openai-compatible reqwest rustix serde serde_json sha2 tokio tokio-tungstenite tracing zeroize],
   # Administrator passwords use the reviewed Argon2id primitive here; HTTP and persistence
   # remain in their existing adapter/store layers. No other dependency edge is widened.
   "gateway-auth" => %w[argon2 gateway-core getrandom hmac libc sha2 subtle zeroize],
@@ -41,7 +41,7 @@ allowed = {
   # runtime upgrade/framing primitive; tokio-tungstenite is dev-only for the real loopback client.
   # Authorized channel enrollment reuses the provider credential parsers and native Grok store/
   # Device OAuth flow; time handles provider expiry. Deployment still injects the store and keys.
-  "gateway-http-actix" => %w[actix-web actix-ws base64 criterion futures-util gateway-auth gateway-control gateway-core gateway-observability gateway-protocol gateway-router gateway-store gateway-stream gateway-upstream getrandom protocol-anthropic protocol-openai-chat protocol-openai-responses provider-anthropic-compatible provider-grok provider-kiro provider-openai-compatible reqwest serde serde_json sha2 subtle time tokio tokio-tungstenite url zeroize],
+  "gateway-http-actix" => %w[actix-web actix-ws base64 criterion futures-util gateway-auth gateway-control gateway-core gateway-observability gateway-protocol gateway-router gateway-store gateway-stream gateway-upstream getrandom protocol-anthropic protocol-openai-chat protocol-openai-responses provider-anthropic-compatible provider-gemini provider-grok provider-kiro provider-openai-compatible reqwest serde serde_json sha2 subtle time tokio tokio-tungstenite url zeroize],
   "gateway-observability" => %w[gateway-core opentelemetry serde serde_json sha2 tokio tracing tracing-subscriber],
   "gateway-protocol" => %w[gateway-core],
   "gateway-provider" => %w[criterion gateway-core serde serde_json tokio],
@@ -61,6 +61,7 @@ allowed = {
   # Core, Router and protocol crates remain independent of the tokenizer implementation.
   "provider-anthropic-compatible" => %w[gateway-core gateway-provider gateway-upstream protocol-anthropic serde serde_json tiktoken-rs zeroize],
   # RUSTSEC-2026-0387: p256 owns its system RNG; the direct rand_core edge is removed.
+  "provider-gemini" => %w[gateway-core gateway-upstream serde serde_json sha2 url zeroize],
   "provider-grok" => %w[base64 flate2 gateway-catalog gateway-core gateway-provider gateway-router gateway-store gateway-upstream getrandom hmac p256 protocol-openai-responses rusqlite serde serde_json sha2 time tokio tracing url zeroize],
   "provider-kiro" => %w[gateway-catalog gateway-core gateway-provider gateway-store gateway-stream gateway-upstream protocol-anthropic serde serde_json tokio url zeroize],
   "provider-openai-compatible" => %w[base64 gateway-catalog gateway-core gateway-provider gateway-upstream protocol-openai-chat protocol-openai-responses serde serde_json time tokio zeroize],

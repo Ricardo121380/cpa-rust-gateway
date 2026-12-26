@@ -51,6 +51,11 @@ impl CountTokensExecutor for P12RoutedResponsesExecutor {
                 .endpoints
                 .get(candidate.endpoint_id())
                 .ok_or_else(internal_error)?;
+            if let EndpointAdapter::Gemini(gemini) = &runtime.adapter {
+                return self
+                    .count_gemini(&execution, runtime, gemini, &candidate, &credential)
+                    .await;
+            }
             let native = match &runtime.adapter {
                 EndpointAdapter::AnthropicMessages(endpoint) => {
                     upstream_count_target(endpoint)?.map(|target| (endpoint, target))
@@ -97,18 +102,7 @@ impl CountTokensExecutor for P12RoutedResponsesExecutor {
                     super::request_policy::headers(runtime),
                 )
                 .map_err(|_| internal_error())?;
-            let timeout = UpstreamTimeouts::try_new(
-                P12_CONNECT_TIMEOUT.min(COUNT_TIMEOUT),
-                COUNT_TIMEOUT,
-                COUNT_TIMEOUT,
-                COUNT_TIMEOUT,
-            )
-            .map_err(|_| internal_error())?;
-            let profile = UpstreamTransportProfile::new(
-                timeout,
-                egress.transport_profile().proxy().clone(),
-                NonZeroUsize::new(1).ok_or_else(internal_error)?,
-            );
+            let profile = count_profile(egress.transport_profile().proxy().clone())?;
             if !self.snapshot_is_current() {
                 return Err(stale_runtime_error());
             }
@@ -160,4 +154,21 @@ async fn read_count_response(
 
 const fn egress_unavailable_error() -> GatewayError {
     GatewayError::new(GatewayErrorCode::EgressUnavailable, ErrorScope::Egress)
+}
+
+fn count_profile(
+    proxy: gateway_upstream::UpstreamProxy,
+) -> Result<UpstreamTransportProfile, GatewayError> {
+    let timeout = UpstreamTimeouts::try_new(
+        P12_CONNECT_TIMEOUT.min(COUNT_TIMEOUT),
+        COUNT_TIMEOUT,
+        COUNT_TIMEOUT,
+        COUNT_TIMEOUT,
+    )
+    .map_err(|_| internal_error())?;
+    Ok(UpstreamTransportProfile::new(
+        timeout,
+        proxy,
+        NonZeroUsize::new(1).ok_or_else(internal_error)?,
+    ))
 }

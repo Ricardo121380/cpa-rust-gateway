@@ -8,7 +8,7 @@ import { ChevronsDown, FileUp, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api, unwrap } from "@/api/client";
-import { get, send, useGet, type S } from "@/api/hooks";
+import { get, send, useGet, useVersionKey, type S } from "@/api/hooks";
 import { describeError } from "@/api/errors";
 import { toast } from "@/app/toast";
 import { KV, Mono, PageHeader, Panel, Q, Tonal } from "@/components/kit";
@@ -17,9 +17,10 @@ import { fmt } from "@/lib/format";
 export function Audit() {
   const [tab, setTab] = useState("lifecycle");
   const events = useGet<S<"AuditEvent">[]>(["audit"], "/admin/audit-events", undefined, { graph: false });
+  const version = useVersionKey();
   const resource = useInfiniteQuery({
-    queryKey: ["resource-audit"], initialPageParam: null as string | null,
-    queryFn: ({ pageParam }) => get<S<"ResourceAuditPage">>("/admin/resource-audit-events", { query: { limit: 50, before_id: pageParam ?? undefined } }),
+    queryKey: ["resource-audit", version], initialPageParam: null as string | null,
+    queryFn: ({ pageParam }) => get<S<"ResourceAuditPage">>("/admin/resource-audit-events", { version, query: { limit: 50, before_id: pageParam ?? undefined } }),
     getNextPageParam: (p) => p.next_before_id,
   });
   const rows = resource.data?.pages.flatMap((p) => p.items) ?? [];

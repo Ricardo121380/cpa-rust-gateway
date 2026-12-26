@@ -253,7 +253,7 @@ pub(in crate::management_resources) async fn replace_credential(
             .map(|revision| {
                 (
                     revision,
-                    native.apply_runtime(observed.then_some(target.as_str())),
+                    native.apply_runtime(observed.then_some((target.as_str(), revision))),
                 )
             }))
     })

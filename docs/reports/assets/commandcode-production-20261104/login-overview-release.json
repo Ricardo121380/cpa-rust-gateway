@@ -1,0 +1,91 @@
+{
+  "verifiedAt": "2026-11-04T17:49:00+08:00",
+  "url": "https://cpar.142857142.xyz/",
+  "source": {
+    "head": "b9142497e3fd2b095fb03ed0fec696b176e9e8eb",
+    "includesWorkingTreeChanges": true
+  },
+  "checks": {
+    "frontend": 44,
+    "consoleServer": 2,
+    "typecheck": true,
+    "productionBuild": true,
+    "contractCspBundleCheck": true
+  },
+  "publicAssets": {
+    "dist/index.html": "f9d43016d69867cdd2a5a212e737a6597d32c9e6f771707afcacd0eb1c7de2d7",
+    "dist/assets/index.css": "0adcbb562f9afef5e217a8ef9e7f8230291a017fcde175c56908de0f691e3acb",
+    "dist/assets/main.js": "5261a0f2cd5293039f84c3b4233e47ec9758b0f5ed8209886e7031ba4fc0cadd",
+    "dist/assets/vendor.js": "00195a2f3cf253bd2d614964fb18fe6aa02b3c127245940f2a50d35bd237a1ea"
+  },
+  "oldMainSha256": "64624525969101ea31f0d4cc262af88399f8fc3bc785afaf805cc3679bbd84e1",
+  "serverScriptSha256": "108c527f9fe3978d8723d8573cd75e0014b5de98e1ecbae079c0166b5cd4d9a9",
+  "production": {
+    "unit": "cpa-rust-console.service",
+    "beforePids": {
+      "cpa-rust-console": "3750124",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    },
+    "afterPids": {
+      "cpa-rust-console": "3862233",
+      "cpa-rust-gateway": "3540808",
+      "caddy": "2048292"
+    },
+    "configVersionsHashBeforeAndAfter": "743c55f81199d19a6150f85dbfb8ec0848e62267beaba12c6c462f7b50591013",
+    "active": [
+      [
+        "production-commandcode-20261104",
+        "rev-13"
+      ]
+    ],
+    "rollback": "sudo python3 /var/backups/cpar-console-login-5261a0f2cd52/switch.py rollback"
+  },
+  "browser": {
+    "egoLite": {
+      "authentication": "read-only management key",
+      "twoWayLoginModeSwitch": true,
+      "draftAndActiveRoundTrip": true,
+      "readStatuses": {
+        "200": 31
+      },
+      "peakConcurrentGet": 2,
+      "writes": 0,
+      "unhandledErrors": 0,
+      "blankSamplesAfterMain": 0,
+      "billingUsageSummaryReadsByStage": {
+        "overview": 4,
+        "draft": 0,
+        "restore": 0
+      },
+      "signedOut": {
+        "anonymousStatus": 404,
+        "anonymousCode": "management_access_denied",
+        "emptyStorage": true,
+        "switchText": "使用管理 Key 登录",
+        "switchIcons": 0,
+        "viewport": 375,
+        "documentWidth": 375
+      }
+    },
+    "macOSSystemWebKitProductionManagementKey": {
+      "title": "总览",
+      "authenticatedResponses": {
+        "200": 15
+      },
+      "visibleObservationSeconds": 37.8,
+      "jsOrConsoleErrors": 0,
+      "cspViolations": 0
+    },
+    "macOSSystemWebKitLocalAdminPasswordWithoutIntersectionObserver": {
+      "title": "总览",
+      "authenticatedResponses": {
+        "200": 9
+      },
+      "visibleObservationSeconds": 10.6,
+      "jsOrConsoleErrors": 0,
+      "cspViolations": 0
+    },
+    "userSafariProfile": "pending user retest; original exception not captured"
+  }
+}

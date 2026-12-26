@@ -302,7 +302,9 @@ impl ResponsesExecution {
         let field = match self.client_protocol {
             ProtocolFormat::OpenAiResponses => gateway_core::CODEX_CLIENT_METADATA,
             ProtocolFormat::AnthropicMessages => gateway_core::ANTHROPIC_MESSAGES_METADATA,
-            ProtocolFormat::OpenAiChatCompletions => return Ok(None),
+            ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::GeminiGenerateContent => {
+                return Ok(None);
+            }
         };
         let Some(raw) = self.request.extensions.get(field) else {
             return Ok(None);

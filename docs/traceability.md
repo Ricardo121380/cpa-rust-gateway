@@ -4,6 +4,10 @@
 当前实现、接线、资格和下一项见[当前状态入口](engineering-roadmap.md)；以下阶段行与追加记录按原日期解释。
 新工作应能回溯到适用 Issue/决定/契约；旧矩阵的待定和历史计划状态不覆盖后来已接受的决定。
 
+2026-11-05 用户选定的渠道/功能扩展见 [EXP-01–13 和后置媒体](support/provider-expansion-plan.md)。
+首批目录、接入和配额接线采用 [ADR-0138](adr/ADR-0138-channel-presets-and-atomic-onboarding.md)，
+实现与验证见[交付记录](reports/channel-presets-onboarding-20261105.md)。
+
 2026-11-03 用户要求的 CommandCode 普通 Responses 接入与实际客户端测试采用
 [ADR-0137](adr/ADR-0137-ordinary-responses-client-compatibility.md)：复用本地 C4/M4 记录，
 保留有界原生历史并兼容文本 SSE 索引别名。
@@ -491,3 +495,7 @@ stock-process source99d07cda: Rust1754/0/23, process402/402; Full and independen
 [The minimum target](support/grok-build-minimum-release.md) preserves actual required client shapes and D2 configuration.
 #61 AC7 and #63 fixed-service visible-history continuation remain blocked; #62 ownership and progress are unchanged.
 No real Provider, release/OCI, deployment, push/PR or GitHub write is inferred.
+
+- EXP-03 / EXP-08: [ADR-0139](adr/ADR-0139-gemini-native-and-binding-lifecycle.md), [implementation and qualification](reports/bindings-gemini-20261105.md).
+
+- EXP-09 authorization/native slice: [ADR-0140](adr/ADR-0140-antigravity-google-oauth-and-native-envelope.md), [implementation and qualification](reports/antigravity-20261105.md). Quota and general scheduler affinity remain pending.

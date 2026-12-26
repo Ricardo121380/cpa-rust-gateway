@@ -27,6 +27,7 @@ struct CompleteInput {
 enum Channel {
     Codex,
     Claude,
+    Antigravity,
 }
 impl Channel {
     fn workflows(
@@ -36,12 +37,13 @@ impl Channel {
         match self {
             Self::Codex => &state.workflow,
             Self::Claude => &state.claude_workflow,
+            Self::Antigravity => &state.antigravity_workflow,
         }
     }
     fn kind(self) -> &'static str {
         match self {
             Self::Codex => "oauth_json",
-            Self::Claude => "bearer",
+            Self::Claude | Self::Antigravity => "bearer",
         }
     }
 }
@@ -163,6 +165,7 @@ fn admit(
     let allowed: &[&str] = match channel {
         Channel::Codex => &["codex", "chatgpt"],
         Channel::Claude => &["claude"],
+        Channel::Antigravity => &["antigravity"],
     };
     let legacy = match previous.as_ref() {
         Some(credential) => {
@@ -178,6 +181,7 @@ fn admit(
     hash.update(match channel {
         Channel::Codex => b"cpar-codex-first-authorization".as_slice(),
         Channel::Claude => b"cpar-claude-authorization".as_slice(),
+        Channel::Antigravity => b"cpar-antigravity-authorization".as_slice(),
     });
     if let Some(credential) = &previous {
         hash.update(credential.revision.to_be_bytes());
@@ -255,6 +259,7 @@ fn start_for(
                     match channel {
                         Channel::Codex => "codex",
                         Channel::Claude => "claude",
+                        Channel::Antigravity => "antigravity",
                     },
                     &actor,
                     &context,
@@ -423,20 +428,36 @@ async fn complete_for(
             .lock()
             .ok()
             .and_then(|receipts| receipts.logical_key(admission.session.as_str(), &actor));
-        if let Some(key) = &receipt_key {
-            authorization_receipts::update(&worker, key, "in_progress", None);
-        }
-        let envelope = channel
-            .workflows(&worker)
-            .lock()
-            .map_err(|_| ManagementOperationsError::SourceUnavailable)?
-            .complete_oauth(&admission.session, &decoded, Zeroizing::new(callback.code));
+        let (envelope, status) = {
+            let mut workflow = channel
+                .workflows(&worker)
+                .lock()
+                .map_err(|_| ManagementOperationsError::SourceUnavailable)?;
+            let envelope = workflow.complete_oauth(
+                &admission.session,
+                &decoded,
+                Zeroizing::new(callback.code),
+            );
+            let status = workflow.oauth_status(&admission.session).state;
+            (envelope, status)
+        };
         let Some(envelope) = envelope else {
-            if let Some(key) = &receipt_key {
-                authorization_receipts::update(&worker, key, "unknown", None);
+            // Wrong state or a competing callback must not alter the legitimate receipt.
+            let terminal = match status {
+                ManagementCredentialOAuthState::Failed => Some("failed"),
+                ManagementCredentialOAuthState::Expired => Some("expired"),
+                ManagementCredentialOAuthState::Cancelled => Some("cancelled"),
+                ManagementCredentialOAuthState::Pending
+                | ManagementCredentialOAuthState::Complete => None,
+            };
+            if let (Some(key), Some(status)) = (&receipt_key, terminal) {
+                authorization_receipts::update(&worker, key, status, None);
             }
             return Ok(None);
         };
+        if let Some(key) = &receipt_key {
+            authorization_receipts::update(&worker, key, "in_progress", None);
+        }
         let input = CredentialUpsert {
             id,
             kind: channel.kind().to_owned(),
@@ -552,6 +573,31 @@ pub(super) async fn complete_claude(
     state: web::Data<ManagementResourceHttpState>,
 ) -> HttpResponse {
     complete_for(Channel::Claude, request, path, body, state).await
+}
+
+pub(super) async fn start_antigravity(
+    request: HttpRequest,
+    path: web::Path<String>,
+    body: web::Bytes,
+    state: web::Data<ManagementResourceHttpState>,
+) -> HttpResponse {
+    start_for(Channel::Antigravity, &request, path, &body, &state)
+}
+pub(super) async fn cancel_antigravity(
+    request: HttpRequest,
+    path: web::Path<String>,
+    body: web::Bytes,
+    state: web::Data<ManagementResourceHttpState>,
+) -> HttpResponse {
+    cancel_for(Channel::Antigravity, &request, path, &body, &state)
+}
+pub(super) async fn complete_antigravity(
+    request: HttpRequest,
+    path: web::Path<String>,
+    body: web::Bytes,
+    state: web::Data<ManagementResourceHttpState>,
+) -> HttpResponse {
+    complete_for(Channel::Antigravity, request, path, body, state).await
 }
 
 #[cfg(test)]

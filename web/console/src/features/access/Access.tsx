@@ -63,7 +63,7 @@ export function Access() {
 
 function GrantMatrix({ groups, routes }: { groups: S<"AccessGroup">[]; routes: ReturnType<typeof useRouteLabels> }) {
   const v = useVersionKey();
-  const perGroup = useQueries({ queries: groups.map((g) => ({ queryKey: ["grants", g.id, v], queryFn: () => get<S<"AccessGroupRoute">[]>("/admin/access-groups/{access_group_id}/routes", { path: { access_group_id: g.id } }) })) });
+  const perGroup = useQueries({ queries: groups.map((g) => ({ queryKey: ["grants", g.id, v], queryFn: () => get<S<"AccessGroupRoute">[]>("/admin/access-groups/{access_group_id}/routes", { version: v, path: { access_group_id: g.id } }) })) });
   const toggle = useDraftMutation(async ({ g, r, on }: { g: string; r: string; on: boolean }) => { await ensureDraft(); await send("POST", "/admin/access-groups/{access_group_id}/routes", { path: { access_group_id: g }, body: { route_id: r, enabled: !on } }); }, { invalidate: [["grants"]], success: ({ g, r, on }) => `${on ? "撤销" : "授予"} ${g} → ${r}（草稿）` });
   return (
     <Panel flush title="路由授权" desc="行是访问组，列是公开模型；点击格子授予或撤销">

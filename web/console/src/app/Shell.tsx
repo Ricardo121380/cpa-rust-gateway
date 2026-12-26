@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { forkDraft, send, useGet, type S } from "@/api/hooks";
+import { forkDraft, send, useConfigVersions, useGet, type S } from "@/api/hooks";
 import { store, useConfigContext, useSession } from "@/api/session";
 import { Mono, Q, Status } from "@/components/kit";
 import { cn } from "@/lib/utils";
 import { go, useRoute } from "./router";
 import { NAV, type NavItem } from "./nav";
 import { toggleTheme, useTheme } from "./theme";
-import { ConfigBar } from "./ConfigBar";
+import { RenderBoundary } from "./RenderBoundary";
 import { Logo } from "./Logo";
 import { PAGES } from "./pages";
 
@@ -25,6 +25,8 @@ const GROUPS = NAV.reduce<{ group: string; items: NavItem[] }[]>((acc, n) => {
 export function Shell() {
   const { page } = useRoute();
   const session = useSession();
+  const versions = useConfigVersions();
+  const { workingStatus } = useConfigContext();
   const current = NAV.find((n) => n.id === page) ?? NAV[0];
   const Page = PAGES[current.id];
   const [palette, setPalette] = useState(false);
@@ -58,7 +60,6 @@ export function Shell() {
           <a href="#/overview" className="lg:hidden" aria-label="总览"><Logo size={26} /></a>
           <div className="hidden min-w-0 text-sm md:block"><span className="text-muted-foreground">{current.group} / </span><b>{current.label}</b></div>
           <div className="ml-auto flex min-w-0 items-center gap-1">
-            <ConfigBar />
             <Button variant="outline" size="sm" className="hidden gap-2 text-muted-foreground xl:inline-flex" onClick={() => setPalette(true)}><Search />搜索<kbd className="ml-3 rounded border bg-muted px-1.5 font-mono text-2xs">⌘K</kbd></Button>
             <Button variant="ghost" size="icon" className="xl:hidden" aria-label="打开命令面板" onClick={() => setPalette(true)}><Search /></Button>
             <AttentionBell />
@@ -75,7 +76,13 @@ export function Shell() {
         <main id="main" tabIndex={-1} className="mx-auto max-w-[1400px] px-4 py-6 outline-none lg:px-8">
           {/* Enter-only, movement-only transition: a throttled animation can never hide the page. */}
           <div key={current.id} className="page-enter [&>*+*]:mt-6">
-            <Page />
+            {versions.isError && current.id !== "overview" && current.id !== "versions" && (
+              <Button size="sm" variant="outline" onClick={() => versions.refetch()}>配置读取失败 · 重试</Button>
+            )}
+            {workingStatus === "draft" && current.id !== "versions" && (
+              <p className="text-xs text-muted-foreground">正在编辑草稿 · <a className="underline" href="#/versions">查看配置版本</a></p>
+            )}
+            <RenderBoundary><Page /></RenderBoundary>
           </div>
         </main>
       </div>

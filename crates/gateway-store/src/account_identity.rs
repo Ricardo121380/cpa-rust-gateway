@@ -247,7 +247,7 @@ fn oauth_match_key(bytes: &[u8]) -> Option<(String, String)> {
     let normalized = value
         .get("kind")
         .and_then(Value::as_str)
-        .is_some_and(|kind| ["codex_oauth", "claude_oauth"].contains(&kind))
+        .is_some_and(|kind| ["codex_oauth", "claude_oauth", "antigravity_oauth"].contains(&kind))
         || value.get("type").and_then(Value::as_str) == Some("codex");
     let id = value
         .get("account_id")

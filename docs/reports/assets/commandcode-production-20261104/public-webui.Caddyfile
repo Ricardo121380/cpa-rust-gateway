@@ -1,0 +1,43 @@
+cpar.142857142.xyz {
+    @entrance path / /admin-ui
+    redir @entrance /admin-ui/ 302
+
+    @assets {
+        method GET HEAD
+        path /admin-ui/ /admin-ui/assets/index.css /admin-ui/assets/main.js /admin-ui/assets/vendor.js
+    }
+    handle @assets {
+        reverse_proxy 127.0.0.1:8791 {
+            header_up Host 127.0.0.1:8791
+            header_up -Origin
+            header_up -Sec-Fetch-Site
+            header_up -X-Management-*
+            header_up -Authorization
+            header_up -Cookie
+        }
+    }
+    @api path /admin /admin/*
+    handle @api {
+        route {
+            @foreign {
+                header Origin *
+                not header Origin https://cpar.142857142.xyz
+            }
+            respond @foreign 403
+            @untrustedFetch header_regexp Sec-Fetch-Site ^(cross-site|same-site)$
+            respond @untrustedFetch 403
+            @unsafeOrigin {
+                not method GET HEAD OPTIONS
+                not header Origin https://cpar.142857142.xyz
+            }
+            respond @unsafeOrigin 403
+            reverse_proxy 127.0.0.1:8791 {
+                header_up Host 127.0.0.1:8791
+                header_up Origin ^https://cpar[.]142857142[.]xyz$ http://127.0.0.1:8791
+            }
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:18180
+    }
+}

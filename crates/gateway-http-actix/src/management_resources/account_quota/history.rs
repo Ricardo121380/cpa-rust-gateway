@@ -86,7 +86,7 @@ impl AccountQuotaObservation {
                     limit: None,
                     unit: Some("percent".into()),
                     reset_at: w.reset_at.clone(),
-                    reset_at_ms: None,
+                    reset_at_ms: parse_reset(w.reset_at.as_deref()),
                     duration_seconds: None,
                 })
                 .collect(),

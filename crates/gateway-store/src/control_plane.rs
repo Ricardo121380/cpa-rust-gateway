@@ -2077,6 +2077,21 @@ impl SqliteControlPlaneRepository {
         configuration: Option<&ControlPlaneConfiguration>,
         native_generation: i64,
     ) -> StoreResult<()> {
+        let (sources, _) = self.prepare_native_recovery(configuration, native_generation, None)?;
+        sources.commit()
+    }
+
+    /// Holds the build sources stable while the caller applies a proven recovery in memory.
+    /// The returned immediate transaction excludes credential writers until the caller commits.
+    /// A superseded authorization yields no recovery target and still permits a runtime rebuild.
+    /// # Errors
+    /// Returns the same source conflicts and store errors as [`Self::check_runtime_sources`].
+    pub fn prepare_native_recovery<'a>(
+        &mut self,
+        configuration: Option<&ControlPlaneConfiguration>,
+        native_generation: i64,
+        recovered: Option<(&'a str, u64)>,
+    ) -> StoreResult<(ControlPlaneTransaction<'_>, Option<&'a str>)> {
         let transaction = self.begin_transaction()?;
         let active = transaction
             .transaction
@@ -2118,7 +2133,16 @@ impl SqliteControlPlaneRepository {
                 return Err(StoreError::ConfigVersionRevisionConflict);
             }
         }
-        transaction.commit()
+        let current = if let Some((id, revision)) = recovered {
+            let matches: bool = transaction.transaction.query_row(
+                "SELECT EXISTS(SELECT 1 FROM grok_accounts WHERE id=?1 AND revision=?2 AND enabled=1 AND auth_status='active')",
+                params![id, i64::try_from(revision).ok()], |row| row.get(0),
+            )?;
+            matches.then_some(id)
+        } else {
+            None
+        };
+        Ok((transaction, current))
     }
 
     /// Runs one draft-only graph mutation with an exact expected revision.
@@ -3234,6 +3258,51 @@ impl ControlPlaneTransaction<'_> {
             ],
         )?;
         Ok(())
+    }
+
+    /// Updates scheduling fields without changing the binding's owner or either identity.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the exact owned pair is absent or a constraint rejects the update.
+    pub fn update_endpoint_credential_binding(
+        &mut self,
+        version: &ConfigVersionId,
+        binding: &EndpointCredentialBindingConfiguration,
+    ) -> StoreResult<()> {
+        resource_updated(self.transaction.execute(
+            "UPDATE endpoint_credential_bindings SET enabled = ?5, priority = ?6, \
+             weight = ?7, concurrency = ?8 WHERE config_version_id = ?1 \
+             AND endpoint_id = ?2 AND credential_id = ?3 AND upstream_id = ?4",
+            params![
+                version.as_str(),
+                binding.endpoint_id.as_str(),
+                binding.credential_id.as_str(),
+                binding.upstream_id.as_str(),
+                boolean_to_sql(binding.enabled),
+                binding.priority,
+                binding.weight,
+                binding.concurrency
+            ],
+        )?)
+    }
+
+    /// Unlinks one exact pair, cascading only its binding-specific egress profile.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the pair is absent or the database write fails.
+    pub fn delete_endpoint_credential_binding(
+        &mut self,
+        version: &ConfigVersionId,
+        endpoint: &EndpointId,
+        credential: &CredentialId,
+    ) -> StoreResult<()> {
+        resource_updated(self.transaction.execute(
+            "DELETE FROM endpoint_credential_bindings WHERE config_version_id = ?1 \
+             AND endpoint_id = ?2 AND credential_id = ?3",
+            params![version.as_str(), endpoint.as_str(), credential.as_str()],
+        )?)
     }
 
     /// Inserts compatible egress settings for one exact Endpoint-Credential binding.
@@ -4691,6 +4760,31 @@ mod tests {
     };
 
     type TestResult = Result<(), Box<dyn Error>>;
+
+    #[test]
+    fn checked_recovery_excludes_other_writers_until_health_is_updated() -> TestResult {
+        use std::time::{Duration, SystemTime, UNIX_EPOCH};
+        let path = std::env::temp_dir().join(format!(
+            "cpar-recovery-{}-{}.sqlite",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        let mut store = SqliteControlPlaneRepository::open(&path)?;
+        let other = crate::open(&path)?;
+        other.busy_timeout(Duration::ZERO)?;
+        let (sources, _) = store.prepare_native_recovery(None, 0, None)?;
+        let blocked = other
+            .execute_batch("BEGIN IMMEDIATE")
+            .err()
+            .and_then(|e| e.sqlite_error_code());
+        assert_eq!(blocked, Some(rusqlite::ErrorCode::DatabaseBusy));
+        sources.commit()?;
+        other.execute_batch("BEGIN IMMEDIATE; ROLLBACK")?;
+        drop(other);
+        drop(store);
+        std::fs::remove_file(path)?;
+        Ok(())
+    }
 
     #[test]
     fn competing_catalog_appends_share_one_atomic_global_capacity() -> TestResult {

@@ -618,6 +618,9 @@ fn build_application_state_with_refresh(
     .with_kimi_workflow(
         gateway_http_actix::management_resources::kimi_device::KimiDeviceWorkflow::production(),
     )
+    .with_antigravity_workflow(
+        gateway_http_actix::management_resources::antigravity_authorization::workflow(),
+    )
     .with_claude_workflow(
         gateway_http_actix::management_resources::claude_authorization::workflow(
             UpstreamProxy::Direct,

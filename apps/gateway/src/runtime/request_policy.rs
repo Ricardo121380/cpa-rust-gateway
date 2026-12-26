@@ -77,6 +77,7 @@ impl EndpointAttemptDriver {
             }
 
             let decoded = match target {
+                ProtocolFormat::GeminiGenerateContent => return Err(policy_request_error()),
                 ProtocolFormat::OpenAiChatCompletions => {
                     protocol_openai_chat::decode_request(&json)?.request
                 }

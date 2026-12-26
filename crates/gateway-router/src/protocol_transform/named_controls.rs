@@ -180,6 +180,7 @@ pub fn model_name_native_payload(
     let root = body.as_object_mut().ok_or_else(invalid)?;
     let thinking = effective.thinking.as_ref().ok_or_else(invalid)?;
     match source {
+        ProtocolFormat::GeminiGenerateContent => return Err(invalid()),
         ProtocolFormat::AnthropicMessages => {
             let mut fields = serde_json::Map::new();
             fields.insert("type".into(), Value::from(thinking.effort.as_str()));

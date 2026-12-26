@@ -1,0 +1,116 @@
+{
+  "production": {
+    "beforePid": "3540808",
+    "afterPid": "117813",
+    "secondsToHealthy": 1.25,
+    "used": "rehearsal-v2",
+    "backup": "/var/backups/cpar-clean-accounts-history-20261104/cutover/control.sqlite3",
+    "verified": true
+  },
+  "rehearsal": {
+    "before": {
+      "events": {
+        "attempt": 811,
+        "request": 948,
+        "request_finished": 121,
+        "usage": 757
+      },
+      "gateway_attempt_execution": 22,
+      "request_metadata_evidence": 14,
+      "native_usage_evidence": 0,
+      "messages_summary_evidence": 0,
+      "gateway_request_recording": 88,
+      "gateway_event_quarantine": 0,
+      "billing_materializer_failures": 87,
+      "billing_ledger_entries": 746,
+      "billing_materializer_checkpoints": 1
+    },
+    "after": {
+      "events": {},
+      "gateway_attempt_execution": 0,
+      "request_metadata_evidence": 0,
+      "native_usage_evidence": 0,
+      "messages_summary_evidence": 0,
+      "gateway_request_recording": 0,
+      "gateway_event_quarantine": 0,
+      "billing_materializer_failures": 0,
+      "billing_ledger_entries": 0,
+      "billing_materializer_checkpoints": 0
+    },
+    "billingAfterReset": "one usage produced one ledger in disposable copy",
+    "candidateVerified": true
+  },
+  "independent": {
+    "active": [
+      [
+        "production-commandcode-clean-20261104",
+        2
+      ]
+    ],
+    "accountsRemovedAudits": 5,
+    "nativeGrokAccounts": 0,
+    "retainedClientKeyIds": [
+      "commandcode-claude",
+      "commandcode-codex",
+      "commandcode-pi"
+    ],
+    "unchangedCommandCodeKeyDigests": true,
+    "history": {
+      "events": {},
+      "gateway_attempt_execution": 0,
+      "request_metadata_evidence": 0,
+      "native_usage_evidence": 0,
+      "messages_summary_evidence": 0,
+      "gateway_request_recording": 0,
+      "gateway_event_quarantine": 0,
+      "billing_materializer_failures": 0,
+      "billing_ledger_entries": 0,
+      "billing_materializer_checkpoints": 0
+    },
+    "schemaUnchanged": true,
+    "integrity": "ok",
+    "services": {
+      "cpa-rust-gateway": "active",
+      "cpa-rust-console": "active",
+      "caddy": "active"
+    }
+  },
+  "public-clients": {
+    "codex": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "pi": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "claude": {
+      "status": 200,
+      "models": [
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    },
+    "anonymousModels": 401,
+    "health": 200
+  },
+  "browser": {
+    "browser": "ego-lite",
+    "origin": "https://cpar.142857142.xyz",
+    "accountsVerifiedByExactRows": [
+      "commandcode-account"
+    ],
+    "clientKeysVerifiedByExactRows": [
+      "commandcode-claude",
+      "commandcode-codex",
+      "commandcode-pi"
+    ],
+    "requestListEmpty": true,
+    "billingListEmpty": true,
+    "returnedToLogin": true,
+    "navigationNote": "Account, key, request and billing assertions completed before reload. The reload load-event wait timed out; same tab then showed the login form and readyState complete."
+  }
+}

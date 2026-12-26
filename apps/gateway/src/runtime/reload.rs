@@ -332,6 +332,11 @@ impl std::fmt::Debug for RuntimePublicationController {
     }
 }
 impl RuntimePublicationController {
+    #[cfg(test)]
+    pub(super) fn runtime_health(&self) -> &RuntimeHealthRegistry {
+        &self.factory.runtime_health
+    }
+
     pub(super) fn bootstrap(
         factory: RuntimeFactory,
         configuration: Option<&ControlPlaneConfiguration>,
@@ -512,7 +517,7 @@ impl gateway_http_actix::management_resources::native_accounts::NativeAccountRun
         Some(self.available.load(Ordering::Acquire))
     }
 
-    fn apply(&self, recovered: Option<&str>) -> bool {
+    fn apply(&self, recovered: Option<(&str, u64)>) -> bool {
         let guard = Arc::clone(&self.factory.publication_gate).blocking_lock_owned();
         self.available.store(false, Ordering::Release);
         self.current.load().active.store(false, Ordering::Release);
@@ -530,8 +535,8 @@ impl gateway_http_actix::management_resources::native_accounts::NativeAccountRun
                 return Err(RuntimeCompositionError::Unavailable);
             }
             let built = self.factory.build(configuration.as_ref(), snapshot)?;
-            repository
-                .check_runtime_sources(configuration.as_ref(), built.native_generation)
+            let (sources, recovered) = repository
+                .prepare_native_recovery(configuration.as_ref(), built.native_generation, recovered)
                 .map_err(|_| RuntimeCompositionError::Unavailable)?;
             if let (Some(account), Some(configuration)) = (recovered, &configuration) {
                 let credential = gateway_core::CredentialId::try_new(account)
@@ -550,6 +555,9 @@ impl gateway_http_actix::management_resources::native_accounts::NativeAccountRun
                     .map_err(|_| RuntimeCompositionError::Unavailable)?;
                 }
             }
+            sources
+                .commit()
+                .map_err(|_| RuntimeCompositionError::Unavailable)?;
             Ok(built)
         })();
         let Ok(built) = prepared else {

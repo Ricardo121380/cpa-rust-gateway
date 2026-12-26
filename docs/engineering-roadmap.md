@@ -1,18 +1,30 @@
 # CPAR 当前状态与开发顺序
 
-更新：2026-11-04（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
+更新：2026-11-05（Asia/Shanghai）。本页是**当前功能状态、CPA 对照版本和下一步开发的唯一汇总入口**。
 [架构文档](03-target-architecture-draft.md)负责代码位置，[支持清单](support/first-release-candidates.md)负责客户端与交付证据，
 [GitHub 工单](https://github.com/Ricardo121380/cpa-rust-gateway/issues)负责具体验收条件及远端状态。
 旧计划的“待定”“未实现”和历史 PASS 均按原日期理解；后续实现与证据在这里汇总。
 
-**当前后端Full已通过：`19ebdd40`，44/44，Rust1761/0/23，schema42。管理查询并发500已修复并部署独立ARM64 staging。**
+**11 月 5 日功能扩展已选定。** [完整范围与顺序](support/provider-expansion-plan.md)登记厂商预设、Gemini、Antigravity、Devin 和八项管理/会话能力，媒体按用户要求后置。首批增加后端预设目录、完整 API Key 接入事务和控制台入口，并修复 Kimi 配额接线、增加配额历史。**本地 Full 44/44、Rust 1770/0/23、前端57项与服务2项通过；Ego Lite 实际网关初次发布及 fork 后接入/发布通过。** 实现与验证见[本轮记录](reports/channel-presets-onboarding-20261105.md)。该条为首批历史结果；第二批原生 Gemini 与绑定维护见下条，其余功能保持开放，生产未随本轮变化。
+
+**11 月 5 日第二批：凭据绑定编辑/解绑与 Gemini API。** 已增加 exact pair 的 PATCH/DELETE、草稿编辑和解绑确认，以及原生 generateContent/SSE、countTokens、模型发现、三种公共协议映射与 Gemini 预设。**本地 Full 44/44、Rust 1787/0/23、前端64项与服务2项通过；Ego Lite 实际网关接入、编辑/解绑、待命发布及重新绑定通过。** [实施与验证记录](reports/bindings-gemini-20261105.md)区分本地门禁、实际浏览器、真实 Google 账号和生产状态。没有变更生产，真实 Google 账号/客户端未验。
+
+**11 月 5 日第三批：Antigravity Google 授权和原生接入。** 固定 CPA `585f97de`；OAuth/刷新、project、native envelope、三协议工具两轮、count/catalog 和控制台草稿接入已落地。**Full 44/44、Rust 1803/0/23、前端70项＋服务2项通过**；Ego Lite 真实管理面与 SQLite、合成 Google exchange 的接入/发布/重新授权/取消/窄屏通过。真实 Google 账号、生产 runtime/部署、额度和通用会话亲和保持各自未验证/待实现边界。详见[本批记录](reports/antigravity-20261105.md)。
+
+**11 月 5 日本地代码审查。** 本轮处理了账单检查点、原生账号恢复和控制台版本审阅，并统一了编译器与执行器使用的适配器清单。[结构分析、回归与后续顺序](reports/architecture-code-review-20261105.md)。线上版本及其证据仍见下文。
+
+**限定 CommandCode 渠道已正式启用。** 生产原实例已升级至 schema 42，活动配置为 `production-commandcode-clean-20261104` / rev-2。正式域名实测 18 个成功请求、4 个主动取消，三个实际客户端的工具、续问、401 与取消均有记录。Codex 测试沙箱的 FSEvents 限制和 Claude D2 显式 `(none)` 见[生产启用记录](reports/commandcode-production-20261104.md)。当前仅保留 CommandCode 和 DeepSeek，三把原 CommandCode Key 均已核对。旧 Grok 账号、旧 Key 与旧请求账单已清理。[当前生产复验](reports/commandcode-production-20261104.md#清理旧账号客户端-key-和请求账单)
+
+**控制台初次使用和自托管安装。** 新加坡生产 WebUI 已启用该版本，默认打开生效配置；已移除顶栏版本菜单；切换和明细集中在「配置版本」页。配置版本页优先列出生效项和草稿，可展开归档。[生产浏览器复验](reports/commandcode-production-20261104.md#移除顶栏版本菜单)覆盖了生效配置及草稿两种状态。登录页默认使用账号密码；[正式域名复验](reports/commandcode-production-20261104.md#登录与总览读取修复)覆盖管理读取并发与 WebKit 总览。全新实例提供建配置入口。前端 44 项、控制台服务 2 项、类型与正式包检查通过；本机独立网关用真实浏览器验证了首次改密、空首页、生效配置优先及手动切换已有草稿。普通用户的[首发安装方案](deployment-guide.zh-CN.md#self-host-release)覆盖 Linux 双架构、网关与 WebUI 同包、首次登录及升级恢复。目前没有已发布的整套安装包。
+
+**切换前后端Full已通过：`19ebdd40`，44/44，Rust1761/0/23，schema42。管理查询并发500已修复并部署独立ARM64 staging。**
 [最新修复与浏览器复验](reports/management-read-concurrency-20261104.md)确认根因是共享读取容量错误被压成500；现在返回503 busy与Retry-After，
 读取上限和取消时permit寿命保持。目标binary `53723188…f690d`的12并发回归为4×200/8×503，随后恢复。
 PR #76最新核对head `6a78e189`加本地修复的console来源`506a7216`运行文件未变；37项前端单测、2项服务测试通过，
-正常浏览器114次管理请求全部成功、500为0，12页及发布/回滚复验通过。生产尚未切换到该版本。
+正常浏览器114次管理请求全部成功、500为0，12页及发布/回滚复验通过。以上为切换前的独立 staging 结果。
 此前[#70夹具与Full记录](reports/issue70-full-webui-20261104.md)的原始RED、`b11b2ca8` Full和修复前浏览器500均保留。
 [此前冻结候选与副本演练](reports/production-candidate-recovery-20261104.md)仍绑定`9f495cbc`、binary `812368d6…`及299项PASS；
-本轮替换的是独立staging gateway，保留其旧程序和停写备份；生产PID、原库与Caddy未改。原生产仍schema31，活动图尚无CommandCode。
+staging 验收当时保留了原生产 schema31 和原活动图，后续原实例升级见本页顶部。
 
 11月3日已在独立ARM64 staging接入CommandCode，原版Pi、Codex基础工具与Claude D2显式`(none)`配置的
 工具/续轮、401及同PID取消均通过；[实际客户端与运行记录](reports/commandcode-clients-20261103.md)
@@ -20,7 +32,7 @@ PR #76最新核对head `6a78e189`加本地修复的console来源`506a7216`运行
 已集成 #61/#63 的 failed JSON Usage 修复、#62 的10月30日有效EOF现场和 PR #76 的独立控制台。
 [11月3日集成与预发布准备](reports/release-console-integration-20261103.md)记录当前来源和验证。
 前一轮已从`d07d897c`构建Linux ARM64 release并安装独立staging，实际网关与WebUI管理闭环通过；
-[ARM64安装与运行记录](reports/arm64-staging-20261103.md)固定binary、状态、进程与验收范围。原生产实例保持运行，尚未切流。
+[ARM64安装与运行记录](reports/arm64-staging-20261103.md)固定binary、状态、进程与验收范围。该次安装仅限 staging。
 前轮后端Full44/44、Rust1754/0/23绑定`4714db30`；至d07的后继仅调整前端runner及成功率展示，Rust/Cargo输入相同。
 历史Build配置的Codex仍PARTIAL/NOT_FIXED；Claude D2、Pi及M4既有资格按原身份保留。
 CommandCode的当前限定配置另有上述真实结果；默认带thinking的Claude历史桥接仍失败。固定Build与真实首版验收继续待完成。
@@ -40,20 +52,21 @@ CommandCode的当前限定配置另有上述真实结果；默认带thinking的C
 
 CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定的 Go 实现，再修改对应 Rust 模块。
 已有 Grok Web/Console、Kiro、持久化管理与账本继续保留。`web/console` 现独立连接管理API，Rust构建保持独立。
-现阶段继续完善已有渠道和 Codex、Claude Code、Pi 的调用闭环；新增 Provider、多模态、插件等按具体需求另排。
+现阶段按用户已选范围推进兼容厂商接入和 Gemini / Antigravity / Devin；同时保留已有渠道及客户端资格的独立边界。媒体后置，插件等未被此次选择的扩展不自动启动。
 
 | 基线 | 当前身份及用途 |
 |---|---|
 | 当前本地集成 | `feature/parallel-70-71-integration`；后端Full来源`19ebdd40`，44/44；console运行来源`506a7216`；schema42；[本轮修复与部署](reports/management-read-concurrency-20261104.md) |
 | 历史ARM64副本演练制品 | `9f495cbc`，binary SHA `812368d6…fccd6188`；生产非空副本31→42、加密恢复、新进程采用及旧版回退299项PASS；原制品和身份保留，不改绑最新binary |
 | 当前Linux ARM64 staging | gateway来源`19ebdd40`、binary `53723188…f690d`、PID3433024；console仍`506a7216`、PID3124390；19180/19181/8790仅回环；[原真实客户端证据](reports/commandcode-clients-20261103.md)与[本轮管理回归](reports/management-read-concurrency-20261104.md)分列；旧程序和停写备份保留 |
+| 当前 Linux ARM64 生产实例 | `19ebdd40`、schema42、CommandCode 单渠道 rev-2；PR #76 衍生控制台的新界面（主脚本 `5261a0f2cd52`）接生产 18181，[正式域名](https://cpar.142857142.xyz/)在公网提供鉴权 WebUI，SSH 备用入口为 8791。两个生产服务均为 active/enabled。[生产验收](reports/commandcode-production-20261104.md) |
 | 实际检查目录 | `worktrees/cpar-parallel-70-71-integration-20261025`；来源工作区和继承改动保留，来源/保全见本轮集成记录 |
 | 当前功能对照及后续移植参考 | [CPA v8.0.40](https://github.com/router-for-me/CLIProxyAPI/tree/d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683)，commit `d946c4fba6fc9a5cfbca1f3d85184d62ad2fb683` |
 | 上游核对时间 | 2026-10-23 14:48:53 UTC；当时最新 release tag 与 main 一致。固定此提交，不追随浮动 main 改变预期 |
 | 已有实现来源 | ADR-0125 等仍基于 v7.2.158；ADR-0126 的 Messages effort 提取基于 v8.0.40。既有差分样例保留 v7.2.80/v7.2.101 的来源，不宣称整体 v8 对齐 |
 | 功能证据 | [10 月 23 日 CPA v8 对照报告](reports/cpa-v8-functional-comparison-20261023.md)；后续 effort 增量和新源码验证见 [10 月 24 日实施记录](reports/cpa-v8-messages-effort-20261024.md) |
 | GitHub 状态核对 | 2026-10-29核对#58及#61–#67均OPEN；2026-11-04重新只读核对#66/#67仍OPEN，PR #76仍OPEN、head `6a78e189`，本轮未远端写入。八张优化票10月25日关闭的[回执](reports/wave3-integration-20261025-evidence/github-sync.json)保留 |
-| 本轮交付边界 | 已修复管理容量错误映射，Full44/44，新ARM64 gateway安装独立staging并通过正常WebUI复验。此前真实客户端身份不变；未新增Provider调用、远端CI、生产原库升级或切流 |
+| 本轮交付边界 | 现有 CPAR 主机的限定 CommandCode 渠道已上线。Grok Build 正式资格、签名制品远端交付及旧 CPA 全量替代依各自条件单独推进 |
 
 更新移植参考只决定后续查哪份 Go 代码，不覆盖已接受 ADR 的具体行为，也不重标旧测试、署名和收据。
 此前 effort 增量通过 ADR-0126 限定后继修订记录行为变化；ADR-0125 原始来源和历史回执保留。
@@ -85,9 +98,11 @@ CPAR 是 CPA/CLIProxyAPI 网关行为的 Rust 实现。优先直接对照固定�
 | 模型前缀/后缀、请求控制 #69 | 已纳入第二批共同基线；冻结模型范围、服务档位、显式Alias与suffix | [本批集成](reports/wave2-integration-20261025.md)覆盖count/权限、public计价身份、非空model_thinking加密恢复及合法续接；[原分支记录](reports/issue-69-controls-model-names-20261025.md)保持原受测身份 |
 | 请求规则、自定义上游 headers（#71） | 已纳入schema42共同后端；Endpoint规则、加密header与三个普通兼容adapter | [支持范围](support/request-rules-upstream-headers.md)、[共同恢复225项](reports/wave3-integration-20261025.md)；专用Grok/Kiro非空策略拒绝；旧standalone41按ADR-0135拒绝误用 |
 | HTTP/HTTPS/SOCKS5h/认证代理 | 已有直连/固定/池化出口；当前只接纳限定 SOCKS5 | **范围差异**，后续扩展须保持明确的出站约束 |
-| Gemini 等新增 Provider、图片/音频/视频、Realtime | 当前原生注册/公共路径未发现 | **未实现、尚未列入近期批次**，保留需求选择空间 |
+| 厂商预设 / 接入向导 | 后端目录、十种可选配方和完整图原子事务；控制台可手填模型并进入审阅发布 | [EXP-01/02](support/provider-expansion-plan.md) 部分实现；OpenCode/TypeSafe、发现选择、端点测试、真实厂商验证仍开放 |
+| Gemini / Antigravity / Devin | Gemini API 原生适配已在本地实现，真实账号/客户端未验；Antigravity Google 授权/原生接入本地 Full 与受控浏览器通过，真实 Google 未验（ADR-0140）；Devin 待实现 | 按 [EXP-08/09/13](support/provider-expansion-plan.md) 独立交付；Gemini 本批结果见[第二批记录](reports/bindings-gemini-20261105.md)，不能以厂商目录条目代替 Provider 实现 |
+| 图片/音频/视频、Realtime、Grok Web MGW | 用户要求记录并后置 | [MEDIA-01–05](support/provider-expansion-plan.md)；本轮未打开能力位 |
 | 动态插件、Home、多存储后端、对外 SDK/TUI | 未发现 CPA 等价产品功能 | **未实现、按需后置** |
-| 管理控制台 | PR #76最新核对版本加本地修复，console运行来源`506a7216`保持，独立回环Node服务同源代理最新staging管理API | [最新浏览器复验](reports/management-read-concurrency-20261104.md)：12主页面、草稿修改/验证/发布/回滚、375px、登录会话；114次管理请求全部成功、500为0，37单测/2服务测试通过。并发500 CR已在代码及staging修复，生产部署待做；既有绑定为只读。运行依赖原审计0漏洞，开发生成器中危链和复制组件许可待处理；[运行说明](../web/console/README.md) |
+| 管理控制台 | 生产运行 PR #76 衍生控制台，新界面主脚本 `5261a0f2cd52`，[公网复验](reports/commandcode-production-20261104.md#登录与总览读取修复)；原 staging 验收对应 `506a7216` | [最新浏览器复验](reports/management-read-concurrency-20261104.md)：12主页面、草稿修改/验证/发布/回滚、375px、登录会话；114次管理请求全部成功、500为0，37单测/2服务测试通过。并发500修复已进入生产，公网登录及匿名拒绝见[生产复验](reports/commandcode-production-20261104.md#生产-webui-的公网-https-入口)；既有绑定为只读。运行依赖原审计0漏洞，开发生成器中危链和复制组件许可待处理；[运行说明](../web/console/README.md) |
 
 主要代码入口：
 
@@ -149,19 +164,10 @@ OPEN不等于没有代码，CLOSED也不代表整个渠道已完成；2026-10-25
 
 ## 5. 下一项与后续顺序
 
-**候选固化、生产库副本演练、Full修复、管理查询并发500修复及PR #76 WebUI staging复验均已完成，正式生产切换仍未执行。**
-[原副本记录](reports/production-candidate-recovery-20261104.md)保留299项原制品证据；[最新记录](reports/management-read-concurrency-20261104.md)
-固定Full/新ARM64来源`19ebdd40`、binary `53723188…f690d`及不变的console运行来源`506a7216`。
-下一项按具体生产切换单处理：关闭18181的公网管理代理，制作最终停写一致备份并升级原实例31→42，
-通过API接入生产CommandCode/模型/客户端Key，将WebUI接到生产私有管理面并启用正确的生产服务，最后做生产地址的小规模客户端烟测与观察。
-原生产活动图尚无CommandCode，gateway及staging console仍disabled；不能把副本或staging通过理解为已变更生产。
-若先启用已验证的限定CommandCode渠道，沿此最短部署路径推进；原Grok Build首版资格仍按既有工单单独完成，不新增无关功能作为前置。
+**限定 CommandCode 渠道已完成生产部署和现场验收。** 日常使用可在实际客户端配置正式地址及各自的 Key。管理页面可从正式域名首页登录，在版本栏选择生效版本。程序身份、旧图保留、最终备份、回退方式和各客户端限制见[生产启用记录](reports/commandcode-production-20261104.md)。
 
-此前共同集成、Rust安全维护及独立ARM64 staging安装已完成。控制台已通过SSH tunnel连接目标主机的新网关完成改密、fork/验证/发布；
-staging现已采用`commandcode-20261103`真实渠道，后台Provider任务关闭，原生产未切流。
-[当前测试记录](reports/commandcode-clients-20261103.md)给出三客户端可用配置和明确限制，现可经SSH转发使用。
-默认Claude带thinking的历史桥接另排；已经通过的D2+none不以此为前置。生产启用仍需选定实际切流范围，
-采用最终停写时点的新一致备份，并执行获准的原实例升级/回退安排；11月4日完成的是独立副本演练，不是正式升级。不新增无关功能作为前置。
+若目标是替换旧 CPA，下一阶段按[全量替代手册](p12-rollout-runbook.md)盘点并迁移其他客户端，完成入口回退/恢复及 72 小时、至少 1,250 个成功样本的观察。若目标是交付原 Grok Build 首版，继续下列工单。生产运行时另有三个旧绑定报告过期，使用相应渠道前应按账号核对。
+
 #62已取得有效EOF现场，后续沿原生Codex watcher/FSEvents路径定位与修复。
 #61/#63固定服务依据仍待补齐，随后按实际准入增量补#65并固定#66交付候选，真实验收按#67另行执行。
 
@@ -215,7 +221,7 @@ RUSTSEC-2026-0386 阻碍已通过实际升级消除；cargo deny通过，独立 
 实际客户端若依赖此能力，仍需在 #64 或对应渠道票复验；不替代三客户端和固定服务资格。
 其中兼容控制、普通亲和与路由配置已由后续优化票实现；客户端新结果已汇总，当前下一项是Codex尾项及固定Build资格。
 高级工具的生产资格与固定服务证据继续按各自条件推进。
-Gemini、多模态、插件、Home 和新前端是单独扩展项，本页没有自动启动它们。
+2026-11-05 的后继选择已明确启动 Gemini / Antigravity / Devin 和 EXP-01–13；多模态明确后置。插件、Home 等未选内容保持原边界。
 
 **八张优化票的历史交付索引（当前已全部进入共同schema42候选）：**
 

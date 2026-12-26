@@ -6,6 +6,8 @@
 //! `SQLite` transaction. It never publishes a Snapshot, calls a Provider, or returns credential
 //! plaintext/ciphertext.
 
+mod binding_lifecycle;
+pub mod channel_presets;
 mod configuration_edit;
 mod credential_deletion;
 mod credential_status;
@@ -3412,6 +3414,10 @@ pub enum ManagementResourceError {
     InvalidRevision,
     /// A credential mutation had no plaintext Secret or an invalid record revision.
     InvalidCredentialInput,
+    /// A preset, protocol choice, or connection input is invalid.
+    InvalidChannelPreset,
+    /// A generated resource identity or public model name already exists.
+    ChannelPresetConflict,
     /// An endpoint policy or its encrypted header references failed admission.
     InvalidRequestPolicy(&'static str),
     /// Reauthorization could not prove the old and new material belong to the same account.
@@ -3451,6 +3457,10 @@ impl fmt::Display for ManagementResourceError {
                 formatter.write_str("management Config Version revision is invalid")
             }
             Self::InvalidRequestPolicy(code) => formatter.write_str(code),
+            Self::InvalidChannelPreset => formatter.write_str("channel preset input is invalid"),
+            Self::ChannelPresetConflict => {
+                formatter.write_str("channel preset resource already exists")
+            }
             Self::InvalidCredentialInput => {
                 formatter.write_str("management credential input is invalid")
             }
@@ -3484,6 +3494,8 @@ impl Error for ManagementResourceError {
             | Self::ResourceNotFound
             | Self::InvalidRevision
             | Self::InvalidCredentialInput
+            | Self::InvalidChannelPreset
+            | Self::ChannelPresetConflict
             | Self::InvalidRequestPolicy(_)
             | Self::CredentialIdentityUnverified
             | Self::CredentialRevisionConflict
@@ -3532,6 +3544,7 @@ impl From<ManagementOperationsError> for ManagementResourceError {
 
 #[cfg(test)]
 mod tests {
+    mod channel_presets;
     use std::{error::Error, sync::Arc};
 
     use gateway_auth::client_key::{ClientKeyPepper, ClientKeyService};

@@ -351,6 +351,8 @@ pub enum StoreError {
     ConflictingGatewayEventReplay,
     /// A billing source event was replayed with different value-free identity or usage data.
     ConflictingBillingLedgerReplay,
+    /// A token count or monetary amount exceeds the ledger's signed integer storage range.
+    BillingAmountOutOfRange,
     /// A persisted billing row or price catalog entry failed the bounded decoding contract.
     InvalidPersistedBillingRecord,
     /// A billing price catalog version already exists with different entries or metadata.
@@ -419,6 +421,9 @@ impl fmt::Display for StoreError {
             Self::ConflictingBillingLedgerReplay => {
                 formatter.write_str("billing ledger replay conflicts with an existing source event")
             }
+            Self::BillingAmountOutOfRange => {
+                formatter.write_str("billing amount exceeds storage range")
+            }
             Self::InvalidPersistedBillingRecord => {
                 formatter.write_str("persisted billing record is malformed")
             }
@@ -462,6 +467,7 @@ impl Error for StoreError {
             | Self::InvalidPersistedGatewayEvent
             | Self::ConflictingGatewayEventReplay
             | Self::ConflictingBillingLedgerReplay
+            | Self::BillingAmountOutOfRange
             | Self::InvalidPersistedBillingRecord
             | Self::ConflictingBillingCatalogVersion
             | Self::BillingCatalogCapacityReached

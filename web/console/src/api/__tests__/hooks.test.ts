@@ -1,10 +1,10 @@
 // Behaviour first found against a real gateway: version-scoped reads on an empty gateway, the 100-item page
 // cap, and validation answered as 409. The transport is faked; header rules are covered in client.test.ts.
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useTransport } from "../client";
 import { store } from "../session";
 import { ApiError, NO_CONFIG_VERSION } from "../errors";
-import { get, getAll, validateVersion } from "../hooks";
+import { get, getAll, refreshConfigContext, selectWorking, validateVersion } from "../hooks";
 import { resourceKey } from "@/lib/format";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -36,6 +36,47 @@ describe("version-scoped reads", () => {
     serve(() => json({ items: [] }));
     await get("/admin/requests");
     expect(seen).toHaveLength(1);
+  });
+});
+
+describe("configuration selection", () => {
+  const active = { id: "production", status: "active", revision: "rev-7", description: "", created_at_ms: 1 } as const;
+  const draft = { ...active, id: "old-test", status: "draft", revision: "rev-2", created_at_ms: 2 } as const;
+
+  it("opens the active configuration on login and preserves a draft selected by the operator", async () => {
+    serve(() => json([draft, active]));
+    await refreshConfigContext();
+    expect(store.get().config).toMatchObject({ working: active.id, revision: active.revision });
+    selectWorking(draft);
+    await refreshConfigContext();
+    expect(store.get().config).toMatchObject({ working: draft.id, revision: draft.revision });
+    serve(() => json([{ ...draft, status: "archived" }, active]));
+    await refreshConfigContext();
+    expect(store.get().config.working).toBe(active.id);
+  });
+
+  it("opens the newest draft when there is no active version yet", async () => {
+    serve(() => json([{ ...draft, id: "first", created_at_ms: 1 }, draft]));
+    await refreshConfigContext();
+    expect(store.get().config).toMatchObject({ active: null, working: draft.id });
+  });
+});
+
+describe("management read scheduling", () => {
+  it("admits only two reads, releases a failed slot and drops queued reads after logout", async () => {
+    const release: Array<(response: Response) => void> = [];
+    const transport = vi.fn(() => new Promise<Response>((resolve) => release.push(resolve)));
+    useTransport(transport);
+    const reads = Promise.allSettled(Array.from({ length: 5 }, () => get("/admin/requests")));
+    await vi.waitFor(() => expect(transport).toHaveBeenCalledTimes(2));
+    release[0](json({ error: { code: "management_operations_busy" } }, 503));
+    await vi.waitFor(() => expect(transport).toHaveBeenCalledTimes(3));
+    store.signOut();
+    release[1](json([]));
+    release[2](json([]));
+    const results = await reads;
+    expect(results.map((r) => r.status)).toEqual(["rejected", "fulfilled", "fulfilled", "rejected", "rejected"]);
+    expect(transport).toHaveBeenCalledTimes(3);
   });
 });
 
@@ -74,4 +115,22 @@ describe("resourceKey", () => {
     expect(resourceKey('["rt-1","cd-2"]')).toBe("rt-1 / cd-2");
     expect(resourceKey("plain")).toBe("plain");
   });
+});
+
+it("does not replace an operator selection made while an automatic fork is pending", async () => {
+  const { ensureDraft } = await import("../hooks");
+  store.setConfig({ active: "live", working: "live", workingStatus: "active", revision: "rev-7", loaded: true });
+  let finish: ((r: Response) => void) | undefined;
+  const transport = vi.fn((input: Request) => input.method === "GET"
+    ? Promise.resolve(json([{ id: "live", status: "active", revision: "rev-7" }]))
+    : new Promise<Response>((resolve) => { finish = resolve; }));
+  useTransport(transport as typeof fetch);
+  const pending = ensureDraft();
+  const outcome = pending.then(() => "unexpected-success", (error: Error) => error.message);
+  await vi.waitFor(() => expect(finish).toBeDefined());
+  store.setConfig({ working: "operator-draft", workingStatus: "draft", revision: "rev-2" });
+  finish!(json({ id: "forked-draft", status: "draft", revision: "rev-0" }));
+  expect(await outcome).toContain("未继续修改");
+  expect(store.get().config.working).toBe("operator-draft");
+  expect(transport).toHaveBeenCalledTimes(2);
 });

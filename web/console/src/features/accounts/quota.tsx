@@ -2,7 +2,7 @@
 // (`live_quota`), native Grok accounts via /admin/native-accounts/{id}/usage. Window names are shown as the
 // provider reports them; the human label is derived from duration_seconds, never from list position.
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { get, type S } from "@/api/hooks";
+import { get, useVersionKey, type S } from "@/api/hooks";
 import { Meter, Mono } from "@/components/kit";
 import { fmt } from "@/lib/format";
 
@@ -26,17 +26,23 @@ export const tightest = (o: QuotaObs | null | undefined) => {
   return r.length ? Math.min(...r) : null;
 };
 
-async function fetchQuota(a: Inv): Promise<{ obs: QuotaObs | null; error: string | null }> {
+async function fetchQuota(a: Inv, version: string | null): Promise<{ obs: QuotaObs | null; error: string | null }> {
   if (a.native && a.native_account) {
     const r = await get<{ observation: QuotaObs | null; error: string | null }>("/admin/native-accounts/{account_id}/usage", { path: { account_id: a.id }, query: { revision: a.native_account.revision } });
     return { obs: r.observation, error: r.error };
   }
-  const m = await get<S<"CredentialMetadata">>("/admin/credentials/{credential_id}/metadata", { path: { credential_id: a.id } });
+  const m = await get<S<"CredentialMetadata">>("/admin/credentials/{credential_id}/metadata", { path: { credential_id: a.id }, version });
   return { obs: m.live_quota ?? null, error: m.live_quota_error ?? null };
 }
-const quotaQuery = (a: Inv) => ({ queryKey: ["quota", a.id], queryFn: () => fetchQuota(a), staleTime: 60_000, retry: false, enabled: !!a.id });
-export const useQuota = (a: Inv) => useQuery(quotaQuery(a));
-export const useQuotas = (as: Inv[]) => useQueries({ queries: as.map(quotaQuery) });
+const quotaQuery = (a: Inv, version: string | null) => ({
+  queryKey: ["quota", a.native ? "native" : version, a.id, a.native_account?.revision ?? a.managed?.credential.revision],
+  queryFn: () => fetchQuota(a, version), staleTime: 60_000, retry: false, enabled: !!a.id && (a.native || !!version),
+});
+export const useQuota = (a: Inv) => useQuery(quotaQuery(a, useVersionKey()));
+export const useQuotas = (as: Inv[]) => {
+  const version = useVersionKey();
+  return useQueries({ queries: as.map((a) => quotaQuery(a, version)) });
+};
 
 const ERR: Record<string, string> = { not_implemented_or_not_connected: "该类账号不报告配额", not_connected: "未连接", unauthorized: "上游拒绝授权", forbidden: "上游拒绝访问", egress_denied: "出口策略拒绝", invalid_response: "上游响应无法解析", busy: "正在同步", unavailable: "暂不可用", configuration_changed: "配置已变化" };
 

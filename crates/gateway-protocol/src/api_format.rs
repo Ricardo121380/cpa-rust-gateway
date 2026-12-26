@@ -24,14 +24,17 @@ pub enum ApiFormat {
     OpenAiResponses,
     /// Anthropic's Messages API wire format, stored as `anthropic/messages`.
     AnthropicMessages,
+    /// Google Gemini native generateContent API.
+    GeminiGenerateContent,
 }
 
 impl ApiFormat {
     /// Every API Format this product can serve, in stable declaration order.
-    pub const ALL: [Self; 3] = [
+    pub const ALL: [Self; 4] = [
         Self::OpenAiChatCompletions,
         Self::OpenAiResponses,
         Self::AnthropicMessages,
+        Self::GeminiGenerateContent,
     ];
 
     /// Returns the exact stored `api_format` string for this format.
@@ -41,6 +44,7 @@ impl ApiFormat {
             Self::OpenAiChatCompletions => "openai/chat-completions",
             Self::OpenAiResponses => "openai/responses",
             Self::AnthropicMessages => "anthropic/messages",
+            Self::GeminiGenerateContent => "google/generate-content",
         }
     }
 
@@ -66,6 +70,9 @@ impl ApiFormat {
                 "grok.web.responses",
             ],
             Self::AnthropicMessages => &["anthropic-compatible.messages", "kiro.messages"],
+            Self::GeminiGenerateContent => {
+                &["gemini.generate-content", "antigravity.generate-content"]
+            }
         }
     }
 
@@ -162,6 +169,11 @@ impl<A> ApiFormatAdapterRegistry<A> {
             return None;
         }
         Some((format, self.adapter(adapter_id)?))
+    }
+
+    /// Iterates the implementation IDs actually registered by this deployment.
+    pub fn bound_adapter_ids(&self) -> impl Iterator<Item = &'static str> + '_ {
+        self.bindings.keys().copied()
     }
 
     /// Iterates every format this registry actually binds at least one adapter for, in stable
@@ -280,8 +292,7 @@ mod tests {
     }
 
     #[test]
-    fn registry_binds_each_adapter_once_and_resolves_only_bound_pairs()
-    -> Result<(), Box<dyn std::error::Error>> {
+    fn registry_rejects_duplicate_or_unsupported_bindings() {
         assert_eq!(
             ApiFormatAdapterRegistry::try_new([
                 (
@@ -314,7 +325,11 @@ mod tests {
                 ApiFormat::OpenAiResponses
             ))
         );
+    }
 
+    #[test]
+    fn registry_binds_each_adapter_once_and_resolves_only_bound_pairs()
+    -> Result<(), Box<dyn std::error::Error>> {
         let partial = ApiFormatAdapterRegistry::try_new([(
             ApiFormat::OpenAiResponses,
             "openai-compatible.responses",
@@ -344,6 +359,10 @@ mod tests {
             None
         );
         assert_eq!(
+            partial.bound_adapter_ids().collect::<Vec<_>>(),
+            ["openai-compatible.responses"]
+        );
+        assert_eq!(
             partial.bound_formats().collect::<Vec<_>>(),
             vec![ApiFormat::OpenAiResponses]
         );
@@ -366,6 +385,11 @@ mod tests {
                 "messages",
             ),
             (ApiFormat::AnthropicMessages, "kiro.messages", "kiro"),
+            (
+                ApiFormat::GeminiGenerateContent,
+                "gemini.generate-content",
+                "gemini",
+            ),
         ])?;
         assert_eq!(
             complete.resolve(

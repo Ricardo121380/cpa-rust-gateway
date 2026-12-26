@@ -25,6 +25,7 @@ getrandom.workspace = true
 protocol-anthropic = { path = "../protocol-anthropic" }
 protocol-openai-chat = { path = "../protocol-openai-chat" }
 protocol-openai-responses = { path = "../protocol-openai-responses" }
+provider-gemini = { path = "../provider-gemini" }
 provider-grok = { path = "../provider-grok" }
 provider-kiro = { path = "../provider-kiro" }
 provider-anthropic-compatible = { path = "../provider-anthropic-compatible" }

@@ -371,6 +371,9 @@ fn project_response_end(
         .as_deref()
         .ok_or(ProtocolResponseRejection::StopReasonUnsupported)?;
     let reason = match target {
+        ProtocolFormat::GeminiGenerateContent => {
+            return Err(ProtocolResponseRejection::StopReasonUnsupported);
+        }
         ProtocolFormat::OpenAiChatCompletions => match reason {
             "end_turn" | "stop" => "stop",
             "tool_use" | "tool_calls" => "tool_calls",
@@ -632,6 +635,9 @@ mod tests {
             ] {
                 let projected = project_protocol_response(source, target)?;
                 match target {
+                    ProtocolFormat::GeminiGenerateContent => {
+                        return Err("Gemini has no public encoder".into());
+                    }
                     ProtocolFormat::OpenAiChatCompletions => {
                         let _ = encode_chat(
                             &projected,

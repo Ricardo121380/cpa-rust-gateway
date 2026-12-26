@@ -3,6 +3,8 @@
 //! `CanonicalBridge` follows CPA request mappings (ADR-0125); `LosslessBridge` retains explicit
 //! exactness. Transport, credentials and upstream execution remain outside this module.
 
+mod gemini;
+
 use std::fmt;
 
 use gateway_catalog::{CapabilitySet, SemanticCapability};
@@ -30,6 +32,8 @@ pub enum ProtocolFormat {
     OpenAiResponses,
     /// Anthropic's Messages API representation.
     AnthropicMessages,
+    /// Google Gemini native upstream (no public ingress in this release).
+    GeminiGenerateContent,
 }
 
 impl ProtocolFormat {
@@ -50,6 +54,7 @@ impl ProtocolFormat {
             Self::OpenAiChatCompletions => ApiFormat::OpenAiChatCompletions,
             Self::OpenAiResponses => ApiFormat::OpenAiResponses,
             Self::AnthropicMessages => ApiFormat::AnthropicMessages,
+            Self::GeminiGenerateContent => ApiFormat::GeminiGenerateContent,
         }
     }
 
@@ -65,6 +70,7 @@ impl ProtocolFormat {
             Some(ApiFormat::OpenAiChatCompletions) => Some(Self::OpenAiChatCompletions),
             Some(ApiFormat::OpenAiResponses) => Some(Self::OpenAiResponses),
             Some(ApiFormat::AnthropicMessages) => Some(Self::AnthropicMessages),
+            Some(ApiFormat::GeminiGenerateContent) => Some(Self::GeminiGenerateContent),
             None => None,
         }
     }
@@ -224,7 +230,31 @@ impl fmt::Display for ProtocolTransformRejection {
 
 impl std::error::Error for ProtocolTransformRejection {}
 
-const REGISTERED_PROTOCOL_PAIRS: [(ProtocolFormat, ProtocolFormat); 9] = [
+const REGISTERED_PROTOCOL_PAIRS: [(ProtocolFormat, ProtocolFormat); 15] = [
+    (
+        ProtocolFormat::GeminiGenerateContent,
+        ProtocolFormat::OpenAiChatCompletions,
+    ),
+    (
+        ProtocolFormat::GeminiGenerateContent,
+        ProtocolFormat::OpenAiResponses,
+    ),
+    (
+        ProtocolFormat::GeminiGenerateContent,
+        ProtocolFormat::AnthropicMessages,
+    ),
+    (
+        ProtocolFormat::OpenAiChatCompletions,
+        ProtocolFormat::GeminiGenerateContent,
+    ),
+    (
+        ProtocolFormat::OpenAiResponses,
+        ProtocolFormat::GeminiGenerateContent,
+    ),
+    (
+        ProtocolFormat::AnthropicMessages,
+        ProtocolFormat::GeminiGenerateContent,
+    ),
     (
         ProtocolFormat::OpenAiChatCompletions,
         ProtocolFormat::OpenAiChatCompletions,
@@ -359,6 +389,9 @@ pub fn analyze_protocol_transform(input: ProtocolTransformInput<'_>) -> Protocol
 pub fn project_protocol_request(
     input: ProtocolTransformInput<'_>,
 ) -> Result<ProjectedProtocolRequest, ProtocolTransformRejection> {
+    if input.target == ProtocolFormat::GeminiGenerateContent {
+        return gemini::project(input);
+    }
     let named_request = named_controls::prepared_request(input)?;
     let input = match named_request.as_ref() {
         Some(request) => ProtocolTransformInput { request, ..input },
@@ -617,6 +650,7 @@ const fn output_limit_name(protocol: ProtocolFormat) -> &'static str {
         ProtocolFormat::OpenAiChatCompletions => CHAT_OUTPUT_LIMIT,
         ProtocolFormat::OpenAiResponses => RESPONSES_OUTPUT_LIMIT,
         ProtocolFormat::AnthropicMessages => MESSAGES_OUTPUT_LIMIT,
+        ProtocolFormat::GeminiGenerateContent => "gemini.max_completion_tokens",
     }
 }
 
@@ -752,6 +786,7 @@ fn validate_target_body(
                     ProtocolFormat::OpenAiChatCompletions => "openai.chat.tool.strict",
                     ProtocolFormat::OpenAiResponses => "strict",
                     ProtocolFormat::AnthropicMessages => "anthropic.strict",
+                    ProtocolFormat::GeminiGenerateContent => "gemini.strict",
                 } && serde_json::from_str::<Value>(raw.get()).is_ok_and(|value| value.is_boolean())
             }))
         {
@@ -1074,6 +1109,7 @@ const fn tool_choice_name(protocol: ProtocolFormat) -> &'static str {
         ProtocolFormat::OpenAiChatCompletions => CHAT_TOOL_CHOICE,
         ProtocolFormat::OpenAiResponses => RESPONSES_TOOL_CHOICE,
         ProtocolFormat::AnthropicMessages => MESSAGES_TOOL_CHOICE,
+        ProtocolFormat::GeminiGenerateContent => "gemini.tool_choice",
     }
 }
 
@@ -1085,7 +1121,9 @@ fn validate_target_thinking(
         return Ok(());
     };
     match target {
-        ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::OpenAiResponses => {
+        ProtocolFormat::OpenAiChatCompletions
+        | ProtocolFormat::OpenAiResponses
+        | ProtocolFormat::GeminiGenerateContent => {
             if !thinking.extensions.iter().all(|(name, raw)| {
                 target == ProtocolFormat::OpenAiResponses
                     && name == "summary"
@@ -1139,7 +1177,8 @@ fn validate_target_message(
     }
     let role = message.role.0.as_str();
     match target {
-        ProtocolFormat::OpenAiChatCompletions => match role {
+        ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::GeminiGenerateContent => match role
+        {
             "system" | "developer" | "user"
                 if matches!(message.content.as_slice(), [MessageContent::Text(_)]) => {}
             "assistant" if valid_assistant_tool_history(&message.content, target) => {}
@@ -1198,7 +1237,9 @@ fn valid_tool_result_message(content: &[MessageContent], target: ProtocolFormat)
         return false;
     }
     match target {
-        ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::OpenAiResponses => {
+        ProtocolFormat::OpenAiChatCompletions
+        | ProtocolFormat::OpenAiResponses
+        | ProtocolFormat::GeminiGenerateContent => {
             !result.is_error
                 && serde_json::from_str::<Value>(result.output.get()).is_ok_and(|v| v.is_string())
         }
@@ -1226,7 +1267,7 @@ fn valid_responses_content(role: &str, content: &[MessageContent]) -> bool {
 
 fn target_supports_role(target: ProtocolFormat, role: &str) -> bool {
     match target {
-        ProtocolFormat::OpenAiChatCompletions => {
+        ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::GeminiGenerateContent => {
             matches!(role, "system" | "developer" | "user" | "assistant" | "tool")
         }
         ProtocolFormat::OpenAiResponses => {
@@ -1667,6 +1708,9 @@ mod tests {
             )))?;
             assert_eq!(projected, request);
             let body = match protocol {
+                ProtocolFormat::GeminiGenerateContent => {
+                    return Err("Gemini is tested independently".into());
+                }
                 ProtocolFormat::OpenAiChatCompletions => {
                     OpenAiChatCompletionsRequestBuilder::build(
                         &OpenAiChatCompletionsEndpoint::try_new(
@@ -2124,9 +2168,9 @@ mod tests {
                     extensions: RawExtensions::default(),
                 });
                 let source_choice = match source {
-                    ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::OpenAiResponses => {
-                        r#""required""#
-                    }
+                    ProtocolFormat::OpenAiChatCompletions
+                    | ProtocolFormat::OpenAiResponses
+                    | ProtocolFormat::GeminiGenerateContent => r#""required""#,
                     ProtocolFormat::AnthropicMessages => r#"{"type":"any"}"#,
                 };
                 request.extensions.try_insert(
@@ -2142,7 +2186,9 @@ mod tests {
                     &all_capabilities,
                 )))?;
                 let expected = match target {
-                    ProtocolFormat::OpenAiChatCompletions | ProtocolFormat::OpenAiResponses => {
+                    ProtocolFormat::OpenAiChatCompletions
+                    | ProtocolFormat::OpenAiResponses
+                    | ProtocolFormat::GeminiGenerateContent => {
                         serde_json::json!("required")
                     }
                     ProtocolFormat::AnthropicMessages => serde_json::json!({"type": "any"}),
@@ -2154,6 +2200,9 @@ mod tests {
                 assert_eq!(serde_json::from_str::<Value>(mapped.get())?, expected);
 
                 let body = match target {
+                    ProtocolFormat::GeminiGenerateContent => {
+                        return Err("Gemini is tested independently".into());
+                    }
                     ProtocolFormat::OpenAiChatCompletions => {
                         OpenAiChatCompletionsRequestBuilder::build(
                             &OpenAiChatCompletionsEndpoint::try_new(
@@ -3089,6 +3138,9 @@ mod tests {
             )))?;
 
             match target {
+                ProtocolFormat::GeminiGenerateContent => {
+                    return Err("Gemini is tested independently".into());
+                }
                 ProtocolFormat::OpenAiChatCompletions => {
                     OpenAiChatCompletionsRequestBuilder::build(
                         &OpenAiChatCompletionsEndpoint::try_new(

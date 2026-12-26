@@ -1179,6 +1179,7 @@ dependencies = [
  "protocol-openai-chat",
  "protocol-openai-responses",
  "provider-anthropic-compatible",
+ "provider-gemini",
  "provider-grok",
  "provider-kiro",
  "provider-openai-compatible",
@@ -1267,6 +1268,7 @@ dependencies = [
  "protocol-openai-chat",
  "protocol-openai-responses",
  "provider-anthropic-compatible",
+ "provider-gemini",
  "provider-grok",
  "provider-kiro",
  "provider-openai-compatible",
@@ -2252,6 +2254,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tiktoken-rs",
+ "zeroize",
+]
+
+[[package]]
+name = "provider-gemini"
+version = "0.1.0"
+dependencies = [
+ "gateway-core",
+ "gateway-upstream",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "url",
  "zeroize",
 ]
 

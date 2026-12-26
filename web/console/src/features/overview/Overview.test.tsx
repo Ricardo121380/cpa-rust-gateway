@@ -1,9 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useGet } from "@/api/hooks";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useConfigVersions, useGet } from "@/api/hooks";
 import { Overview } from "./Overview";
 
-vi.mock("@/api/hooks", () => ({ useGet: vi.fn() }));
+vi.mock("@/api/hooks", () => ({ useGet: vi.fn(), useConfigVersions: vi.fn() }));
 vi.mock("@/features/accounts/quota", () => ({ useQuotas: () => [], tightest: () => null, QuotaWindows: () => null }));
 vi.mock("@/components/charts", () => ({ ActivityGrid: () => null, HBars: () => null, HealthGrid: () => null, RampLegend: () => null, Spark: () => null }));
 vi.mock("@/components/motion/number-ticker", () => ({
@@ -12,6 +13,8 @@ vi.mock("@/components/motion/number-ticker", () => ({
 
 let summary: Record<string, number | null> | undefined;
 beforeEach(() => {
+  vi.clearAllMocks();
+  vi.mocked(useConfigVersions).mockReturnValue({ data: [{ id: "live" }], isPending: false, isError: false } as ReturnType<typeof useConfigVersions>);
   summary = { requests: 33, attempts: 27, succeeded: 21, failed: 8, cancelled: 4, unknown: 0, success_rate: 21 / 33 };
   vi.mocked(useGet).mockImplementation((_, path) => ({
     data: path === "/admin/requests/summary" ? { summary, items: [], series: [] } : path === "/admin/runtime/availability" ? [] : { items: [], summary: {} },
@@ -46,4 +49,12 @@ describe("overview attempt accounting", () => {
     summary = undefined;
     expect(attemptsTile()).toContain("—");
   });
+});
+
+it("offers the first configuration without requesting metrics for a fresh installation", () => {
+  vi.mocked(useConfigVersions).mockReturnValue({ data: [], isPending: false, isError: false } as unknown as ReturnType<typeof useConfigVersions>);
+  const html = renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><Overview /></QueryClientProvider>);
+  expect(html).toContain("创建第一个配置版本");
+  expect(html).not.toContain("请求总数");
+  expect(useGet).not.toHaveBeenCalled();
 });

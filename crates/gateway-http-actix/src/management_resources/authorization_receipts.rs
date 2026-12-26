@@ -109,8 +109,11 @@ impl Receipts {
         let Some(entry) = self.0.get_mut(key) else {
             return;
         };
-        // A replay, stale callback or failed later read cannot erase a successful write receipt.
-        if entry.state == "completed" {
+        // Replays cannot erase a terminal outcome. Unknown may still resolve after response loss.
+        if matches!(
+            entry.state.as_str(),
+            "completed" | "failed" | "cancelled" | "denied" | "expired"
+        ) {
             return;
         }
         state.clone_into(&mut entry.state);

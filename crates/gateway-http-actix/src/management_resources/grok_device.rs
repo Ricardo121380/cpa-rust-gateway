@@ -308,14 +308,10 @@ impl DeviceSessions {
                         entry.view.account_id = Some(target.account_id.clone());
                         entry.view.credential_revision = target.revision.checked_add(1);
                     } else {
-                        let receipt = native
-                            .store
-                            .managed_import_receipt(&entry.name)
-                            .map_err(|_| ())?;
-                        entry.view.account_id =
-                            Some(receipt["account_id"].as_str().ok_or(())?.to_owned());
-                        entry.view.credential_revision =
-                            Some(receipt["credential_revision"].as_u64().ok_or(())?);
+                        let (id, revision) =
+                            native.imported_credential(&entry.name).map_err(|_| ())?;
+                        entry.view.account_id = Some(id);
+                        entry.view.credential_revision = Some(revision);
                     }
                 }
                 entry.view.state = if result.is_ok() {
@@ -324,7 +320,8 @@ impl DeviceSessions {
                             entry
                                 .target
                                 .as_ref()
-                                .map(|target| target.account_id.as_str()),
+                                .map(|target| target.account_id.as_str())
+                                .zip(entry.view.credential_revision),
                         ),
                     );
                     "complete"

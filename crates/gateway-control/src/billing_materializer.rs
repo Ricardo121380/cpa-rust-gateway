@@ -228,7 +228,10 @@ fn materialize_row(
         }
         Err(BillingMaterializationError::InvalidLineage) => "invalid_lineage",
         Err(BillingMaterializationError::InvalidTimestamp) => "invalid_timestamp",
-        Err(BillingMaterializationError::PricingOverflow) => "pricing_overflow",
+        Err(
+            BillingMaterializationError::PricingOverflow
+            | BillingMaterializationError::Store(StoreError::BillingAmountOutOfRange),
+        ) => "pricing_overflow",
         Err(BillingMaterializationError::Store(StoreError::InvalidPersistedGatewayEvent)) => {
             "invalid_event"
         }
@@ -319,6 +322,7 @@ fn compile_usage_entry(
     let retention_expires_at_ms = match retention_ms {
         Some(retention_ms) => occurred_at_ms
             .checked_add(retention_ms)
+            .filter(|deadline| i64::try_from(*deadline).is_ok())
             .ok_or(BillingMaterializationError::InvalidTimestamp)?,
         None => i64::MAX as u64,
     };
@@ -441,6 +445,72 @@ mod tests {
                 cached_microunits_per_million: 0,
             }],
         }
+    }
+
+    #[test]
+    fn retention_deadline_must_fit_the_ledger_clock() -> Result<(), Box<dyn Error>> {
+        let (events, _) = events()?;
+        let mut ledger = SqliteBillingLedger::open_in_memory()?;
+        let receipt = materialize_billing_events(
+            &events,
+            &mut ledger,
+            BILLING_MATERIALIZER_ID,
+            16,
+            i64::MAX as u64,
+            2_000,
+        )?;
+        assert_eq!(receipt.failed_events, 1);
+        let failures =
+            ledger.list_materialization_failures_due(BILLING_MATERIALIZER_ID, 2_000, 16)?;
+        assert_eq!(failures[0].reason, "invalid_timestamp");
+        Ok(())
+    }
+
+    #[test]
+    fn oversized_usage_does_not_block_the_next_request() -> Result<(), Box<dyn Error>> {
+        let (source, request) = events()?;
+        let original = source.list_events()?;
+        let mut events = SqliteEventStore::open_in_memory()?;
+        events.append_batch(&[
+            original[0].event().clone(),
+            original[1].event().clone(),
+            GatewayEvent::Usage(UsageEvent::from_usage(
+                request,
+                ResponseId::try_new("oversized")?,
+                &Usage {
+                    input_tokens: Some(u64::MAX),
+                    ..Usage::default()
+                },
+            )),
+        ])?;
+        let (next, _) = events_for("next-request", "next-response")?;
+        for row in next.list_events()? {
+            events.append_batch(&[row.event().clone()])?;
+        }
+        let mut ledger = SqliteBillingLedger::open_in_memory()?;
+        let receipt = materialize_billing_events(
+            &events,
+            &mut ledger,
+            BILLING_MATERIALIZER_ID,
+            16,
+            100_000,
+            2000,
+        )?;
+        assert_eq!(receipt.failed_events, 1);
+        assert_eq!(receipt.inserted_rows, 1);
+        assert_eq!(ledger.list_bounded(10)?[0].request_id, "next-request");
+        let failures =
+            ledger.list_materialization_failures_due(BILLING_MATERIALIZER_ID, 2000, 16)?;
+        assert_eq!(failures.len(), 1);
+        assert_eq!(failures[0].reason, "pricing_overflow");
+        assert_eq!(
+            ledger
+                .load_checkpoint(BILLING_MATERIALIZER_ID)?
+                .ok_or("missing checkpoint")?
+                .event_ordinal,
+            6
+        );
+        Ok(())
     }
 
     #[test]
